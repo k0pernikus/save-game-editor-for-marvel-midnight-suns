@@ -13,6 +13,7 @@ from savegame_editor.decks.owned_decks import (
 class WantedDeck:
     recorded: Deck
     cards: tuple[OwnedCard, ...]
+    is_rest_upgraded: bool = False
 
     @property
     def changed_places(self) -> tuple[int, ...]:
@@ -21,6 +22,35 @@ class WantedDeck:
             for place, card in enumerate(self.cards)
             if card != self.recorded.cards[place]
         )
+
+    @property
+    def rest(self) -> tuple[OwnedCard, ...]:
+        held = {owned.object_id for owned in self.cards}
+
+        return tuple(
+            owned
+            for owned in (*self.recorded.cards, *self.recorded.spares)
+            if owned.object_id not in held
+        )
+
+    @property
+    def upgraded_rest(self) -> tuple[OwnedCard, ...]:
+        if not self.is_rest_upgraded:
+            return ()
+
+        return tuple(owned for owned in self.rest if not owned.is_upgraded)
+
+    @property
+    def change_count(self) -> int:
+        return len(self.changed_places) + len(self.upgraded_rest)
+
+    @property
+    def is_fully_upgraded(self) -> bool:
+        is_rest_done = self.is_rest_upgraded or all(
+            owned.is_upgraded for owned in self.rest
+        )
+
+        return is_rest_done and all(held.is_upgraded for held in self.cards)
 
     @property
     def plain_cards(self) -> tuple[Card, ...]:
@@ -41,6 +71,12 @@ def _new_card(card: Card) -> OwnedCard:
     )
 
 
+def _taken(wanted: WantedDeck, owned: OwnedCard) -> OwnedCard:
+    is_upgraded = owned.is_upgraded or wanted.is_rest_upgraded
+
+    return replace(owned, is_upgraded=is_upgraded)
+
+
 def _with_place(wanted: WantedDeck, place: int, held: OwnedCard) -> WantedDeck:
     cards = (*wanted.cards[:place], held, *wanted.cards[place + 1 :])
 
@@ -59,7 +95,7 @@ def with_card(wanted: WantedDeck, place: int, card: Card) -> WantedDeck:
         if owned.card == card and owned.object_id not in in_use
     ]
     if recorded.cards[place] in stock:
-        return _with_place(wanted, place, recorded.cards[place])
+        return _with_place(wanted, place, _taken(wanted, recorded.cards[place]))
 
     best = max(
         stock,
@@ -67,7 +103,7 @@ def with_card(wanted: WantedDeck, place: int, card: Card) -> WantedDeck:
         default=_new_card(card),
     )
 
-    return _with_place(wanted, place, best)
+    return _with_place(wanted, place, _taken(wanted, best))
 
 
 def is_upgraded_in_save(wanted: WantedDeck, place: int) -> bool:
@@ -92,7 +128,7 @@ def with_upgrade(wanted: WantedDeck, place: int, *, is_upgraded: bool) -> Wanted
 def with_every_upgrade(wanted: WantedDeck) -> WantedDeck:
     cards = tuple(replace(held, is_upgraded=True) for held in wanted.cards)
 
-    return replace(wanted, cards=cards)
+    return replace(wanted, cards=cards, is_rest_upgraded=True)
 
 
 def modification_choices(wanted: WantedDeck, place: int) -> tuple[Modification, ...]:

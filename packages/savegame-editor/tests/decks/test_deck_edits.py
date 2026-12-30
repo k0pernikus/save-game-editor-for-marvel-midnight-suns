@@ -14,6 +14,7 @@ from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.decks.wanted_deck import (
     unchanged,
     with_card,
+    with_every_upgrade,
     with_modification,
     with_upgrade,
 )
@@ -157,3 +158,36 @@ def test_swapping_back_leaves_nothing_to_save() -> None:
     back = with_card(away, 6, hunter_card("Whip"))
 
     assert back == deck
+
+
+@pytest.mark.integration
+def test_upgrading_everything_reaches_spares_and_replaced_cards() -> None:
+    before = _deck(HISTORY)
+    upgraded = with_every_upgrade(unchanged(before))
+    wanted = with_card(upgraded, 6, hunter_card("Fury"))
+
+    after = _deck(
+        with_decks(
+            HISTORY,
+            [
+                wanted,
+            ],
+            Random(1),
+        )
+    )
+
+    assert all(owned.is_upgraded for owned in (*after.cards, *after.spares))
+    assert_same_cards(
+        after.spares,
+        [
+            before.cards[6],
+            before.spares[1],
+        ],
+    )
+
+
+@pytest.mark.integration
+def test_upgraded_spares_count_as_changes() -> None:
+    upgraded = with_every_upgrade(unchanged(_deck(HISTORY)))
+
+    assert (upgraded.change_count, upgraded.is_fully_upgraded) == (10, True)

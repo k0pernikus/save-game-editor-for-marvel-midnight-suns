@@ -157,14 +157,18 @@ def _hero_fields(
     }
 
 
+def _upgrade_fields(card: Card) -> Mapping[str, bytes]:
+    return {
+        "TacticalModifiers": objects_property("TacticalModifiers", card.upgrade),
+        "ItemLevel": number_property("ItemLevel", 1),
+    }
+
+
 def _card_fields(held: Held, earlier: OwnedCard) -> Mapping[str, bytes]:
     owned = held.owned
     fields: dict[str, bytes] = {}
     if owned.is_upgraded and not earlier.is_upgraded:
-        fields["TacticalModifiers"] = objects_property(
-            "TacticalModifiers", owned.card.upgrade
-        )
-        fields["ItemLevel"] = number_property("ItemLevel", 1)
+        fields |= _upgrade_fields(owned.card)
 
     if owned.modification != earlier.modification:
         fields["TrainingTacticalMod"] = object_property(
@@ -253,6 +257,19 @@ def _owner_fields(
     }
 
 
+def _rest_fields(
+    owned: OwnedCard, deck: PlacedDeck, collection: ObjectId
+) -> Mapping[str, bytes]:
+    fields: dict[str, bytes] = {}
+    if owned in deck.wanted.upgraded_rest:
+        fields |= _upgrade_fields(owned.card)
+
+    if owned in _left(deck):
+        fields["OwnerID"] = owner_field(collection)
+
+    return fields
+
+
 def _one_deck_edits(
     history: bytes,
     versions: Mapping[ObjectId, ObjectVersion],
@@ -275,14 +292,11 @@ def _one_deck_edits(
             },
         )
 
-    for owned in _left(deck):
-        gone = versions[_known_id(owned)]
+    for owned in deck.wanted.rest:
         edits += field_edits(
             history,
-            gone,
-            {
-                "OwnerID": owner_field(collection),
-            },
+            versions[_known_id(owned)],
+            _rest_fields(owned, deck, collection),
         )
 
     return edits
@@ -304,7 +318,7 @@ def _deck_edits(history: bytes, decks: Sequence[PlacedDeck]) -> list[Edit]:
 
 
 def with_decks(history: bytes, wanted: Sequence[WantedDeck], chance: Random) -> bytes:
-    changed = [deck for deck in wanted if deck.changed_places]
+    changed = [deck for deck in wanted if deck.change_count]
     if not changed:
         return history
 

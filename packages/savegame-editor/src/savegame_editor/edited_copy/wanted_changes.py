@@ -17,6 +17,6 @@ class WantedChanges:
     @property
     def count(self) -> int:
         shuffles = 1 if self.contents == "shuffled" else 0
-        places = sum(len(deck.changed_places) for deck in self.decks)
+        cards = sum(deck.change_count for deck in self.decks)
 
-        return len(self.amounts) + shuffles + places
+        return len(self.amounts) + shuffles + cards

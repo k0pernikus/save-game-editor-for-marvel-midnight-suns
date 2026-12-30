@@ -128,5 +128,5 @@ def changes(form: Form) -> WantedChanges:
     return WantedChanges(
         amounts={row.resource.name: row.value for row in form.rows if row.is_changed},
         contents=form.contents,
-        decks=tuple(deck for deck in form.decks if deck.changed_places),
+        decks=tuple(deck for deck in form.decks if deck.change_count),
     )

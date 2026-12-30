@@ -13,7 +13,7 @@ from savegame_window.editing.card_menu import (
     deck_summary,
     has_unfound_cards,
 )
-from savegame_window.editing.form import Form, with_every_deck_upgraded
+from savegame_window.editing.form import Form
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.headings import section_heading
 
@@ -53,7 +53,9 @@ class HeroPage(wx.Panel):
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
         self.upgrade_deck = wx.Button(self, label="Upgrade all")
-        self.upgrade_deck.SetToolTip("Upgrade the 8 cards of this hero.")
+        self.upgrade_deck.SetToolTip(
+            "Upgrade the deck of this hero and the spare cards."
+        )
         self.upgrade_deck.Bind(
             wx.EVT_BUTTON,
             lambda _: actions.change_deck(with_every_upgrade(self._deck())),
@@ -67,7 +69,9 @@ class HeroPage(wx.Panel):
         self.enable = wx.Button(self, label="Enable cards not found yet")
         self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
         self.upgrade_every_deck = wx.Button(self, label="Upgrade all cards")
-        self.upgrade_every_deck.SetToolTip("Upgrade the decks of all your heroes.")
+        self.upgrade_every_deck.SetToolTip(
+            "Upgrade the decks and spare cards of all your heroes."
+        )
         self.upgrade_every_deck.Bind(
             wx.EVT_BUTTON, lambda _: actions.upgrade_every_deck()
         )
@@ -155,8 +159,10 @@ class HeroPage(wx.Panel):
         for row in self.rows:
             row.show(wanted)
 
-        self.upgrade_deck.Enable(with_every_upgrade(wanted) != wanted)
-        self.upgrade_every_deck.Enable(with_every_deck_upgraded(self.form) != self.form)
+        self.upgrade_deck.Enable(not wanted.is_fully_upgraded)
+        self.upgrade_every_deck.Enable(
+            not all(deck.is_fully_upgraded for deck in self.form.decks)
+        )
         is_offered = self.form.is_unfound_card_offered
         can_enable = has_unfound_cards(wanted) and not is_offered
         self.enable.Show(can_enable)
