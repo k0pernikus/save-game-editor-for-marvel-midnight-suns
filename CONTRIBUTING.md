@@ -17,6 +17,18 @@ To run the command line program from the source, put `uv run --python 3.15` in f
 
 The release workflow draws it and publishes it on the `pictures` branch. To refresh it in between, run `gh workflow run picture`.
 
+## Web page
+
+The [web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) lives in `site/` with its own tools and is not part of the programs. GitHub alone publishes it: when `site/` changes on `main`, and after each release, so its downloads are always the latest ones. Use `docs:` for its commits.
+
+In `site/`, after `mise trust` and `mise install`:
+
+| Command | What it does |
+|:---|:---|
+| `mise run preview` | Shows the page while you work on it |
+| `mise run check` | Checks format, style and types |
+| `mise run build` | Builds the page into `site/dist/` |
+
 ## Versions
 
 Versions follow [Semantic Versioning](https://semver.org/) from the player's point of view. [Commitizen](https://commitizen-tools.github.io/commitizen/) works out the next one from the commit messages since the last release:

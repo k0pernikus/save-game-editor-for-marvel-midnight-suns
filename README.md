@@ -2,6 +2,8 @@
 
 Gives you more credits, essences, intel, reagents, gifts and other resources. Your original save is never changed. This is an unofficial fan project.
 
+[Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
+
 ![The editor with a save open](../pictures/window.png)
 
 ## Windows

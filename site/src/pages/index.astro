@@ -1,0 +1,137 @@
+---
+import { Font, Image } from "astro:assets";
+import icon from "../icon.svg";
+import { latestRelease, REPOSITORY } from "../release";
+import "../page.css";
+
+const release = await latestRelease();
+const github = `https://github.com/${REPOSITORY}`;
+const nexus = "https://www.nexusmods.com/marvelsmidnightsuns/mods/463";
+const picture = `https://raw.githubusercontent.com/${REPOSITORY}/pictures/window.png`;
+const summary =
+  "Save editor for currencies (credits, gloss, intel), resources (essences, reagents), items (gamma coils, intel caches, artifacts) and gifts.";
+const published = release.published.toLocaleDateString("en", {
+  dateStyle: "long",
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Totally Legit Savegame Editor for Marvel's Midnight Suns</title>
+    <meta name="description" content={summary} />
+    <meta property="og:title" content="Totally Legit Savegame Editor" />
+    <meta property="og:description" content={summary} />
+    <meta property="og:image" content={picture} />
+    <link rel="icon" type="image/svg+xml" href={icon.src} />
+    <link rel="canonical" href={Astro.url.href} />
+    <Font cssVariable="--font-stamp" preload />
+  </head>
+  <body>
+    <header>
+      <p class="stamp" aria-hidden="true">Totally legit</p>
+      <h1>Totally Legit Savegame Editor</h1>
+      <p class="game">for Marvel's Midnight Suns</p>
+      <p class="summary">{summary}</p>
+      <ul class="downloads">
+        {
+          release.editors.map((file) => (
+            <li>
+              <a class="download" data-system={file.system} href={file.url}>
+                <strong>{file.label}</strong>
+                <span>{file.size}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="version">
+        <a href={release.url}>{release.version}</a>, {published}. Also on
+        <a href={nexus}>Nexus Mods</a>.
+      </p>
+    </header>
+
+    <main>
+      <Image
+        class="window"
+        src={picture}
+        alt="The editor with a list of saves on the left and the amounts of the open save on the right"
+        inferSize
+        loading="eager"
+      />
+
+      <section>
+        <h2>Usage</h2>
+        <ol>
+          <li>Unpack the download and start the program in the folder.</li>
+          <li>Pick a save and change the numbers.</li>
+          <li>Press “Save as new save” and load it in the game.</li>
+        </ol>
+        <p>Your original save stays unchanged.</p>
+      </section>
+
+      <section>
+        <h2>Notes</h2>
+        <ul>
+          <li>
+            Coils, caches and artifacts get random contents that match your
+            roster and unlocked regions.
+          </li>
+          <li>
+            Things you haven't found yet are greyed out. Enabling reagents early
+            may affect quests.
+          </li>
+          <li>Windows warns about an unknown publisher.</li>
+          <li>
+            Only tested with Steam saves on Windows. The Linux build finds
+            Proton saves but is untested on the Steam Deck.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Command line</h2>
+        <pre><code>savegame-editor copy LETS_TRY credits=5000 intel=500</code></pre>
+        <p>
+          All commands are in the
+          <a href={`${github}/blob/main/docs/command-line.md`}>reference</a>.
+        </p>
+        <p>
+          Download for {
+            release.commands.map((file, index) => (
+              <>
+                {index > 0 && " or "}
+                <a href={file.url}>{file.label}</a> ({file.size})
+              </>
+            ))
+          }
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <a href={github}>Developed on GitHub</a>, open source.
+        <a href={`${github}/issues`}>Report a problem</a>.
+      </p>
+      <p>
+        Unofficial fan project, made with the help of
+        <a href="https://claude.ai">Anthropic's Claude</a>. Marvel's Midnight
+        Suns and all names in it belong to their respective owners, who neither
+        made nor endorse this editor.
+      </p>
+    </footer>
+
+    <script>
+      import { visitorSystem } from "../visitor";
+
+      const system = visitorSystem(navigator.userAgent);
+      document
+        .querySelector(`.download[data-system="${system}"]`)
+        ?.classList.add("yours");
+    </script>
+  </body>
+</html>

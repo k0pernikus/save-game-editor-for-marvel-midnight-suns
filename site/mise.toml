@@ -1,0 +1,28 @@
+[settings]
+lockfile = true
+
+[tools]
+bun = "latest"
+
+[tasks.install]
+description = "Install what the page is built with"
+dir = "{{config_root}}"
+run = "bun install --frozen-lockfile"
+
+[tasks.check]
+description = "Check format, style and types"
+depends = ["install"]
+dir = "{{config_root}}"
+run = "bun --bun run check"
+
+[tasks.build]
+description = "Build the page from the latest release into dist"
+depends = ["install"]
+dir = "{{config_root}}"
+run = "bun --bun run build"
+
+[tasks.preview]
+description = "Show the page while working on it; only GitHub publishes it"
+depends = ["install"]
+dir = "{{config_root}}"
+run = "bun --bun run dev"

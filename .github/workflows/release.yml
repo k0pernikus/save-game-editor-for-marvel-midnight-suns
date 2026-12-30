@@ -71,3 +71,11 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/picture.yml
+
+  page:
+    needs: picture
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/page.yml

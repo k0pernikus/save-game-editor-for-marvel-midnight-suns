@@ -1,0 +1,54 @@
+name: page
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - site/**
+      - .github/workflows/page.yml
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page
+
+jobs:
+  build:
+    name: build the page
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: site/
+          sparse-checkout-cone-mode: false
+      - uses: jdx/mise-action@v5.8.0
+        with:
+          working_directory: site
+      - run: mise run check
+      - run: mise run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    name: publish the page
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
