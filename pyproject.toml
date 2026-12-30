@@ -6,6 +6,9 @@ dependencies = ["savegame-editor", "savegame-picture", "savegame-window"]
 
 [dependency-groups]
 dev = ["commitizen>=4.21.3", "pytest", "well-actually>=0.13.0"]
+mod-page = [
+    "playwright>=1.66.1",
+]
 
 [tool.commitizen]
 name = "cz_conventional_commits"
