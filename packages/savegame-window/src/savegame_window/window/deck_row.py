@@ -18,7 +18,7 @@ from savegame_editor.decks.wanted_deck import (
 from savegame_window.editing.card_menu import CardGroup
 
 CARD_WIDTH = 180
-OPENS_A_MENU = "\N{BLACK DOWN-POINTING SMALL TRIANGLE}"
+ARROW_SIZE = 16
 MODIFICATION_WIDTH = 150
 FILLS_SLOWLY = sys.platform == "win32"
 WITHOUT_BONUS_TEXT = "The stronger version of this card."
@@ -46,11 +46,26 @@ class RowActions:
     ]
 
 
+def _arrow(button: wx.Button) -> wx.BitmapBundle:
+    side = button.FromDIP(ARROW_SIZE)
+    bitmap = wx.Bitmap.FromRGBA(side, side)
+    canvas = wx.MemoryDC(bitmap)
+    drawing = wx.GraphicsContext.Create(canvas)
+    drawing.SetPen(wx.Pen(button.GetForegroundColour(), button.FromDIP(1)))
+    drawing.StrokeLine(side * 0.25, side * 0.375, side * 0.5, side * 0.625)
+    drawing.StrokeLine(side * 0.5, side * 0.625, side * 0.75, side * 0.375)
+    drawing.Flush()
+    canvas.SelectObject(wx.NullBitmap)
+
+    return wx.BitmapBundle.FromBitmap(bitmap)
+
+
 class DeckRow:
     def __init__(self, parent: wx.Window, place: int, actions: RowActions) -> None:
         self.place = place
         self.actions = actions
-        self.card = wx.Button(parent, style=wx.BU_LEFT)
+        self.card = wx.Button(parent, label=" ", style=wx.BU_LEFT)
+        self.card.SetBitmap(_arrow(self.card), wx.RIGHT)
         self.kind = wx.StaticText(parent)
         self.upgraded = wx.CheckBox(parent, label="Upgraded")
         self.modification = wx.ComboBox(parent, style=wx.CB_READONLY)
@@ -70,7 +85,7 @@ class DeckRow:
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
         is_early = held.object_id is NEW_CARD and held.card.is_legendary
-        self.card.SetLabel(f"{_shown(held.card.title)}  {OPENS_A_MENU}")
+        self.card.SetLabel(_shown(held.card.title))
         self.card.SetToolTip(EARLY_LEGENDARY if is_early else "Pick another card.")
         self.kind.SetLabel(held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)

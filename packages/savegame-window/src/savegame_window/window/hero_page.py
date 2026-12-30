@@ -15,10 +15,12 @@ from savegame_window.editing.card_menu import (
 )
 from savegame_window.editing.form import Form, with_every_deck_upgraded
 from savegame_window.window.deck_row import DeckRow, RowActions
+from savegame_window.window.headings import section_heading
 
 GAP = 8
 SCROLL_STEP = 16
-COLUMNS = 4
+HEADINGS = ("Card", "Type", "Upgrade", "Modification")
+COLUMNS = len(HEADINGS)
 ABOUT_THE_SPARES = (
     "A card you replace goes to your collection. Spare copies there are used first."
 )
@@ -80,6 +82,9 @@ class HeroPage(wx.Panel):
         top.Add(self.upgrade_deck, 0, middle | wx.LEFT, gap)
         grid = wx.FlexGridSizer(COLUMNS, gap, 2 * gap)
         grid.AddGrowableCol(COLUMNS - 1)
+        for title in HEADINGS:
+            grid.Add(section_heading(self.list, title))
+
         for row in self.rows:
             for control in row.controls:
                 control.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
