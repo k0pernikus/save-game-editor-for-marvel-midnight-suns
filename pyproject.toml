@@ -94,6 +94,7 @@ extra-paths = [
     "packages/savegame-window/src",
     "packages/savegame-window/tests/editing",
     "packages/savegame-editor/tests/save_folder",
+    "packages/savegame-editor/tests/containers",
     "packages/savegame-editor/tests/inventory",
     "packages/savegame-editor/tests/resources",
     "packages/savegame-editor/tests/save_file",
@@ -107,6 +108,7 @@ testpaths = [
 pythonpath = [
     "packages/savegame-window/tests/editing",
     "packages/savegame-editor/tests/save_folder",
+    "packages/savegame-editor/tests/containers",
     "packages/savegame-editor/tests/inventory",
     "packages/savegame-editor/tests/resources",
     "packages/savegame-editor/tests/save_file",

@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 import wx
 
-from savegame_editor.resources.assignments import MAX_AMOUNT
 from savegame_editor.resources.resource import CategoryTitle, ResourceName, SectionTitle
 from savegame_window.editing.form import Form, Row
 from savegame_window.window.headings import section_heading
@@ -75,7 +74,7 @@ class AmountPage(wx.Panel):
             field=wx.SpinCtrl(
                 self.list,
                 min=0,
-                max=MAX_AMOUNT,
+                max=row.resource.highest,
                 name=f"{row.section}: {row.resource.label}",
             ),
             note=wx.StaticText(self.list, label="not found yet"),

@@ -6,20 +6,24 @@ from savegame_editor.foundation.text_cut import cut
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.resources.catalogue import (
     CATEGORIES,
+    CONTAINERS,
     GIFTS,
     REAGENTS,
     RESOURCES,
 )
-from savegame_editor.resources.resource import Category, Resource, ResourceName
-
-MAX_AMOUNT = 2**31 - 1
+from savegame_editor.resources.resource import (
+    MAX_AMOUNT,
+    Category,
+    Resource,
+    ResourceName,
+)
 
 type Target = Resource | Category
 
 TARGETS: Mapping[str, Target] = {
     "all-gifts": GIFTS,
     "all-reagents": REAGENTS,
-} | {resource.name: resource for resource in RESOURCES}
+} | {resource.name: resource for resource in (*RESOURCES, *CONTAINERS.resources)}
 
 
 class AssignmentError(EditorError):
@@ -36,8 +40,16 @@ class Assignment:
     amount: int
 
 
-def _is_amount(text: str) -> bool:
-    return text.isascii() and text.isdigit() and int(text) <= MAX_AMOUNT
+def _highest(target: Target) -> int:
+    match target:
+        case Resource():
+            return target.highest
+        case Category():
+            return MAX_AMOUNT
+
+
+def _is_amount(text: str, highest: int) -> bool:
+    return text.isascii() and text.isdigit() and int(text) <= highest
 
 
 def parse_assignment(text: str) -> Assignment:
@@ -47,10 +59,12 @@ def parse_assignment(text: str) -> Assignment:
             f"{text!r}: use NAME=AMOUNT with one of {', '.join(TARGETS)}"
         )
 
-    if not _is_amount(parts.after):
-        raise AssignmentError(f"{text!r}: the amount must be 0 to {MAX_AMOUNT}")
+    target = TARGETS[parts.before]
+    highest = _highest(target)
+    if not _is_amount(parts.after, highest):
+        raise AssignmentError(f"{text!r}: the amount must be 0 to {highest}")
 
-    return Assignment(target=TARGETS[parts.before], amount=int(parts.after))
+    return Assignment(target=target, amount=int(parts.after))
 
 
 def found_resources(recorded_assets: Collection[AssetPath]) -> frozenset[ResourceName]:
@@ -112,9 +126,11 @@ def expand_assignments(
     return wanted
 
 
-def asset_amounts(wanted: Mapping[ResourceName, int]) -> dict[AssetPath, int]:
+def asset_amounts(
+    resources: Iterable[Resource], wanted: Mapping[ResourceName, int]
+) -> dict[AssetPath, int]:
     return {
         resource.asset: wanted[resource.name]
-        for resource in RESOURCES
+        for resource in resources
         if resource.name in wanted
     }

@@ -3,7 +3,7 @@ from typing import Literal, NewType
 
 from savegame_editor.inventory.asset_path import AssetPath
 
-type CategoryTitle = Literal["Resources", "Reagents", "Gifts"]
+type CategoryTitle = Literal["Resources", "Reagents", "Gifts", "Containers"]
 type SectionTitle = Literal[
     "Currencies",
     "Essences",
@@ -18,9 +18,13 @@ type SectionTitle = Literal[
     "Snack boxes",
     "Abbey items",
     "DLC comics",
+    "Gamma Coils to add",
+    "Intel Caches to add",
+    "Artifacts to add",
 ]
 ResourceName = NewType("ResourceName", str)
 
+MAX_AMOUNT = 2**31 - 1
 COLLECTIBLES = "/Game/Coda/Environment/Strategy/Collectibles"
 
 
@@ -30,6 +34,7 @@ class Resource:
     asset: AssetPath
     label: str
     plenty: int
+    highest: int = MAX_AMOUNT
 
 
 @dataclass(frozen=True, slots=True)

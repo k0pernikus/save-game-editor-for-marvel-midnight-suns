@@ -18,7 +18,7 @@ savegame-editor copy LETS_TRY credits=5000 intel=500
 
 This writes a new save called `LETS_TRY_modified_000`. The next copy of `LETS_TRY` is `LETS_TRY_modified_001`. A copy of a copy gets a number of its own: `LETS_TRY_modified_000_000`.
 
-The number is the new total, not an amount to add, so it can also lower a resource.
+The number is the new total, not an amount to add, so it can also lower a resource. Containers are the exception: they are added to the ones you have, up to 50 of each at once.
 
 ## More examples
 
@@ -80,4 +80,5 @@ Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm
 | Numbered gifts | `gift-book01` to `21`, `gift-candles01` to `08`, `gift-comic01` to `12`, `gift-musicbox01` to `08`, `gift-snackbox01` to `08` |
 | Abbey gifts | `gift-crystalball`, `gift-dagger`, `gift-goblet`, `gift-photoframe`, `gift-rootbeer`, `gift-skull`, `gift-tapercandle`, `gift-vase` |
 | DLC comics | `gift-comic-deadpool`, `gift-comic-morbius`, `gift-comic-storm`, `gift-comic-venom` |
+| Containers | `gamma-coil`, `intel-cache`, `artifact`, each also as `rare-`, `epic-` and `legendary-` |
 | Groups | `all-reagents`, `all-gifts` |
