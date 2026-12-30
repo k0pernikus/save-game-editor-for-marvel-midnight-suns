@@ -26,6 +26,7 @@ from savegame_editor.hero_stats.stat_rules import (
     with_shown_value,
 )
 from savegame_window.editing.balance_text import balance_text
+from savegame_window.editing.labels import STATS as STATS_LABEL
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
 
@@ -132,7 +133,7 @@ class StatPanel(wx.Panel):
         self._add_friendship()
         self._add_bonus()
         layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(section_heading(self, "Stats"), 0, wx.BOTTOM, gap)
+        layout.Add(section_heading(self, STATS_LABEL), 0, wx.BOTTOM, gap)
         layout.Add(self.grid, 0, wx.EXPAND)
         layout.Add(self.below, 0, wx.EXPAND | wx.TOP, gap)
         self.SetSizer(layout)
@@ -292,6 +293,9 @@ class StatPanel(wx.Panel):
     def _show_balance(self, value: int) -> None:
         self.balance.SetValue(value)
         self.balance_value.SetLabel(balance_text(value))
+
+    def start(self) -> None:
+        self.level.SetFocus()
 
     def show(self, wanted: WantedStats) -> None:
         stats = wanted.current

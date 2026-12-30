@@ -36,6 +36,7 @@ class PreviewDialog(wx.Dialog):
         self.list.SetInitialSize(wx.Size(size.width + 2 * scrollbar, size.height))
         about = wx.StaticText(self, label="Nothing is saved yet.")
         close = wx.Button(self, wx.ID_CANCEL, "Close")
+        close.SetDefault()
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(about, 1, wx.ALIGN_CENTER_VERTICAL)
         bottom.Add(close)

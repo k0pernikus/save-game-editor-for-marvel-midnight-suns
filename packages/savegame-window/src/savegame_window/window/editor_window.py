@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +30,13 @@ from savegame_window.editing.form import (
     with_unfound_enabled,
     with_value,
 )
+from savegame_window.editing.labels import (
+    FOUND_SAVES,
+    HERO_TITLES,
+    STATS,
+    TAB_TITLES,
+    letter,
+)
 from savegame_window.editing.open_save import (
     OpenSave,
     open_save,
@@ -44,8 +52,23 @@ from savegame_window.editing.undo_history import (
 )
 from savegame_window.window.background_work import run_in_background
 from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
+from savegame_window.window.focus import (
+    NO_FOCUS,
+    focus_kept,
+    focused_window,
+    return_focus,
+)
 from savegame_window.window.preview_dialog import PreviewDialog
 from savegame_window.window.save_pane import SavePane
+from savegame_window.window.shortcuts import (
+    Shortcut,
+    press_with_enter,
+    use_shortcuts,
+    with_alt,
+    with_alt_shift,
+    with_ctrl,
+    with_ctrl_shift,
+)
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
@@ -90,6 +113,7 @@ class EditorWindow(wx.Frame):
         self.history = UndoHistory()
         self.last_copy: Path | NO_COPY_YET = NO_COPY_YET
         self.is_busy = False
+        self.focused: wx.Window | NO_FOCUS = NO_FOCUS
         panel = wx.Panel(self)
         self.saves = SavePane(panel, self._pick, self._choose_folder)
         self.editing = EditPane(
@@ -117,16 +141,65 @@ class EditorWindow(wx.Frame):
         self.SetClientSize(self.FromDIP(wx.Size(WINDOW_WIDTH, WINDOW_HEIGHT)))
         self.SetMinSize(self.FromDIP(wx.Size(SMALLEST_WIDTH, SMALLEST_HEIGHT)))
         self.Bind(wx.EVT_CLOSE, self._close)
-        self.Bind(wx.EVT_MENU, lambda _: self._undo(), id=wx.ID_UNDO)
-        self.SetAcceleratorTable(
-            wx.AcceleratorTable(
-                [
-                    wx.AcceleratorEntry(wx.ACCEL_CTRL, ord("Z"), wx.ID_UNDO),
-                ]
-            )
-        )
+        use_shortcuts(self, self._shortcuts())
+        self.Bind(wx.EVT_CHAR_HOOK, press_with_enter)
         self.Bind(wx.EVT_ACTIVATE, self._return_to_window)
         self._refresh_list()
+        self.saves.start()
+
+    def _shortcuts(self) -> list[Shortcut]:
+        editing = self.editing
+        tabs = [
+            shortcut
+            for number, title in enumerate(TAB_TITLES)
+            for shortcut in (
+                with_ctrl(
+                    ord(str(number + 1)), self._in_editor(editing.go_to_tab, number)
+                ),
+                with_alt(letter(title), self._in_editor(editing.go_to_tab, number)),
+            )
+        ]
+        heroes = [
+            with_alt_shift(
+                letter(title), self._in_editor(editing.go_to_hero, letter(title))
+            )
+            for title in HERO_TITLES
+        ]
+
+        buttons = [
+            with_alt(pressed, self._in_editor(editing.press_button, pressed))
+            for pressed in editing.button_letters()
+        ]
+
+        return [
+            *tabs,
+            *heroes,
+            *buttons,
+            with_ctrl(wx.WXK_TAB, self._in_editor(editing.move_tab, 1)),
+            with_ctrl_shift(wx.WXK_TAB, self._in_editor(editing.move_tab, -1)),
+            with_ctrl(wx.WXK_PAGEDOWN, self._in_editor(editing.move_hero, 1)),
+            with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_hero, -1)),
+            with_ctrl(ord("S"), self._in_editor(self._save_changes)),
+            with_ctrl(ord("Z"), self._undo),
+            with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
+            with_alt(letter(FOUND_SAVES), self._go_to_saves),
+        ]
+
+    def _in_editor[**Given](
+        self,
+        action: Callable[Given, None],
+        *given: Given.args,
+        **named: Given.kwargs,
+    ) -> Callable[[], None]:
+        def act() -> None:
+            if self.editing.is_open and not self.is_busy:
+                action(*given, **named)
+
+        return act
+
+    def _go_to_saves(self) -> None:
+        if not self.is_busy:
+            self.saves.use_letter()
 
     def _return_to_window(self, event: wx.ActivateEvent) -> None:
         event.Skip()
@@ -144,8 +217,9 @@ class EditorWindow(wx.Frame):
 
     def _show_form(self, form: Form) -> None:
         self.form = form
-        self.editing.show_form(form)
-        self._show_progress()
+        with focus_kept(self.editing.start):
+            self.editing.show_form(form)
+            self._show_progress()
 
     def _notice(self) -> str:
         opened = self.opened
@@ -164,12 +238,14 @@ class EditorWindow(wx.Frame):
         )
 
     def _start(self) -> None:
+        self.focused = focused_window()
         self.is_busy = True
         self._show_progress()
 
     def _finish(self) -> None:
         self.is_busy = False
         self._show_progress()
+        return_focus(self.focused, self.saves.start)
 
     def _fail(self, reason: str) -> None:
         self._finish()
@@ -252,8 +328,9 @@ class EditorWindow(wx.Frame):
 
     def _show_decks(self, form: Form, field: EditedField = A_STEP_OF_ITS_OWN) -> None:
         self._take_step(form, field)
-        self.editing.heroes.show(form)
-        self._show_progress()
+        with focus_kept(self.editing.start):
+            self.editing.heroes.show(form)
+            self._show_progress()
 
     def _change_deck(self, wanted: WantedDeck) -> None:
         self._show_decks(with_deck(self.form, wanted))
@@ -286,15 +363,20 @@ class EditorWindow(wx.Frame):
         if self.is_busy or not can_undo(self.history, self.form):
             return
 
-        self.editing.undo.SetFocus()
-        earlier = undone(self.history, self.form)
-        self.history = earlier.history
-        self._show_form(earlier.form)
+        with focus_kept(self.editing.start):
+            self.editing.undo.SetFocus()
+            earlier = undone(self.history, self.form)
+            self.history = earlier.history
+            self._show_form(earlier.form)
 
     def _undo_all(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
             opened = self.opened
             self._change_form(opened_form(opened.recorded, opened.decks, opened.stats))
+
+    def _save_changes(self) -> None:
+        if changes(self.form).count > 0:
+            self._save()
 
     def _save(self) -> None:
         opened = self.opened
@@ -315,6 +397,7 @@ class EditorWindow(wx.Frame):
         self._undo_all()
         self.history = UndoHistory()
         self._show_progress()
+        return_focus(self.focused, self.saves.start)
         self._refresh_list()
         self.saves.select(copy.path)
 

@@ -8,6 +8,7 @@ from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.resources.catalogue import CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form
+from savegame_window.editing.labels import SHUFFLE
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import GAP, AmountPage
 from savegame_window.window.headings import section_heading
@@ -38,7 +39,7 @@ class ContainerPage(AmountPage):
         when_shuffled: Callable[[], None],
     ) -> None:
         super().__init__(parent, CONTAINERS.title, when_edited, when_enabled)
-        self.shuffle = wx.Button(self, label="Shuffle contents")
+        self.shuffle = wx.Button(self, label=SHUFFLE)
         self.shuffle.Bind(wx.EVT_BUTTON, lambda _: when_shuffled())
         self.note = wx.StaticText(self, label="You get new contents when you save.")
         gap = self.FromDIP(GAP)

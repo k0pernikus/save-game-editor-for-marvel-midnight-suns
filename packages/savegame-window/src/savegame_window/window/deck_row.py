@@ -75,6 +75,7 @@ class DeckRow:
         self.card.SetMinSize(parent.FromDIP(wx.Size(CARD_WIDTH, -1)))
         self.modification.SetMinSize(parent.FromDIP(wx.Size(MODIFICATION_WIDTH, -1)))
         self.card.Bind(wx.EVT_BUTTON, lambda _: self._open_menu())
+        self.card.Bind(wx.EVT_CHAR_HOOK, self._open_like_a_dropdown)
         self.upgraded.Bind(wx.EVT_CHECKBOX, self._upgrade)
         self.modification.Bind(wx.EVT_COMBOBOX, self._modify)
         self.modification.Bind(wx.EVT_COMBOBOX_DROPDOWN, self._fill_when_used)
@@ -156,6 +157,16 @@ class DeckRow:
             menu.Bind(wx.EVT_MENU, lambda _, card=option.card: self._pick(card), item)
 
         return menu
+
+    def _open_like_a_dropdown(self, event: wx.KeyEvent) -> None:
+        match event.GetModifiers(), event.GetKeyCode():
+            case (wx.MOD_ALT, wx.WXK_DOWN) | (
+                wx.MOD_NONE,
+                wx.WXK_F4 | wx.WXK_RETURN | wx.WXK_NUMPAD_ENTER,
+            ):
+                self._open_menu()
+            case _:
+                event.Skip()
 
     def _open_menu(self) -> None:
         menu = wx.Menu()

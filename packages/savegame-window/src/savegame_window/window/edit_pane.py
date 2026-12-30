@@ -8,11 +8,23 @@ from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
+from savegame_window.editing.labels import (
+    HEROES,
+    PLENTY,
+    PREVIEW,
+    SAVE,
+    UNDO,
+    UNDO_ALL,
+    letter,
+    tab_title,
+)
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.container_page import ContainerPage
+from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
 from savegame_window.window.hero_page import HeroActions, HeroPage
+from savegame_window.window.shortcuts import NO_ARROW, arrow_step, click
 
 GAP = 8
 PICK_A_SAVE = "Pick a save on the left to see what is in it."
@@ -75,8 +87,9 @@ class EditPane(wx.Panel):
         self.prompt = wx.StaticText(self, label=PICK_A_SAVE)
         self.editor = wx.Panel(self)
         self.title = heading(self.editor, "")
-        self.plenty = _button(self.editor, "Give me plenty of each", actions.plenty)
+        self.plenty = _button(self.editor, PLENTY, actions.plenty)
         self.notebook = wx.Notebook(self.editor)
+        self.notebook.Bind(wx.EVT_CHAR_HOOK, self._move_by_arrow)
         amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
         self.containers = self._add_containers(actions)
         self.heroes = HeroPage(
@@ -88,19 +101,31 @@ class EditPane(wx.Panel):
                 upgrade_every_deck=actions.upgrade_every_deck,
             ),
         )
-        self.notebook.AddPage(self.heroes, "Heroes")
+        self.notebook.AddPage(self.heroes, tab_title(HEROES))
         self.pages = [
             *amounts,
             self.containers,
             self.heroes,
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
-        self.preview = _button(self.editor, "Preview", actions.preview)
-        self.undo = _button(self.editor, "Undo", actions.undo)
+        self.preview = _button(self.editor, PREVIEW, actions.preview)
+        self.undo = _button(self.editor, UNDO, actions.undo)
         self.undo.SetToolTip("Take back the last step (Ctrl+Z).")
-        self.undo_all = _button(self.editor, "Undo all", actions.undo_all)
+        self.undo_all = _button(self.editor, UNDO_ALL, actions.undo_all)
         self.undo_all.SetToolTip("Take back everything that is not saved.")
-        self.save = _button(self.editor, "Save as new save", actions.save)
+        self.save = _button(self.editor, SAVE, actions.save)
+        self.save.SetToolTip("Write a new save and keep the original (Ctrl+S).")
+        self.buttons = [
+            self.plenty,
+            self.preview,
+            self.undo,
+            self.undo_all,
+            self.save,
+            *[page.enable for page in self.pages],
+            self.containers.shuffle,
+            self.heroes.upgrade_deck,
+            self.heroes.upgrade_every_deck,
+        ]
         font = self.save.GetFont()
         self.save.SetFont(font.Bold())
         self._lay_out()
@@ -108,7 +133,7 @@ class EditPane(wx.Panel):
 
     def _add_page(self, category: CategoryTitle, actions: EditActions) -> AmountPage:
         page = AmountPage(self.notebook, category, actions.edit, actions.enable)
-        self.notebook.AddPage(page, category)
+        self.notebook.AddPage(page, tab_title(category))
 
         return page
 
@@ -116,7 +141,7 @@ class EditPane(wx.Panel):
         page = ContainerPage(
             self.notebook, actions.edit, actions.enable, actions.shuffle
         )
-        self.notebook.AddPage(page, CONTAINERS.title)
+        self.notebook.AddPage(page, tab_title(CONTAINERS.title))
 
         return page
 
@@ -151,6 +176,64 @@ class EditPane(wx.Panel):
         layout.Show(self.prompt_space, not is_open)
         layout.Show(self.editor, is_open)
         self.Layout()
+
+    @property
+    def is_open(self) -> bool:
+        return self.editor.IsShown()
+
+    def start(self) -> None:
+        page = self.pages[self.notebook.GetSelection()]
+        page.start()
+
+    def go_to_tab(self, number: int) -> None:
+        self.notebook.ChangeSelection(number)
+        self.start()
+
+    def move_tab(self, step: int) -> None:
+        is_on_the_tabs = self.notebook.HasFocus()
+        self.go_to_tab((self.notebook.GetSelection() + step) % len(self.pages))
+        if is_on_the_tabs:
+            self.notebook.SetFocus()
+
+    def _move_by_arrow(self, event: wx.KeyEvent) -> None:
+        step = arrow_step(event)
+        if not self.notebook.HasFocus() or step is NO_ARROW:
+            event.Skip()
+
+            return
+
+        self.move_tab(step)
+
+    def button_letters(self) -> set[str]:
+        return {letter(button.GetLabel()) for button in self.buttons}
+
+    def press_button(self, pressed: str) -> None:
+        for button in self.buttons:
+            is_meant = letter(button.GetLabel()) == pressed
+            if is_meant and can_be_used(button):
+                click(button)
+
+                return
+
+    def _is_on_heroes(self) -> bool:
+        return self.notebook.GetCurrentPage() == self.heroes
+
+    def go_to_hero(self, pressed: str) -> None:
+        if not self.heroes.has_hero(pressed):
+            return
+
+        if not self._is_on_heroes():
+            self.go_to_tab(self.pages.index(self.heroes))
+
+        self.heroes.pick_letter(pressed)
+
+    def move_hero(self, step: int) -> None:
+        if self._is_on_heroes():
+            self.heroes.move(step)
+
+    def go_to_stats(self) -> None:
+        if self._is_on_heroes():
+            self.heroes.go_to_stats()
 
     def show_prompt(self, text: str) -> None:
         self.prompt.SetLabel(text)

@@ -24,6 +24,16 @@ Below the deck are the level and the stats of the hero, and the friendship with 
 
 Each hero can also get a combat bonus for the next mission, such as Well Rested.
 
+## Keyboard
+
+| Key | What it does |
+|:---|:---|
+| <kbd>Alt</kbd> + underlined letter | Presses that button or opens that tab. Windows shows the lines once you press <kbd>Alt</kbd>. |
+| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>5</kbd> | Next tab, or straight to one |
+| <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero, in the same field |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, then a hero's letter | Opens that hero. <kbd>Alt</kbd>+<kbd>Shift</kbd> + letter does it from anywhere. |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Saves as a new save, takes back the last step |
+
 ## Linux and Steam Deck
 
 Download [`totally-legit-savegame-editor-gui-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the program in the folder. This build is untested. It looks for the saves of Proton by itself and needs Ubuntu 24.04 or a system of similar age.

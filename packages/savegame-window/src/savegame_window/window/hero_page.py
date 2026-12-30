@@ -15,9 +15,18 @@ from savegame_window.editing.card_menu import (
     has_unfound_cards,
 )
 from savegame_window.editing.form import Form
+from savegame_window.editing.labels import (
+    UPGRADE_DECK,
+    UPGRADE_EVERY_DECK,
+    enable_label,
+    letter,
+    tab_title,
+)
 from savegame_window.window.deck_row import DeckRow, RowActions
+from savegame_window.window.focus import focus_kept
 from savegame_window.window.headings import section_heading
 from savegame_window.window.shared_tabs import SharedTabs
+from savegame_window.window.shortcuts import NO_ARROW, arrow_step
 from savegame_window.window.stat_panel import StatPanel
 
 GAP = 8
@@ -28,6 +37,10 @@ NARROWEST_DESCRIPTION = 200
 DESCRIPTION_GAP = 6
 ABOUT_THE_SPARES = (
     "A card you replace goes to your collection. Spare copies there are used first."
+)
+ABOUT_THE_TABS = (
+    "Press the underlined letter here, or Alt+Shift and the letter anywhere."
+    " Ctrl+Page Down and Ctrl+Page Up show the next and the previous hero."
 )
 NO_FULL_DECK = "No hero in this save has a full deck yet."
 
@@ -61,11 +74,11 @@ class HeroPage(wx.Panel):
         self.hero: HeroName = PLAYER
         self.empty = wx.StaticText(self, label=NO_FULL_DECK)
         self.heroes = SharedTabs(self, self._pick_hero)
+        self.heroes.SetToolTip(ABOUT_THE_TABS)
+        self.heroes.Bind(wx.EVT_CHAR_HOOK, self._pick_by_key)
         hero = self.heroes.content
         self.summary = wx.StaticText(hero)
-        self.list = wx.ScrolledWindow(hero, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
-        self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
-        self.upgrade_deck = wx.Button(hero, label="Upgrade all")
+        self.upgrade_deck = wx.Button(hero, label=UPGRADE_DECK)
         self.upgrade_deck.SetToolTip(
             "Upgrade the deck of this hero and the spare cards."
         )
@@ -73,6 +86,8 @@ class HeroPage(wx.Panel):
             wx.EVT_BUTTON,
             lambda _: actions.change_deck(with_every_upgrade(self._deck())),
         )
+        self.list = wx.ScrolledWindow(hero, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
+        self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
         row_actions = RowActions(
             deck=self._deck, menu=self._menu, change=actions.change_deck
         )
@@ -80,15 +95,16 @@ class HeroPage(wx.Panel):
             DeckRow(self.list, place, row_actions) for place in range(CARDS_IN_A_DECK)
         ]
         self.stats = StatPanel(self.list, self._stats, actions.change_stats)
-        self.enable = wx.Button(self, label="Enable cards not found yet")
-        self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
-        self.upgrade_every_deck = wx.Button(self, label="Upgrade all cards")
+        self.stats.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
+        self.upgrade_every_deck = wx.Button(self, label=UPGRADE_EVERY_DECK)
         self.upgrade_every_deck.SetToolTip(
             "Upgrade the decks and spare cards of all your heroes."
         )
         self.upgrade_every_deck.Bind(
             wx.EVT_BUTTON, lambda _: actions.upgrade_every_deck()
         )
+        self.enable = wx.Button(self, label=enable_label("cards"))
+        self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
         self._lay_out()
 
     def _lay_out(self) -> None:
@@ -152,6 +168,19 @@ class HeroPage(wx.Panel):
             self._deck(), place, is_unfound_offered=self.form.is_unfound_card_offered
         )
 
+    def _scroll_to_focused(self, event: wx.ChildFocusEvent) -> None:
+        event.Skip()
+        field = event.GetWindow()
+        place = self.list.ScreenToClient(field.GetScreenPosition())
+        size = field.GetSize()
+        room = self.list.GetClientSize()
+        step = self.FromDIP(SCROLL_STEP)
+        above = min(place.y, 0)
+        below = max(place.y + size.height - room.height, 0)
+        lines = above // step - (-below // step)
+        scrolled = self.list.GetScrollPos(wx.VERTICAL)
+        self.list.Scroll(-1, scrolled + lines)
+
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
         (
             (self.list)  # well-actually: multi-line
@@ -161,12 +190,56 @@ class HeroPage(wx.Panel):
 
     def _pick_hero(self, number: int) -> None:
         self.hero = self.form.decks[number].recorded.hero
-        self.show(self.form)
+        with focus_kept(self.heroes.SetFocus):
+            self.heroes.SetFocus()
+            self.show(self.form)
+
+    def _letters(self) -> list[str]:
+        return [letter(title) for title in self.heroes.titles]
+
+    def _pick_by_key(self, event: wx.KeyEvent) -> None:
+        step = arrow_step(event)
+        if self.heroes.HasFocus() and step is not NO_ARROW:
+            self.move(step)
+
+            return
+
+        pressed = chr(event.GetKeyCode())
+        is_letter = event.GetModifiers() == wx.MOD_NONE and self.heroes.HasFocus()
+        if not (is_letter and pressed.isalpha()):
+            event.Skip()
+
+            return
+
+        if self.has_hero(pressed):
+            self.pick_letter(pressed)
+
+    def has_hero(self, pressed: str) -> bool:
+        return self.heroes.IsShown() and pressed in self._letters()
+
+    def pick_letter(self, pressed: str) -> None:
+        self._pick_hero(
+            (self)  # well-actually: multi-line
+            ._letters()
+            .index(pressed),
+        )
+
+    def move(self, step: int) -> None:
+        count = len(self.form.decks)
+        if count > 0:
+            self._pick_hero((self.heroes.GetSelection() + step) % count)
+
+    def start(self) -> None:
+        self.heroes.SetFocus()
+
+    def go_to_stats(self) -> None:
+        if self.heroes.IsShown() and self.stats.IsShown():
+            self.stats.start()
 
     def show(self, form: Form) -> None:
         self.form = form
         heroes = [deck.recorded.hero for deck in form.decks]
-        labels = [HERO_LABELS[hero] for hero in heroes]
+        labels = [tab_title(HERO_LABELS[hero]) for hero in heroes]
         has_decks = bool(heroes)
         self.empty.Show(not has_decks)
         self.heroes.Show(has_decks)

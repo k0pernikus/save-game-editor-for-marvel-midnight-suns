@@ -5,6 +5,7 @@ import wx
 
 from savegame_editor.resources.resource import CategoryTitle, ResourceName, SectionTitle
 from savegame_window.editing.form import Form, Row
+from savegame_window.editing.labels import enable_label
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
 
@@ -52,7 +53,7 @@ class AmountPage(wx.Panel):
         padding = wx.BoxSizer(wx.VERTICAL)
         padding.Add(self.grid, 1, wx.EXPAND | wx.ALL, self.FromDIP(GAP))
         self.list.SetSizer(padding)
-        self.enable = wx.Button(self, label=f"Enable {category.lower()} not found yet")
+        self.enable = wx.Button(self, label=enable_label(category.lower()))
         self.enable.Bind(wx.EVT_BUTTON, lambda _: when_enabled(category))
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.list, 1, wx.EXPAND)
@@ -103,6 +104,12 @@ class AmountPage(wx.Panel):
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
         handler = self.list.GetEventHandler()
         handler.ProcessEvent(event)
+
+    def start(self) -> None:
+        fields = [controls.field for controls in self.controls.values()]
+        usable = [field for field in fields if field.IsEnabled()]
+        first = next(iter(usable), self.enable)
+        first.SetFocus()
 
     def show(self, form: Form) -> None:
         rows = form.rows_of(self.category)
