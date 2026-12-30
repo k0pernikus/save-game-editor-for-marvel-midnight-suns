@@ -86,7 +86,7 @@ def _owned_card(
     )
 
 
-def owned_cards(gear: Mapping[ObjectId, LatestFields]) -> Iterator[OwnedCard]:
+def _owned_cards(gear: Mapping[ObjectId, LatestFields]) -> Iterator[OwnedCard]:
     cards = {path_bytes(card.ability): card for card in read_cards()}
     known = {
         modification.path: modification
@@ -125,7 +125,7 @@ def inventory_id(history: bytes) -> ObjectId:
     return object_id_of(history, first.data_offset)
 
 
-def owner_of(fields: LatestFields) -> ObjectId:
+def _owner(fields: LatestFields) -> ObjectId:
     nobody = id_property(ObjectId(0))
 
     return ids_in(fields.values.get("OwnerID", nobody))[0].number
@@ -133,12 +133,12 @@ def owner_of(fields: LatestFields) -> ObjectId:
 
 def owned_decks(history: bytes) -> tuple[Deck, ...]:
     gear = latest_fields(history, GEAR_CLASS)
-    cards = {card.object_id: card for card in owned_cards(gear)}
+    cards = {card.object_id: card for card in _owned_cards(gear)}
     collection = inventory_id(history)
     spares = [
         cards[number]
         for number, fields in gear.items()
-        if number in cards and owner_of(fields) == collection
+        if number in cards and _owner(fields) == collection
     ]
     slots = _changed_maps(history, DECK_FIELD)
     found = _changed_maps(history, FOUND_FIELD)

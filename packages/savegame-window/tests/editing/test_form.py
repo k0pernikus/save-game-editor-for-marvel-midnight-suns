@@ -25,7 +25,7 @@ ARTIFACT = ResourceName("artifact")
 
 
 def _opened(recorded: Mapping[ResourceName, int]) -> Form:
-    return opened_form(recorded, [], [], 0)
+    return opened_form(recorded, [], [])
 
 
 @pytest.mark.unit

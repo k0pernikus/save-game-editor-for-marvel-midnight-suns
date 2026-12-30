@@ -8,7 +8,6 @@ from savegame_editor.decks.wanted_deck import (
     with_every_upgrade,
 )
 from savegame_editor.edited_copy.wanted_changes import (
-    CardModifications,
     ContainerContents,
     WantedChanges,
 )
@@ -43,8 +42,6 @@ class Form:
     decks: tuple[WantedDeck, ...] = ()
     is_unfound_card_offered: bool = False
     stats: tuple[WantedStats, ...] = ()
-    misplaced: int = 0
-    modifications: CardModifications = "kept"
 
     @property
     def can_shuffle(self) -> bool:
@@ -60,10 +57,8 @@ def opened_form(
     recorded: Mapping[ResourceName, int],
     decks: Sequence[Deck],
     stats: Sequence[HeroStats],
-    misplaced: int,
 ) -> Form:
     return Form(
-        misplaced=misplaced,
         stats=tuple(WantedStats(recorded=hero, current=hero) for hero in stats),
         decks=tuple(unchanged(deck) for deck in decks),
         rows=tuple(
@@ -146,15 +141,10 @@ def with_shuffled_contents(form: Form) -> Form:
     return replace(form, contents="shuffled")
 
 
-def with_repaired_modifications(form: Form) -> Form:
-    return replace(form, modifications="repaired")
-
-
 def changes(form: Form) -> WantedChanges:
     return WantedChanges(
         amounts={row.resource.name: row.value for row in form.rows if row.is_changed},
         contents=form.contents,
         decks=tuple(deck for deck in form.decks if deck.change_count),
         stats=tuple(hero for hero in form.stats if hero.change_count),
-        modifications=form.modifications,
     )

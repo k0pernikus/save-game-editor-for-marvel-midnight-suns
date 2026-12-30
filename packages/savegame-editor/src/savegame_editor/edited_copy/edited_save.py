@@ -7,9 +7,6 @@ from savegame_editor.containers.container_totals import (
     with_shuffled_containers,
 )
 from savegame_editor.decks.deck_edits import with_decks
-from savegame_editor.decks.misplaced_modifications import (
-    with_repaired_modifications,
-)
 from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.hero_stats.stat_edits import with_stats
 from savegame_editor.inventory.amounts import with_amounts
@@ -33,22 +30,13 @@ def _with_contents(history: bytes, wanted: WantedChanges) -> bytes:
     )
 
 
-def _with_modifications(history: bytes, wanted: WantedChanges) -> bytes:
-    if wanted.modifications == "kept":
-        return history
-
-    return with_repaired_modifications(history, SystemRandom())
-
-
 def edited_save(
     original: SaveFile, wanted: WantedChanges, identity: SaveIdentity
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
     decks = with_decks(amounts, wanted.decks, SystemRandom())
     history = with_container_totals(
-        _with_contents(
-            _with_modifications(with_stats(decks, wanted.stats), wanted), wanted
-        ),
+        _with_contents(with_stats(decks, wanted.stats), wanted),
         asset_amounts(CONTAINERS.resources, wanted.amounts),
     )
 

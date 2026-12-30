@@ -5,11 +5,7 @@ import rich_click as click
 
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.edited_copy.modified_copy import write_modified_copy
-from savegame_editor.edited_copy.wanted_changes import (
-    CardModifications,
-    ContainerContents,
-    WantedChanges,
-)
+from savegame_editor.edited_copy.wanted_changes import ContainerContents, WantedChanges
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.inventory.amounts import (
     current_amounts,
@@ -120,24 +116,10 @@ def verify(save: str) -> None:
     ),
     help="Roll new contents for all gamma coils, intel caches and artifacts.",
 )
-@click.option(
-    "--repair-modifications",
-    "modifications",
-    flag_value="repaired",
-    default="kept",
-    type=click.Choice(
-        [
-            "kept",
-            "repaired",
-        ]
-    ),
-    help="Replace card modifications that do not belong on their card.",
-)
 def copy(
     save: str,
     assignments: tuple[str, ...],
     contents: ContainerContents,
-    modifications: CardModifications,
     *,
     add_unfound: bool,
 ) -> None:
@@ -152,7 +134,6 @@ def copy(
             contents=contents,
             decks=(),
             stats=(),
-            modifications=modifications,
         )
         _print_skipped(parsed, editable)
         if wanted.count == 0:

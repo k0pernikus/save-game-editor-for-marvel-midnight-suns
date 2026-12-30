@@ -13,23 +13,9 @@ from savegame_window.window.amount_page import GAP, AmountPage
 from savegame_window.window.headings import section_heading
 
 NAME_GAP = 6
-ABOUT_THE_REPAIR = (
-    "Version 1.1.0 and older put such cards into Gamma Coils. "
-    "The cards stay, only the wrong modifications are replaced."
-)
 ABOUT_THE_CONTENT = (
     "The content will be randomly generated for your roster and unlocked regions."
 )
-
-
-def _repair_note(form: Form) -> str:
-    if form.modifications == "repaired":
-        return "They get modifications that fit when you save."
-
-    if form.misplaced == 1:
-        return "1 card has a modification that does not belong on it."
-
-    return f"{form.misplaced} cards have modifications that do not belong on them."
 
 
 class ContainerPage(AmountPage):
@@ -50,7 +36,6 @@ class ContainerPage(AmountPage):
             None,
         ],
         when_shuffled: Callable[[], None],
-        when_repaired: Callable[[], None],
     ) -> None:
         super().__init__(parent, CONTAINERS.title, when_edited, when_enabled)
         self.shuffle = wx.Button(self, label="Shuffle contents")
@@ -65,14 +50,6 @@ class ContainerPage(AmountPage):
             wx.StaticText(self, label=ABOUT_THE_CONTENT), 0, wx.LEFT | wx.RIGHT, gap
         )
         layout.Add(footer, 0, wx.ALL, gap)
-        self.repair = wx.Button(self, label="Repair modifications")
-        self.repair.Bind(wx.EVT_BUTTON, lambda _: when_repaired())
-        self.repair.SetToolTip(ABOUT_THE_REPAIR)
-        self.misplaced = wx.StaticText(self)
-        repair = wx.BoxSizer(wx.HORIZONTAL)
-        repair.Add(self.repair, 0, wx.ALIGN_CENTER_VERTICAL)
-        repair.Add(self.misplaced, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, gap)
-        layout.Add(repair, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
         self._add_progress(layout)
 
     def _add_progress(self, layout: wx.Sizer) -> None:
@@ -109,8 +86,4 @@ class ContainerPage(AmountPage):
     def show(self, form: Form) -> None:
         self.shuffle.Enable(form.can_shuffle)
         self.note.Show(form.contents == "shuffled")
-        self.repair.Show(form.misplaced > 0)
-        self.repair.Enable(form.modifications == "kept")
-        self.misplaced.Show(form.misplaced > 0)
-        self.misplaced.SetLabel(_repair_note(form))
         super().show(form)
