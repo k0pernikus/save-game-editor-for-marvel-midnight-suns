@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $title = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
-$program = Start-Process -FilePath "$PSScriptRoot/../dist/window/$title.exe" -PassThru
+$program = Start-Process -FilePath "$PSScriptRoot/../dist/window/$title/$title.exe" -PassThru
 $deadline = (Get-Date).AddSeconds(60)
 $window = @()
 

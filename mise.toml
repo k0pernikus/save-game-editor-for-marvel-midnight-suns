@@ -31,18 +31,18 @@ description = "Draw the picture of the editor for the README"
 run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{config_root}}/build/picture/window.png"'
 
 [tasks.build-command]
-description = "Build the command line program as one executable file for the host's system into dist/command, in place of older builds"
+description = "Build the command line program as a folder for the host's system into dist/command, in place of older builds"
 run = [
   '''uv run --python 3.15 --no-project python -c "import pathlib, shutil; [shutil.rmtree(folder) for folder in map(pathlib.Path, ('dist/command', 'build/command')) if folder.exists()]"''',
-  'uv run --python 3.15 --project "{{config_root}}/packages/savegame-editor" --package savegame-editor --group build pyinstaller --onefile --collect-data savegame_editor --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --name savegame-editor --distpath "{{config_root}}/dist/command" --workpath "{{config_root}}/build/command" --specpath "{{config_root}}/build/command" "{{config_root}}/packages/savegame-editor/src/savegame_editor/__main__.py"',
+  'uv run --python 3.15 --project "{{config_root}}/packages/savegame-editor" --package savegame-editor --group build pyinstaller --onedir {% if os() == "linux" %}--strip {% endif %}--collect-data savegame_editor --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --name savegame-editor --distpath "{{config_root}}/dist/command" --workpath "{{config_root}}/build/command" --specpath "{{config_root}}/build/command" "{{config_root}}/packages/savegame-editor/src/savegame_editor/__main__.py"',
 ]
 
 [tasks.build-window]
-description = "Build the window as one executable file for the host's system into dist/window, in place of older builds"
+description = "Build the window as a folder for the host's system into dist/window, in place of older builds"
 run = [
   '''uv run --python 3.15 --no-project python -c "import pathlib, shutil; [shutil.rmtree(folder) for folder in map(pathlib.Path, ('dist/window', 'build/window')) if folder.exists()]"''',
   '''uv run --python 3.15 --project "{{config_root}}" python -c "import pathlib; from savegame_window.version import source_version; folder = pathlib.Path('build/window'); folder.mkdir(parents=True); (folder / 'version.txt').write_text(source_version(), encoding='utf-8')"''',
-  '''uv run --python 3.15 --project "{{config_root}}/packages/savegame-window" --package savegame-window --group build pyinstaller --add-data "{{config_root}}/build/window/version.txt:savegame_window" --onefile --collect-data savegame_editor --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --exclude-module wx.adv --exclude-module wx.html --windowed --name "Totally Legit Savegame Editor for Marvel's Midnight Suns" --distpath "{{config_root}}/dist/window" --workpath "{{config_root}}/build/window" --specpath "{{config_root}}/build/window" "{{config_root}}/packages/savegame-window/src/savegame_window/__main__.py"''',
+  '''uv run --python 3.15 --project "{{config_root}}/packages/savegame-window" --package savegame-window --group build pyinstaller --add-data "{{config_root}}/build/window/version.txt:savegame_window" --onedir {% if os() == "linux" %}--strip {% endif %}--collect-data savegame_editor --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --exclude-module wx.adv --exclude-module wx.html --windowed --name "Totally Legit Savegame Editor for Marvel's Midnight Suns" --distpath "{{config_root}}/dist/window" --workpath "{{config_root}}/build/window" --specpath "{{config_root}}/build/window" "{{config_root}}/packages/savegame-window/src/savegame_window/__main__.py"''',
 ]
 
 [tasks.build]

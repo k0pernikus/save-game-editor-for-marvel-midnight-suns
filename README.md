@@ -6,7 +6,7 @@ Gives you more credits, essences, intel, reagents, gifts and other resources. Yo
 
 ## Windows
 
-1. Download [`totally-legit-savegame-editor-gui-windows.exe`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest) and double-click it. It does not need administrator rights. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway**.
+1. Download [`totally-legit-savegame-editor-gui-windows.zip`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the `.exe` in the folder. It does not need administrator rights. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway**.
 1. Pick a save and change what you like, or press **Give me plenty of each**.
 1. Press **Save as new save**.
 1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`.
@@ -15,11 +15,11 @@ Greyed-out rows are things you have not found in the game yet. You can enable th
 
 ## Linux and Steam Deck
 
-Download [`totally-legit-savegame-editor-gui-linux`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), make it executable with `chmod +x` and start it. It finds the saves of Proton by itself. It needs Ubuntu 24.04 or a system of similar age.
+Download [`totally-legit-savegame-editor-gui-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the program in the folder. It finds the saves of Proton by itself. It needs Ubuntu 24.04 or a system of similar age.
 
 ## Command line
 
-Download [`totally-legit-savegame-editor-cli-windows.exe` or `totally-legit-savegame-editor-cli-linux`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest) and rename it to `savegame-editor`, keeping the `.exe` on Windows.
+Download [`totally-legit-savegame-editor-cli-windows.zip` or `totally-legit-savegame-editor-cli-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and open a terminal in the folder.
 
 ```powershell
 .\savegame-editor show LETS_TRY
@@ -35,7 +35,7 @@ All commands and names are in the [command line reference](docs/command-line.md)
 Check it with the [GitHub CLI](https://cli.github.com/), after signing in once with `gh auth login`:
 
 ```powershell
-gh attestation verify totally-legit-savegame-editor-gui-windows.exe --repo k0pernikus/save-game-editor-for-marvel-midnight-suns
+gh attestation verify totally-legit-savegame-editor-gui-windows.zip --repo k0pernikus/save-game-editor-for-marvel-midnight-suns
 ```
 
 If this fails, the file was not built here or was changed. Do not run it.

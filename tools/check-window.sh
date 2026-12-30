@@ -5,7 +5,7 @@ set -euo pipefail
 title="Totally Legit Savegame Editor for Marvel's Midnight Suns"
 folder="$(dirname "${BASH_SOURCE[0]}")/../dist/window"
 
-"$folder/$title" &
+"$folder/$title/$title" &
 program=$!
 trap 'kill "$program"' EXIT
 

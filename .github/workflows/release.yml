@@ -50,9 +50,8 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           pattern: totally-legit-savegame-editor-*
-          path: builds
-      - name: name each program after its system
-        run: tools/collect-release.sh builds release
+          path: release
+          merge-multiple: true
       - name: write the release notes
         run: tools/release-notes.sh "$VERSION" notes.md
       - name: attest that this repository built the programs

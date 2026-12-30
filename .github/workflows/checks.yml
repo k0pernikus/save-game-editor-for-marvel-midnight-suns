@@ -47,19 +47,19 @@ jobs:
           - name: gui-windows
             runner: windows-latest
             task: build-window
-            file: window/Totally Legit Savegame Editor for Marvel's Midnight Suns.exe
+            folder: window
           - name: gui-linux
             runner: ubuntu-24.04
             task: build-window
-            file: window/Totally Legit Savegame Editor for Marvel's Midnight Suns
+            folder: window
           - name: cli-windows
             runner: windows-latest
             task: build-command
-            file: command/savegame-editor.exe
+            folder: command
           - name: cli-linux
             runner: ubuntu-22.04
             task: build-command
-            file: command/savegame-editor
+            folder: command
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.8.0
@@ -77,7 +77,7 @@ jobs:
       - run: mise run ${{ matrix.task }}
       - name: ask the command line program for its help
         if: matrix.task == 'build-command'
-        run: ./dist/command/savegame-editor --help
+        run: ./dist/command/savegame-editor/savegame-editor --help
         shell: bash
       - name: open and close the window
         if: matrix.name == 'gui-windows'
@@ -86,8 +86,11 @@ jobs:
       - name: open the window
         if: matrix.name == 'gui-linux'
         run: xvfb-run --auto-servernum tools/check-window.sh
+      - name: pack the program for its download
+        run: tools/pack-program.sh totally-legit-savegame-editor-${{ matrix.name }} dist/${{ matrix.folder }}
+        shell: bash
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: totally-legit-savegame-editor-${{ matrix.name }}
-          path: dist/${{ matrix.file }}
+          path: dist/release/*
           if-no-files-found: error
