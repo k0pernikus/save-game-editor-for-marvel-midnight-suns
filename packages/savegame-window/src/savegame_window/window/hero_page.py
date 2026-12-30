@@ -25,9 +25,9 @@ from savegame_window.editing.labels import (
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.focus import focus_kept
 from savegame_window.window.headings import section_heading
-from savegame_window.window.shared_tabs import SharedTabs
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step
 from savegame_window.window.stat_panel import StatPanel
+from savegame_window.window.tab_bar import TabBar
 
 GAP = 8
 SCROLL_STEP = 16
@@ -73,10 +73,11 @@ class HeroPage(wx.Panel):
         self.form = Form(rows=())
         self.hero: HeroName = PLAYER
         self.empty = wx.StaticText(self, label=NO_FULL_DECK)
-        self.heroes = SharedTabs(self, self._pick_hero)
+        self.heroes = TabBar(self, self._pick_hero)
         self.heroes.SetToolTip(ABOUT_THE_TABS)
         self.heroes.Bind(wx.EVT_CHAR_HOOK, self._pick_by_key)
-        hero = self.heroes.content
+        self.content = wx.Panel(self)
+        hero = self.content
         self.summary = wx.StaticText(hero)
         self.upgrade_deck = wx.Button(hero, label=UPGRADE_DECK)
         self.upgrade_deck.SetToolTip(
@@ -143,14 +144,15 @@ class HeroPage(wx.Panel):
         self.list.SetSizer(padding)
         self.list.Bind(wx.EVT_SIZE, self._fit_descriptions)
         hero = wx.BoxSizer(wx.VERTICAL)
-        hero.Add(top, 0, wx.EXPAND | wx.ALL, gap)
+        hero.Add(top, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
         hero.Add(self.list, 1, wx.EXPAND)
-        self.heroes.content.SetSizer(hero)
+        self.content.SetSizer(hero)
         about = wx.StaticText(self, label=ABOUT_THE_SPARES)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.empty, 0, wx.ALL, gap)
-        layout.Add(self.heroes, 1, wx.EXPAND | wx.ALL, gap)
-        layout.Add(about, 0, wx.LEFT | wx.RIGHT, gap)
+        layout.Add(self.heroes, 0, wx.EXPAND | wx.ALL, gap)
+        layout.Add(self.content, 1, wx.EXPAND)
+        layout.Add(about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.upgrade_every_deck, 0, wx.RIGHT, gap)
         bottom.Add(self.enable)
@@ -227,7 +229,7 @@ class HeroPage(wx.Panel):
     def move(self, step: int) -> None:
         count = len(self.form.decks)
         if count > 0:
-            self._pick_hero((self.heroes.GetSelection() + step) % count)
+            self._pick_hero((self.heroes.selected + step) % count)
 
     def start(self) -> None:
         self.heroes.SetFocus()
@@ -243,6 +245,7 @@ class HeroPage(wx.Panel):
         has_decks = bool(heroes)
         self.empty.Show(not has_decks)
         self.heroes.Show(has_decks)
+        self.content.Show(has_decks)
         self.upgrade_every_deck.Show(has_decks)
         if not has_decks:
             self.enable.Hide()
@@ -299,5 +302,5 @@ class HeroPage(wx.Panel):
         can_enable = has_unfound_cards(wanted) and not is_offered
         self.enable.Show(can_enable)
         self.list.FitInside()
-        self.heroes.content.Layout()
+        self.content.Layout()
         self.Layout()

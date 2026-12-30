@@ -102,6 +102,10 @@ class EditPane(wx.Panel):
             ),
         )
         self.notebook.AddPage(self.heroes, tab_title(HEROES))
+        page_colour = self.notebook.GetThemeBackgroundColour()
+        if page_colour.IsOk():
+            self.heroes.heroes.SetBackgroundColour(page_colour)
+
         self.pages = [
             *amounts,
             self.containers,
