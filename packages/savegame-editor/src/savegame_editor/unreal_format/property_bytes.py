@@ -1,0 +1,56 @@
+from collections.abc import Sequence
+
+from savegame_editor.unreal_format.byte_reader import (
+    INT32_SIZE,
+    int32_bytes,
+    name_bytes,
+    path_bytes,
+)
+from savegame_editor.unreal_format.property_tags import GUID_SIZE
+
+WITHOUT_GUID = b"\x00"
+
+
+def _tag(name: str, kind: str, size: int, parameters: bytes) -> bytes:
+    return b"".join(
+        [
+            name_bytes(name),
+            name_bytes(kind),
+            int32_bytes(size),
+            int32_bytes(0),
+            parameters,
+            WITHOUT_GUID,
+        ]
+    )
+
+
+def flag_property(name: str) -> bytes:
+    return _tag(name, "BoolProperty", 0, b"\x01")
+
+
+def number_property(name: str, number: int) -> bytes:
+    return _tag(name, "IntProperty", INT32_SIZE, b"") + int32_bytes(number)
+
+
+def object_property(name: str, path: str) -> bytes:
+    value = path_bytes(path)
+
+    return _tag(name, "ObjectProperty", len(value), b"") + value
+
+
+def objects_property(name: str, paths: Sequence[str]) -> bytes:
+    value = int32_bytes(len(paths)) + b"".join(path_bytes(path) for path in paths)
+
+    return _tag(name, "ArrayProperty", len(value), name_bytes("ObjectProperty")) + value
+
+
+def struct_property(name: str, struct: str, value: bytes) -> bytes:
+    parameters = name_bytes(struct) + bytes(GUID_SIZE)
+
+    return _tag(name, "StructProperty", len(value), parameters) + value
+
+
+def map_property(name: str, key_kind: str, value_kind: str, value: bytes) -> bytes:
+    parameters = name_bytes(key_kind) + name_bytes(value_kind)
+
+    return _tag(name, "MapProperty", len(value), parameters) + value

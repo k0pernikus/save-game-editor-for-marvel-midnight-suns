@@ -1,0 +1,144 @@
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+
+import wx
+
+from savegame_editor.decks.card_catalogue import Card
+from savegame_editor.decks.deck_rules import FITS
+from savegame_editor.decks.owned_decks import NEW_CARD
+from savegame_editor.decks.wanted_deck import (
+    WantedDeck,
+    is_upgraded_in_save,
+    modification_choices,
+    with_card,
+    with_modification,
+    with_upgrade,
+)
+from savegame_window.editing.card_menu import CardGroup
+
+CARD_WIDTH = 180
+OPENS_A_MENU = "\N{BLACK DOWN-POINTING SMALL TRIANGLE}"
+MODIFICATION_WIDTH = 150
+WITHOUT_BONUS_TEXT = "The stronger version of this card."
+EARLY_LEGENDARY = "The game normally gives you this card in the hero's own challenge."
+
+
+def _shown(text: str) -> str:
+    return text.replace("&", "&&")
+
+
+@dataclass(frozen=True, slots=True)
+class RowActions:
+    deck: Callable[[], WantedDeck]
+    menu: Callable[
+        [
+            int,
+        ],
+        tuple[CardGroup, ...],
+    ]
+    change: Callable[
+        [
+            WantedDeck,
+        ],
+        None,
+    ]
+
+
+class DeckRow:
+    def __init__(self, parent: wx.Window, place: int, actions: RowActions) -> None:
+        self.place = place
+        self.actions = actions
+        self.card = wx.Button(parent, style=wx.BU_LEFT)
+        self.kind = wx.StaticText(parent)
+        self.upgraded = wx.CheckBox(parent, label="Upgraded")
+        self.modification = wx.ComboBox(parent, style=wx.CB_READONLY)
+        self.is_filled = False
+        self.card.SetMinSize(parent.FromDIP(wx.Size(CARD_WIDTH, -1)))
+        self.modification.SetMinSize(parent.FromDIP(wx.Size(MODIFICATION_WIDTH, -1)))
+        self.card.Bind(wx.EVT_BUTTON, lambda _: self._open_menu())
+        self.upgraded.Bind(wx.EVT_CHECKBOX, self._upgrade)
+        self.modification.Bind(wx.EVT_COMBOBOX, self._modify)
+        self.modification.Bind(wx.EVT_COMBOBOX_DROPDOWN, self._fill_when_used)
+        self.modification.Bind(wx.EVT_SET_FOCUS, self._fill_when_used)
+
+    @property
+    def controls(self) -> Sequence[wx.Window]:
+        return (self.card, self.kind, self.upgraded, self.modification)
+
+    def show(self, wanted: WantedDeck) -> None:
+        held = wanted.cards[self.place]
+        is_early = held.object_id is NEW_CARD and held.card.is_legendary
+        self.card.SetLabel(f"{_shown(held.card.title)}  {OPENS_A_MENU}")
+        self.card.SetToolTip(EARLY_LEGENDARY if is_early else "Pick another card.")
+        self.kind.SetLabel(held.card.kind)
+        self.upgraded.SetValue(held.is_upgraded)
+        self.upgraded.Enable(not is_upgraded_in_save(wanted, self.place))
+        self.upgraded.SetToolTip(held.card.bonus or WITHOUT_BONUS_TEXT)
+        self.modification.Set(
+            [
+                held.modification.title,
+            ]
+        )
+        self.modification.SetSelection(0)
+        self.is_filled = False
+        if self.modification.HasFocus():
+            self._fill()
+
+    def _fill(self) -> None:
+        wanted = self.actions.deck()
+        choices = modification_choices(wanted, self.place)
+        self.modification.Freeze()
+        self.modification.Set([choice.title for choice in choices])
+        self.modification.SetSelection(
+            choices.index(wanted.cards[self.place].modification)
+        )
+        self.modification.Thaw()
+        self.is_filled = True
+
+    def _fill_when_used(self, event: wx.Event) -> None:
+        event.Skip()
+        if not self.is_filled:
+            self._fill()
+
+    def _upgrade(self, event: wx.CommandEvent) -> None:
+        wanted = with_upgrade(
+            self.actions.deck(), self.place, is_upgraded=event.IsChecked()
+        )
+        self.actions.change(wanted)
+
+    def _modify(self, event: wx.CommandEvent) -> None:
+        wanted = self.actions.deck()
+        picked = modification_choices(wanted, self.place)[event.GetSelection()]
+        self.actions.change(with_modification(wanted, self.place, picked))
+
+    def _pick(self, card: Card) -> None:
+        wanted = with_card(self.actions.deck(), self.place, card)
+        wx.CallAfter(self.actions.change, wanted)
+
+    def _submenu(self, group: CardGroup) -> wx.Menu:
+        menu = wx.Menu()
+        for option in group.options:
+            item = menu.AppendCheckItem(wx.ID_ANY, _shown(option.label))
+            item.Check(option.is_in_place)
+            item.Enable(option.verdict is FITS)
+            menu.Bind(wx.EVT_MENU, lambda _, card=option.card: self._pick(card), item)
+
+        return menu
+
+    def _open_menu(self) -> None:
+        menu = wx.Menu()
+        for group in self.actions.menu(self.place):
+            menu.AppendSubMenu(self._submenu(group), f"{group.kind}s")
+
+        self.card.PopupMenu(
+            menu,
+            wx.Point(
+                0,
+                (
+                    (self.card)  # well-actually: multi-line
+                    .GetSize()
+                    .height
+                ),
+            ),
+        )
+        menu.Destroy()

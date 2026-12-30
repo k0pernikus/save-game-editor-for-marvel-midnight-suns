@@ -136,7 +136,7 @@ def _asset_name(path: str) -> str:
     return cut_last(path, ".").after
 
 
-def _rolled_card(example: KitObject, card: Card, chance: Random) -> KitObject:
+def rolled_card(example: KitObject, card: Card, chance: Random) -> KitObject:
     chosen = chance.sample(card.modifications, UPGRADES_PER_CARD)
     fields = {
         "GearCategory": path_bytes(
@@ -225,7 +225,7 @@ def _rolled_coil(
     heroes = {ObjectId(number): hero for number, hero in enumerate(squad, 1)}
     coil = replace(kit.objects[0], data=_with_heroes(kit.objects[0].data, heroes))
     rolled = [
-        _rolled_card(example, card, chance)
+        rolled_card(example, card, chance)
         for example, card in zip(kit.objects[1:], cards, strict=True)
     ]
 

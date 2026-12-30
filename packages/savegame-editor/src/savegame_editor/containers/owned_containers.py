@@ -18,9 +18,8 @@ from savegame_editor.inventory.object_table import (
 from savegame_editor.unreal_format.byte_reader import (
     INT32_SIZE,
     Reader,
-    int32_bytes,
-    string_bytes,
 )
+from savegame_editor.unreal_format.property_bytes import flag_property
 from savegame_editor.unreal_format.property_tags import Property, properties
 
 CONTAINER_CLASSES = (
@@ -28,17 +27,7 @@ CONTAINER_CLASSES = (
     "/Script/CodaGame.GameState_EnemyLoot",
 )
 KEY_SIZE = len(id_property(ObjectId(0)))
-REMOVED = b"".join(
-    [
-        string_bytes("bRemoved"),
-        int32_bytes(0),
-        string_bytes("BoolProperty"),
-        int32_bytes(0),
-        int32_bytes(0),
-        int32_bytes(0),
-        b"\x01\x00",
-    ]
-)
+REMOVED = flag_property("bRemoved")
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,10 +1,12 @@
 from dataclasses import replace
 from pathlib import Path
+from random import SystemRandom
 
 from savegame_editor.containers.container_totals import (
     with_container_totals,
     with_shuffled_containers,
 )
+from savegame_editor.decks.deck_edits import with_decks
 from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.resources.assignments import asset_amounts
@@ -31,8 +33,9 @@ def edited_save(
     original: SaveFile, wanted: WantedChanges, identity: SaveIdentity
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
+    decks = with_decks(amounts, wanted.decks, SystemRandom())
     history = with_container_totals(
-        _with_contents(amounts, wanted),
+        _with_contents(decks, wanted),
         asset_amounts(CONTAINERS.resources, wanted.amounts),
     )
 

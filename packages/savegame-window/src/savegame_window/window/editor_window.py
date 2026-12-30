@@ -3,6 +3,7 @@ from pathlib import Path
 
 import wx
 
+from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
@@ -17,8 +18,10 @@ from savegame_window.editing.form import (
     Form,
     changes,
     opened_form,
+    with_deck,
     with_plenty,
     with_shuffled_contents,
+    with_unfound_cards_offered,
     with_unfound_enabled,
     with_value,
 )
@@ -32,9 +35,9 @@ from savegame_window.window.save_pane import SavePane
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
-WINDOW_WIDTH = 910
+WINDOW_WIDTH = 1060
 WINDOW_HEIGHT = 690
-SMALLEST_WIDTH = 820
+SMALLEST_WIDTH = 970
 SMALLEST_HEIGHT = 420
 ORIGINAL_IS_SAFE = "Your original save stays as it is."
 SAVED = "Saved. Load this save from the game's menu."
@@ -79,6 +82,8 @@ class EditorWindow(wx.Frame):
             EditActions(
                 edit=self._edit,
                 enable=self._enable,
+                change_deck=self._change_deck,
+                offer_unfound_cards=self._offer_unfound_cards,
                 plenty=self._plenty,
                 shuffle=self._shuffle,
                 undo=self._undo,
@@ -192,7 +197,7 @@ class EditorWindow(wx.Frame):
 
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
-        self.form = opened_form(opened.recorded)
+        self.form = opened_form(opened.recorded, opened.decks)
         self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
 
@@ -203,6 +208,17 @@ class EditorWindow(wx.Frame):
     def _enable(self, category: CategoryTitle) -> None:
         self._show_form(with_unfound_enabled(self.form, category))
 
+    def _show_decks(self, form: Form) -> None:
+        self.form = form
+        self.editing.heroes.show(form)
+        self._show_progress()
+
+    def _change_deck(self, wanted: WantedDeck) -> None:
+        self._show_decks(with_deck(self.form, wanted))
+
+    def _offer_unfound_cards(self) -> None:
+        self._show_decks(with_unfound_cards_offered(self.form))
+
     def _plenty(self) -> None:
         self._show_form(with_plenty(self.form))
 
@@ -211,7 +227,7 @@ class EditorWindow(wx.Frame):
 
     def _undo(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
-            self._show_form(opened_form(self.opened.recorded))
+            self._show_form(opened_form(self.opened.recorded, self.opened.decks))
 
     def _save(self) -> None:
         opened = self.opened

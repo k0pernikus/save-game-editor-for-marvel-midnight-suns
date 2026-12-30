@@ -70,6 +70,10 @@ def _read_kit(name: str) -> Kit:
             raise InventoryError(f"the container {name} of the editor is damaged")
 
 
+def example_card() -> KitObject:
+    return _read_kit("EnemyLoot_Equipment_Hydra_Rarity0").objects[1]
+
+
 def _with_rarity(data: bytes, old: int, new: str) -> bytes:
     renamed = data.replace(f"Rarity{old}".encode(), new.encode())
 

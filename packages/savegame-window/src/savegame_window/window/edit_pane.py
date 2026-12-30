@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 import wx
 
+from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
@@ -10,6 +11,7 @@ from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.headings import heading
+from savegame_window.window.hero_page import HeroPage
 
 GAP = 8
 PICK_A_SAVE = "Pick a save on the left to see what is in it."
@@ -30,6 +32,13 @@ class EditActions:
         ],
         None,
     ]
+    change_deck: Callable[
+        [
+            WantedDeck,
+        ],
+        None,
+    ]
+    offer_unfound_cards: Callable[[], None]
     plenty: Callable[[], None]
     shuffle: Callable[[], None]
     undo: Callable[[], None]
@@ -60,9 +69,14 @@ class EditPane(wx.Panel):
         self.notebook = wx.Notebook(self.editor)
         amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
         self.containers = self._add_containers(actions)
+        self.heroes = HeroPage(
+            self.notebook, actions.change_deck, actions.offer_unfound_cards
+        )
+        self.notebook.AddPage(self.heroes, "Heroes")
         self.pages = [
             *amounts,
             self.containers,
+            self.heroes,
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
         self.undo = _button(self.editor, "Undo changes", actions.undo)

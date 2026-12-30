@@ -1,3 +1,5 @@
+from collections.abc import Mapping
+
 import pytest
 from form_assertions import (
     assert_changes,
@@ -8,6 +10,7 @@ from form_assertions import (
 from savegame_editor.resources.catalogue import GIFTS, REAGENTS
 from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import (
+    Form,
     opened_form,
     with_plenty,
     with_shuffled_contents,
@@ -21,9 +24,13 @@ WOLFSBANE = ResourceName("wolfsbane")
 ARTIFACT = ResourceName("artifact")
 
 
+def _opened(recorded: Mapping[ResourceName, int]) -> Form:
+    return opened_form(recorded, [])
+
+
 @pytest.mark.unit
 def test_only_an_edited_amount_is_written() -> None:
-    form = opened_form(
+    form = _opened(
         {
             CREDITS: 11,
             INTEL: 25,
@@ -41,7 +48,7 @@ def test_only_an_edited_amount_is_written() -> None:
 @pytest.mark.unit
 def test_enabling_unfound_reagents_makes_all_of_them_editable() -> None:
     form = with_unfound_enabled(
-        opened_form(
+        _opened(
             {
                 WOLFSBANE: 0,
             }
@@ -54,7 +61,7 @@ def test_enabling_unfound_reagents_makes_all_of_them_editable() -> None:
 
 @pytest.mark.unit
 def test_plenty_neither_lowers_an_amount_nor_fills_an_unfound_one() -> None:
-    form = opened_form(
+    form = _opened(
         {
             CREDITS: 90_000,
             WOLFSBANE: 6,
@@ -72,7 +79,7 @@ def test_plenty_neither_lowers_an_amount_nor_fills_an_unfound_one() -> None:
 
 @pytest.mark.unit
 def test_a_shuffle_is_not_lost_by_a_later_edit() -> None:
-    form = opened_form(
+    form = _opened(
         {
             ARTIFACT: 2,
         }

@@ -1,6 +1,8 @@
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
+from savegame_editor.decks.owned_decks import Deck
+from savegame_editor.decks.wanted_deck import WantedDeck, unchanged
 from savegame_editor.edited_copy.wanted_changes import (
     ContainerContents,
     WantedChanges,
@@ -32,6 +34,8 @@ class Row:
 class Form:
     rows: tuple[Row, ...]
     contents: ContainerContents = "kept"
+    decks: tuple[WantedDeck, ...] = ()
+    is_unfound_card_offered: bool = False
 
     @property
     def can_shuffle(self) -> bool:
@@ -43,8 +47,9 @@ class Form:
         return [row for row in self.rows if row.category == category]
 
 
-def opened_form(recorded: Mapping[ResourceName, int]) -> Form:
+def opened_form(recorded: Mapping[ResourceName, int], decks: Sequence[Deck]) -> Form:
     return Form(
+        decks=tuple(unchanged(deck) for deck in decks),
         rows=tuple(
             Row(
                 resource=resource,
@@ -57,7 +62,7 @@ def opened_form(recorded: Mapping[ResourceName, int]) -> Form:
             for category in CATEGORIES
             for section in category.sections
             for resource in section.resources
-        )
+        ),
     )
 
 
@@ -93,6 +98,20 @@ def with_plenty(form: Form) -> Form:
     )
 
 
+def with_deck(form: Form, wanted: WantedDeck) -> Form:
+    return replace(
+        form,
+        decks=tuple(
+            wanted if deck.recorded.hero == wanted.recorded.hero else deck
+            for deck in form.decks
+        ),
+    )
+
+
+def with_unfound_cards_offered(form: Form) -> Form:
+    return replace(form, is_unfound_card_offered=True)
+
+
 def with_shuffled_contents(form: Form) -> Form:
     return replace(form, contents="shuffled")
 
@@ -101,4 +120,5 @@ def changes(form: Form) -> WantedChanges:
     return WantedChanges(
         amounts={row.resource.name: row.value for row in form.rows if row.is_changed},
         contents=form.contents,
+        decks=tuple(deck for deck in form.decks if deck.changed_places),
     )
