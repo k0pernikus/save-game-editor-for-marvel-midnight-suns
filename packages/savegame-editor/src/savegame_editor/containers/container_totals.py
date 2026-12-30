@@ -1,0 +1,35 @@
+from collections import Counter
+from collections.abc import Mapping
+
+from savegame_editor.containers.added_containers import with_containers
+from savegame_editor.containers.owned_containers import (
+    owned_containers,
+    without_containers,
+)
+from savegame_editor.inventory.asset_path import AssetPath
+
+
+def container_totals(history: bytes) -> Counter[AssetPath]:
+    return Counter(owned.entry.template for owned in owned_containers(history))
+
+
+def with_container_totals(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
+    if not wanted:
+        return history
+
+    owned = owned_containers(history)
+    unwanted = [
+        container
+        for template, total in wanted.items()
+        for container in [
+            candidate for candidate in owned if candidate.entry.template == template
+        ][total:]
+    ]
+    have = Counter(container.entry.template for container in owned)
+    missing = {
+        template: total - have[template]
+        for template, total in wanted.items()
+        if total > have[template]
+    }
+
+    return with_containers(without_containers(history, unwanted), missing)

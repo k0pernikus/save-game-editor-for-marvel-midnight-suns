@@ -1,6 +1,12 @@
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 
+from savegame_editor.containers.history_edits import (
+    Edit,
+    applied,
+    grown_number,
+    grown_object,
+)
 from savegame_editor.containers.kits import HeroName, Kit, KitObject, ObjectId, kit_of
 from savegame_editor.containers.object_ids import (
     id_property,
@@ -19,7 +25,6 @@ from savegame_editor.inventory.object_table import (
 )
 from savegame_editor.unreal_format.byte_reader import (
     INT32_SIZE,
-    INT64_SIZE,
     Reader,
     int32_bytes,
     int64_bytes,
@@ -38,13 +43,7 @@ PLAYER = HeroName("the player's own hero")
 PLAYER_MARKER = "HNTR"
 END_NAME = string_bytes("None") + int32_bytes(0)
 BEFORE_RESULT_INDEX = string_bytes("bReadOnly") + int32_bytes(0)
-
-
-@dataclass(frozen=True, slots=True)
-class Edit:
-    offset: int
-    replaced: int
-    data: bytes
+BEFORE_OWNER = string_bytes("MyTemplate") + int32_bytes(0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,6 +53,13 @@ class FrameStates:
     states: Property
     results: Property
     element_size_offset: int
+
+
+@dataclass(frozen=True, slots=True)
+class Destination:
+    owner: ObjectId
+    heroes: Mapping[HeroName, ObjectId]
+    result: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -163,6 +169,27 @@ def _known_hero(hero: HeroName, known: Mapping[HeroName, ObjectId]) -> ObjectId:
     return known[hero]
 
 
+def _with_owner(data: bytes, owner: ObjectId) -> bytes:
+    at = data.index(BEFORE_OWNER)
+    value = id_property(owner)
+    field = b"".join(
+        [
+            string_bytes("OwnerID"),
+            int32_bytes(0),
+            string_bytes("StructProperty"),
+            int32_bytes(0),
+            int32_bytes(len(value)),
+            int32_bytes(0),
+            string_bytes("StateObjectID"),
+            int32_bytes(0),
+            bytes(GUID_SIZE + 1),
+            value,
+        ]
+    )
+
+    return data[:at] + field + data[at:]
+
+
 def _with_result_index(data: bytes, result: int) -> bytes:
     if result == 0:
         return data
@@ -188,14 +215,22 @@ def _new_container(
     template: AssetPath,
     kit: Kit,
     first_id: int,
-    known: Mapping[HeroName, ObjectId],
-    result: int,
+    destination: Destination,
 ) -> NewContainer:
     own_ids = {
         item.object_id: ObjectId(first_id + number)
         for number, item in enumerate(kit.objects)
     }
-    hero_ids = {number: _known_hero(hero, known) for number, hero in kit.heroes.items()}
+    hero_ids = {
+        number: _known_hero(hero, destination.heroes)
+        for number, hero in kit.heroes.items()
+    }
+
+    moved = [with_ids(item.data, own_ids | hero_ids) for item in kit.objects]
+    owned = [
+        _with_owner(moved[0], destination.owner),
+        *moved[1:],
+    ]
 
     return NewContainer(
         template=template,
@@ -203,11 +238,9 @@ def _new_container(
             NewObject(
                 item=item,
                 object_id=own_ids[item.object_id],
-                data=_with_result_index(
-                    with_ids(item.data, own_ids | hero_ids), result
-                ),
+                data=_with_result_index(data, destination.result),
             )
-            for item in kit.objects
+            for item, data in zip(kit.objects, owned, strict=True)
         ),
     )
 
@@ -215,21 +248,14 @@ def _new_container(
 def _new_containers(
     wanted: Mapping[AssetPath, int],
     next_id: int,
-    known: Mapping[HeroName, ObjectId],
-    result: int,
+    destination: Destination,
 ) -> Iterator[NewContainer]:
     first_id = next_id
     for template, amount in wanted.items():
         kit = kit_of(template)
         for _ in range(amount):
-            yield _new_container(template, kit, first_id, known, result)
+            yield _new_container(template, kit, first_id, destination)
             first_id += len(kit.objects)
-
-
-def _grown_number(history: bytes, offset: int, growth: int) -> Edit:
-    number = Reader(history, offset).int32()
-
-    return Edit(offset=offset, replaced=INT32_SIZE, data=int32_bytes(number + growth))
 
 
 def _grown_map(
@@ -239,30 +265,10 @@ def _grown_map(
         raise InventoryError("a list with removed entries cannot take a container")
 
     return [
-        _grown_number(history, target.size_offset, len(entries)),
-        _grown_number(history, target.value_offset + INT32_SIZE, count),
+        grown_number(history, target.size_offset, len(entries)),
+        grown_number(history, target.value_offset + INT32_SIZE, count),
         Edit(offset=target.end, replaced=0, data=entries),
     ]
-
-
-def _grown_object(history: bytes, item: GameObject, growth: int) -> Edit:
-    offset = item.data_offset - INT64_SIZE
-    size = Reader(history, offset).int64()
-
-    return Edit(offset=offset, replaced=INT64_SIZE, data=int64_bytes(size + growth))
-
-
-def _applied(history: bytes, edits: list[Edit]) -> bytes:
-    pieces: list[bytes] = []
-    done = 0
-    for edit in sorted(edits, key=lambda edit: edit.offset):
-        pieces += [
-            history[done : edit.offset],
-            edit.data,
-        ]
-        done = edit.offset + edit.replaced
-
-    return b"".join(pieces) + history[done:]
 
 
 def with_containers(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
@@ -276,8 +282,12 @@ def with_containers(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
         history, "NextObjectID", objects[0].data_offset, numbered=True
     )
     next_id = ids_in(history[counter.value_offset : counter.end])[0]
-    known = _hero_ids(history, objects)
-    added = list(_new_containers(wanted, next_id.number, known, place.result))
+    destination = Destination(
+        owner=object_id_of(history, objects[inventory].data_offset),
+        heroes=_hero_ids(history, objects),
+        result=place.result,
+    )
+    added = list(_new_containers(wanted, next_id.number, destination))
     new = [item for container in added for item in container.objects]
     table = b"".join(
         string_bytes(entry.item.class_name)
@@ -303,17 +313,17 @@ def with_containers(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
         history, "ObjectSet", objects[inventory].data_offset, numbered=True
     )
 
-    return _applied(
+    return applied(
         history,
         [
-            _grown_number(history, OBJECT_COUNT_OFFSET, len(new)),
+            grown_number(history, OBJECT_COUNT_OFFSET, len(new)),
             Edit(offset=_table_end(history), replaced=0, data=table),
-            _grown_number(history, counter.value_offset + next_id.offset, len(new)),
-            _grown_object(history, objects[place.frame], len(states)),
-            _grown_number(history, place.results.size_offset, len(states)),
-            _grown_number(history, place.element_size_offset, len(states)),
+            grown_number(history, counter.value_offset + next_id.offset, len(new)),
+            grown_object(history, objects[place.frame], len(states)),
+            grown_number(history, place.results.size_offset, len(states)),
+            grown_number(history, place.element_size_offset, len(states)),
             *_grown_map(history, place.states, states, len(new)),
-            _grown_object(history, objects[inventory], len(owned)),
+            grown_object(history, objects[inventory], len(owned)),
             *_grown_map(history, owned_objects, owned, len(added)),
             Edit(
                 offset=len(history),

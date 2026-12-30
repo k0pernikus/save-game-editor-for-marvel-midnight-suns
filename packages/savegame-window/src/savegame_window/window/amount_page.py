@@ -5,6 +5,7 @@ import wx
 
 from savegame_editor.resources.resource import CategoryTitle, ResourceName, SectionTitle
 from savegame_window.editing.form import Form, Row
+from savegame_window.window.amount_field import AmountField
 from savegame_window.window.headings import section_heading
 
 GAP = 8
@@ -16,7 +17,7 @@ COLUMNS = 3
 @dataclass(frozen=True, slots=True)
 class RowControls:
     label: wx.StaticText
-    field: wx.SpinCtrl
+    field: AmountField
     note: wx.StaticText
 
 
@@ -71,19 +72,14 @@ class AmountPage(wx.Panel):
 
         controls = RowControls(
             label=wx.StaticText(self.list, label=row.resource.label),
-            field=wx.SpinCtrl(
-                self.list,
-                min=0,
-                max=row.resource.highest,
-                name=f"{row.section}: {row.resource.label}",
+            field=AmountField(
+                self.list, row.resource, lambda: self._report(row.resource.name)
             ),
             note=wx.StaticText(self.list, label="not found yet"),
         )
         needed = controls.field.GetBestSize()
         width = max(needed.width, self.FromDIP(FIELD_WIDTH))
         controls.field.SetMinSize(wx.Size(width, -1))
-        controls.field.Bind(wx.EVT_SPINCTRL, lambda _: self._report(row.resource.name))
-        controls.field.Bind(wx.EVT_TEXT, lambda _: self._report(row.resource.name))
         controls.field.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.grid.Add(
             controls.label, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, self.FromDIP(GAP)
@@ -96,7 +92,7 @@ class AmountPage(wx.Panel):
         return controls
 
     def _report(self, name: ResourceName) -> None:
-        self.when_edited(name, self.controls[name].field.GetValue())
+        self.when_edited(name, self.controls[name].field.amount)
 
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
         handler = self.list.GetEventHandler()
@@ -112,7 +108,7 @@ class AmountPage(wx.Panel):
             controls.label.Enable(row.enabled)
             controls.field.Enable(row.enabled)
             controls.note.Show(not row.enabled)
-            if controls.field.GetValue() != row.value:
+            if controls.field.amount != row.value:
                 controls.field.SetValue(row.value)
 
         self.enable.Show(not all(row.enabled for row in rows))

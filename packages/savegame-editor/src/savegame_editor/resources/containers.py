@@ -9,7 +9,7 @@ from savegame_editor.resources.resource import (
 )
 
 ITEMS = "/Game/Coda/Templates/Items"
-MOST_AT_ONCE = 50
+MOST_CONTAINERS = 999
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,19 +34,19 @@ RARITIES = (
 )
 KINDS = (
     Kind(
-        section="Gamma Coils to add",
+        section="Gamma Coils",
         name="gamma-coil",
         folder="EnemyLoot/Equipment",
         asset="EnemyLoot_Equipment_Hydra",
     ),
     Kind(
-        section="Intel Caches to add",
+        section="Intel Caches",
         name="intel-cache",
         folder="Artifacts/Procedural",
         asset="Artifact_Tactics",
     ),
     Kind(
-        section="Artifacts to add",
+        section="Artifacts",
         name="artifact",
         folder="Artifacts/Procedural",
         asset="Artifact_Mystic",
@@ -63,7 +63,7 @@ CONTAINER_SECTIONS = tuple(
                 ),
                 label=rarity.label,
                 plenty=0,
-                highest=MOST_AT_ONCE,
+                highest=MOST_CONTAINERS,
             )
             for number, rarity in enumerate(RARITIES)
         ),

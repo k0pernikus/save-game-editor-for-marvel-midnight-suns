@@ -3,6 +3,7 @@ from contextlib import contextmanager
 
 import rich_click as click
 
+from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.edited_copy.modified_copy import write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.inventory.amounts import (
@@ -18,7 +19,7 @@ from savegame_editor.resources.assignments import (
     found_resources,
     parse_assignment,
 )
-from savegame_editor.resources.catalogue import REAGENTS, RESOURCES
+from savegame_editor.resources.catalogue import CONTAINERS, REAGENTS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_file.checksum import read_checksums
 from savegame_editor.save_file.save_codec import (
@@ -41,6 +42,11 @@ def _print_amounts(history: bytes) -> None:
         if resource.asset in amounts:
             amount = amounts[resource.asset].value
             click.echo(f"{resource.name:20}{amount:>12}")
+
+    totals = container_totals(history)
+    for container in CONTAINERS.resources:
+        if container.asset in totals:
+            click.echo(f"{container.name:20}{totals[container.asset]:>12}")
 
 
 def _print_checksums(content: bytes) -> None:

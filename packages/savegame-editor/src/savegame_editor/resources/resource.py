@@ -18,9 +18,9 @@ type SectionTitle = Literal[
     "Snack boxes",
     "Abbey items",
     "DLC comics",
-    "Gamma Coils to add",
-    "Intel Caches to add",
-    "Artifacts to add",
+    "Gamma Coils",
+    "Intel Caches",
+    "Artifacts",
 ]
 ResourceName = NewType("ResourceName", str)
 
@@ -34,6 +34,7 @@ class Resource:
     asset: AssetPath
     label: str
     plenty: int
+    step: int = 10
     highest: int = MAX_AMOUNT
 
 

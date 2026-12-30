@@ -18,7 +18,7 @@ savegame-editor copy LETS_TRY credits=5000 intel=500
 
 This writes a new save called `LETS_TRY_modified_000`. The next copy of `LETS_TRY` is `LETS_TRY_modified_001`. A copy of a copy gets a number of its own: `LETS_TRY_modified_000_000`.
 
-The number is the new total, not an amount to add, so it can also lower a resource. Containers are the exception: they are added to the ones you have, up to 50 of each at once.
+The number is the new total, not an amount to add, so it can also lower a resource.
 
 ## More examples
 

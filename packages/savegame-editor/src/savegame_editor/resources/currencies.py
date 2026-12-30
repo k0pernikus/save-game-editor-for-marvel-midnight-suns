@@ -9,12 +9,15 @@ from savegame_editor.resources.resource import (
 FOLDER = "/Game/Coda/Templates/Items/Resources/Currencies"
 
 
-def _currency(name: str, *, asset: str, label: str, plenty: int) -> Resource:
+def _currency(
+    name: str, *, asset: str, label: str, plenty: int, step: int = 100
+) -> Resource:
     return Resource(
         name=ResourceName(name),
         asset=asset_in(FOLDER, asset=f"Currency_{asset}"),
         label=label,
         plenty=plenty,
+        step=step,
     )
 
 
@@ -60,19 +63,32 @@ CURRENCY_SECTIONS = (
         title="Blueprints",
         resources=(
             _currency(
-                "blueprint", asset="Blueprint_Rarity0", label="Common", plenty=20
+                "blueprint",
+                asset="Blueprint_Rarity0",
+                label="Common",
+                plenty=20,
+                step=10,
             ),
             _currency(
-                "rare-blueprint", asset="Blueprint_Rarity1", label="Rare", plenty=20
+                "rare-blueprint",
+                asset="Blueprint_Rarity1",
+                label="Rare",
+                plenty=20,
+                step=10,
             ),
             _currency(
-                "epic-blueprint", asset="Blueprint_Rarity2", label="Epic", plenty=20
+                "epic-blueprint",
+                asset="Blueprint_Rarity2",
+                label="Epic",
+                plenty=20,
+                step=10,
             ),
             _currency(
                 "legendary-blueprint",
                 asset="Blueprint_Rarity3",
                 label="Legendary",
                 plenty=20,
+                step=10,
             ),
         ),
     ),

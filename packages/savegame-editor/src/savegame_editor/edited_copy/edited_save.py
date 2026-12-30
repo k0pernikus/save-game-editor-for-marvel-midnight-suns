@@ -2,7 +2,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from pathlib import Path
 
-from savegame_editor.containers.added_containers import with_containers
+from savegame_editor.containers.container_totals import with_container_totals
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.resources.assignments import asset_amounts
 from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
@@ -20,7 +20,9 @@ def edited_save(
     original: SaveFile, wanted: Mapping[ResourceName, int], identity: SaveIdentity
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted))
-    history = with_containers(amounts, asset_amounts(CONTAINERS.resources, wanted))
+    history = with_container_totals(
+        amounts, asset_amounts(CONTAINERS.resources, wanted)
+    )
 
     return identified(replace(original, history=history), identity)
 

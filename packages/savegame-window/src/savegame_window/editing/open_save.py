@@ -1,8 +1,9 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.inventory.amounts import current_amounts
-from savegame_editor.resources.catalogue import RESOURCES
+from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
@@ -24,4 +25,9 @@ def open_save(source: CampaignSave) -> OpenSave:
         if resource.asset in amounts
     }
 
-    return OpenSave(source=source, save=save, recorded=recorded)
+    totals = container_totals(save.history)
+    containers = {
+        container.name: totals[container.asset] for container in CONTAINERS.resources
+    }
+
+    return OpenSave(source=source, save=save, recorded=recorded | containers)
