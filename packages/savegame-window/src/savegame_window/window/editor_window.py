@@ -15,6 +15,7 @@ from savegame_editor.save_folder.campaign_saves import (
     list_campaign_saves,
 )
 from savegame_editor.save_folder.game_folder import saves_below
+from savegame_window.editing.change_list import change_list
 from savegame_window.editing.form import (
     Form,
     changes,
@@ -32,8 +33,18 @@ from savegame_window.editing.open_save import (
     OpenSave,
     open_save,
 )
+from savegame_window.editing.undo_history import (
+    A_STEP_OF_ITS_OWN,
+    EditedField,
+    UndoHistory,
+    can_undo,
+    edited_stat,
+    undone,
+    with_step,
+)
 from savegame_window.window.background_work import run_in_background
 from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
+from savegame_window.window.preview_dialog import PreviewDialog
 from savegame_window.window.save_pane import SavePane
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
@@ -76,6 +87,7 @@ class EditorWindow(wx.Frame):
         self.folder = folder
         self.opened: OpenSave | NO_SAVE_OPEN = NO_SAVE_OPEN
         self.form = Form(rows=())
+        self.history = UndoHistory()
         self.last_copy: Path | NO_COPY_YET = NO_COPY_YET
         self.is_busy = False
         panel = wx.Panel(self)
@@ -91,7 +103,9 @@ class EditorWindow(wx.Frame):
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
                 shuffle=self._shuffle,
+                preview=self._preview,
                 undo=self._undo,
+                undo_all=self._undo_all,
                 save=self._save,
             ),
         )
@@ -103,6 +117,14 @@ class EditorWindow(wx.Frame):
         self.SetClientSize(self.FromDIP(wx.Size(WINDOW_WIDTH, WINDOW_HEIGHT)))
         self.SetMinSize(self.FromDIP(wx.Size(SMALLEST_WIDTH, SMALLEST_HEIGHT)))
         self.Bind(wx.EVT_CLOSE, self._close)
+        self.Bind(wx.EVT_MENU, lambda _: self._undo(), id=wx.ID_UNDO)
+        self.SetAcceleratorTable(
+            wx.AcceleratorTable(
+                [
+                    wx.AcceleratorEntry(wx.ACCEL_CTRL, ord("Z"), wx.ID_UNDO),
+                ]
+            )
+        )
         self.Bind(wx.EVT_ACTIVATE, self._return_to_window)
         self._refresh_list()
 
@@ -110,6 +132,15 @@ class EditorWindow(wx.Frame):
         event.Skip()
         if event.GetActive() and not self.is_busy:
             self._refresh_list()
+
+    def _take_step(self, form: Form, field: EditedField = A_STEP_OF_ITS_OWN) -> None:
+        if form != self.form:
+            self.history = with_step(self.history, self.form, field)
+            self.form = form
+
+    def _change_form(self, form: Form) -> None:
+        self._take_step(form)
+        self._show_form(form)
 
     def _show_form(self, form: Form) -> None:
         self.form = form
@@ -125,7 +156,12 @@ class EditorWindow(wx.Frame):
 
     def _show_progress(self) -> None:
         self.saves.Enable(not self.is_busy)
-        self.editing.show_progress(self.form, self._notice(), self.is_busy)
+        self.editing.show_progress(
+            self.form,
+            self._notice(),
+            is_busy=self.is_busy,
+            can_undo=can_undo(self.history, self.form),
+        )
 
     def _start(self) -> None:
         self.is_busy = True
@@ -203,18 +239,19 @@ class EditorWindow(wx.Frame):
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
         self.form = opened_form(opened.recorded, opened.decks, opened.stats)
+        self.history = UndoHistory()
         self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
 
     def _edit(self, name: ResourceName, value: int) -> None:
-        self.form = with_value(self.form, name, value)
+        self._take_step(with_value(self.form, name, value), name)
         self._show_progress()
 
     def _enable(self, category: CategoryTitle) -> None:
-        self._show_form(with_unfound_enabled(self.form, category))
+        self._change_form(with_unfound_enabled(self.form, category))
 
-    def _show_decks(self, form: Form) -> None:
-        self.form = form
+    def _show_decks(self, form: Form, field: EditedField = A_STEP_OF_ITS_OWN) -> None:
+        self._take_step(form, field)
         self.editing.heroes.show(form)
         self._show_progress()
 
@@ -222,7 +259,12 @@ class EditorWindow(wx.Frame):
         self._show_decks(with_deck(self.form, wanted))
 
     def _change_stats(self, wanted: WantedStats) -> None:
-        self._show_decks(with_stats(self.form, wanted))
+        shown = next(
+            hero
+            for hero in self.form.stats
+            if hero.recorded.hero == wanted.recorded.hero
+        )
+        self._show_decks(with_stats(self.form, wanted), edited_stat(shown, wanted))
 
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))
@@ -231,15 +273,28 @@ class EditorWindow(wx.Frame):
         self._show_decks(with_every_deck_upgraded(self.form))
 
     def _plenty(self) -> None:
-        self._show_form(with_plenty(self.form))
+        self._change_form(with_plenty(self.form))
 
     def _shuffle(self) -> None:
-        self._show_form(with_shuffled_contents(self.form))
+        self._change_form(with_shuffled_contents(self.form))
+
+    def _preview(self) -> None:
+        with PreviewDialog(self, change_list(self.form)) as dialog:
+            dialog.ShowModal()
 
     def _undo(self) -> None:
+        if self.is_busy or not can_undo(self.history, self.form):
+            return
+
+        self.editing.undo.SetFocus()
+        earlier = undone(self.history, self.form)
+        self.history = earlier.history
+        self._show_form(earlier.form)
+
+    def _undo_all(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
             opened = self.opened
-            self._show_form(opened_form(opened.recorded, opened.decks, opened.stats))
+            self._change_form(opened_form(opened.recorded, opened.decks, opened.stats))
 
     def _save(self) -> None:
         opened = self.opened
@@ -257,7 +312,9 @@ class EditorWindow(wx.Frame):
     def _show_written(self, copy: WrittenCopy) -> None:
         self.is_busy = False
         self.last_copy = copy.path
-        self._undo()
+        self._undo_all()
+        self.history = UndoHistory()
+        self._show_progress()
         self._refresh_list()
         self.saves.select(copy.path)
 

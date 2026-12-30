@@ -49,7 +49,9 @@ class EditActions:
     upgrade_every_deck: Callable[[], None]
     plenty: Callable[[], None]
     shuffle: Callable[[], None]
+    preview: Callable[[], None]
     undo: Callable[[], None]
+    undo_all: Callable[[], None]
     save: Callable[[], None]
 
 
@@ -93,7 +95,11 @@ class EditPane(wx.Panel):
             self.heroes,
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
-        self.undo = _button(self.editor, "Undo changes", actions.undo)
+        self.preview = _button(self.editor, "Preview", actions.preview)
+        self.undo = _button(self.editor, "Undo", actions.undo)
+        self.undo.SetToolTip("Take back the last step (Ctrl+Z).")
+        self.undo_all = _button(self.editor, "Undo all", actions.undo_all)
+        self.undo_all.SetToolTip("Take back everything that is not saved.")
         self.save = _button(self.editor, "Save as new save", actions.save)
         font = self.save.GetFont()
         self.save.SetFont(font.Bold())
@@ -122,8 +128,9 @@ class EditPane(wx.Panel):
         top.Add(self.plenty, 0, middle | wx.LEFT, gap)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.message, 1, middle)
-        bottom.Add(self.undo, 0, middle | wx.LEFT, gap)
-        bottom.Add(self.save, 0, middle | wx.LEFT, gap)
+        for button in (self.preview, self.undo, self.undo_all, self.save):
+            bottom.Add(button, 0, middle | wx.LEFT, gap)
+
         editor = wx.BoxSizer(wx.VERTICAL)
         editor.Add(top, 0, wx.EXPAND | wx.BOTTOM, gap)
         editor.Add(self.notebook, 1, wx.EXPAND | wx.BOTTOM, gap)
@@ -159,13 +166,16 @@ class EditPane(wx.Panel):
         for page in self.pages:
             page.show(form)
 
-    def show_progress(self, form: Form, notice: str, is_busy: bool) -> None:
+    def show_progress(
+        self, form: Form, notice: str, *, is_busy: bool, can_undo: bool
+    ) -> None:
         count = changes(form).count
         has_changes = count > 0
         self.message.SetLabel(_summary(count) if has_changes else notice)
         self.notebook.Enable(not is_busy)
         self.plenty.Enable(not is_busy)
-        self.undo.Enable(not is_busy)
-        self.undo.Show(has_changes)
-        self.save.Enable(has_changes and not is_busy)
+        self.undo.Enable(can_undo and not is_busy)
+        for button in (self.preview, self.undo_all, self.save):
+            button.Enable(has_changes and not is_busy)
+
         self.editor.Layout()

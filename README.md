@@ -10,6 +10,7 @@ Gives you more credits, essences, intel, reagents, gifts and other resources, an
 
 1. Download [`totally-legit-savegame-editor-gui-windows.zip`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the `.exe` in the folder. It does not need administrator rights. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway**.
 1. Pick a save and change what you like, or press **Give me plenty of each**.
+1. **Preview** lists what changes. **Undo** takes back the last step, **Undo all** everything since you opened the save.
 1. Press **Save as new save**.
 1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`.
 
