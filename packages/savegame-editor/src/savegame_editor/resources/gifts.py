@@ -1,4 +1,3 @@
-from collections.abc import Mapping
 from dataclasses import dataclass
 
 from savegame_editor.inventory.asset_path import AssetPath, asset_in
@@ -11,44 +10,73 @@ from savegame_editor.resources.resource import (
 
 FOLDER = "Environment/Strategy/Gifts"
 PLENTY_OF_GIFTS = 10
-BOOK_TITLES = {
-    1: "Iron Man Fanfic Anthology",
-    2: "The Unauthorized Biography of Captain Marvel",
-    3: "Multidimensional Cyphers in Graviton Theory",
-    4: "Burning Skies: Air Combat in WWII",
-    5: "A Stoic Companion",
-    6: "Tactics of the Ancients",
-    7: "Human Anatomy: Volume IV",
-    8: "Nineteenth Century Russian Poetry",
-    9: "Practical Muay Thai",
-    10: "Passion in the Moonlight",
-    11: "Meat Market",
-    12: "Madripoor in Pictures",
-    13: "Growing Up with Trauma",
-    14: "Serenity: Calming Your Inner Demon",
-    15: "Advanced Photography",
-    16: "Magic for Normies",
-    17: "Dealing with Difficult Coworkers",
-    18: "Premium Sketchbook",
-    19: "Dark Beauty: A Gothic Coloring Book",
-    20: "The Illustrated History of the Squadron Supreme",
-    21: "Lessons in Leadership by Lt. Col. James Rhodes",
-}
-COMIC_TITLES = {
-    1: "Tomb of Dracula #10",
-    2: "Runaways #1",
-    3: "X-Men (comic 3)",
-    4: "Ghost Rider (comic 4)",
-    5: "X-Men (comic 5)",
-    6: "Tales of Suspense #39",
-    7: "Strange Tales #110",
-    8: "Captain Marvel #1 - 2012",
-    9: "Amazing Fantasy #15",
-    10: "Avengers #4",
-    11: "The Incredible Hulk #181",
-    12: "Ghost Rider (comic 12)",
-}
-UNTITLED: Mapping[int, str] = {}
+BOOKS = (
+    "Iron Man Fanfic Anthology",
+    "The Unauthorized Biography of Captain Marvel",
+    "Multidimensional Cyphers in Graviton Theory",
+    "Burning Skies: Air Combat in WWII",
+    "A Stoic Companion",
+    "Tactics of the Ancients",
+    "Human Anatomy: Volume IV",
+    "Nineteenth Century Russian Poetry",
+    "Practical Muay Thai",
+    "Passion in the Moonlight",
+    "Meat Market",
+    "Madripoor in Pictures",
+    "Growing Up With Trauma",
+    "Serenity: Calming Your Inner Demon",
+    "Advanced Photography",
+    "Magic for Normies",
+    "Dealing with Difficult Coworkers",
+    "Premium Sketchbook",
+    "Dark Beauty: A Gothic Coloring Book",
+    "The Illustrated History of the Squadron Supreme",
+    "Lessons in Leadership by Lt. Col. James Rhodes",
+)
+CANDLES = (
+    "Candle (Beachy Waves)",
+    "Candle (Bone)",
+    "Candle (Freshly Mowed Grass)",
+    "Candle (Grave Dirt)",
+    "Candle (Jet Fuel)",
+    "Candle (Night into Morning)",
+    "Candle (Leather and Mahogany)",
+    "Candle (Sports Car Interior)",
+)
+COMICS = (
+    "Tomb of Dracula #10",
+    "Runaways #1",
+    "The Uncanny X-Men #160",
+    "All New Ghost Rider #1",
+    "The X-Men #4",
+    "Tales of Suspense #39",
+    "Strange Tales #110",
+    "Captain Marvel #1 - 2012",
+    "Amazing Fantasy #15",
+    "Avengers #4",
+    "The Incredible Hulk #181",
+    "Ghost Rider #1",
+)
+MUSIC_BOXES = (
+    "Music Box (A Little Girl's Dream)",
+    "Music Box (Blood on Blood)",
+    "Music Box (O Danny Boy)",
+    "Music Box (Do It With Style)",
+    "Music Box (Face It Tiger)",
+    "Music Box (On the Slopes of Wundagore)",
+    "Music Box (Transcendental Chimes)",
+    "Music Box (Vivaldi: Spring)",
+)
+SNACK_BOXES = (
+    "Snack Box (1000 Jelly Beans)",
+    "Snack Box (Fresh and Fruity)",
+    "Snack Box (Luxury Bites)",
+    "Snack Box (Meat-o-phile)",
+    "Snack Box (Premium MREs)",
+    "Snack Box (Root Beers of Canada)",
+    "Snack Box (Snax)",
+    "Snack Box (World's Grossest Candy)",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,57 +84,18 @@ class Series:
     section: SectionTitle
     folder: str
     asset: str
-    label: str
-    count: int
-    titles: Mapping[int, str]
-
-    def label_of(self, number: int) -> str:
-        if number in self.titles:
-            return self.titles[number]
-
-        return f"{self.label} {number}"
+    titles: tuple[str, ...]
 
 
 SERIES = (
+    Series(section="Books", folder="Books", asset="Book", titles=BOOKS),
+    Series(section="Candles", folder="Candles", asset="Candles", titles=CANDLES),
+    Series(section="Comics", folder="Comic", asset="Comic", titles=COMICS),
     Series(
-        section="Books",
-        folder="Books",
-        asset="Book",
-        label="Book",
-        count=21,
-        titles=BOOK_TITLES,
+        section="Music boxes", folder="MusicBox", asset="MusicBox", titles=MUSIC_BOXES
     ),
     Series(
-        section="Candles",
-        folder="Candles",
-        asset="Candles",
-        label="Candle",
-        count=8,
-        titles=UNTITLED,
-    ),
-    Series(
-        section="Comics",
-        folder="Comic",
-        asset="Comic",
-        label="Comic",
-        count=12,
-        titles=COMIC_TITLES,
-    ),
-    Series(
-        section="Music boxes",
-        folder="MusicBox",
-        asset="MusicBox",
-        label="Music box",
-        count=8,
-        titles=UNTITLED,
-    ),
-    Series(
-        section="Snack boxes",
-        folder="SnackBox",
-        asset="SnackBox",
-        label="Snack box",
-        count=8,
-        titles=UNTITLED,
+        section="Snack boxes", folder="SnackBox", asset="SnackBox", titles=SNACK_BOXES
     ),
 )
 
@@ -120,14 +109,14 @@ def _gift(name: str, *, asset: AssetPath, label: str) -> Resource:
     )
 
 
-def _numbered_gift(series: Series, number: int) -> Resource:
+def _numbered_gift(series: Series, number: int, title: str) -> Resource:
     asset = f"{series.asset}{number:02}"
     folder = f"/Game/Coda/{FOLDER}/{series.folder}"
 
     return _gift(
         asset,
         asset=asset_in(folder, asset=f"Collectable_Gift_{asset}"),
-        label=series.label_of(number),
+        label=title,
     )
 
 
@@ -141,13 +130,13 @@ def _abbey_item(asset: str, *, label: str) -> Resource:
     )
 
 
-def _hero_comic(hero: str, *, code: str) -> Resource:
+def _dlc_comic(hero: str, *, code: str, label: str) -> Resource:
     folder = f"/Game/DLC_{hero}/{FOLDER}/Comic"
 
     return _gift(
         f"comic-{hero}",
         asset=asset_in(folder, asset=f"Collectable_Comic_HR_{code}"),
-        label=f"Hero comic: {hero}",
+        label=label,
     )
 
 
@@ -156,7 +145,8 @@ GIFT_SECTIONS = (
         Section(
             title=series.section,
             resources=tuple(
-                _numbered_gift(series, number) for number in range(1, series.count + 1)
+                _numbered_gift(series, number, title)
+                for number, title in enumerate(series.titles, 1)
             ),
         )
         for series in SERIES
@@ -164,23 +154,23 @@ GIFT_SECTIONS = (
     Section(
         title="Abbey items",
         resources=(
-            _abbey_item("CrystalBall", label="Crystal ball"),
+            _abbey_item("CrystalBall", label="Crystal Ball"),
             _abbey_item("Dagger", label="Dagger"),
             _abbey_item("Goblet", label="Goblet"),
-            _abbey_item("PhotoFrame", label="Photo frame"),
-            _abbey_item("RootBeer", label="Root beer"),
+            _abbey_item("PhotoFrame", label="Photo Frame"),
+            _abbey_item("RootBeer", label="Bottle of 18 year Aged Root Beer"),
             _abbey_item("Skull", label="Skull"),
-            _abbey_item("TaperCandle", label="Taper candle"),
+            _abbey_item("TaperCandle", label="Tapered Candle"),
             _abbey_item("Vase", label="Vase"),
         ),
     ),
     Section(
-        title="Hero comics",
+        title="DLC comics",
         resources=(
-            _hero_comic("Deadpool", code="DDPL"),
-            _hero_comic("Morbius", code="MBRS"),
-            _hero_comic("Storm", code="STRM"),
-            _hero_comic("Venom", code="VENM"),
+            _dlc_comic("Deadpool", code="DDPL", label="New Mutants #98"),
+            _dlc_comic("Morbius", code="MBRS", label="The Amazing Spider-Man #101"),
+            _dlc_comic("Storm", code="STRM", label="Giant Size X-Men #1"),
+            _dlc_comic("Venom", code="VENM", label="The Amazing Spider-Man #299"),
         ),
     ),
 )

@@ -66,7 +66,7 @@ savegame-editor copy LETS_TRY all-reagents=99 --add-unfound
 
 This may affect quests that ask you to find a reagent, such as everbloom.
 
-Gifts can always be added. The hero comics belong to the Deadpool, Morbius, Storm and Venom DLCs, so leave out `all-gifts` if you do not own them.
+Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm and Venom DLCs, so leave out `all-gifts` if you do not own them.
 
 ## Names
 
@@ -79,5 +79,5 @@ Gifts can always be added. The hero comics belong to the Deadpool, Morbius, Stor
 | Plants | `corpse-flower`, `doll-eyes`, `everbloom`, `moonflower`, `nightshade`, `spider-lily`, `witch-hazel`, `wolfsbane` |
 | Numbered gifts | `gift-book01` to `21`, `gift-candles01` to `08`, `gift-comic01` to `12`, `gift-musicbox01` to `08`, `gift-snackbox01` to `08` |
 | Abbey gifts | `gift-crystalball`, `gift-dagger`, `gift-goblet`, `gift-photoframe`, `gift-rootbeer`, `gift-skull`, `gift-tapercandle`, `gift-vase` |
-| Hero comics | `gift-comic-deadpool`, `gift-comic-morbius`, `gift-comic-storm`, `gift-comic-venom` |
+| DLC comics | `gift-comic-deadpool`, `gift-comic-morbius`, `gift-comic-storm`, `gift-comic-venom` |
 | Groups | `all-reagents`, `all-gifts` |

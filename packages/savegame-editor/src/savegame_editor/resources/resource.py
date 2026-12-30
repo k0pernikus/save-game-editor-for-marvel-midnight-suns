@@ -17,7 +17,7 @@ type SectionTitle = Literal[
     "Music boxes",
     "Snack boxes",
     "Abbey items",
-    "Hero comics",
+    "DLC comics",
 ]
 ResourceName = NewType("ResourceName", str)
 

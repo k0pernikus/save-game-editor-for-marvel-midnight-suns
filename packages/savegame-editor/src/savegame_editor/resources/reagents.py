@@ -23,17 +23,17 @@ REAGENT_SECTIONS = (
         title="Mushrooms",
         resources=(
             _reagent(
-                "black-trumpet", asset="Mushroom_BlackTrumpet", label="Black trumpet"
+                "black-trumpet", asset="Mushroom_BlackTrumpet", label="Black Trumpet"
             ),
             _reagent(
-                "chicken-mushroom", asset="Mushroom_Chicken", label="Chicken mushroom"
+                "chicken-mushroom", asset="Mushroom_Chicken", label="Chicken Mushroom"
             ),
-            _reagent("death-cap", asset="Mushroom_DeathCap", label="Death cap"),
+            _reagent("death-cap", asset="Mushroom_DeathCap", label="Death Cap"),
             _reagent(
-                "dryads-saddle", asset="Mushroom_DryadsSaddle", label="Dryad's saddle"
+                "dryads-saddle", asset="Mushroom_DryadsSaddle", label="Dryad's Saddle"
             ),
             _reagent(
-                "oyster-mushroom", asset="Mushroom_Oyster", label="Oyster mushroom"
+                "oyster-mushroom", asset="Mushroom_Oyster", label="Oyster Mushroom"
             ),
         ),
     ),
@@ -41,14 +41,14 @@ REAGENT_SECTIONS = (
         title="Plants",
         resources=(
             _reagent(
-                "corpse-flower", asset="Plant_CorpseFlower", label="Corpse flower"
+                "corpse-flower", asset="Plant_CorpseFlower", label="Corpse Flower"
             ),
-            _reagent("doll-eyes", asset="Plant_DollEyes", label="Doll's eyes"),
-            _reagent("everbloom", asset="Plant_Everbloom", label="Everbloom"),
-            _reagent("moonflower", asset="Plant_MoonFlower", label="Moonflower"),
-            _reagent("nightshade", asset="Plant_NightShade", label="Nightshade"),
-            _reagent("spider-lily", asset="Plant_SpiderLily", label="Spider lily"),
-            _reagent("witch-hazel", asset="Plant_WitchHazel", label="Witch hazel"),
+            _reagent("doll-eyes", asset="Plant_DollEyes", label="Doll's Eyes"),
+            _reagent("everbloom", asset="Plant_Everbloom", label="Wundagore Everbloom"),
+            _reagent("moonflower", asset="Plant_MoonFlower", label="Moon Flower"),
+            _reagent("nightshade", asset="Plant_NightShade", label="Deadly Nightshade"),
+            _reagent("spider-lily", asset="Plant_SpiderLily", label="Spider Lily"),
+            _reagent("witch-hazel", asset="Plant_WitchHazel", label="Witch Hazel"),
             _reagent("wolfsbane", asset="Plant_Wolfsbane", label="Wolfsbane"),
         ),
     ),
