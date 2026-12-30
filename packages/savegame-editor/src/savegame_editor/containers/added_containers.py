@@ -1,4 +1,4 @@
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from random import Random
 
@@ -15,7 +15,8 @@ from savegame_editor.containers.object_ids import (
     object_id_of,
     with_ids,
 )
-from savegame_editor.containers.rolled_kits import rolled_kit
+from savegame_editor.containers.regions import RegionName, unlocked_regions
+from savegame_editor.containers.rolled_kits import Progress, rolled_kit
 from savegame_editor.containers.roster import roster_ids
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
@@ -58,6 +59,7 @@ class FrameStates:
 class Destination:
     owner: ObjectId
     heroes: Mapping[HeroName, ObjectId]
+    regions: Collection[RegionName]
     result: int
 
 
@@ -217,9 +219,10 @@ def _new_containers(
     chance: Random,
 ) -> Iterator[NewContainer]:
     first_id = next_id
+    progress = Progress(team=destination.heroes.keys(), regions=destination.regions)
     for template, amount in wanted.items():
         for _ in range(amount):
-            kit = rolled_kit(template, destination.heroes.keys(), chance)
+            kit = rolled_kit(template, progress, chance)
             yield _new_container(template, kit, first_id, destination)
             first_id += len(kit.objects)
 
@@ -253,6 +256,7 @@ def with_containers(
     destination = Destination(
         owner=object_id_of(history, objects[inventory].data_offset),
         heroes=roster_ids(history),
+        regions=unlocked_regions(history),
         result=place.result,
     )
     added = list(_new_containers(wanted, next_id.number, destination, chance))

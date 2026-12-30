@@ -13,6 +13,7 @@ from savegame_editor.containers.kits import (
 from savegame_editor.containers.loot import Card, read_loot
 from savegame_editor.containers.nested_text import with_text
 from savegame_editor.containers.object_ids import id_property, ids_in
+from savegame_editor.containers.regions import RegionName
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.asset_path import AssetPath, asset_in
 from savegame_editor.unreal_format.byte_reader import (
@@ -37,6 +38,12 @@ MOST_HEROES = 5
 UPGRADES_PER_CARD = 2
 OPERATIONS_PER_REQUIREMENT = 4
 ANYONE = ObjectId(0)
+
+
+@dataclass(frozen=True, slots=True)
+class Progress:
+    team: Collection[HeroName]
+    regions: Collection[RegionName]
 
 
 @dataclass(frozen=True, slots=True)
@@ -281,14 +288,17 @@ def _rolled_operation(
     return replace(item, data=_with_required_hero(located, required))
 
 
-def _rolled_cache(
-    kit: Kit, rarity: int, team: Collection[HeroName], chance: Random
-) -> Kit:
+def _rolled_cache(kit: Kit, rarity: int, progress: Progress, chance: Random) -> Kit:
     cache, *contents = kit.objects
     intel = asset_in(CURRENCIES, asset="Currency_Intel")
     amount = TIERS[rarity].intel.roll(chance)
-    operations = chance.sample(read_loot().operations, len(contents))
-    fighters = {card.hero for card in read_loot().cards if card.hero in team}
+    reachable = [
+        operation.path
+        for operation in read_loot().operations
+        if operation.region in progress.regions
+    ]
+    operations = chance.sample(reachable, len(contents))
+    fighters = {card.hero for card in read_loot().cards if card.hero in progress.team}
     companions = sorted(
         fighters
         - {
@@ -310,20 +320,20 @@ def _rolled_cache(
     )
 
 
-def rolled_kit(container: AssetPath, team: Collection[HeroName], chance: Random) -> Kit:
+def rolled_kit(container: AssetPath, progress: Progress, chance: Random) -> Kit:
     kit = kit_of(container)
     rarity = int(container[-1])
     match cut_last(_asset_name(container), "_").before:
         case "Artifact_Mystic":
             return _rolled_artifact(kit, rarity, chance)
         case "Artifact_Tactics":
-            return _rolled_cache(kit, rarity, team, chance)
+            return _rolled_cache(kit, rarity, progress, chance)
         case _:
             return _rolled_coil(
                 kit,
                 TIERS[rarity],
                 {
-                    *team,
+                    *progress.team,
                     PLAYER,
                 },
                 chance,

@@ -1,6 +1,7 @@
 from collections.abc import Collection
 
 from savegame_editor.containers.kits import HeroName, Kit
+from savegame_editor.containers.loot import read_loot
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.unreal_format.byte_reader import int32_bytes, string_bytes
 from savegame_editor.unreal_format.property_tags import find_property, properties
@@ -65,3 +66,15 @@ def assert_operations_ask_for(
 ) -> None:
     actual = {hero for kit in actual_kits for hero in _required_heroes(kit)}
     assert actual == set(expected_heroes), f"operations ask for {actual}"
+
+
+def assert_operations_take_place_in(
+    actual_kits: list[Kit], expected_regions: Collection[str]
+) -> None:
+    contents = b"".join(item.data for kit in actual_kits for item in kit.objects)
+    actual = {
+        operation.region
+        for operation in read_loot().operations
+        if operation.path.encode() in contents
+    }
+    assert actual == set(expected_regions), f"operations take place in {actual}"

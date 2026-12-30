@@ -1338,15 +1338,45 @@
     ]
   },
   "operations": [
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_AssetHYDRABOB.HeroOpNarrative_Repeatable_AssetHYDRABOB",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_DefendingTheBoroughs.HeroOpNarrative_Repeatable_DefendingTheBoroughs",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_A.HeroOpNarrative_Repeatable_Hydra_Repeatable_A",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_JusticeLikeLightning.HeroOpNarrative_Repeatable_JusticeLikeLightning",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_KnightMoves.HeroOpNarrative_Repeatable_KnightMoves",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationGARNETRAIN.HeroOpNarrative_Repeatable_OperationGARNETRAIN",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationLONELYBALLAST.HeroOpNarrative_Repeatable_OperationLONELYBALLAST",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationSHADOWHARVEST.HeroOpNarrative_Repeatable_OperationSHADOWHARVEST",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumInaccessum.HeroOpNarrative_Repeatable_SanctumInaccessum",
-    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumRuinosum.HeroOpNarrative_Repeatable_SanctumRuinosum"
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_AssetHYDRABOB.HeroOpNarrative_Repeatable_AssetHYDRABOB",
+      "region": "Region_NewYork"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_DefendingTheBoroughs.HeroOpNarrative_Repeatable_DefendingTheBoroughs",
+      "region": "Region_NewYork"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_A.HeroOpNarrative_Repeatable_Hydra_Repeatable_A",
+      "region": "Region_NewYork"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_JusticeLikeLightning.HeroOpNarrative_Repeatable_JusticeLikeLightning",
+      "region": "Region_Southwest"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_KnightMoves.HeroOpNarrative_Repeatable_KnightMoves",
+      "region": "Region_Transia"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationGARNETRAIN.HeroOpNarrative_Repeatable_OperationGARNETRAIN",
+      "region": "Region_Transia"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationLONELYBALLAST.HeroOpNarrative_Repeatable_OperationLONELYBALLAST",
+      "region": "Region_NewYork"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationSHADOWHARVEST.HeroOpNarrative_Repeatable_OperationSHADOWHARVEST",
+      "region": "Region_Southwest"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumInaccessum.HeroOpNarrative_Repeatable_SanctumInaccessum",
+      "region": "Region_NewYork"
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumRuinosum.HeroOpNarrative_Repeatable_SanctumRuinosum",
+      "region": "Region_NewYork"
+    }
   ]
 }

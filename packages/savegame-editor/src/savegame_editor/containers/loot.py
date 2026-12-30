@@ -5,6 +5,7 @@ from functools import cache
 from importlib.resources import files
 
 from savegame_editor.containers.kits import HeroName
+from savegame_editor.containers.regions import RegionName
 from savegame_editor.inventory.object_table import InventoryError
 
 
@@ -18,6 +19,12 @@ class Card:
 
 
 @dataclass(frozen=True, slots=True)
+class Operation:
+    path: str
+    region: RegionName
+
+
+@dataclass(frozen=True, slots=True)
 class Upgrades:
     paths: tuple[str, ...]
 
@@ -26,7 +33,7 @@ class Upgrades:
 class Loot:
     cards: tuple[Card, ...]
     upgrades: Mapping[str, Upgrades]
-    operations: tuple[str, ...]
+    operations: tuple[Operation, ...]
 
 
 def _card(entry: object) -> Card:
@@ -49,6 +56,14 @@ def _card(entry: object) -> Card:
             raise InventoryError("the loot list of the editor has a damaged card")
 
 
+def _operation(entry: object) -> Operation:
+    match entry:
+        case {"path": str(path), "region": str(region)}:
+            return Operation(path=path, region=RegionName(region))
+        case _:
+            raise InventoryError("the loot list of the editor has a damaged operation")
+
+
 @cache
 def read_loot() -> Loot:
     source = files("savegame_editor.containers") / "examples" / "loot.json"
@@ -64,7 +79,7 @@ def read_loot() -> Loot:
                     kind: Upgrades(paths=tuple(paths))
                     for kind, paths in upgrades.items()
                 },
-                operations=tuple(operations),
+                operations=tuple(_operation(entry) for entry in operations),
             )
         case _:
             raise InventoryError("the loot list of the editor is damaged")

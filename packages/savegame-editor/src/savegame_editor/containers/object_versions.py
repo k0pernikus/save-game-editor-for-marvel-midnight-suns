@@ -18,6 +18,11 @@ class ObjectVersion:
     fields: tuple[Property, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class LatestFields:
+    values: Mapping[str, bytes]
+
+
 def _identity(
     history: bytes,
     item: GameObject,
@@ -43,3 +48,21 @@ def object_versions(
         fields = tuple(properties(history, item.data_offset, numbered=True))
         known[index] = _identity(history, item, fields, known)
         yield ObjectVersion(object_id=known[index], item=item, fields=fields)
+
+
+def latest_fields(history: bytes, class_name: str) -> Mapping[ObjectId, LatestFields]:
+    latest: dict[ObjectId, LatestFields] = {}
+    for version in object_versions(history, (class_name,)):
+        changed = {
+            field.name: history[field.value_offset : field.end]
+            for field in version.fields
+        }
+        earlier = latest.get(version.object_id, LatestFields(values={}))
+        latest[version.object_id] = LatestFields(
+            values={
+                **earlier.values,
+                **changed,
+            }
+        )
+
+    return latest
