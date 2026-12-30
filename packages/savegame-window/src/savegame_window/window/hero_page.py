@@ -1,18 +1,19 @@
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import wx
 
 from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import CARDS_IN_A_DECK
-from savegame_editor.decks.wanted_deck import WantedDeck
+from savegame_editor.decks.wanted_deck import WantedDeck, with_every_upgrade
 from savegame_window.editing.card_menu import (
     CardGroup,
     card_menu,
     deck_summary,
     has_unfound_cards,
 )
-from savegame_window.editing.form import Form
+from savegame_window.editing.form import Form, with_every_deck_upgraded
 from savegame_window.window.deck_row import DeckRow, RowActions
 
 GAP = 8
@@ -23,17 +24,23 @@ ABOUT_THE_SPARES = (
 )
 
 
+@dataclass(frozen=True, slots=True)
+class HeroActions:
+    change_deck: Callable[
+        [
+            WantedDeck,
+        ],
+        None,
+    ]
+    offer_unfound: Callable[[], None]
+    upgrade_every_deck: Callable[[], None]
+
+
 class HeroPage(wx.Panel):
     def __init__(
         self,
         parent: wx.Window,
-        when_changed: Callable[
-            [
-                WantedDeck,
-            ],
-            None,
-        ],
-        when_offered: Callable[[], None],
+        actions: HeroActions,
     ) -> None:
         super().__init__(parent)
         self.form = Form(rows=())
@@ -43,12 +50,25 @@ class HeroPage(wx.Panel):
         self.summary = wx.StaticText(self)
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
-        actions = RowActions(deck=self._deck, menu=self._menu, change=when_changed)
+        self.upgrade_deck = wx.Button(self, label="Upgrade all")
+        self.upgrade_deck.SetToolTip("Upgrade the 8 cards of this hero.")
+        self.upgrade_deck.Bind(
+            wx.EVT_BUTTON,
+            lambda _: actions.change_deck(with_every_upgrade(self._deck())),
+        )
+        row_actions = RowActions(
+            deck=self._deck, menu=self._menu, change=actions.change_deck
+        )
         self.rows = [
-            DeckRow(self.list, place, actions) for place in range(CARDS_IN_A_DECK)
+            DeckRow(self.list, place, row_actions) for place in range(CARDS_IN_A_DECK)
         ]
         self.enable = wx.Button(self, label="Enable cards not found yet")
-        self.enable.Bind(wx.EVT_BUTTON, lambda _: when_offered())
+        self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
+        self.upgrade_every_deck = wx.Button(self, label="Upgrade all cards")
+        self.upgrade_every_deck.SetToolTip("Upgrade the decks of all your heroes.")
+        self.upgrade_every_deck.Bind(
+            wx.EVT_BUTTON, lambda _: actions.upgrade_every_deck()
+        )
         self._lay_out()
 
     def _lay_out(self) -> None:
@@ -57,6 +77,7 @@ class HeroPage(wx.Panel):
         top = wx.BoxSizer(wx.HORIZONTAL)
         top.Add(self.heroes, 0, middle)
         top.Add(self.summary, 1, middle | wx.LEFT, 2 * gap)
+        top.Add(self.upgrade_deck, 0, middle | wx.LEFT, gap)
         grid = wx.FlexGridSizer(COLUMNS, gap, 2 * gap)
         grid.AddGrowableCol(COLUMNS - 1)
         for row in self.rows:
@@ -73,7 +94,10 @@ class HeroPage(wx.Panel):
         layout.Add(top, 0, wx.EXPAND | wx.ALL, gap)
         layout.Add(self.list, 1, wx.EXPAND)
         layout.Add(about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
-        layout.Add(self.enable, 0, wx.ALL, gap)
+        bottom = wx.BoxSizer(wx.HORIZONTAL)
+        bottom.Add(self.upgrade_every_deck, 0, wx.RIGHT, gap)
+        bottom.Add(self.enable)
+        layout.Add(bottom, 0, wx.ALL, gap)
         self.SetSizer(layout)
 
     def _deck(self) -> WantedDeck:
@@ -102,6 +126,8 @@ class HeroPage(wx.Panel):
         has_decks = bool(heroes)
         self.heroes.Show(has_decks)
         self.list.Show(has_decks)
+        self.upgrade_deck.Show(has_decks)
+        self.upgrade_every_deck.Show(has_decks)
         if not has_decks:
             self.summary.SetLabel("No hero in this save has a full deck yet.")
             self.enable.Hide()
@@ -124,6 +150,8 @@ class HeroPage(wx.Panel):
         for row in self.rows:
             row.show(wanted)
 
+        self.upgrade_deck.Enable(with_every_upgrade(wanted) != wanted)
+        self.upgrade_every_deck.Enable(with_every_deck_upgraded(self.form) != self.form)
         is_offered = self.form.is_unfound_card_offered
         can_enable = has_unfound_cards(wanted) and not is_offered
         self.enable.Show(can_enable)

@@ -2,7 +2,11 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from savegame_editor.decks.owned_decks import Deck
-from savegame_editor.decks.wanted_deck import WantedDeck, unchanged
+from savegame_editor.decks.wanted_deck import (
+    WantedDeck,
+    unchanged,
+    with_every_upgrade,
+)
 from savegame_editor.edited_copy.wanted_changes import (
     ContainerContents,
     WantedChanges,
@@ -106,6 +110,10 @@ def with_deck(form: Form, wanted: WantedDeck) -> Form:
             for deck in form.decks
         ),
     )
+
+
+def with_every_deck_upgraded(form: Form) -> Form:
+    return replace(form, decks=tuple(with_every_upgrade(deck) for deck in form.decks))
 
 
 def with_unfound_cards_offered(form: Form) -> Form:

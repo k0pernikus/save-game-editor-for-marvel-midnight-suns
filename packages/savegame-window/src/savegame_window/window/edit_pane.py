@@ -11,7 +11,7 @@ from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.headings import heading
-from savegame_window.window.hero_page import HeroPage
+from savegame_window.window.hero_page import HeroActions, HeroPage
 
 GAP = 8
 PICK_A_SAVE = "Pick a save on the left to see what is in it."
@@ -39,6 +39,7 @@ class EditActions:
         None,
     ]
     offer_unfound_cards: Callable[[], None]
+    upgrade_every_deck: Callable[[], None]
     plenty: Callable[[], None]
     shuffle: Callable[[], None]
     undo: Callable[[], None]
@@ -70,7 +71,12 @@ class EditPane(wx.Panel):
         amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
         self.containers = self._add_containers(actions)
         self.heroes = HeroPage(
-            self.notebook, actions.change_deck, actions.offer_unfound_cards
+            self.notebook,
+            HeroActions(
+                change_deck=actions.change_deck,
+                offer_unfound=actions.offer_unfound_cards,
+                upgrade_every_deck=actions.upgrade_every_deck,
+            ),
         )
         self.notebook.AddPage(self.heroes, "Heroes")
         self.pages = [

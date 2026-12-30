@@ -89,6 +89,12 @@ def with_upgrade(wanted: WantedDeck, place: int, *, is_upgraded: bool) -> Wanted
     return _with_place(wanted, place, held)
 
 
+def with_every_upgrade(wanted: WantedDeck) -> WantedDeck:
+    cards = tuple(replace(held, is_upgraded=True) for held in wanted.cards)
+
+    return replace(wanted, cards=cards)
+
+
 def modification_choices(wanted: WantedDeck, place: int) -> tuple[Modification, ...]:
     held = wanted.cards[place]
     fitting = (NO_MODIFICATION, *held.card.modifications)

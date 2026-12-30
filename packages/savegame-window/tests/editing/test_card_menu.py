@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from savegame_editor.containers.kits import PLAYER, ObjectId
@@ -5,6 +7,11 @@ from savegame_editor.decks.card_catalogue import Card, read_cards
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, Deck, OwnedCard
 from savegame_editor.decks.wanted_deck import WantedDeck, unchanged
 from savegame_window.editing.card_menu import card_menu
+from savegame_window.editing.form import (
+    changes,
+    opened_form,
+    with_every_deck_upgraded,
+)
 
 TITLES = (
     "Slash",
@@ -67,3 +74,23 @@ def test_unfound_cards_say_so_until_they_are_enabled() -> None:
         "Quick Slash",
         "Slash (already 2 in the deck)",
     ]
+
+
+@pytest.mark.integration
+def test_upgrading_every_deck_leaves_modifications_and_upgraded_cards_alone() -> None:
+    deck = _deck().recorded
+    upgraded = replace(deck.cards[0], is_upgraded=True)
+    form = opened_form(
+        {},
+        [
+            replace(deck, cards=(upgraded, *deck.cards[1:])),
+        ],
+    )
+
+    wanted = changes(with_every_deck_upgraded(form)).decks[0]
+
+    assert wanted.changed_places == (1, 2, 3, 4, 5, 6, 7)
+    assert all(held.is_upgraded for held in wanted.cards)
+    assert {held.modification for held in wanted.cards} == {
+        NO_MODIFICATION,
+    }
