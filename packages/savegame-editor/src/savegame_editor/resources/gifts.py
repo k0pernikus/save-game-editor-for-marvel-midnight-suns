@@ -12,40 +12,41 @@ from savegame_editor.resources.resource import (
 FOLDER = "Environment/Strategy/Gifts"
 PLENTY_OF_GIFTS = 10
 BOOK_TITLES = {
-    1: "Iron Man Fan Fiction",
-    2: "Unauthorized Bio: Captain Marvel",
-    3: "Multidimensional Cyphers",
-    4: "Burning Skies",
-    5: "Stoic Companion",
+    1: "Iron Man Fanfic Anthology",
+    2: "The Unauthorized Biography of Captain Marvel",
+    3: "Multidimensional Cyphers in Graviton Theory",
+    4: "Burning Skies: Air Combat in WWII",
+    5: "A Stoic Companion",
     6: "Tactics of the Ancients",
-    7: "Human Anatomy",
+    7: "Human Anatomy: Volume IV",
+    8: "Nineteenth Century Russian Poetry",
     9: "Practical Muay Thai",
     10: "Passion in the Moonlight",
     11: "Meat Market",
     12: "Madripoor in Pictures",
     13: "Growing Up with Trauma",
-    14: "Serenity",
+    14: "Serenity: Calming Your Inner Demon",
     15: "Advanced Photography",
     16: "Magic for Normies",
     17: "Dealing with Difficult Coworkers",
     18: "Premium Sketchbook",
-    19: "Dark Beauty",
-    20: "Squadron Supreme",
-    21: "Lessons in Leadership",
+    19: "Dark Beauty: A Gothic Coloring Book",
+    20: "The Illustrated History of the Squadron Supreme",
+    21: "Lessons in Leadership by Lt. Col. James Rhodes",
 }
 COMIC_TITLES = {
-    1: "Tomb of Dracula",
-    2: "Runaways",
-    3: "X-Men",
-    4: "Ghost Rider",
-    5: "X-Men",
-    6: "Suspense",
-    7: "Strange Tales",
-    8: "Marvel",
-    9: "Amazing Fantasy",
-    10: "Captain America",
-    11: "Hulk",
-    12: "Ghost Rider",
+    1: "Tomb of Dracula #10",
+    2: "Runaways #1",
+    3: "X-Men (comic 3)",
+    4: "Ghost Rider (comic 4)",
+    5: "X-Men (comic 5)",
+    6: "Tales of Suspense #39",
+    7: "Strange Tales #110",
+    8: "Captain Marvel #1 - 2012",
+    9: "Amazing Fantasy #15",
+    10: "Avengers #4",
+    11: "The Incredible Hulk #181",
+    12: "Ghost Rider (comic 12)",
 }
 UNTITLED: Mapping[int, str] = {}
 
@@ -60,11 +61,10 @@ class Series:
     titles: Mapping[int, str]
 
     def label_of(self, number: int) -> str:
-        label = f"{self.label} {number}"
-        if number not in self.titles:
-            return label
+        if number in self.titles:
+            return self.titles[number]
 
-        return f"{label}: {self.titles[number]}"
+        return f"{self.label} {number}"
 
 
 SERIES = (
