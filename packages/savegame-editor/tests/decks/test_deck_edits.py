@@ -2,6 +2,7 @@ from random import Random
 
 import pytest
 from deck_assertions import (
+    assert_no_upgrade_effects,
     assert_one_new_card,
     assert_other_cards_unchanged,
     assert_same_cards,
@@ -147,6 +148,52 @@ def test_an_upgrade_and_a_modification_are_read_back() -> None:
         )
     ).cards[6]
     assert (held.card, held.is_upgraded, held.modification) == (blade, True, numbered)
+
+
+@pytest.mark.integration
+def test_removing_an_upgrade_leaves_a_plain_card_with_its_modification() -> None:
+    plain = unchanged(_deck(HISTORY))
+    numbered = plain.cards[6].card.modifications[0]
+    modified = with_modification(plain, 6, numbered)
+    upgraded = with_decks(
+        HISTORY,
+        [
+            with_upgrade(modified, 6, is_upgraded=True),
+        ],
+        Random(1),
+    )
+    wanted = with_upgrade(unchanged(_deck(upgraded)), 6, is_upgraded=False)
+
+    history = with_decks(
+        upgraded,
+        [
+            wanted,
+        ],
+        Random(1),
+    )
+
+    held = _deck(history).cards[6]
+    assert (held.is_upgraded, held.modification) == (False, numbered)
+    assert_no_upgrade_effects(history, held)
+
+
+@pytest.mark.integration
+def test_adding_a_removed_upgrade_again_leaves_nothing_to_save() -> None:
+    history = with_decks(
+        HISTORY,
+        [
+            with_upgrade(unchanged(_deck(HISTORY)), 6, is_upgraded=True),
+        ],
+        Random(1),
+    )
+    deck = unchanged(_deck(history))
+
+    removed = with_upgrade(deck, 6, is_upgraded=False)
+
+    assert (removed.change_count, with_upgrade(removed, 6, is_upgraded=True)) == (
+        1,
+        deck,
+    )
 
 
 @pytest.mark.integration

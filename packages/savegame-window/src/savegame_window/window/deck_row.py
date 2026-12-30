@@ -9,7 +9,6 @@ from savegame_editor.decks.deck_rules import FITS
 from savegame_editor.decks.owned_decks import NEW_CARD
 from savegame_editor.decks.wanted_deck import (
     WantedDeck,
-    is_upgraded_in_save,
     modification_choices,
     with_card,
     with_modification,
@@ -97,7 +96,6 @@ class DeckRow:
         self.card.SetToolTip(EARLY_LEGENDARY if is_early else "Pick another card.")
         self.kind.SetLabel(held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)
-        self.upgraded.Enable(not is_upgraded_in_save(wanted, self.place))
         self.upgraded.SetToolTip(held.card.bonus or WITHOUT_BONUS_TEXT)
         self.modification.Set(
             [

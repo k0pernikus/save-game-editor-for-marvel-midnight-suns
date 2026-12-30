@@ -3,9 +3,19 @@ from collections.abc import Sequence
 
 from small_history import hunter_card
 
-from savegame_editor.containers.object_versions import ObjectVersion, object_versions
+from savegame_editor.containers.object_versions import (
+    ObjectVersion,
+    latest_fields,
+    object_versions,
+)
 from savegame_editor.decks.deck_rules import FITS, verdict
-from savegame_editor.decks.owned_decks import GEAR_CLASS, Deck, OwnedCard
+from savegame_editor.decks.owned_decks import (
+    GEAR_CLASS,
+    NEW_CARD,
+    Deck,
+    OwnedCard,
+)
+from savegame_editor.unreal_format.byte_reader import int32_bytes
 
 
 def assert_titles(actual: Sequence[OwnedCard], expected: Sequence[str]) -> None:
@@ -60,3 +70,10 @@ def assert_other_cards_unchanged(
         != after[new.item.data_offset : new.fields[-1].end]
     ]
     assert different == list(changed), f"changed cards: {different}"
+
+
+def assert_no_upgrade_effects(history: bytes, held: OwnedCard) -> None:
+    assert held.object_id is not NEW_CARD, "the card has no object yet"
+    values = latest_fields(history, GEAR_CLASS)[held.object_id].values
+    effects = values["TacticalModifiers"]
+    assert effects == int32_bytes(0), f"the card still has effects: {effects!r}"

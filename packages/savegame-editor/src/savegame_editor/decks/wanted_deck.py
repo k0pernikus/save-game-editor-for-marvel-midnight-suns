@@ -106,20 +106,7 @@ def with_card(wanted: WantedDeck, place: int, card: Card) -> WantedDeck:
     return _with_place(wanted, place, _taken(wanted, best))
 
 
-def is_upgraded_in_save(wanted: WantedDeck, place: int) -> bool:
-    held = wanted.cards[place]
-    recorded = wanted.recorded
-
-    return any(
-        owned.object_id == held.object_id and owned.is_upgraded
-        for owned in (*recorded.cards, *recorded.spares)
-    )
-
-
 def with_upgrade(wanted: WantedDeck, place: int, *, is_upgraded: bool) -> WantedDeck:
-    if is_upgraded_in_save(wanted, place):
-        return wanted
-
     held = replace(wanted.cards[place], is_upgraded=is_upgraded)
 
     return _with_place(wanted, place, held)

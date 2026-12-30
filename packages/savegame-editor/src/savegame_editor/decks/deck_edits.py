@@ -154,11 +154,21 @@ def _upgrade_fields(card: Card) -> Mapping[str, bytes]:
     }
 
 
+def _fields_without_upgrade() -> Mapping[str, bytes]:
+    return {
+        "TacticalModifiers": objects_property("TacticalModifiers", ()),
+        "ItemLevel": number_property("ItemLevel", 0),
+    }
+
+
 def _card_fields(held: Held, earlier: OwnedCard) -> Mapping[str, bytes]:
     owned = held.owned
     fields: dict[str, bytes] = {}
     if owned.is_upgraded and not earlier.is_upgraded:
         fields |= _upgrade_fields(owned.card)
+
+    if earlier.is_upgraded and not owned.is_upgraded:
+        fields |= _fields_without_upgrade()
 
     if owned.modification != earlier.modification:
         fields["TrainingTacticalMod"] = object_property(
