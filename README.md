@@ -1,6 +1,6 @@
 # Totally Legit Savegame Editor for Marvel's Midnight Suns
 
-Gives you more credits, essences, intel, reagents, gifts and other resources. Your original save is never changed. This is an unofficial fan project.
+Gives you more credits, essences, intel, reagents, gifts and other resources, and lets you change your heroes' decks. Your original save is never changed. This is an unofficial fan project.
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
@@ -14,6 +14,8 @@ Gives you more credits, essences, intel, reagents, gifts and other resources. Yo
 1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`.
 
 Greyed-out rows are things you have not found in the game yet. You can enable them, but adding a reagent early may affect quests that ask you to find it.
+
+Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection.
 
 ## Linux and Steam Deck
 
