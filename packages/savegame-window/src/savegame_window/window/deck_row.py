@@ -1,3 +1,4 @@
+import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
@@ -19,6 +20,7 @@ from savegame_window.editing.card_menu import CardGroup
 CARD_WIDTH = 180
 OPENS_A_MENU = "\N{BLACK DOWN-POINTING SMALL TRIANGLE}"
 MODIFICATION_WIDTH = 150
+FILLS_SLOWLY = sys.platform == "win32"
 WITHOUT_BONUS_TEXT = "The stronger version of this card."
 EARLY_LEGENDARY = "The game normally gives you this card in the hero's own challenge."
 
@@ -81,7 +83,7 @@ class DeckRow:
         )
         self.modification.SetSelection(0)
         self.is_filled = False
-        if self.modification.HasFocus():
+        if not FILLS_SLOWLY or self.modification.HasFocus():
             self._fill()
 
     def _fill(self) -> None:
