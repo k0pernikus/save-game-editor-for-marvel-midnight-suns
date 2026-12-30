@@ -2,6 +2,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from savegame_editor.containers.container_totals import container_totals
+from savegame_editor.containers.roster import roster_labels
 from savegame_editor.inventory.amounts import current_amounts
 from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
@@ -14,6 +15,7 @@ class OpenSave:
     source: CampaignSave
     save: SaveFile
     recorded: Mapping[ResourceName, int]
+    roster: tuple[str, ...]
 
 
 def open_save(source: CampaignSave) -> OpenSave:
@@ -30,4 +32,9 @@ def open_save(source: CampaignSave) -> OpenSave:
         container.name: totals[container.asset] for container in CONTAINERS.resources
     }
 
-    return OpenSave(source=source, save=save, recorded=recorded | containers)
+    return OpenSave(
+        source=source,
+        save=save,
+        recorded=recorded | containers,
+        roster=roster_labels(save.history),
+    )

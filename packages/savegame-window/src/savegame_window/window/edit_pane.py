@@ -57,9 +57,11 @@ class EditPane(wx.Panel):
         self.title = heading(self.editor, "")
         self.plenty = _button(self.editor, "Give me plenty of each", actions.plenty)
         self.notebook = wx.Notebook(self.editor)
+        amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
+        self.containers = self._add_containers(actions)
         self.pages = [
-            *[self._add_page(category.title, actions) for category in AMOUNTS],
-            self._add_containers(actions),
+            *amounts,
+            self.containers,
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
         self.undo = _button(self.editor, "Undo changes", actions.undo)
@@ -75,7 +77,7 @@ class EditPane(wx.Panel):
 
         return page
 
-    def _add_containers(self, actions: EditActions) -> AmountPage:
+    def _add_containers(self, actions: EditActions) -> ContainerPage:
         page = ContainerPage(
             self.notebook, actions.edit, actions.enable, actions.shuffle
         )
@@ -118,8 +120,9 @@ class EditPane(wx.Panel):
         self.prompt.SetLabel(text)
         self._show_editor(is_open=False)
 
-    def show_save(self, title: str, form: Form) -> None:
+    def show_save(self, title: str, form: Form, roster: tuple[str, ...]) -> None:
         self.title.SetLabelText(f'"{title}"')
+        self.containers.show_roster(roster)
         self.show_form(form)
         self._show_editor(is_open=True)
 

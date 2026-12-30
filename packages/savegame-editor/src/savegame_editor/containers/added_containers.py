@@ -8,8 +8,7 @@ from savegame_editor.containers.history_edits import (
     grown_number,
     grown_object,
 )
-from savegame_editor.containers.joined_heroes import HERO_CLASS, joined_heroes
-from savegame_editor.containers.kits import PLAYER, HeroName, Kit, KitObject, ObjectId
+from savegame_editor.containers.kits import HeroName, Kit, KitObject, ObjectId
 from savegame_editor.containers.object_ids import (
     id_property,
     ids_in,
@@ -17,6 +16,7 @@ from savegame_editor.containers.object_ids import (
     with_ids,
 )
 from savegame_editor.containers.rolled_kits import rolled_kit
+from savegame_editor.containers.roster import roster_ids
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.inventory.object_table import (
@@ -40,7 +40,6 @@ from savegame_editor.unreal_format.property_tags import (
     properties,
 )
 
-PLAYER_CLASS = "/Script/CodaGame.GameState_CodaPlayerCharacter"
 END_NAME = string_bytes("None") + int32_bytes(0)
 BEFORE_RESULT_INDEX = string_bytes("bReadOnly") + int32_bytes(0)
 BEFORE_OWNER = string_bytes("MyTemplate") + int32_bytes(0)
@@ -136,32 +135,6 @@ def _frame_states(
 
 def _state_entry(object_id: ObjectId, index: int) -> bytes:
     return id_property(object_id) + int32_bytes(index)
-
-
-def _hero_ids(history: bytes, objects: list[GameObject]) -> Mapping[HeroName, ObjectId]:
-    joined = joined_heroes(history)
-    first_versions = [
-        item for item in objects if item.previous_version == NO_PREVIOUS_VERSION
-    ]
-    players = [item for item in first_versions if item.class_name == PLAYER_CLASS]
-    heroes = {
-        _template_name(history, item): object_id_of(history, item.data_offset)
-        for item in first_versions
-        if item.class_name == HERO_CLASS
-    }
-    recruited = {name: number for name, number in heroes.items() if number in joined}
-
-    return recruited | {
-        PLAYER: object_id_of(history, players[-1].data_offset),
-    }
-
-
-def _template_name(history: bytes, item: GameObject) -> HeroName:
-    found = find_property(
-        history, "TemplateName_DEBUG", item.data_offset, numbered=True
-    )
-
-    return HeroName(Reader(history, found.value_offset).string())
 
 
 def _with_owner(data: bytes, owner: ObjectId) -> bytes:
@@ -279,7 +252,7 @@ def with_containers(
     next_id = ids_in(history[counter.value_offset : counter.end])[0]
     destination = Destination(
         owner=object_id_of(history, objects[inventory].data_offset),
-        heroes=_hero_ids(history, objects),
+        heroes=roster_ids(history),
         result=place.result,
     )
     added = list(_new_containers(wanted, next_id.number, destination, chance))

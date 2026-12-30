@@ -11,6 +11,7 @@ from savegame_window.editing.form import opened_form
 from savegame_window.window.editor_window import TITLE, EditorWindow
 
 OFF_SCREEN = wx.Point(-6000, 100)
+ROSTER = ("The Hunter", "Blade", "Captain Marvel")
 
 
 def _demo_window() -> EditorWindow:
@@ -18,7 +19,7 @@ def _demo_window() -> EditorWindow:
     form = opened_form(RECORDED)
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
-    window.editing.show_save(OPENED.title, form)
+    window.editing.show_save(OPENED.title, form, ROSTER)
     window.editing.show_progress(
         form, "Your original save stays as it is.", is_busy=False
     )
