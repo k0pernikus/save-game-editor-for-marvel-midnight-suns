@@ -17,6 +17,7 @@ from savegame_window.editing.card_menu import (
 from savegame_window.editing.form import Form
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.headings import section_heading
+from savegame_window.window.shared_tabs import SharedTabs
 from savegame_window.window.stat_panel import StatPanel
 
 GAP = 8
@@ -28,6 +29,7 @@ DESCRIPTION_GAP = 6
 ABOUT_THE_SPARES = (
     "A card you replace goes to your collection. Spare copies there are used first."
 )
+NO_FULL_DECK = "No hero in this save has a full deck yet."
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,12 +59,13 @@ class HeroPage(wx.Panel):
         super().__init__(parent)
         self.form = Form(rows=())
         self.hero: HeroName = PLAYER
-        self.heroes = wx.Choice(self)
-        self.heroes.Bind(wx.EVT_CHOICE, self._pick_hero)
-        self.summary = wx.StaticText(self)
-        self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
+        self.empty = wx.StaticText(self, label=NO_FULL_DECK)
+        self.heroes = SharedTabs(self, self._pick_hero)
+        hero = self.heroes.content
+        self.summary = wx.StaticText(hero)
+        self.list = wx.ScrolledWindow(hero, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
-        self.upgrade_deck = wx.Button(self, label="Upgrade all")
+        self.upgrade_deck = wx.Button(hero, label="Upgrade all")
         self.upgrade_deck.SetToolTip(
             "Upgrade the deck of this hero and the spare cards."
         )
@@ -92,8 +95,7 @@ class HeroPage(wx.Panel):
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL
         top = wx.BoxSizer(wx.HORIZONTAL)
-        top.Add(self.heroes, 0, middle)
-        top.Add(self.summary, 1, middle | wx.LEFT, 2 * gap)
+        top.Add(self.summary, 1, middle)
         top.Add(self.upgrade_deck, 0, middle | wx.LEFT, gap)
         grid = wx.GridBagSizer(self.FromDIP(DESCRIPTION_GAP), 2 * gap)
         for column, title in enumerate(HEADINGS):
@@ -124,11 +126,15 @@ class HeroPage(wx.Panel):
         padding.Add(self.stats, 0, wx.EXPAND | wx.ALL, gap)
         self.list.SetSizer(padding)
         self.list.Bind(wx.EVT_SIZE, self._fit_descriptions)
+        hero = wx.BoxSizer(wx.VERTICAL)
+        hero.Add(top, 0, wx.EXPAND | wx.ALL, gap)
+        hero.Add(self.list, 1, wx.EXPAND)
+        self.heroes.content.SetSizer(hero)
         about = wx.StaticText(self, label=ABOUT_THE_SPARES)
         layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(top, 0, wx.EXPAND | wx.ALL, gap)
-        layout.Add(self.list, 1, wx.EXPAND)
-        layout.Add(about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
+        layout.Add(self.empty, 0, wx.ALL, gap)
+        layout.Add(self.heroes, 1, wx.EXPAND | wx.ALL, gap)
+        layout.Add(about, 0, wx.LEFT | wx.RIGHT, gap)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.upgrade_every_deck, 0, wx.RIGHT, gap)
         bottom.Add(self.enable)
@@ -153,8 +159,8 @@ class HeroPage(wx.Panel):
             .ProcessEvent(event)
         )
 
-    def _pick_hero(self, event: wx.CommandEvent) -> None:
-        self.hero = self.form.decks[event.GetSelection()].recorded.hero
+    def _pick_hero(self, number: int) -> None:
+        self.hero = self.form.decks[number].recorded.hero
         self.show(self.form)
 
     def show(self, form: Form) -> None:
@@ -162,12 +168,10 @@ class HeroPage(wx.Panel):
         heroes = [deck.recorded.hero for deck in form.decks]
         labels = [HERO_LABELS[hero] for hero in heroes]
         has_decks = bool(heroes)
+        self.empty.Show(not has_decks)
         self.heroes.Show(has_decks)
-        self.list.Show(has_decks)
-        self.upgrade_deck.Show(has_decks)
         self.upgrade_every_deck.Show(has_decks)
         if not has_decks:
-            self.summary.SetLabel("No hero in this save has a full deck yet.")
             self.enable.Hide()
             self.Layout()
 
@@ -176,10 +180,7 @@ class HeroPage(wx.Panel):
         if self.hero not in heroes:
             self.hero = heroes[0]
 
-        if self.heroes.GetItems() != labels:
-            self.heroes.Set(labels)
-
-        self.heroes.SetSelection(heroes.index(self.hero))
+        self.heroes.show(labels, heroes.index(self.hero))
         self._show_deck()
 
     def _description_width(self) -> int:
@@ -225,4 +226,5 @@ class HeroPage(wx.Panel):
         can_enable = has_unfound_cards(wanted) and not is_offered
         self.enable.Show(can_enable)
         self.list.FitInside()
+        self.heroes.content.Layout()
         self.Layout()
