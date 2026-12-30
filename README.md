@@ -19,7 +19,7 @@ Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of 
 
 ## Linux and Steam Deck
 
-Download [`totally-legit-savegame-editor-gui-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the program in the folder. It finds the saves of Proton by itself. It needs Ubuntu 24.04 or a system of similar age.
+Download [`totally-legit-savegame-editor-gui-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the program in the folder. This build is untested. It looks for the saves of Proton by itself and needs Ubuntu 24.04 or a system of similar age.
 
 ## Command line
 

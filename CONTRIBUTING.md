@@ -13,6 +13,10 @@ Needs [mise](https://mise.jdx.dev/). Trust the folder once with `mise trust`, th
 
 To run the command line program from the source, put `uv run --python 3.15` in front of `savegame-editor`.
 
+## Platforms
+
+The editor is made for Windows, and changes are tried out there. The Linux build is provided untested: GitHub builds it and checks that its window opens, nothing more. A change does not need a test on Linux.
+
 ## README picture
 
 The release workflow draws it and publishes it on the `pictures` branch. To refresh it in between, run `gh workflow run picture`.
