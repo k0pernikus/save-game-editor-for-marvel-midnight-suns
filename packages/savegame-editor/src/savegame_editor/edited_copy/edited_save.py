@@ -21,13 +21,14 @@ from savegame_editor.save_file.save_layout import SaveFormatError
 from savegame_editor.save_file.save_title import SaveIdentity, identified
 
 
-def _with_contents(history: bytes, wanted: WantedChanges) -> bytes:
+def _with_containers(history: bytes, wanted: WantedChanges) -> bytes:
+    totals = asset_amounts(CONTAINERS.resources, wanted.amounts)
     if wanted.contents == "kept":
-        return history
+        return with_container_totals(history, totals)
 
-    return with_shuffled_containers(
-        history, [container.asset for container in CONTAINERS.resources]
-    )
+    kinds = [container.asset for container in CONTAINERS.resources]
+
+    return with_shuffled_containers(history, kinds, totals)
 
 
 def edited_save(
@@ -35,10 +36,7 @@ def edited_save(
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
     decks = with_decks(amounts, wanted.decks, SystemRandom())
-    history = with_container_totals(
-        _with_contents(with_stats(decks, wanted.stats), wanted),
-        asset_amounts(CONTAINERS.resources, wanted.amounts),
-    )
+    history = _with_containers(with_stats(decks, wanted.stats), wanted)
 
     return identified(replace(original, history=history), identity)
 

@@ -38,8 +38,13 @@ def with_container_totals(history: bytes, wanted: Mapping[AssetPath, int]) -> by
     )
 
 
-def with_shuffled_containers(history: bytes, kinds: Collection[AssetPath]) -> bytes:
-    totals = container_totals(history)
+def with_shuffled_containers(
+    history: bytes, kinds: Collection[AssetPath], wanted: Mapping[AssetPath, int]
+) -> bytes:
+    totals = {
+        **container_totals(history),
+        **wanted,
+    }
     emptied = with_container_totals(history, dict.fromkeys(kinds, 0))
 
-    return with_container_totals(emptied, {kind: totals[kind] for kind in kinds})
+    return with_container_totals(emptied, {kind: totals.get(kind, 0) for kind in kinds})

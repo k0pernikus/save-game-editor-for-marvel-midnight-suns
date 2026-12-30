@@ -1,5 +1,6 @@
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
+from itertools import cycle, islice, zip_longest
 from random import Random
 
 from savegame_editor.containers.kits import HeroName, ObjectId
@@ -48,6 +49,21 @@ def is_offered(operation: Operation, progress: StoryProgress) -> bool:
     return all(requirements)
 
 
+def _with_different_pairs(
+    operations: Sequence[Operation], chance: Random
+) -> list[Operation]:
+    places = {
+        name: chance.random()
+        for name in sorted({operation.name for operation in operations})
+    }
+    grouped = sorted(operations, key=lambda operation: places[operation.name])
+    half = (len(grouped) + 1) // 2
+    pairs = list(zip_longest(grouped[:half], grouped[half:]))
+    chance.shuffle(pairs)
+
+    return [operation for pair in pairs for operation in pair if operation]
+
+
 def dealt_operations(
     progress: StoryProgress, count: int, chance: Random
 ) -> list[Operation]:
@@ -59,11 +75,16 @@ def dealt_operations(
     stories = [operation for operation in offered if not operation.repeats]
     repeating = [operation for operation in offered if operation.repeats]
     chosen = chance.sample(stories, min(count, len(stories)))
-    filler = chance.choices(repeating, k=count - len(chosen))
-    dealt = chosen + filler
-    chance.shuffle(dealt)
+    rounds = cycle(chance.sample(repeating, len(repeating)))
+    filler = islice(rounds, count - len(chosen))
 
-    return dealt
+    return _with_different_pairs(
+        [
+            *chosen,
+            *filler,
+        ],
+        chance,
+    )
 
 
 def _names_in(data: bytes, names: Collection[str]) -> frozenset[str]:

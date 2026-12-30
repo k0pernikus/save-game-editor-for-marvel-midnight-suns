@@ -2,7 +2,13 @@ from dataclasses import replace
 from random import Random
 
 import pytest
-from story_assertions import assert_dealt_names, assert_no_story_twice, assert_offered
+from story_assertions import (
+    assert_dealt_names,
+    assert_different_within_a_cache,
+    assert_no_story_twice,
+    assert_offered,
+    assert_repeats_are_even,
+)
 
 from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.containers.regions import NEW_YORK
@@ -28,6 +34,20 @@ START = StoryProgress(
     },
     regions={
         NEW_YORK,
+    },
+)
+
+MANY_REPEATS = replace(
+    START,
+    completed={
+        "HeroOpNarrative_HomelessShelter",
+        "HeroOpNarrative_Unique_Jelby",
+        "HeroOpNarrative_Unique_ColdWetDarkMarcoPolo",
+        "HeroOpNarrative_Unique_MidnightHumanSnack",
+    },
+    known_heroes={
+        HeroName("Character_HR_DDPL"),
+        HeroName("Character_HR_VENM"),
     },
 )
 
@@ -152,3 +172,16 @@ def test_repeating_ops_fill_up_when_the_stories_run_out() -> None:
 
     assert_no_story_twice(dealt)
     assert_dealt_names(dealt, expected=HYDRA)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("seed", range(20))
+def test_a_cache_never_holds_the_same_mission_twice(seed: int) -> None:
+    dealt = dealt_operations(MANY_REPEATS, 200, Random(seed))
+
+    assert_different_within_a_cache(dealt)
+
+
+@pytest.mark.integration
+def test_repeating_ops_are_spread_evenly() -> None:
+    assert_repeats_are_even(dealt_operations(MANY_REPEATS, 200, Random(4)))
