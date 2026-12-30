@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from savegame_editor.containers.kits import HeroName, ObjectId
@@ -10,7 +12,7 @@ from savegame_editor.hero_stats.stat_rules import (
     HeroStats,
     balance_side,
     shown_value,
-    with_friendship,
+    with_friendship_points,
     with_level,
     with_shown_value,
 )
@@ -25,7 +27,7 @@ BLADE = HeroStats(
         "Crit": 10,
     },
     balance=NO_BALANCE,
-    friendship=Friendship(object_id=ObjectId(99), level=1, points=18),
+    friendship=Friendship(object_id=ObjectId(99), level=1, points=18, prestige=0),
     combat_bonus=WITHOUT_BONUS,
 )
 
@@ -85,18 +87,19 @@ def test_the_side_follows_the_balance(value: int, side: BalanceSide) -> None:
 
 @pytest.mark.integration
 @pytest.mark.parametrize(
-    ("level", "points", "kept"),
+    ("recorded", "wanted", "kept"),
     [
-        pytest.param(1, 50, 20, id="full, but no further"),
-        pytest.param(3, 25, 25, id="a higher level needs more points"),
-        pytest.param(9, 8, 8, id="five is the highest level"),
+        pytest.param(18, 50, 20, id="full, but no further"),
+        pytest.param(23, 50, 23, id="more than needed stays as it was earned"),
+        pytest.param(18, 4, 4, id="fewer than before"),
     ],
 )
 def test_friendship_points_end_at_the_next_level(
-    level: int, points: int, kept: int
+    recorded: int, wanted: int, kept: int
 ) -> None:
-    changed = with_friendship(BLADE, BLADE, level=level, points=points)
+    friend = Friendship(object_id=ObjectId(99), level=1, points=recorded, prestige=0)
+    blade = replace(BLADE, friendship=friend)
 
-    assert changed.friendship == Friendship(
-        object_id=ObjectId(99), level=min(level, 5), points=kept
-    )
+    changed = with_friendship_points(blade, blade, wanted)
+
+    assert changed.friendship == replace(friend, points=kept)

@@ -78,6 +78,7 @@ class Friendship:
     object_id: ObjectId
     level: int
     points: int
+    prestige: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,18 +199,15 @@ def points_needed(level: int) -> int:
     return POINTS_TO_THE_NEXT_LEVEL[min(max(level, 0), CLOSEST_FRIENDSHIP)]
 
 
-def with_friendship(
-    recorded: HeroStats, stats: HeroStats, level: int, points: int
+def with_friendship_points(
+    recorded: HeroStats, stats: HeroStats, points: int
 ) -> HeroStats:
     if stats.friendship is NO_FRIENDSHIP or recorded.friendship is NO_FRIENDSHIP:
         return stats
 
-    wanted = min(max(level, 0), CLOSEST_FRIENDSHIP)
-    earned = recorded.friendship.points if wanted == recorded.friendship.level else 0
-    most = max(points_needed(wanted), earned)
-    friendship = replace(
-        stats.friendship, level=wanted, points=min(max(points, 0), most)
-    )
+    earned = recorded.friendship.points
+    most = max(points_needed(recorded.friendship.level), earned)
+    friendship = replace(stats.friendship, points=min(max(points, 0), most))
 
     return replace(stats, friendship=friendship)
 

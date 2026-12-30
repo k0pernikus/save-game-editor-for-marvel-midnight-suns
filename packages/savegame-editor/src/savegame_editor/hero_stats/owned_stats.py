@@ -40,6 +40,7 @@ COMBAT_BONUS_FIELD = "CombatBonus"
 FRIENDSHIP_CLASS = "/Script/CodaGame.GameState_CharacterFriendshipData"
 FRIENDSHIP_LEVEL_FIELD = "FriendLevelIndex"
 FRIENDSHIP_POINTS_FIELD = "FriendshipXP"
+PRESTIGE_FIELD = "PrestigeFriendLevel"
 BALANCE_CLASS = "/Script/CodaGame.GameState_HunterBalance"
 
 
@@ -90,6 +91,7 @@ def _friendship(
         object_id=linked[0].number,
         level=_number(fields, FRIENDSHIP_LEVEL_FIELD, start=0),
         points=_number(fields, FRIENDSHIP_POINTS_FIELD, start=0),
+        prestige=_number(fields, PRESTIGE_FIELD, start=0),
     )
 
 

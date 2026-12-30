@@ -13,7 +13,6 @@ from savegame_editor.hero_stats.owned_stats import (
     COMBAT_BONUS_FIELD,
     EXPERIENCE_FIELD,
     FRIENDSHIP_CLASS,
-    FRIENDSHIP_LEVEL_FIELD,
     FRIENDSHIP_POINTS_FIELD,
     LEVEL_FIELD,
     bonus_key,
@@ -96,9 +95,6 @@ def _friendship_edits(
         history,
         versions[friendship.object_id],
         {
-            FRIENDSHIP_LEVEL_FIELD: number_property(
-                FRIENDSHIP_LEVEL_FIELD, friendship.level
-            ),
             FRIENDSHIP_POINTS_FIELD: number_property(
                 FRIENDSHIP_POINTS_FIELD, friendship.points
             ),

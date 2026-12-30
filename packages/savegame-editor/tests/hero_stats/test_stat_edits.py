@@ -19,7 +19,7 @@ from savegame_editor.hero_stats.stat_rules import (
     HeroStats,
     WantedStats,
     with_balance,
-    with_friendship,
+    with_friendship_points,
     with_level,
     with_shown_value,
 )
@@ -49,7 +49,7 @@ def _stronger(recorded: HeroStats) -> HeroStats:
 
     balanced = with_balance(healthier, 30)
 
-    return with_friendship(recorded, balanced, level=2, points=7)
+    return with_friendship_points(recorded, balanced, 7)
 
 
 @pytest.mark.integration

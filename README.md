@@ -19,7 +19,7 @@ Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of 
 
 The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
 
-Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. A friendship level set here may come without the rewards of the game: fill up its points instead to level up in the game.
+Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards.
 
 Each hero can also get a combat bonus for the next mission, such as Well Rested.
 

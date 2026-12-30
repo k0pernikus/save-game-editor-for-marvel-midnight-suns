@@ -9,7 +9,6 @@ from savegame_editor.hero_stats.combat_bonuses import (
     read_combat_bonuses,
 )
 from savegame_editor.hero_stats.stat_rules import (
-    CLOSEST_FRIENDSHIP,
     HIGHEST_LEVEL,
     MOST_BALANCE,
     NO_BALANCE,
@@ -22,7 +21,7 @@ from savegame_editor.hero_stats.stat_rules import (
     points_needed,
     shown_value,
     with_balance,
-    with_friendship,
+    with_friendship_points,
     with_level,
     with_shown_value,
 )
@@ -36,9 +35,8 @@ FIELDS_IN_A_ROW = 3
 DARK, LIGHT = 0, 1
 SIDES = ("Dark", "Light")
 MOST_POINTS = 99
-ABOUT_THE_LEVEL = (
-    "A level set here may come without the rewards of the game. "
-    "Fill up the points instead to level up in the game."
+ABOUT_THE_POINTS = (
+    "With enough points, the hero levels up in the game and brings the rewards."
 )
 
 
@@ -58,6 +56,13 @@ def _set_unless_typing(field: AmountField, value: int) -> None:
     is_typing = bool(focused) and focused.GetParent() == field
     if not is_typing and field.amount != value:
         field.SetValue(value)
+
+
+def _level_text(friendship: Friendship) -> str:
+    if friendship.prestige == 0:
+        return f"Level {friendship.level}"
+
+    return f"Level {friendship.level}, prestige level {friendship.prestige}"
 
 
 def _bonus_choices(wanted: WantedStats) -> list[CombatBonus]:
@@ -125,42 +130,45 @@ class StatPanel(wx.Panel):
         self.side.SetSelection(DARK)
         self.side.Bind(wx.EVT_CHOICE, lambda _: self._edit_balance(self.balance.amount))
         self.balance = self._new_field("Balance", MOST_BALANCE, self._edit_balance)
-        self.friend_label = wx.StaticText(self, label="Friendship")
-        self.friend_level = self._new_field(
-            "Friendship", CLOSEST_FRIENDSHIP, self._edit_friend_level
-        )
-        self.friend_level.SetToolTip(ABOUT_THE_LEVEL)
-        self.points_label = wx.StaticText(self, label="Points")
-        self.points = self._new_field("Points", MOST_POINTS, self._edit_points)
-        self.points_needed = wx.StaticText(self)
         middle = wx.ALIGN_CENTER_VERTICAL
-        points = wx.BoxSizer(wx.HORIZONTAL)
-        points.Add(self.points)
-        points.Add(self.points_needed, 0, middle | wx.LEFT, gap)
-        name = wx.BoxSizer(wx.HORIZONTAL)
-        name.Add(self.balance_label)
-        name.Add(self.friend_label)
-        value = wx.BoxSizer(wx.HORIZONTAL)
-        value.Add(self.side, 0, wx.RIGHT, gap)
-        value.Add(self.balance)
-        value.Add(self.friend_level)
-        self.grid.Add(name, 0, middle)
-        self.grid.Add(value, 0, middle)
-        self.grid.Add(self.points_label, 0, middle)
-        self.grid.Add(points, 0, middle)
+        balance = wx.BoxSizer(wx.HORIZONTAL)
+        balance.Add(self.side, 0, wx.RIGHT, gap)
+        balance.Add(self.balance)
+        self.grid.Add(self.balance_label, 0, middle)
+        self.grid.Add(balance, 0, middle)
+        self.below = wx.FlexGridSizer(2, gap, gap)
+        self.below.AddGrowableCol(1)
+        self._add_friendship()
+        self._add_bonus()
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(section_heading(self, "Stats"), 0, wx.BOTTOM, gap)
         layout.Add(self.grid, 0, wx.EXPAND)
-        bonus_label = wx.StaticText(self, label="Combat bonus")
+        layout.Add(self.below, 0, wx.EXPAND | wx.TOP, gap)
+        self.SetSizer(layout)
+
+    def _add_friendship(self) -> None:
+        gap = self.FromDIP(GAP)
+        middle = wx.ALIGN_CENTER_VERTICAL
+        self.friend_label = wx.StaticText(self, label="Friendship")
+        self.friend_level = wx.StaticText(self)
+        self.points = self._new_field("Points", MOST_POINTS, self._edit_points)
+        self.points.SetToolTip(ABOUT_THE_POINTS)
+        self.points_needed = wx.StaticText(self)
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(self.friend_level, 0, middle | wx.RIGHT, 2 * gap)
+        row.Add(self.points)
+        row.Add(self.points_needed, 0, middle | wx.LEFT, gap)
+        self.below.Add(self.friend_label, 0, middle)
+        self.below.Add(row, 0, middle)
+
+    def _add_bonus(self) -> None:
+        label = wx.StaticText(self, label="Combat bonus")
         self.bonus = wx.Choice(self)
         self.bonus.SetToolTip(ABOUT_THE_BONUS)
         self.bonus.Bind(wx.EVT_CHOICE, self._edit_bonus)
         self.bonus.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
-        bonus = wx.BoxSizer(wx.HORIZONTAL)
-        bonus.Add(bonus_label, 0, middle | wx.RIGHT, gap)
-        bonus.Add(self.bonus, 1)
-        layout.Add(bonus, 0, wx.EXPAND | wx.TOP, gap)
-        self.SetSizer(layout)
+        self.below.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
+        self.below.Add(self.bonus, 0, wx.EXPAND)
 
     def _new_field(
         self,
@@ -222,31 +230,9 @@ class StatPanel(wx.Panel):
             )
         )
 
-    def _edit_friend_level(self, value: int) -> None:
-        wanted = self.wanted()
-        friendship = wanted.current.friendship
-        if friendship is not NO_FRIENDSHIP:
-            self._change(
-                with_friendship(
-                    wanted.recorded,
-                    wanted.current,
-                    level=value,
-                    points=friendship.points,
-                )
-            )
-
     def _edit_points(self, value: int) -> None:
         wanted = self.wanted()
-        friendship = wanted.current.friendship
-        if friendship is not NO_FRIENDSHIP:
-            self._change(
-                with_friendship(
-                    wanted.recorded,
-                    wanted.current,
-                    level=friendship.level,
-                    points=value,
-                )
-            )
+        self._change(with_friendship_points(wanted.recorded, wanted.current, value))
 
     def _edit_bonus(self, event: wx.CommandEvent) -> None:
         stats = (
@@ -282,9 +268,9 @@ class StatPanel(wx.Panel):
             self.show(self.wanted())
 
     def _show_friendship(self, friendship: Friendship) -> None:
-        _set_unless_typing(self.friend_level, friendship.level)
+        self.friend_level.SetLabel(_level_text(friendship))
         _set_unless_typing(self.points, friendship.points)
-        self.points_needed.SetLabel(f"of {points_needed(friendship.level)}")
+        self.points_needed.SetLabel(f"of {points_needed(friendship.level)} points")
 
     def _show_balance(self, value: int) -> None:
         if value != 0:
@@ -313,7 +299,6 @@ class StatPanel(wx.Panel):
         for control in (
             self.friend_label,
             self.friend_level,
-            self.points_label,
             self.points,
             self.points_needed,
         ):
