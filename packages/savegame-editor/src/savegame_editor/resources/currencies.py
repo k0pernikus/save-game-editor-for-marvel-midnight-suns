@@ -18,6 +18,14 @@ def _currency(name: str, *, asset: str, label: str, plenty: int) -> Resource:
     )
 
 
+COMPLIMENTS = Resource(
+    name=ResourceName("compliments"),
+    asset=asset_in(
+        "/Game/Coda/Templates/Strategy/Friendship", asset="Currency_Confidence"
+    ),
+    label="Compliments",
+    plenty=20,
+)
 ARCANE_KEY = Resource(
     name=ResourceName("arcane-key"),
     asset=asset_in(f"{COLLECTIBLES}/Containers", asset="Collectable_ArcaneKey"),
@@ -31,6 +39,7 @@ CURRENCY_SECTIONS = (
             _currency("credits", asset="Credits", label="Credits", plenty=5000),
             _currency("intel", asset="Intel", label="Intel", plenty=500),
             _currency("gloss", asset="Gloss", label="Gloss", plenty=5000),
+            COMPLIMENTS,
         ),
     ),
     Section(

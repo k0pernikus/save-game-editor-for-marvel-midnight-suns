@@ -72,7 +72,7 @@ Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm
 
 | Kind | Names |
 |:---|:---|
-| Currencies | `credits`, `intel`, `gloss` |
+| Currencies | `credits`, `intel`, `gloss`, `compliments` |
 | Essences | `attack-essence`, `skill-essence`, `heroic-essence` |
 | Blueprints and keys | `blueprint`, `rare-blueprint`, `epic-blueprint`, `legendary-blueprint`, `arcane-key` |
 | Mushrooms | `black-trumpet`, `chicken-mushroom`, `death-cap`, `dryads-saddle`, `oyster-mushroom` |
