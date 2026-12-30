@@ -1,11 +1,10 @@
 import uuid
-from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
 from savegame_editor.edited_copy.edited_save import edited_save, write_new_save
-from savegame_editor.resources.resource import ResourceName
+from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.save_file.save_codec import SaveFile
 from savegame_editor.save_file.save_title import SaveIdentity, read_header_text
 from savegame_editor.save_folder.modified_names import modified_copy_name
@@ -18,7 +17,7 @@ class WrittenCopy:
 
 
 def write_modified_copy(
-    save: SaveFile, source: Path, wanted: Mapping[ResourceName, int]
+    save: SaveFile, source: Path, wanted: WantedChanges
 ) -> WrittenCopy:
     folder = source.parent
     title = read_header_text(save.header, "SaveFriendlyName")

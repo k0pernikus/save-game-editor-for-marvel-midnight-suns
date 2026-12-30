@@ -1,7 +1,11 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from savegame_editor.resources.catalogue import CATEGORIES
+from savegame_editor.edited_copy.wanted_changes import (
+    ContainerContents,
+    WantedChanges,
+)
+from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.resources.resource import (
     CategoryTitle,
     Resource,
@@ -27,6 +31,13 @@ class Row:
 @dataclass(frozen=True, slots=True)
 class Form:
     rows: tuple[Row, ...]
+    contents: ContainerContents = "kept"
+
+    @property
+    def can_shuffle(self) -> bool:
+        owned = [row for row in self.rows_of(CONTAINERS.title) if row.recorded > 0]
+
+        return bool(owned) and self.contents == "kept"
 
     def rows_of(self, category: CategoryTitle) -> list[Row]:
         return [row for row in self.rows if row.category == category]
@@ -51,33 +62,43 @@ def opened_form(recorded: Mapping[ResourceName, int]) -> Form:
 
 
 def with_value(form: Form, name: ResourceName, value: int) -> Form:
-    return Form(
+    return replace(
+        form,
         rows=tuple(
             replace(row, value=value) if row.resource.name == name else row
             for row in form.rows
-        )
+        ),
     )
 
 
 def with_unfound_enabled(form: Form, category: CategoryTitle) -> Form:
-    return Form(
+    return replace(
+        form,
         rows=tuple(
             replace(row, enabled=row.enabled or row.category == category)
             for row in form.rows
-        )
+        ),
     )
 
 
 def with_plenty(form: Form) -> Form:
-    return Form(
+    return replace(
+        form,
         rows=tuple(
             replace(row, value=max(row.value, row.resource.plenty))
             if row.enabled
             else row
             for row in form.rows
-        )
+        ),
     )
 
 
-def changes(form: Form) -> dict[ResourceName, int]:
-    return {row.resource.name: row.value for row in form.rows if row.is_changed}
+def with_shuffled_contents(form: Form) -> Form:
+    return replace(form, contents="shuffled")
+
+
+def changes(form: Form) -> WantedChanges:
+    return WantedChanges(
+        amounts={row.resource.name: row.value for row in form.rows if row.is_changed},
+        contents=form.contents,
+    )

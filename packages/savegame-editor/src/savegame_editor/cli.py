@@ -5,6 +5,7 @@ import rich_click as click
 
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.edited_copy.modified_copy import write_modified_copy
+from savegame_editor.edited_copy.wanted_changes import ContainerContents, WantedChanges
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.inventory.amounts import (
     current_amounts,
@@ -96,22 +97,43 @@ def verify(save: str) -> None:
 
 @cli.command(help="Write an edited copy of a save as a new save.")
 @click.argument("save")
-@click.argument("assignments", nargs=-1, required=True)
+@click.argument("assignments", nargs=-1)
 @click.option(
     "--add-unfound",
     is_flag=True,
     help="Also add resources this save has not found yet. Gifts never need this.",
 )
-def copy(save: str, assignments: tuple[str, ...], *, add_unfound: bool) -> None:
+@click.option(
+    "--shuffle-contents",
+    "contents",
+    flag_value="shuffled",
+    default="kept",
+    type=click.Choice(
+        [
+            "kept",
+            "shuffled",
+        ]
+    ),
+    help="Roll new contents for all gamma coils, intel caches and artifacts.",
+)
+def copy(
+    save: str,
+    assignments: tuple[str, ...],
+    contents: ContainerContents,
+    *,
+    add_unfound: bool,
+) -> None:
     with _errors_for_the_command_line():
         parsed = [parse_assignment(text) for text in assignments]
         source = find_save(save)
         original = decode_save(source.read_bytes())
         found = found_resources(current_amounts(original.history))
         editable = editable_resources(found, add_unfound=add_unfound)
-        wanted = expand_assignments(parsed, editable)
+        wanted = WantedChanges(
+            amounts=expand_assignments(parsed, editable), contents=contents
+        )
         _print_skipped(parsed, editable)
-        if not wanted:
+        if wanted.count == 0:
             raise click.UsageError("nothing to change in this save")
 
         written = write_modified_copy(original, source, wanted)

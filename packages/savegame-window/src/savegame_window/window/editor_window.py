@@ -18,6 +18,7 @@ from savegame_window.editing.form import (
     changes,
     opened_form,
     with_plenty,
+    with_shuffled_contents,
     with_unfound_enabled,
     with_value,
 )
@@ -79,6 +80,7 @@ class EditorWindow(wx.Frame):
                 edit=self._edit,
                 enable=self._enable,
                 plenty=self._plenty,
+                shuffle=self._shuffle,
                 undo=self._undo,
                 save=self._save,
             ),
@@ -149,7 +151,7 @@ class EditorWindow(wx.Frame):
         self._refresh_list()
 
     def _may_drop_changes(self) -> bool:
-        if not changes(self.form):
+        if changes(self.form).count == 0:
             return True
 
         answer = wx.MessageBox(
@@ -203,6 +205,9 @@ class EditorWindow(wx.Frame):
 
     def _plenty(self) -> None:
         self._show_form(with_plenty(self.form))
+
+    def _shuffle(self) -> None:
+        self._show_form(with_shuffled_contents(self.form))
 
     def _undo(self) -> None:
         if self.opened is not NO_SAVE_OPEN:

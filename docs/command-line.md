@@ -46,6 +46,12 @@ Get every gift:
 savegame-editor copy LETS_TRY all-gifts=5
 ```
 
+Roll new contents for the gamma coils, intel caches and artifacts you own:
+
+```powershell
+savegame-editor copy LETS_TRY --shuffle-contents
+```
+
 ## Verify a save
 
 ```powershell

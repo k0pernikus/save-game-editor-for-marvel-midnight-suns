@@ -4,10 +4,15 @@ from savegame_window.editing.form import Form, changes
 
 
 def assert_changes(form: Form, expected_changes: Mapping[str, int]) -> None:
-    actual_changes = changes(form)
+    actual_changes = changes(form).amounts
     assert actual_changes == expected_changes, (
         f"expected the changes {expected_changes}, got {actual_changes}"
     )
+
+
+def assert_contents_are_shuffled(form: Form) -> None:
+    actual = changes(form).contents
+    assert actual == "shuffled", "expected the shuffle to be written, got none"
 
 
 def assert_enabled_reagents(form: Form, expected_names: list[str]) -> None:

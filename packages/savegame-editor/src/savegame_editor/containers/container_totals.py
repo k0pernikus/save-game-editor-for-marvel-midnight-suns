@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from random import SystemRandom
 
 from savegame_editor.containers.added_containers import with_containers
@@ -36,3 +36,10 @@ def with_container_totals(history: bytes, wanted: Mapping[AssetPath, int]) -> by
     return with_containers(
         without_containers(history, unwanted), missing, SystemRandom()
     )
+
+
+def with_shuffled_containers(history: bytes, kinds: Collection[AssetPath]) -> bytes:
+    totals = container_totals(history)
+    emptied = with_container_totals(history, dict.fromkeys(kinds, 0))
+
+    return with_container_totals(emptied, {kind: totals[kind] for kind in kinds})

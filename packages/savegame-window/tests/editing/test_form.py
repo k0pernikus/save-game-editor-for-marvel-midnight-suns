@@ -1,6 +1,7 @@
 import pytest
 from form_assertions import (
     assert_changes,
+    assert_contents_are_shuffled,
     assert_enabled_reagents,
 )
 
@@ -9,6 +10,7 @@ from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import (
     opened_form,
     with_plenty,
+    with_shuffled_contents,
     with_unfound_enabled,
     with_value,
 )
@@ -16,6 +18,7 @@ from savegame_window.editing.form import (
 CREDITS = ResourceName("credits")
 INTEL = ResourceName("intel")
 WOLFSBANE = ResourceName("wolfsbane")
+ARTIFACT = ResourceName("artifact")
 
 
 @pytest.mark.unit
@@ -65,3 +68,14 @@ def test_plenty_neither_lowers_an_amount_nor_fills_an_unfound_one() -> None:
             WOLFSBANE: 99,
         },
     )
+
+
+@pytest.mark.unit
+def test_a_shuffle_is_not_lost_by_a_later_edit() -> None:
+    form = opened_form(
+        {
+            ARTIFACT: 2,
+        }
+    )
+
+    assert_contents_are_shuffled(with_value(with_shuffled_contents(form), ARTIFACT, 3))

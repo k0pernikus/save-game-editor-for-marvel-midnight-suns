@@ -3,10 +3,11 @@ from dataclasses import dataclass
 
 import wx
 
-from savegame_editor.resources.catalogue import CATEGORIES
+from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
 from savegame_window.window.amount_page import AmountPage
+from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.headings import heading
 
 GAP = 8
@@ -29,6 +30,7 @@ class EditActions:
         None,
     ]
     plenty: Callable[[], None]
+    shuffle: Callable[[], None]
     undo: Callable[[], None]
     save: Callable[[], None]
 
@@ -56,7 +58,8 @@ class EditPane(wx.Panel):
         self.plenty = _button(self.editor, "Give me plenty of each", actions.plenty)
         self.notebook = wx.Notebook(self.editor)
         self.pages = [
-            self._add_page(category.title, actions) for category in CATEGORIES
+            *[self._add_page(category.title, actions) for category in AMOUNTS],
+            self._add_containers(actions),
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
         self.undo = _button(self.editor, "Undo changes", actions.undo)
@@ -69,6 +72,14 @@ class EditPane(wx.Panel):
     def _add_page(self, category: CategoryTitle, actions: EditActions) -> AmountPage:
         page = AmountPage(self.notebook, category, actions.edit, actions.enable)
         self.notebook.AddPage(page, category)
+
+        return page
+
+    def _add_containers(self, actions: EditActions) -> AmountPage:
+        page = ContainerPage(
+            self.notebook, actions.edit, actions.enable, actions.shuffle
+        )
+        self.notebook.AddPage(page, CONTAINERS.title)
 
         return page
 
@@ -117,7 +128,7 @@ class EditPane(wx.Panel):
             page.show(form)
 
     def show_progress(self, form: Form, notice: str, is_busy: bool) -> None:
-        count = len(changes(form))
+        count = changes(form).count
         has_changes = count > 0
         self.message.SetLabel(_summary(count) if has_changes else notice)
         self.notebook.Enable(not is_busy)
