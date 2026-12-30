@@ -1,4 +1,4 @@
-from collections.abc import Collection, Iterator, Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from random import Random
 
@@ -8,6 +8,7 @@ from savegame_editor.containers.history_edits import (
     grown_number,
     grown_object,
 )
+from savegame_editor.containers.joined_heroes import HERO_CLASS, joined_heroes
 from savegame_editor.containers.kits import PLAYER, HeroName, Kit, KitObject, ObjectId
 from savegame_editor.containers.object_ids import (
     id_property,
@@ -40,8 +41,6 @@ from savegame_editor.unreal_format.property_tags import (
 )
 
 PLAYER_CLASS = "/Script/CodaGame.GameState_CodaPlayerCharacter"
-HEADQUARTERS_CLASS = "/Script/CodaGame.GameState_HeroHeadquarters"
-HERO_CLASS = "/Script/CodaGame.GameState_CodaCharacter"
 END_NAME = string_bytes("None") + int32_bytes(0)
 BEFORE_RESULT_INDEX = string_bytes("bReadOnly") + int32_bytes(0)
 BEFORE_OWNER = string_bytes("MyTemplate") + int32_bytes(0)
@@ -139,25 +138,8 @@ def _state_entry(object_id: ObjectId, index: int) -> bytes:
     return id_property(object_id) + int32_bytes(index)
 
 
-def _roster(history: bytes, objects: list[GameObject]) -> Collection[ObjectId]:
-    rosters = [
-        found
-        for item in objects
-        if item.class_name == HEADQUARTERS_CLASS
-        for found in properties(history, item.data_offset, numbered=True)
-        if found.name == "CharacterRoster"
-    ]
-    if not rosters:
-        raise InventoryError("this save has no list of heroes yet")
-
-    newest = rosters[-1]
-    members = ids_in(history[newest.value_offset : newest.end])
-
-    return {member.number for member in members}
-
-
 def _hero_ids(history: bytes, objects: list[GameObject]) -> Mapping[HeroName, ObjectId]:
-    roster = _roster(history, objects)
+    joined = joined_heroes(history)
     first_versions = [
         item for item in objects if item.previous_version == NO_PREVIOUS_VERSION
     ]
@@ -167,7 +149,7 @@ def _hero_ids(history: bytes, objects: list[GameObject]) -> Mapping[HeroName, Ob
         for item in first_versions
         if item.class_name == HERO_CLASS
     }
-    recruited = {name: number for name, number in heroes.items() if number in roster}
+    recruited = {name: number for name, number in heroes.items() if number in joined}
 
     return recruited | {
         PLAYER: object_id_of(history, players[-1].data_offset),

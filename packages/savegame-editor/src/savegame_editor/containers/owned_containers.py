@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from savegame_editor.containers.history_edits import (
@@ -9,12 +9,11 @@ from savegame_editor.containers.history_edits import (
 )
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_ids import id_property, ids_in
+from savegame_editor.containers.object_versions import object_versions
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.inventory.object_table import (
-    NO_PREVIOUS_VERSION,
     GameObject,
-    read_objects,
 )
 from savegame_editor.unreal_format.byte_reader import (
     INT32_SIZE,
@@ -96,39 +95,19 @@ def _listed(history: bytes) -> Mapping[ObjectId, ListEntry]:
 
 
 def owned_containers(history: bytes) -> list[OwnedContainer]:
-    objects = read_objects(history)
     listed = _listed(history)
-    names: dict[int, ObjectId] = {}
     newest: dict[ObjectId, OwnedContainer] = {}
-    for index, item in enumerate(objects):
-        if item.class_name not in CONTAINER_CLASSES:
-            continue
-
-        fields = list(properties(history, item.data_offset, numbered=True))
-        object_id = _identity(history, item, fields, names)
-        names[index] = object_id
-        newest.pop(object_id, None)
-        is_gone = any(field.name == "bRemoved" for field in fields)
-        if object_id in listed and not is_gone:
-            newest[object_id] = OwnedContainer(
-                entry=listed[object_id], newest=item, end_of_newest=fields[-1].end
+    for version in object_versions(history, CONTAINER_CLASSES):
+        newest.pop(version.object_id, None)
+        is_gone = any(field.name == "bRemoved" for field in version.fields)
+        if version.object_id in listed and not is_gone:
+            newest[version.object_id] = OwnedContainer(
+                entry=listed[version.object_id],
+                newest=version.item,
+                end_of_newest=version.fields[-1].end,
             )
 
     return list(newest.values())
-
-
-def _identity(
-    history: bytes,
-    item: GameObject,
-    fields: Iterable[Property],
-    names: Mapping[int, ObjectId],
-) -> ObjectId:
-    if item.previous_version != NO_PREVIOUS_VERSION:
-        return names[item.previous_version]
-
-    found = next(field for field in fields if field.name == "ObjectID")
-
-    return ids_in(history[found.value_offset : found.end])[0].number
 
 
 def without_containers(history: bytes, unwanted: list[OwnedContainer]) -> bytes:
