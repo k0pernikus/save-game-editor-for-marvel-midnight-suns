@@ -160,10 +160,7 @@ class DeckRow:
 
     def _open_like_a_dropdown(self, event: wx.KeyEvent) -> None:
         match event.GetModifiers(), event.GetKeyCode():
-            case (wx.MOD_ALT, wx.WXK_DOWN) | (
-                wx.MOD_NONE,
-                wx.WXK_F4 | wx.WXK_RETURN | wx.WXK_NUMPAD_ENTER,
-            ):
+            case (wx.MOD_ALT, wx.WXK_DOWN) | (wx.MOD_NONE, wx.WXK_F4):
                 self._open_menu()
             case _:
                 event.Skip()

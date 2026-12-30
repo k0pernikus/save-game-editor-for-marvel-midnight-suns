@@ -3,8 +3,6 @@ from dataclasses import dataclass
 
 import wx
 
-from savegame_window.window.focus import focused_window
-
 FIRST_COMMAND = wx.ID_HIGHEST + 1
 NO_ARROW = sentinel("NO_ARROW")
 
@@ -46,15 +44,6 @@ def arrow_step(event: wx.KeyEvent) -> int | NO_ARROW:
 
 def click(button: wx.Button) -> None:
     button.Command(wx.CommandEvent(wx.wxEVT_BUTTON, button.GetId()))
-
-
-def press_with_enter(event: wx.KeyEvent) -> None:
-    focused = focused_window()
-    match focused, event.GetKeyCode():
-        case wx.Button(), wx.WXK_RETURN | wx.WXK_NUMPAD_ENTER:
-            click(focused)
-        case _:
-            event.Skip()
 
 
 def use_shortcuts(window: wx.Window, shortcuts: Sequence[Shortcut]) -> None:

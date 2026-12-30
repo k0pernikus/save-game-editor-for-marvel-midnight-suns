@@ -62,7 +62,6 @@ from savegame_window.window.preview_dialog import PreviewDialog
 from savegame_window.window.save_pane import SavePane
 from savegame_window.window.shortcuts import (
     Shortcut,
-    press_with_enter,
     use_shortcuts,
     with_alt,
     with_alt_shift,
@@ -142,7 +141,6 @@ class EditorWindow(wx.Frame):
         self.SetMinSize(self.FromDIP(wx.Size(SMALLEST_WIDTH, SMALLEST_HEIGHT)))
         self.Bind(wx.EVT_CLOSE, self._close)
         use_shortcuts(self, self._shortcuts())
-        self.Bind(wx.EVT_CHAR_HOOK, press_with_enter)
         self.Bind(wx.EVT_ACTIVATE, self._return_to_window)
         self._refresh_list()
         self.saves.start()
