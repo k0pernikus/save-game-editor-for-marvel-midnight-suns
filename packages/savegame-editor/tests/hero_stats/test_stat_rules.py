@@ -5,9 +5,11 @@ from savegame_editor.hero_stats.stat_rules import (
     NO_BALANCE,
     STATS,
     BalanceSide,
+    Friendship,
     HeroStats,
     balance_side,
     shown_value,
+    with_friendship,
     with_level,
     with_shown_value,
 )
@@ -22,6 +24,7 @@ BLADE = HeroStats(
         "Crit": 10,
     },
     balance=NO_BALANCE,
+    friendship=Friendship(object_id=ObjectId(99), level=1, points=18),
 )
 
 
@@ -76,3 +79,22 @@ def test_critical_chance_stays_within_its_limits(wanted: int, shown: int) -> Non
 )
 def test_the_side_follows_the_balance(value: int, side: BalanceSide) -> None:
     assert balance_side(value) == side
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("level", "points", "kept"),
+    [
+        pytest.param(1, 50, 20, id="full, but no further"),
+        pytest.param(3, 25, 25, id="a higher level needs more points"),
+        pytest.param(9, 8, 8, id="five is the highest level"),
+    ],
+)
+def test_friendship_points_end_at_the_next_level(
+    level: int, points: int, kept: int
+) -> None:
+    changed = with_friendship(BLADE, BLADE, level=level, points=points)
+
+    assert changed.friendship == Friendship(
+        object_id=ObjectId(99), level=min(level, 5), points=kept
+    )

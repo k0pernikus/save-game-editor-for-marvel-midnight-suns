@@ -4,15 +4,20 @@ from dataclasses import dataclass, replace
 import wx
 
 from savegame_editor.hero_stats.stat_rules import (
+    CLOSEST_FRIENDSHIP,
     HIGHEST_LEVEL,
     MOST_BALANCE,
     NO_BALANCE,
+    NO_FRIENDSHIP,
     STATS,
+    Friendship,
     HeroStats,
     WantedStats,
     highest_level,
+    points_needed,
     shown_value,
     with_balance,
+    with_friendship,
     with_level,
     with_shown_value,
 )
@@ -24,6 +29,11 @@ FIELD_WIDTH = 90
 FIELDS_IN_A_ROW = 3
 DARK, LIGHT = 0, 1
 SIDES = ("Dark", "Light")
+MOST_POINTS = 99
+ABOUT_THE_LEVEL = (
+    "A level set here may come without the rewards of the game. "
+    "Fill up the points instead to level up in the game."
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,12 +101,29 @@ class StatPanel(wx.Panel):
         self.side.SetSelection(DARK)
         self.side.Bind(wx.EVT_CHOICE, lambda _: self._edit_balance(self.balance.amount))
         self.balance = self._new_field("Balance", MOST_BALANCE, self._edit_balance)
-        balance = wx.BoxSizer(wx.HORIZONTAL)
-        balance.Add(self.side, 0, wx.RIGHT, gap)
-        balance.Add(self.balance)
+        self.friend_label = wx.StaticText(self, label="Friendship")
+        self.friend_level = self._new_field(
+            "Friendship", CLOSEST_FRIENDSHIP, self._edit_friend_level
+        )
+        self.friend_level.SetToolTip(ABOUT_THE_LEVEL)
+        self.points_label = wx.StaticText(self, label="Points")
+        self.points = self._new_field("Points", MOST_POINTS, self._edit_points)
+        self.points_needed = wx.StaticText(self)
         middle = wx.ALIGN_CENTER_VERTICAL
-        self.grid.Add(self.balance_label, 0, middle)
-        self.grid.Add(balance, 0, middle)
+        points = wx.BoxSizer(wx.HORIZONTAL)
+        points.Add(self.points)
+        points.Add(self.points_needed, 0, middle | wx.LEFT, gap)
+        name = wx.BoxSizer(wx.HORIZONTAL)
+        name.Add(self.balance_label)
+        name.Add(self.friend_label)
+        value = wx.BoxSizer(wx.HORIZONTAL)
+        value.Add(self.side, 0, wx.RIGHT, gap)
+        value.Add(self.balance)
+        value.Add(self.friend_level)
+        self.grid.Add(name, 0, middle)
+        self.grid.Add(value, 0, middle)
+        self.grid.Add(self.points_label, 0, middle)
+        self.grid.Add(points, 0, middle)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(section_heading(self, "Stats"), 0, wx.BOTTOM, gap)
         layout.Add(self.grid, 0, wx.EXPAND)
@@ -162,6 +189,32 @@ class StatPanel(wx.Panel):
             )
         )
 
+    def _edit_friend_level(self, value: int) -> None:
+        wanted = self.wanted()
+        friendship = wanted.current.friendship
+        if friendship is not NO_FRIENDSHIP:
+            self._change(
+                with_friendship(
+                    wanted.recorded,
+                    wanted.current,
+                    level=value,
+                    points=friendship.points,
+                )
+            )
+
+    def _edit_points(self, value: int) -> None:
+        wanted = self.wanted()
+        friendship = wanted.current.friendship
+        if friendship is not NO_FRIENDSHIP:
+            self._change(
+                with_friendship(
+                    wanted.recorded,
+                    wanted.current,
+                    level=friendship.level,
+                    points=value,
+                )
+            )
+
     def _leave(self, event: wx.FocusEvent) -> None:
         event.Skip()
         wx.CallAfter(self._show_all)
@@ -170,10 +223,16 @@ class StatPanel(wx.Panel):
         if self.IsShown():
             self.show(self.wanted())
 
+    def _show_friendship(self, friendship: Friendship) -> None:
+        _set_unless_typing(self.friend_level, friendship.level)
+        _set_unless_typing(self.points, friendship.points)
+        self.points_needed.SetLabel(f"of {points_needed(friendship.level)}")
+
     def _show_balance(self, value: int) -> None:
-        _set_unless_typing(self.balance, abs(value))
         if value != 0:
             self.side.SetSelection(LIGHT if value > 0 else DARK)
+
+        _set_unless_typing(self.balance, abs(value))
 
     def show(self, wanted: WantedStats) -> None:
         stats = wanted.current
@@ -190,5 +249,19 @@ class StatPanel(wx.Panel):
 
         if balance is not NO_BALANCE:
             self._show_balance(balance.value)
+
+        friendship = stats.friendship
+        has_friendship = friendship is not NO_FRIENDSHIP
+        for control in (
+            self.friend_label,
+            self.friend_level,
+            self.points_label,
+            self.points,
+            self.points_needed,
+        ):
+            control.Show(has_friendship)
+
+        if friendship is not NO_FRIENDSHIP:
+            self._show_friendship(friendship)
 
         self.Layout()

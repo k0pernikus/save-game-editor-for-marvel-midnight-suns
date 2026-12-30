@@ -2,6 +2,7 @@ from collections.abc import Mapping
 
 from savegame_editor.containers.joined_heroes import HERO_CLASS
 from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
+from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import (
     LatestFields,
     latest_fields,
@@ -10,8 +11,10 @@ from savegame_editor.containers.object_versions import (
 from savegame_editor.containers.roster import PLAYER_CLASS, roster_ids
 from savegame_editor.hero_stats.stat_rules import (
     NO_BALANCE,
+    NO_FRIENDSHIP,
     STATS,
     Balance,
+    Friendship,
     HeroStats,
     StatName,
     read_tables,
@@ -28,6 +31,9 @@ BONUS_FIELD = "StatRewards"
 LEVEL_FIELD = "CharacterLevel"
 EXPERIENCE_FIELD = "TotalCharacterLevelXP"
 BALANCE_FIELD = "BalanceValue"
+FRIENDSHIP_CLASS = "/Script/CodaGame.GameState_CharacterFriendshipData"
+FRIENDSHIP_LEVEL_FIELD = "FriendLevelIndex"
+FRIENDSHIP_POINTS_FIELD = "FriendshipXP"
 BALANCE_CLASS = "/Script/CodaGame.GameState_HunterBalance"
 
 
@@ -65,12 +71,29 @@ def _balance(history: bytes, hero: HeroName) -> Balance | NO_BALANCE:
     return Balance(object_id=object_id, value=value)
 
 
+def _friendship(
+    hero: LatestFields, known: Mapping[ObjectId, LatestFields]
+) -> Friendship | NO_FRIENDSHIP:
+    linked = ids_in(hero.values.get("FriendDataID", b""))
+    if not linked or linked[0].number not in known:
+        return NO_FRIENDSHIP
+
+    fields = known[linked[0].number]
+
+    return Friendship(
+        object_id=linked[0].number,
+        level=_number(fields, FRIENDSHIP_LEVEL_FIELD, start=0),
+        points=_number(fields, FRIENDSHIP_POINTS_FIELD, start=0),
+    )
+
+
 def owned_stats(history: bytes) -> tuple[HeroStats, ...]:
     bonuses = _bonuses(history)
     fields = {
         **latest_fields(history, HERO_CLASS),
         **latest_fields(history, PLAYER_CLASS),
     }
+    friends = latest_fields(history, FRIENDSHIP_CLASS)
     known = read_tables().heroes
 
     return tuple(
@@ -87,6 +110,7 @@ def owned_stats(history: bytes) -> tuple[HeroStats, ...]:
                 for stat in STATS
             },
             balance=_balance(history, hero),
+            friendship=_friendship(fields[number], friends),
         )
         for hero, number in roster_ids(history).items()
         if hero in known and number in bonuses

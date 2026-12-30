@@ -25,6 +25,9 @@ HIGHEST_STAT = 999
 MOST_BALANCE = 200
 FIRST_LEANING = 20
 NO_BALANCE = sentinel("NO_BALANCE")
+NO_FRIENDSHIP = sentinel("NO_FRIENDSHIP")
+POINTS_TO_THE_NEXT_LEVEL = (15, 20, 25, 25, 30, 10)
+CLOSEST_FRIENDSHIP = len(POINTS_TO_THE_NEXT_LEVEL) - 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +73,13 @@ class Balance:
 
 
 @dataclass(frozen=True, slots=True)
+class Friendship:
+    object_id: ObjectId
+    level: int
+    points: int
+
+
+@dataclass(frozen=True, slots=True)
 class HeroStats:
     hero: HeroName
     object_id: ObjectId
@@ -77,6 +87,7 @@ class HeroStats:
     experience: int
     bonuses: Mapping[StatName, int]
     balance: Balance | NO_BALANCE
+    friendship: Friendship | NO_FRIENDSHIP
 
 
 def _factors(entry: object) -> HeroFactors:
@@ -181,6 +192,26 @@ def with_balance(stats: HeroStats, value: int) -> HeroStats:
     return replace(stats, balance=replace(stats.balance, value=wanted))
 
 
+def points_needed(level: int) -> int:
+    return POINTS_TO_THE_NEXT_LEVEL[min(max(level, 0), CLOSEST_FRIENDSHIP)]
+
+
+def with_friendship(
+    recorded: HeroStats, stats: HeroStats, level: int, points: int
+) -> HeroStats:
+    if stats.friendship is NO_FRIENDSHIP or recorded.friendship is NO_FRIENDSHIP:
+        return stats
+
+    wanted = min(max(level, 0), CLOSEST_FRIENDSHIP)
+    earned = recorded.friendship.points if wanted == recorded.friendship.level else 0
+    most = max(points_needed(wanted), earned)
+    friendship = replace(
+        stats.friendship, level=wanted, points=min(max(points, 0), most)
+    )
+
+    return replace(stats, friendship=friendship)
+
+
 def balance_side(value: int) -> BalanceSide:
     if value <= -FIRST_LEANING:
         return "Dark"
@@ -213,7 +244,15 @@ class WantedStats:
         return self.current.balance != self.recorded.balance
 
     @property
+    def is_friendship_changed(self) -> bool:
+        return self.current.friendship != self.recorded.friendship
+
+    @property
     def change_count(self) -> int:
-        others = (self.is_level_changed, self.is_balance_changed)
+        others = (
+            self.is_level_changed,
+            self.is_balance_changed,
+            self.is_friendship_changed,
+        )
 
         return len(self.changed_bonuses) + sum(others)

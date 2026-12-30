@@ -17,6 +17,7 @@ from savegame_editor.decks.owned_decks import (
 from savegame_editor.hero_stats.owned_stats import (
     BALANCE_CLASS,
     BONUS_FIELD,
+    FRIENDSHIP_CLASS,
     bonus_key,
 )
 from savegame_editor.hero_stats.stat_rules import StatName
@@ -46,6 +47,7 @@ from savegame_editor.unreal_format.property_bytes import (
 COLLECTION = ObjectId(1)
 HUNTER = ObjectId(2)
 BALANCE = ObjectId(3)
+FRIENDSHIP = ObjectId(4)
 FIRST_CARD = 10
 NEXT_ID = 100
 FRAME = 1
@@ -227,6 +229,7 @@ def small_history(
                     }
                 )
                 + _id_field("BalanceStateID", BALANCE)
+                + _id_field("FriendDataID", FRIENDSHIP)
                 + END_OF_OBJECT,
             ),
             SmallObject(
@@ -237,6 +240,13 @@ def small_history(
                 -1,
                 number_property("BalanceValue", -59)
                 + _id_field("ObjectID", BALANCE)
+                + END_OF_OBJECT,
+            ),
+            SmallObject(
+                FRIENDSHIP_CLASS,
+                -1,
+                number_property("FriendshipXP", 18)
+                + _id_field("ObjectID", FRIENDSHIP)
                 + END_OF_OBJECT,
             ),
             *[
