@@ -11,15 +11,15 @@ from savegame_editor.save_file.save_codec import (
     encode_save,
 )
 from savegame_editor.save_file.save_layout import SaveFormatError
-from savegame_editor.save_file.save_title import renamed
+from savegame_editor.save_file.save_title import SaveIdentity, identified
 
 
 def edited_save(
-    original: SaveFile, wanted: Mapping[ResourceName, int], title: str, save_id: bytes
+    original: SaveFile, wanted: Mapping[ResourceName, int], identity: SaveIdentity
 ) -> SaveFile:
     history = with_amounts(original.history, asset_amounts(wanted))
 
-    return renamed(replace(original, history=history), title, save_id)
+    return identified(replace(original, history=history), identity)
 
 
 def write_new_save(save: SaveFile, target: Path) -> None:
