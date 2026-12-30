@@ -39,11 +39,14 @@ const published = release.published.toLocaleDateString("en", {
       <ul class="downloads">
         {
           release.editors.map((file) => (
-            <li>
-              <a class="download" data-system={file.system} href={file.url}>
+            <li data-system={file.system}>
+              <a class="download" href={file.url}>
                 <strong>{file.label}</strong>
                 <span>{file.size}</span>
               </a>
+              <p class="recommended" hidden>
+                Recommended for your system
+              </p>
             </li>
           ))
         }
@@ -130,8 +133,8 @@ const published = release.published.toLocaleDateString("en", {
 
       const system = visitorSystem(navigator.userAgent);
       document
-        .querySelector(`.download[data-system="${system}"]`)
-        ?.classList.add("yours");
+        .querySelector(`[data-system="${system}"] .recommended`)
+        ?.removeAttribute("hidden");
     </script>
   </body>
 </html>

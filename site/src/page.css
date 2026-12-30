@@ -6,6 +6,7 @@
   --raised: light-dark(oklch(93% 0.016 95), oklch(25% 0.014 260));
   --ink: light-dark(oklch(25% 0.02 260), oklch(92% 0.012 95));
   --faint: light-dark(oklch(46% 0.02 260), oklch(72% 0.014 95));
+  --link: light-dark(oklch(45% 0.16 255), oklch(78% 0.11 245));
   --stamp: light-dark(oklch(48% 0.19 27), oklch(68% 0.18 27));
   --gap: clamp(1.25rem, 4vw, 2.5rem);
 }
@@ -49,13 +50,16 @@
   }
 
   a {
-    color: inherit;
-    text-decoration-color: var(--stamp);
+    color: var(--link);
     text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   :focus-visible {
-    outline: 3px solid var(--stamp);
+    outline: 3px solid var(--link);
     outline-offset: 3px;
   }
 
@@ -127,9 +131,11 @@
     display: flex;
     gap: 0.75rem;
     align-items: baseline;
+    justify-content: center;
     padding: 0.7rem 1.1rem;
-    border: 2px solid var(--ink);
     border-radius: 0.4rem;
+    background: var(--ink);
+    color: var(--paper);
     text-decoration: none;
 
     span {
@@ -138,17 +144,15 @@
     }
 
     &:hover {
-      background: var(--raised);
+      background: color-mix(in oklch, var(--ink), var(--paper) 18%);
     }
+  }
 
-    &.yours {
-      background: var(--ink);
-      color: var(--paper);
-
-      &:hover {
-        background: color-mix(in oklch, var(--ink), var(--paper) 18%);
-      }
-    }
+  .recommended {
+    margin-block-start: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
   }
 
   .version {
