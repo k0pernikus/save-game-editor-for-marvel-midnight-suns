@@ -1,8 +1,26 @@
+from collections.abc import Mapping
 from dataclasses import dataclass
 
-from savegame_editor.decks.card_catalogue import CARD_KINDS, Card, CardKind, read_cards
+from savegame_editor.containers.kits import PLAYER
+from savegame_editor.decks.card_catalogue import (
+    CARD_KINDS,
+    Card,
+    CardKind,
+    CardSide,
+    read_cards,
+)
 from savegame_editor.decks.deck_rules import FITS, Verdict, verdict
 from savegame_editor.decks.wanted_deck import WantedDeck
+
+MARKS: Mapping[CardSide, str] = {
+    "Light": "☼ ",
+    "Dark": "☾ ",
+    "Neither": "",
+}
+
+
+def marked_title(card: Card) -> str:
+    return f"{MARKS[card.side]}{card.title}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,9 +32,9 @@ class CardOption:
     @property
     def title(self) -> str:
         if self.card.is_legendary:
-            return f"{self.card.title}, Legendary"
+            return f"{marked_title(self.card)}, Legendary"
 
-        return self.card.title
+        return marked_title(self.card)
 
     @property
     def label(self) -> str:
@@ -72,6 +90,18 @@ def has_unfound_cards(wanted: WantedDeck) -> bool:
     )
 
 
+def _side_counts(wanted: WantedDeck) -> list[str]:
+    if wanted.recorded.hero != PLAYER:
+        return []
+
+    sides = [card.side for card in wanted.plain_cards]
+
+    return [
+        f"{MARKS['Light']}Light: {sides.count('Light')}",
+        f"{MARKS['Dark']}Dark: {sides.count('Dark')}",
+    ]
+
+
 def deck_summary(wanted: WantedDeck) -> str:
     cards = wanted.plain_cards
     counts = [
@@ -83,5 +113,6 @@ def deck_summary(wanted: WantedDeck) -> str:
         [
             *counts,
             f"Legendary: {legendaries}",
+            *_side_counts(wanted),
         ]
     )

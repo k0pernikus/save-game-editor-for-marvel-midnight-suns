@@ -15,7 +15,7 @@ from savegame_editor.decks.wanted_deck import (
     with_modification,
     with_upgrade,
 )
-from savegame_window.editing.card_menu import CardGroup
+from savegame_window.editing.card_menu import CardGroup, marked_title
 
 CARD_WIDTH = 180
 ARROW_SIZE = 16
@@ -85,7 +85,7 @@ class DeckRow:
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
         is_early = held.object_id is NEW_CARD and held.card.is_legendary
-        self.card.SetLabel(_shown(held.card.title))
+        self.card.SetLabel(_shown(marked_title(held.card)))
         self.card.SetToolTip(EARLY_LEGENDARY if is_early else "Pick another card.")
         self.kind.SetLabel(held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)

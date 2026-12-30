@@ -6,7 +6,7 @@ from savegame_editor.containers.kits import PLAYER, ObjectId
 from savegame_editor.decks.card_catalogue import Card, read_cards
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, Deck, OwnedCard
 from savegame_editor.decks.wanted_deck import WantedDeck, unchanged
-from savegame_window.editing.card_menu import card_menu
+from savegame_window.editing.card_menu import card_menu, deck_summary
 from savegame_window.editing.form import (
     changes,
     opened_form,
@@ -64,15 +64,23 @@ def _attacks(*, is_unfound_offered: bool) -> list[str]:
 def test_unfound_cards_say_so_until_they_are_enabled() -> None:
     assert _attacks(is_unfound_offered=False) == [
         "Charge (not found yet)",
-        "Holy Flame (not found yet)",
+        "☼ Holy Flame (not found yet)",
         "Quick Slash",
         "Slash (already 2 in the deck)",
     ]
     assert _attacks(is_unfound_offered=True) == [
         "Charge",
-        "Holy Flame",
+        "☼ Holy Flame",
         "Quick Slash",
         "Slash (already 2 in the deck)",
+    ]
+
+
+@pytest.mark.integration
+def test_the_summary_counts_light_and_dark_cards_of_the_hunter() -> None:
+    assert deck_summary(_deck()).split("     ")[-2:] == [
+        "☼ Light: 2",
+        "☾ Dark: 3",
     ]
 
 

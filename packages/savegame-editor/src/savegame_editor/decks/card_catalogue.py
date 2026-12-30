@@ -10,6 +10,8 @@ from savegame_editor.inventory.object_table import InventoryError
 
 CardKind = Literal["Attack", "Skill", "Heroic"]
 CARD_KINDS: tuple[CardKind, ...] = get_args(CardKind)
+CardSide = Literal["Light", "Dark", "Neither"]
+CARD_SIDES: tuple[CardSide, ...] = get_args(CardSide)
 LEGENDARY = 3
 
 
@@ -24,6 +26,7 @@ class Card:
     title: str
     hero: HeroName
     kind: CardKind
+    side: CardSide
     rarity: int
     is_in_coils: bool
     ability: str
@@ -41,6 +44,10 @@ def _is_kind(text: str) -> TypeIs[CardKind]:
     return text in CARD_KINDS
 
 
+def _is_side(text: str) -> TypeIs[CardSide]:
+    return text in CARD_SIDES
+
+
 def _modification(entry: object) -> Modification:
     match entry:
         case {"title": str(title), "path": str(path)}:
@@ -55,6 +62,7 @@ def _card(entry: object, modifications: Mapping[str, Modification]) -> Card:
             "title": str(title),
             "hero": str(hero),
             "kind": str(kind),
+            "side": str(side),
             "rarity": int(rarity),
             "in_coils": bool(is_in_coils),
             "ability": str(ability),
@@ -62,11 +70,12 @@ def _card(entry: object, modifications: Mapping[str, Modification]) -> Card:
             "bonus": str(bonus),
             "upgrade": list(upgrade),
             "modifications": list(fitting),
-        } if _is_kind(kind):
+        } if _is_kind(kind) and _is_side(side):
             return Card(
                 title=title,
                 hero=HeroName(hero),
                 kind=kind,
+                side=side,
                 rarity=rarity,
                 is_in_coils=is_in_coils,
                 ability=ability,
