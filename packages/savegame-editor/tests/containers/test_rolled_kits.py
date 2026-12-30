@@ -16,20 +16,20 @@ from savegame_editor.containers.rolled_kits import Progress, rolled_kit
 from savegame_editor.resources.catalogue import CONTAINERS
 from savegame_editor.resources.resource import Resource
 
-THIRD_NIGHT = {
+SMALL_ROSTER = {
     PLAYER,
     HeroName("Character_HR_BLAD"),
     HeroName("Character_HR_CPTM"),
     HeroName("Character_HR_NICO"),
 }
 EARLY = Progress(
-    team=THIRD_NIGHT,
+    team=SMALL_ROSTER,
     regions={
         NEW_YORK,
     },
 )
 LATER = Progress(
-    team=THIRD_NIGHT,
+    team=SMALL_ROSTER,
     regions={
         NEW_YORK,
         RegionName("Region_Southwest"),
@@ -45,7 +45,7 @@ EVERY_CONTAINER = pytest.mark.parametrize(
 def test_heroes_who_have_not_joined_yet_are_never_rolled(container: Resource) -> None:
     kits = [rolled_kit(container.asset, EARLY, Random(seed)) for seed in range(40)]
 
-    assert_only_heroes_of(kits, THIRD_NIGHT)
+    assert_only_heroes_of(kits, SMALL_ROSTER)
 
 
 @pytest.mark.integration
@@ -78,7 +78,7 @@ def test_some_hero_ops_ask_for_a_hero_of_the_roster_but_never_the_hunter() -> No
             "anyone",
         }
         | (
-            THIRD_NIGHT
+            SMALL_ROSTER
             - {
                 PLAYER,
             }

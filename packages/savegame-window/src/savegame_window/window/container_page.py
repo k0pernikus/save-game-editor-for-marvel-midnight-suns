@@ -11,8 +11,7 @@ from savegame_window.window.amount_page import GAP, AmountPage
 from savegame_window.window.headings import section_heading
 
 ABOUT_THE_CONTENT = (
-    "The content will be randomly generated for the heroes in your roster "
-    "and the regions you have unlocked."
+    "The content will be randomly generated for your roster and unlocked regions."
 )
 
 
