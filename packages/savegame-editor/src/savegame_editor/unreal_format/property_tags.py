@@ -40,6 +40,8 @@ KINDS_WITHOUT_PARAMETERS = frozenset(
 @dataclass(frozen=True, slots=True)
 class Property:
     name: str
+    kind: str
+    parameter: str
     size_offset: int
     value_offset: int
     size: int
@@ -49,20 +51,26 @@ class Property:
         return self.value_offset + self.size
 
 
-def _skip_type_parameters(reader: Reader, kind: str, *, numbered: bool) -> None:
+def _type_parameter(reader: Reader, kind: str, *, numbered: bool) -> str:
     match kind:
         case "StructProperty":
-            reader.name(numbered=numbered)
+            struct = reader.name(numbered=numbered)
             reader.skip(GUID_SIZE)
+
+            return struct
         case "ArrayProperty" | "SetProperty" | "ByteProperty" | "EnumProperty":
-            reader.name(numbered=numbered)
+            return reader.name(numbered=numbered)
         case "MapProperty":
+            key = reader.name(numbered=numbered)
             reader.name(numbered=numbered)
-            reader.name(numbered=numbered)
+
+            return key
         case "BoolProperty":
             reader.skip(1)
+
+            return kind
         case _ if kind in KINDS_WITHOUT_PARAMETERS:
-            pass
+            return kind
         case _:
             raise UnrealFormatError(
                 f"unknown property type {kind!r} before offset {reader.offset}"
@@ -74,12 +82,17 @@ def _read_property(reader: Reader, name: str, *, numbered: bool) -> Property:
     size_offset = reader.offset
     size = reader.int32()
     reader.skip(INT32_SIZE)
-    _skip_type_parameters(reader, kind, numbered=numbered)
+    parameter = _type_parameter(reader, kind, numbered=numbered)
     if reader.take(1) != b"\x00":
         reader.skip(GUID_SIZE)
 
     return Property(
-        name=name, size_offset=size_offset, value_offset=reader.offset, size=size
+        name=name,
+        kind=kind,
+        parameter=parameter,
+        size_offset=size_offset,
+        value_offset=reader.offset,
+        size=size,
     )
 
 

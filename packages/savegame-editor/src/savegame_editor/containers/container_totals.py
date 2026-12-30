@@ -1,5 +1,6 @@
 from collections import Counter
 from collections.abc import Mapping
+from random import SystemRandom
 
 from savegame_editor.containers.added_containers import with_containers
 from savegame_editor.containers.owned_containers import (
@@ -32,4 +33,6 @@ def with_container_totals(history: bytes, wanted: Mapping[AssetPath, int]) -> by
         if total > have[template]
     }
 
-    return with_containers(without_containers(history, unwanted), missing)
+    return with_containers(
+        without_containers(history, unwanted), missing, SystemRandom()
+    )

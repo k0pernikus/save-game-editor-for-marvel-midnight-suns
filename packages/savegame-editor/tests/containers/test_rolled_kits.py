@@ -1,0 +1,52 @@
+from random import Random
+
+import pytest
+from kit_assertions import assert_links_only_to_itself_and_heroes
+from rolled_kit_assertions import (
+    assert_contents_vary,
+    assert_only_heroes_of,
+    assert_readable_to_the_end,
+)
+
+from savegame_editor.containers.kits import PLAYER, HeroName
+from savegame_editor.containers.rolled_kits import rolled_kit
+from savegame_editor.resources.catalogue import CONTAINERS
+from savegame_editor.resources.resource import Resource
+
+THIRD_NIGHT = {
+    PLAYER,
+    HeroName("Character_HR_BLAD"),
+    HeroName("Character_HR_CPTM"),
+    HeroName("Character_HR_NICO"),
+}
+EVERY_CONTAINER = pytest.mark.parametrize(
+    "container", CONTAINERS.resources, ids=lambda item: item.name
+)
+
+
+@pytest.mark.integration
+@EVERY_CONTAINER
+def test_heroes_who_have_not_joined_yet_are_never_rolled(container: Resource) -> None:
+    kits = [
+        rolled_kit(container.asset, THIRD_NIGHT, Random(seed)) for seed in range(40)
+    ]
+
+    assert_only_heroes_of(kits, THIRD_NIGHT)
+
+
+@pytest.mark.integration
+@EVERY_CONTAINER
+def test_containers_of_one_kind_hold_different_things(container: Resource) -> None:
+    chance = Random(7)
+    kits = [rolled_kit(container.asset, THIRD_NIGHT, chance) for _ in range(10)]
+
+    assert_contents_vary(kits)
+
+
+@pytest.mark.integration
+@EVERY_CONTAINER
+def test_a_rolled_container_stays_readable(container: Resource) -> None:
+    kit = rolled_kit(container.asset, THIRD_NIGHT, Random(3))
+
+    assert_readable_to_the_end(kit)
+    assert_links_only_to_itself_and_heroes(kit)

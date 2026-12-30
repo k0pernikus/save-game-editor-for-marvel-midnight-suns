@@ -1,0 +1,1355 @@
+{
+  "cards": [
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Daywalker.Ability_HR_BLAD_Daywalker",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Glaive.Ability_HR_BLAD_Glaive",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_MakeEmBleed.Ability_HR_BLAD_MakeEmBleed",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_QuickStrike.Ability_HR_BLAD_QuickStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Reaper.Ability_HR_BLAD_Reaper",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Attack",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Relentless.Ability_HR_BLAD_Relentless",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Savage.Ability_HR_BLAD_Savage",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Stake.Ability_HR_BLAD_Stake",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_Strike.Ability_HR_BLAD_Strike",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Blade/Ability_HR_BLAD_TheHunger.Ability_HR_BLAD_TheHunger",
+      "gear": "/Game/Coda/Templates/Items/Gear/Blade/Gear_HR_BLAD.Gear_HR_BLAD",
+      "hero": "Character_HR_BLAD",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_BestDefense.Ability_HR_CPTA_BestDefense",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_BrooklynHandshake.Ability_HR_CPTA_BrooklynHandshake",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Attack",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_DigIn.Ability_HR_CPTA_DigIn",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_Punch.Ability_HR_CPTA_Punch",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_QuickPunch.Ability_HR_CPTA_QuickPunch",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_ShieldBash.Ability_HR_CPTA_ShieldBash",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_ShieldBounce.Ability_HR_CPTA_ShieldBounce",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_ShieldCharge.Ability_HR_CPTA_ShieldCharge",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_Spang.Ability_HR_CPTA_Spang",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainAmerica/Ability_HR_CPTA_Tactician.Ability_HR_CPTA_Tactician",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainAmerica/Gear_HR_CPTA.Gear_HR_CPTA",
+      "hero": "Character_HR_CPTA",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_BringItOn.Ability_HR_CPTM_BringItOn",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_CosmicRay.Ability_HR_CPTM_CosmicRay",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_FistsOfRadiance.Ability_HR_CPTM_FistsOfRadiance",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_Jab.Ability_HR_CPTM_Jab",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_KneeStrike.Ability_HR_CPTM_KneeStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_OneStepAhead.Ability_HR_CPTM_OneStepAhead",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_PhotonBeam.Ability_HR_CPTM_PhotonBeam",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_RainOfBlows.Ability_HR_CPTM_RainOfBlows",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_Regroup.Ability_HR_CPTM_Regroup",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/CaptainMarvel/Ability_HR_CPTM_Supernova.Ability_HR_CPTM_Supernova",
+      "gear": "/Game/Coda/Templates/Items/Gear/CaptainMarvel/Gear_HR_CPTM.Gear_HR_CPTM",
+      "hero": "Character_HR_CPTM",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_AllTogetherNow.Ability_HR_DDPL_AllTogetherNow",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_BoomHeadshot.Ability_HR_DDPL_BoomHeadshot",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_BurningSensation.Ability_HR_DDPL_BurningSensation",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_DeathFromAbove.Ability_HR_DDPL_DeathFromAbove",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_Heyface.Ability_HR_DDPL_Heyface",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_MagDump.Ability_HR_DDPL_MagDump",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_Overpowered.Ability_HR_DDPL_Overpowered",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Attack",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_PainPinata.Ability_HR_DDPL_PainPinata",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_QuickShot.Ability_HR_DDPL_QuickShot",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Deadpool/Templates/Abilities/Heros/Ability_HR_DDPL_SpreadtheLove.Ability_HR_DDPL_SpreadtheLove",
+      "gear": "/Game/DLC_Deadpool/Templates/Items/Gear/Gear_HR_DDPL.Gear_HR_DDPL",
+      "hero": "Character_HR_DDPL",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_AgamottosGaze.Ability_HR_DRST_AgamottosGaze",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_AngarruumusRage.Ability_HR_DRST_AngarruumusRage",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_AstralMeditation.Ability_HR_DRST_AstralMeditation",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_BlessingOfTheVishanti.Ability_HR_DRST_BlessingOfTheVishanti",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_BoltOfBalthakk.Ability_HR_DRST_BoltOfBalthakk",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_CrimsonBandsOfCyttorak.Ability_HR_DRST_CrimsonBandsOfCyttorak",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_SevenSunsOfCinnibus.Ability_HR_DRST_SevenSunsOfCinnibus",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_ShieldOfTheSeraphim.Ability_HR_DRST_ShieldOfTheSeraphim",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/DoctorStrange/Ability_HR_DRST_WindsOfWatoomb.Ability_HR_DRST_WindsOfWatoomb",
+      "gear": "/Game/Coda/Templates/Items/Gear/DoctorStrange/Gear_HR_DRST.Gear_HR_DRST",
+      "hero": "Character_HR_DRST",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_DrainSoul.Ability_HR_GHSR_DrainSoul",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_HellCharger.Ability_HR_GHSR_HellCharger",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_HellMouth.Ability_HR_GHSR_HellMouth",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_HellsFury.Ability_HR_GHSR_HellsFury",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_Immolate.Ability_HR_GHSR_Immolate",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_Judgment.Ability_HR_GHSR_Judgment",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_Lash.Ability_HR_GHSR_Lash",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_PenanceStare.Ability_HR_GHSR_PenanceStare",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_Retribution.Ability_HR_GHSR_Retribution",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/GhostRider/Ability_HR_GHSR_StraightToHell.Ability_HR_GHSR_StraightToHell",
+      "gear": "/Game/Coda/Templates/Items/Gear/GhostRider/Gear_HR_GHSR.Gear_HR_GHSR",
+      "hero": "Character_HR_GHSR",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_AllOut.Ability_HR_HNTR_AllOut",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_BandsOfFire.Ability_HR_HNTR_BandsOfFire",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Bladestorm.Ability_HR_HNTR_Bladestorm",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_CallToArms.Ability_HR_HNTR_CallToArms",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Charge.Ability_HR_HNTR_Charge",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_DarkBlessing.Ability_HR_HNTR_DarkBlessing",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_DarkHeal.Ability_HR_HNTR_DarkHeal",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_DeadlyGround.Ability_HR_HNTR_DeadlyGround",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Fortify.Ability_HR_HNTR_Fortify",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Fury.Ability_HR_HNTR_Fury",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_GuardingStrike.Ability_HR_HNTR_GuardingStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Heal.Ability_HR_HNTR_Heal",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_HolyBurst.Ability_HR_HNTR_HolyBurst",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_HolyFlame.Ability_HR_HNTR_HolyFlame",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_HolyGift.Ability_HR_HNTR_HolyGift",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_HolySpark.Ability_HR_HNTR_HolySpark",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_LastSight.Ability_HR_HNTR_LastSight",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Merciless.Ability_HR_HNTR_Merciless",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_MindBender.Ability_HR_HNTR_MindBender",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_MindBreaker.Ability_HR_HNTR_MindBreaker",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_MorningStar.Ability_HR_HNTR_MorningStar",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Patience.Ability_HR_HNTR_Patience",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_QuickSlash.Ability_HR_HNTR_QuickSlash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Slash.Ability_HR_HNTR_Slash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Whip.Ability_HR_HNTR_Whip",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_WildStrike.Ability_HR_HNTR_WildStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hunter/Ability_HR_HNTR_Wrath.Ability_HR_HNTR_Wrath",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hunter/Gear_HR_HNTR.Gear_HR_HNTR",
+      "hero": "Character_HR_HNTR",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_AlwaysAngry.Ability_HR_HULK_AlwaysAngry",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_ChallengingRoar.Ability_HR_HULK_ChallengingRoar",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_Crush.Ability_HR_HULK_Crush",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_GammaKick.Ability_HR_HULK_GammaKick",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_MightyBlow.Ability_HR_HULK_MightyBlow",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_Rampage.Ability_HR_HULK_Rampage",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_SeismicSlam.Ability_HR_HULK_SeismicSlam",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_Smash.Ability_HR_HULK_Smash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_Thunderclap.Ability_HR_HULK_Thunderclap",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Hulk/Ability_HR_HULK_Worldbreaker.Ability_HR_HULK_Worldbreaker",
+      "gear": "/Game/Coda/Templates/Items/Gear/Hulk/Gear_HR_HULK.Gear_HR_HULK",
+      "hero": "Character_HR_HULK",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_AirSuperiority.Ability_HR_IRNM_AirSuperiority",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_Blast.Ability_HR_IRNM_Blast",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_HeadsUp.Ability_HR_IRNM_HeadsUp",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_HellFireBeam.Ability_HR_IRNM_HellfireBeam",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_LeaveItToMe.Ability_HR_IRNM_LeaveItToMe",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_MarkTarget.Ability_HR_IRNM_MarkTarget",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_NewPlan.Ability_HR_IRNM_NewPlan",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_Precision.Ability_HR_IRNM_Precision",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_QuickBlast.Ability_HR_IRNM_QuickBlast",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/IronMan/Ability_HR_IRNM_SurgicalStrike.Ability_HR_IRNM_SurgicalStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/IronMan/Gear_HR_IRNM.Gear_HR_IRNM",
+      "hero": "Character_HR_IRNM",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Banish.Ability_HR_MAGK_Banish",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Darkchylde.Ability_HR_MAGK_Darkchylde",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Drop.Ability_HR_MAGK_Drop",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Gather.Ability_HR_MAGK_Gather",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Kick.Ability_HR_MAGK_Kick",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_LimbosGrasp.Ability_HR_MAGK_LimbosGrasp",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_OpenOutPortal.Ability_HR_MAGK_OpenOutPortal",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_QuickSlash.Ability_HR_MAGK_QuickSlash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_Reinforcement.Ability_HR_MAGK_Reinforcement",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Magik/Ability_HR_MAGK_SoulSlash.Ability_HR_MAGK_SoulSlash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Magik/Gear_HR_MAGK.Gear_HR_MAGK",
+      "hero": "Character_HR_MAGK",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_Charm.Ability_HR_MRBS_Charm",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_Claw.Ability_HR_MRBS_Claw",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_Cornered.Ability_HR_MRBS_Cornered",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_Echolocate.Ability_HR_MRBS_Echolocate",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_FeedingFrenzy.Ability_HR_MRBS_FeedingFrenzy",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_MistForm.Ability_HR_MRBS_MistForm",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_QuickClaw.Ability_HR_MRBS_QuickClaw",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_SavageSwipe.Ability_HR_MRBS_SavageSwipe",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Morbius/Templates/Abilities/Heros/Ability_HR_MRBS_ShadowStrike.Ability_HR_MRBS_ShadowStrike",
+      "gear": "/DLC_Morbius/Templates/Items/Gear/Gear_HR_MRBS.Gear_HR_MRBS",
+      "hero": "Character_HR_MRBS",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_BloodMagic.Ability_HR_NICO_BloodMagic",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_CrackTheSky.Ability_HR_NICO_CrackTheSky",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_Nico_Curse.Ability_HR_NICO_Curse",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_DoubleUp.Ability_HR_NICO_DoubleUp",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_Empower.Ability_HR_NICO_Empower",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_Restore.Ability_HR_NICO_Restore",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_Swarm.Ability_HR_NICO_Swarm",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_Witchfire.Ability_HR_NICO_Witchfire",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Nico/Ability_HR_NICO_Witchstorm.Ability_HR_NICO_Witchstorm",
+      "gear": "/Game/Coda/Templates/Items/Gear/Nico/Gear_HR_NICO.Gear_HR_NICO",
+      "hero": "Character_HR_NICO",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_ChainStrike.Ability_HR_SPDR_ChainStrike",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_InfernalSpider.Ability_HR_SPDR_InfernalSpider",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_Opportunist.Ability_HR_SPDR_Opportunist",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_SpecialDelivery.Ability_HR_SPDR_SpecialDelivery",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_SpiderSense.Ability_HR_SPDR_SpiderSense",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_THWIP.Ability_HR_SPDR_THWIP",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_UpHere.Ability_HR_SPDR_UpHere",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_WebThrow.Ability_HR_SPDR_WebThrow",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/SpiderMan/Ability_HR_SPDR_ZipKick.Ability_HR_SPDR_ZipKick",
+      "gear": "/Game/Coda/Templates/Items/Gear/SpiderMan/Gear_HR_SPDR.Gear_HR_SPDR",
+      "hero": "Character_HR_SPDR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_ChaosField.Ability_HR_SRLW_ChaosField",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_ChaosReigns.Ability_HR_SRLW_ChaosReigns",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_Detonate.Ability_HR_SRLW_Detonate",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_HexBolt.Ability_HR_SRLW_HexBolt",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_HexCharge.Ability_HR_SRLW_HexCharge",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_HexField.Ability_HR_SRLW_HexField",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_HexMark.Ability_HR_SRLW_HexMark",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_QuickToss.Ability_HR_SRLW_QuickToss",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/ScarletWitch/Ability_HR_SRLW_Unleashed.Ability_HR_SRLW_Unleashed",
+      "gear": "/Game/Coda/Templates/Items/Gear/ScarletWitch/Gear_HR_SRLW.Gear_HR_SRLW",
+      "hero": "Character_HR_SRLW",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_Arc.Ability_HR_STRM_Arc",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_CalltheLightning.Ability_HR_STRM_CalltheLightning",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_CrushingBlow.Ability_HR_STRM_CrushingBlow",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_GaleForce.Ability_HR_STRM_GaleForce",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_Hellstorm.Ability_HR_STRM_Hellstorm",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_LiveWire.Ability_HR_STRM_LiveWire",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_Overload.Ability_HR_STRM_Overload",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_Stormshield.Ability_HR_STRM_Stormshield",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Skill",
+      "rarity": 1
+    },
+    {
+      "ability": "/DLC_Storm/Templates/Abilities/Heros/Ability_HR_STRM_Vortex.Ability_HR_STRM_Vortex",
+      "gear": "/DLC_Storm/Templates/Items/Gear/Storm/Gear_HR_STRM.Gear_HR_STRM",
+      "hero": "Character_HR_STRM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_Assimilation.Ability_HR_VENM_Assimilation",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Skill",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_DevouringStrike.Ability_HR_VENM_DevouringStrike",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_InsatiableHunger.Ability_HR_VENM_InsatiableHunger",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_LethalEmbrace.Ability_HR_VENM_LethalEmbrace",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_SpikeBurst.Ability_HR_VENM_SpikeBurst",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Heroic",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_SymbioteBind.Ability_HR_VENM_SymbioteBind",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_SymbioticSenses.Ability_HR_VENM_SymbioticSenses",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_TastyBrains.Ability_HR_VENM_TastyBrains",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_TendrilStrike.Ability_HR_VENM_TendrilStrike",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/DLC_Venom/Templates/Abilities/Heros/Ability_HR_VENM_WebToss.Ability_HR_VENM_WebToss",
+      "gear": "/Game/DLC_Venom/Templates/Items/Gear/Gear_HR_VENM.Gear_HR_VENM",
+      "hero": "Character_HR_VENM",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_Berserk.Ability_HR_WLVR_Berserk",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Skill",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_ChainSwipes.Ability_HR_WLVR_ChainSwipes",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Attack",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_Eviscerate.Ability_HR_WLVR_Eviscerate",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Heroic",
+      "rarity": 0
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_LethalPounce.Ability_HR_WLVR_LethalPounce",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Attack",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_MidnightSpecial.Ability_HR_WLVR_MidnightSpecial",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Heroic",
+      "rarity": 3
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_PiercingSlash.Ability_HR_WLVR_PiercingSlash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Heroic",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_PowerSlash.Ability_HR_WLVR_PowerSlash",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Attack",
+      "rarity": 1
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_RapidHealing.Ability_HR_WLVR_RapidHealing",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Skill",
+      "rarity": 2
+    },
+    {
+      "ability": "/Game/Coda/Templates/Abilities/Heroes/Wolverine/Ability_HR_WLVR_StinkOfFear.Ability_HR_WLVR_StinkOfFear",
+      "gear": "/Game/Coda/Templates/Items/Gear/Wolverine/Gear_HR_WLVR.Gear_HR_WLVR",
+      "hero": "Character_HR_WLVR",
+      "kind": "Skill",
+      "rarity": 1
+    }
+  ],
+  "upgrades": {
+    "Attack": [
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws1.AbilityMod_AddRedraws1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1.AbilityMod_Draw1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack100.AbilityMod_IfCasterFullHP_Damage_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack50.AbilityMod_IfCasterFullHP_Damage_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetBlocking_Damage_Attack100.AbilityMod_IfTargetBlocking_Damage_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack100.AbilityMod_IfTargetFullHP_Damage_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetingCaster_Damage_Attack50.AbilityMod_IfTargetingCaster_Damage_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack15.AbilityMod_IncreaseDamage_Attack15",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated1.AbilityMod_IncreaseHeroismGenerated1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddHeroism1.AbilityMod_OnRedraw_AddHeroism1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_10Chance_Stun.GenericAbilityMod_AddEffect_10Chance_Stun",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Bleeding1.GenericAbilityMod_AddEffect_25Chance_Bleeding1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Vulnerable1.GenericAbilityMod_AddEffect_25Chance_Vulnerable1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Vulnerable1.GenericAbilityMod_AddEffect_50Chance_Vulnerable1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding1.GenericAbilityMod_ApplyBleeding1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding2.GenericAbilityMod_ApplyBleeding2",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyMarked1.GenericAbilityMod_ApplyMarked1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyVulnerable1.GenericAbilityMod_ApplyVulnerable1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyWeaken1.GenericAbilityMod_ApplyWeaken1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack50.GenericAbilityMod_OnKO_GainBlock_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainConcealed.GenericAbilityMod_OnKO_GainConcealed",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainShielded.GenericAbilityMod_OnKO_GainShielded",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack100.GenericAbilityMod_OnRedraw_GainBlock_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack50.GenericAbilityMod_OnRedraw_GainBlock_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainShielded.GenericAbilityMod_OnRedraw_GainShielded",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack100.GenericAbilityMod_OnRedraw_HealSelf_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack50.GenericAbilityMod_OnRedraw_HealSelf_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1.AbilityMod_OnKO_Draw1"
+    ],
+    "Heroic": [
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddMoves1.AbilityMod_AddMoves1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws2.AbilityMod_AddRedraws2",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1.AbilityMod_Draw1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack50.AbilityMod_IfCasterFullHP_Damage_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack50.AbilityMod_IfTargetFullHP_Damage_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetStunned_Damage_Attack200.AbilityMod_IfTargetStunned_Damage_Attack200",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetingCaster_Damage_Attack50.AbilityMod_IfTargetingCaster_Damage_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack15.AbilityMod_IncreaseDamage_Attack15",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack25.AbilityMod_IncreaseDamage_Attack25",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_10Chance_Stun.GenericAbilityMod_AddEffect_10Chance_Stun",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Stun.GenericAbilityMod_AddEffect_25Chance_Stun",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding1.GenericAbilityMod_ApplyBleeding1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_GainCounter1.GenericAbilityMod_GainCounter1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_HealSelf_Attack100.GenericAbilityMod_HealSelf_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack100.GenericAbilityMod_OnKO_GainBlock_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainConcealed.GenericAbilityMod_OnKO_GainConcealed",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_CureSelf.GenericAbilityMod_OnRedraw_CureSelf",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack100.GenericAbilityMod_OnRedraw_GainBlock_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainFast1.GenericAbilityMod_OnRedraw_GainFast1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack100.GenericAbilityMod_OnRedraw_HealSelf_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack50.GenericAbilityMod_OnRedraw_HealSelf_Attack50",
+      "/Game/Coda/Templates/TacticalMods/TacticalMod_FullQuick.TacticalMod_FullQuick"
+    ],
+    "Skill": [
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddMoves1.AbilityMod_AddMoves1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws1.AbilityMod_AddRedraws1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws2.AbilityMod_AddRedraws2",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1.AbilityMod_Draw1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1_Caster.AbilityMod_Draw1_Caster",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_DrawLastAttack1.AbilityMod_DrawLastAttack1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated1.AbilityMod_IncreaseHeroismGenerated1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddHeroism1.AbilityMod_OnRedraw_AddHeroism1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddBlock_Attack200.GenericAbilityMod_AddBlock_Attack200",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded1.GenericAbilityMod_ApplyShielded1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded2.GenericAbilityMod_ApplyShielded2",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyStrengthen1.GenericAbilityMod_ApplyStrengthen1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_CureSelf.GenericAbilityMod_OnRedraw_CureSelf",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack100.GenericAbilityMod_OnRedraw_GainBlock_Attack100",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack50.GenericAbilityMod_OnRedraw_GainBlock_Attack50",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainCounter1.GenericAbilityMod_OnRedraw_GainCounter1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainFast1.GenericAbilityMod_OnRedraw_GainFast1",
+      "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainShielded.GenericAbilityMod_OnRedraw_GainShielded"
+    ]
+  },
+  "operations": [
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_AssetHYDRABOB.HeroOpNarrative_Repeatable_AssetHYDRABOB",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_DefendingTheBoroughs.HeroOpNarrative_Repeatable_DefendingTheBoroughs",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_A.HeroOpNarrative_Repeatable_Hydra_Repeatable_A",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_B.HeroOpNarrative_Repeatable_Hydra_Repeatable_B",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_C.HeroOpNarrative_Repeatable_Hydra_Repeatable_C",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_JusticeLikeLightning.HeroOpNarrative_Repeatable_JusticeLikeLightning",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_KnightMoves.HeroOpNarrative_Repeatable_KnightMoves",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationGARNETRAIN.HeroOpNarrative_Repeatable_OperationGARNETRAIN",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationLONELYBALLAST.HeroOpNarrative_Repeatable_OperationLONELYBALLAST",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationSHADOWHARVEST.HeroOpNarrative_Repeatable_OperationSHADOWHARVEST",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumInaccessum.HeroOpNarrative_Repeatable_SanctumInaccessum",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumRuinosum.HeroOpNarrative_Repeatable_SanctumRuinosum",
+    "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_XMen_Repeatable.HeroOpNarrative_Repeatable_XMen_Repeatable"
+  ]
+}

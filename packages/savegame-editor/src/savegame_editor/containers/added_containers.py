@@ -1,5 +1,6 @@
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
+from random import Random
 
 from savegame_editor.containers.history_edits import (
     Edit,
@@ -7,13 +8,14 @@ from savegame_editor.containers.history_edits import (
     grown_number,
     grown_object,
 )
-from savegame_editor.containers.kits import HeroName, Kit, KitObject, ObjectId, kit_of
+from savegame_editor.containers.kits import PLAYER, HeroName, Kit, KitObject, ObjectId
 from savegame_editor.containers.object_ids import (
     id_property,
     ids_in,
     object_id_of,
     with_ids,
 )
+from savegame_editor.containers.rolled_kits import rolled_kit
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.inventory.object_table import (
@@ -38,9 +40,8 @@ from savegame_editor.unreal_format.property_tags import (
 )
 
 PLAYER_CLASS = "/Script/CodaGame.GameState_CodaPlayerCharacter"
+HEADQUARTERS_CLASS = "/Script/CodaGame.GameState_HeroHeadquarters"
 HERO_CLASS = "/Script/CodaGame.GameState_CodaCharacter"
-PLAYER = HeroName("the player's own hero")
-PLAYER_MARKER = "HNTR"
 END_NAME = string_bytes("None") + int32_bytes(0)
 BEFORE_RESULT_INDEX = string_bytes("bReadOnly") + int32_bytes(0)
 BEFORE_OWNER = string_bytes("MyTemplate") + int32_bytes(0)
@@ -138,7 +139,25 @@ def _state_entry(object_id: ObjectId, index: int) -> bytes:
     return id_property(object_id) + int32_bytes(index)
 
 
+def _roster(history: bytes, objects: list[GameObject]) -> Collection[ObjectId]:
+    rosters = [
+        found
+        for item in objects
+        if item.class_name == HEADQUARTERS_CLASS
+        for found in properties(history, item.data_offset, numbered=True)
+        if found.name == "CharacterRoster"
+    ]
+    if not rosters:
+        raise InventoryError("this save has no list of heroes yet")
+
+    newest = rosters[-1]
+    members = ids_in(history[newest.value_offset : newest.end])
+
+    return {member.number for member in members}
+
+
 def _hero_ids(history: bytes, objects: list[GameObject]) -> Mapping[HeroName, ObjectId]:
+    roster = _roster(history, objects)
     first_versions = [
         item for item in objects if item.previous_version == NO_PREVIOUS_VERSION
     ]
@@ -148,8 +167,9 @@ def _hero_ids(history: bytes, objects: list[GameObject]) -> Mapping[HeroName, Ob
         for item in first_versions
         if item.class_name == HERO_CLASS
     }
+    recruited = {name: number for name, number in heroes.items() if number in roster}
 
-    return heroes | {
+    return recruited | {
         PLAYER: object_id_of(history, players[-1].data_offset),
     }
 
@@ -160,13 +180,6 @@ def _template_name(history: bytes, item: GameObject) -> HeroName:
     )
 
     return HeroName(Reader(history, found.value_offset).string())
-
-
-def _known_hero(hero: HeroName, known: Mapping[HeroName, ObjectId]) -> ObjectId:
-    if PLAYER_MARKER in hero or hero not in known:
-        return known[PLAYER]
-
-    return known[hero]
 
 
 def _with_owner(data: bytes, owner: ObjectId) -> bytes:
@@ -221,10 +234,7 @@ def _new_container(
         item.object_id: ObjectId(first_id + number)
         for number, item in enumerate(kit.objects)
     }
-    hero_ids = {
-        number: _known_hero(hero, destination.heroes)
-        for number, hero in kit.heroes.items()
-    }
+    hero_ids = {number: destination.heroes[hero] for number, hero in kit.heroes.items()}
 
     moved = [with_ids(item.data, own_ids | hero_ids) for item in kit.objects]
     owned = [
@@ -249,11 +259,12 @@ def _new_containers(
     wanted: Mapping[AssetPath, int],
     next_id: int,
     destination: Destination,
+    chance: Random,
 ) -> Iterator[NewContainer]:
     first_id = next_id
     for template, amount in wanted.items():
-        kit = kit_of(template)
         for _ in range(amount):
+            kit = rolled_kit(template, destination.heroes.keys(), chance)
             yield _new_container(template, kit, first_id, destination)
             first_id += len(kit.objects)
 
@@ -271,7 +282,9 @@ def _grown_map(
     ]
 
 
-def with_containers(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
+def with_containers(
+    history: bytes, wanted: Mapping[AssetPath, int], chance: Random
+) -> bytes:
     if not any(wanted.values()):
         return history
 
@@ -287,7 +300,7 @@ def with_containers(history: bytes, wanted: Mapping[AssetPath, int]) -> bytes:
         heroes=_hero_ids(history, objects),
         result=place.result,
     )
-    added = list(_new_containers(wanted, next_id.number, destination))
+    added = list(_new_containers(wanted, next_id.number, destination, chance))
     new = [item for container in added for item in container.objects]
     table = b"".join(
         string_bytes(entry.item.class_name)

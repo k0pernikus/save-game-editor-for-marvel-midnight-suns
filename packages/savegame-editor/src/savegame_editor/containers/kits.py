@@ -10,6 +10,7 @@ from savegame_editor.inventory.object_table import InventoryError
 
 ObjectId = NewType("ObjectId", int)
 HeroName = NewType("HeroName", str)
+PLAYER = HeroName("Character_HR_HNTR")
 
 RARITY_WITHOUT_AN_EXAMPLE = {
     "Artifact_Mystic_Rarity2": 1,

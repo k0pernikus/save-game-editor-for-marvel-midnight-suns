@@ -1,0 +1,42 @@
+from collections.abc import Collection
+
+from savegame_editor.containers.kits import HeroName, Kit
+from savegame_editor.unreal_format.byte_reader import int32_bytes, string_bytes
+from savegame_editor.unreal_format.property_tags import properties
+
+END_OF_OBJECT = string_bytes("None") + int32_bytes(0)
+
+
+def assert_only_heroes_of(actual_kits: list[Kit], team: Collection[HeroName]) -> None:
+    listed = {hero for kit in actual_kits for hero in kit.heroes.values()}
+    others = {
+        "HULK",
+        "SRLW",
+        "WLVR",
+        "CPTA",
+        "SPDR",
+    }
+    cards = {
+        name
+        for kit in actual_kits
+        for item in kit.objects
+        for name in others
+        if f"Ability_HR_{name}_".encode() in item.data
+    }
+    assert (listed - set(team), cards) == (set(), set())
+
+
+def assert_contents_vary(actual_kits: list[Kit]) -> None:
+    contents = {tuple(item.data for item in kit.objects) for kit in actual_kits}
+    assert len(contents) == len(actual_kits), "two containers hold the same"
+
+
+def assert_readable_to_the_end(actual_kit: Kit) -> None:
+    unread = [
+        item.class_name
+        for item in actual_kit.objects
+        if not item.data[
+            list(properties(item.data, 0, numbered=True))[-1].end :
+        ].startswith(END_OF_OBJECT)
+    ]
+    assert not unread, f"sizes do not fit the contents of {unread}"
