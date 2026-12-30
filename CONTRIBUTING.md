@@ -19,7 +19,7 @@ A GitHub Action draws it for every release and publishes it on the `pictures` br
 
 ## Release
 
-Push a version tag. GitHub then runs every check, builds the four programs, attests them and publishes the release. Attestations need a public repository, so in a private one the run fails before anything is published.
+The title of the editor shows the version tag it was built from, or the short commit if there is none. Push a version tag to release. GitHub then runs every check, builds the four programs, attests them and publishes the release. Attestations need a public repository, so in a private one the run fails before anything is published.
 
 ```powershell
 git tag v1.0.0

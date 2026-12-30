@@ -16,7 +16,7 @@ while ($window.Count -eq 0) {
     }
 
     Start-Sleep -Milliseconds 200
-    $window = @(Get-Process -Name $title | Where-Object MainWindowTitle -EQ $title)
+    $window = @(Get-Process -Name $title | Where-Object MainWindowTitle -Like "$title (*)")
 }
 
 if (-not $window[0].CloseMainWindow()) {

@@ -8,13 +8,13 @@ from savegame_picture.demo_saves import DEMO_SAVES, OPENED, RECORDED
 from savegame_picture.window_picture import save_picture
 from savegame_window.app import use_sharp_text
 from savegame_window.editing.form import opened_form
-from savegame_window.window.editor_window import EditorWindow
+from savegame_window.window.editor_window import TITLE, EditorWindow
 
 OFF_SCREEN = wx.Point(-6000, 100)
 
 
 def _demo_window() -> EditorWindow:
-    window = EditorWindow(Path("no-saves-are-read"))
+    window = EditorWindow(Path("no-saves-are-read"), TITLE)
     form = opened_form(RECORDED)
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)

@@ -10,7 +10,7 @@ program=$!
 trap 'kill "$program"' EXIT
 
 deadline=$((SECONDS + 60))
-until xdotool search --onlyvisible --name "^${title}\$"; do
+until xdotool search --onlyvisible --name "^${title} \(.*\)\$"; do
     kill -0 "$program"
     if ((SECONDS > deadline)); then
         printf 'no window called %s opened\n' "$title" >&2

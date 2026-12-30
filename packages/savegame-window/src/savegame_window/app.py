@@ -7,6 +7,7 @@ from pathlib import Path
 import wx
 
 from savegame_editor.save_folder.game_folder import default_game_folder
+from savegame_window.version import running_version
 from savegame_window.window.editor_window import TITLE, EditorWindow
 
 SHARP_ON_EVERY_SCREEN = -4
@@ -39,6 +40,8 @@ def main() -> None:
     app.SetAppearance(wx.App.Appearance.System)
     sys.excepthook = lambda _kind, error, _trace: _show_crash(error)
     threading.excepthook = _show_background_crash
-    window = EditorWindow(default_game_folder(Path.home()))
+    window = EditorWindow(
+        default_game_folder(Path.home()), f"{TITLE} ({running_version()})"
+    )
     window.Show()
     app.MainLoop()

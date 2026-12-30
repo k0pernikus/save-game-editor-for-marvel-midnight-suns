@@ -64,8 +64,8 @@ def _find_saves(folder: Path) -> FoundSaves | NoSaves:
 
 
 class EditorWindow(wx.Frame):
-    def __init__(self, folder: Path) -> None:
-        super().__init__(None, title=TITLE)
+    def __init__(self, folder: Path, title: str) -> None:
+        super().__init__(None, title=title)
         self.folder = folder
         self.opened: OpenSave | NO_SAVE_OPEN = NO_SAVE_OPEN
         self.form = Form(rows=())
