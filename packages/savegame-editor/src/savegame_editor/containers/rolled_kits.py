@@ -10,15 +10,17 @@ from savegame_editor.containers.kits import (
     ObjectId,
     kit_of,
 )
-from savegame_editor.containers.loot import Card, Operation, read_loot
+from savegame_editor.containers.loot import Operation
 from savegame_editor.containers.nested_text import with_text
 from savegame_editor.containers.object_ids import id_property, ids_in
+from savegame_editor.decks.card_catalogue import Card, read_cards
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.asset_path import AssetPath, asset_in
 from savegame_editor.unreal_format.byte_reader import (
     INT32_SIZE,
     Reader,
     int32_bytes,
+    path_bytes,
     string_bytes,
 )
 from savegame_editor.unreal_format.property_tags import (
@@ -114,10 +116,6 @@ def _with_field(data: bytes, name: str, value: bytes) -> bytes:
     return with_value(data, find_property(data, name, 0, numbered=True), value)
 
 
-def _object_value(path: str) -> bytes:
-    return int32_bytes(-1) + string_bytes(path) + int32_bytes(0) + int32_bytes(0)
-
-
 def _path_in(data: bytes, field: str, marker: str) -> str:
     found = find_property(data, field, 0, numbered=True)
     start = data.index(marker.encode(), found.value_offset, found.end)
@@ -139,19 +137,18 @@ def _asset_name(path: str) -> str:
 
 
 def _rolled_card(example: KitObject, card: Card, chance: Random) -> KitObject:
-    upgrades = read_loot().upgrades[card.kind].paths
-    chosen = chance.sample(upgrades, UPGRADES_PER_CARD)
+    chosen = chance.sample(card.modifications, UPGRADES_PER_CARD)
     fields = {
-        "GearCategory": _object_value(
+        "GearCategory": path_bytes(
             asset_in(f"{ITEMS}/Gear/Categories", asset=f"GearCategory_{card.kind}")
         ),
-        "Rarity": _object_value(
+        "Rarity": path_bytes(
             asset_in(f"{ITEMS}/Rarities", asset=f"Rarity{card.rarity}")
         ),
-        "MyTemplate": _object_value(card.gear),
+        "MyTemplate": path_bytes(card.gear),
         "TemplateName_DEBUG": string_bytes(_asset_name(card.gear)) + int32_bytes(0),
         "TrainingTacticalModOptions": int32_bytes(len(chosen))
-        + b"".join(_object_value(path) for path in chosen),
+        + b"".join(path_bytes(modification.path) for modification in chosen),
     }
     old_ability = _path_in(example.data, "GrantedAbilities", "/Game/")
     data = with_text(example.data, old_ability, card.ability)
@@ -220,7 +217,9 @@ def _with_heroes(data: bytes, ids: Collection[ObjectId]) -> bytes:
 def _rolled_coil(
     kit: Kit, tier: Tier, team: Collection[HeroName], chance: Random
 ) -> Kit:
-    available = [card for card in read_loot().cards if card.hero in team]
+    available = [
+        card for card in read_cards() if card.is_in_coils and card.hero in team
+    ]
     squad = _rolled_squad(tier, available, chance)
     cards = _rolled_cards(tier, squad, available, chance)
     heroes = {ObjectId(number): hero for number, hero in enumerate(squad, 1)}
@@ -263,7 +262,7 @@ def _with_required_hero(data: bytes, hero: ObjectId) -> bytes:
 def _with_operation(
     item: KitObject, operation: Operation, numbers: Mapping[HeroName, ObjectId]
 ) -> KitObject:
-    narrative = _object_value(operation.path)
+    narrative = path_bytes(operation.path)
     data = _with_field(item.data, "HeroOpNarrative", narrative)
     located = _with_field(data, "SelectedLocationIndex", int32_bytes(0))
     needed = [numbers[hero] for hero in operation.heroes] or [

@@ -1,0 +1,93 @@
+import json
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import cache
+from importlib.resources import files
+from typing import Literal, TypeIs, get_args
+
+from savegame_editor.containers.kits import HeroName
+from savegame_editor.inventory.object_table import InventoryError
+
+CardKind = Literal["Attack", "Skill", "Heroic"]
+CARD_KINDS: tuple[CardKind, ...] = get_args(CardKind)
+LEGENDARY = 3
+
+
+@dataclass(frozen=True, slots=True)
+class Modification:
+    title: str
+    path: str
+
+
+@dataclass(frozen=True, slots=True)
+class Card:
+    title: str
+    hero: HeroName
+    kind: CardKind
+    rarity: int
+    is_in_coils: bool
+    ability: str
+    gear: str
+    bonus: str
+    upgrade: tuple[str, ...]
+    modifications: tuple[Modification, ...]
+
+    @property
+    def is_legendary(self) -> bool:
+        return self.rarity == LEGENDARY
+
+
+def _is_kind(text: str) -> TypeIs[CardKind]:
+    return text in CARD_KINDS
+
+
+def _modification(entry: object) -> Modification:
+    match entry:
+        case {"title": str(title), "path": str(path)}:
+            return Modification(title=title, path=path)
+        case _:
+            raise InventoryError("the card list has a damaged modification")
+
+
+def _card(entry: object, modifications: Mapping[str, Modification]) -> Card:
+    match entry:
+        case {
+            "title": str(title),
+            "hero": str(hero),
+            "kind": str(kind),
+            "rarity": int(rarity),
+            "in_coils": bool(is_in_coils),
+            "ability": str(ability),
+            "gear": str(gear),
+            "bonus": str(bonus),
+            "upgrade": list(upgrade),
+            "modifications": list(fitting),
+        } if _is_kind(kind):
+            return Card(
+                title=title,
+                hero=HeroName(hero),
+                kind=kind,
+                rarity=rarity,
+                is_in_coils=is_in_coils,
+                ability=ability,
+                gear=gear,
+                bonus=bonus,
+                upgrade=tuple(upgrade),
+                modifications=tuple(modifications[name] for name in fitting),
+            )
+        case _:
+            raise InventoryError("the card list has a damaged card")
+
+
+@cache
+def read_cards() -> tuple[Card, ...]:
+    source = files("savegame_editor.decks") / "examples" / "cards.json"
+    match json.loads(source.read_text(encoding="utf-8")):
+        case {"modifications": dict(entries), "cards": list(cards)}:
+            modifications = {
+                name: _modification(entry) for name, entry in entries.items()
+            }
+
+            return tuple(_card(entry, modifications) for entry in cards)
+        case _:
+            raise InventoryError("the card list of the editor is damaged")

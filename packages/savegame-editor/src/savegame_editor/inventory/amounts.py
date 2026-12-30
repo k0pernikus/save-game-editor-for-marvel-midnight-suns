@@ -15,7 +15,7 @@ from savegame_editor.unreal_format.byte_reader import (
     Reader,
     int32_bytes,
     int64_bytes,
-    string_bytes,
+    path_bytes,
 )
 from savegame_editor.unreal_format.property_tags import (
     Property,
@@ -73,10 +73,7 @@ def current_amounts(history: bytes) -> dict[AssetPath, Amount]:
 def _entry_bytes(path: AssetPath, value: int) -> bytes:
     return b"".join(
         [
-            int32_bytes(-1),
-            string_bytes(path),
-            int32_bytes(0),
-            int32_bytes(0),
+            path_bytes(path),
             int32_bytes(value),
         ]
     )

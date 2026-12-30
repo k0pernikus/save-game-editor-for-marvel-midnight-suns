@@ -33,6 +33,7 @@ from savegame_editor.unreal_format.byte_reader import (
     Reader,
     int32_bytes,
     int64_bytes,
+    path_bytes,
     string_bytes,
 )
 from savegame_editor.unreal_format.property_tags import (
@@ -293,11 +294,7 @@ def with_containers(
         for number, entry in enumerate(new)
     )
     owned = b"".join(
-        id_property(container.objects[0].object_id)
-        + int32_bytes(-1)
-        + string_bytes(container.template)
-        + int32_bytes(0)
-        + int32_bytes(0)
+        id_property(container.objects[0].object_id) + path_bytes(container.template)
         for container in added
     )
     owned_objects = find_property(

@@ -9,6 +9,7 @@ from savegame_editor.containers.object_versions import LatestFields, latest_fiel
 from savegame_editor.containers.owned_containers import owned_containers
 from savegame_editor.containers.regions import RegionName, unlocked_regions
 from savegame_editor.containers.roster import known_heroes, roster_ids
+from savegame_editor.unreal_format.byte_reader import stored_name
 
 CLASSES = "/Script/CodaGame.GameState"
 WAITING_LISTS = (
@@ -72,7 +73,7 @@ def _names_in(data: bytes, names: Collection[str]) -> frozenset[str]:
         name
         for name in names
         if (
-            (f".{name}\0")  # well-actually: multi-line
+            (f".{stored_name(name).text}\0")  # well-actually: multi-line
             .lower()
             .encode()
         )

@@ -4,6 +4,7 @@ import pytest
 from kit_assertions import assert_links_only_to_itself_and_heroes
 from rolled_kit_assertions import (
     assert_contents_vary,
+    assert_only_fitting_modifications,
     assert_only_heroes_of,
     assert_operations_ask_for,
     assert_readable_to_the_end,
@@ -90,3 +91,15 @@ def test_a_hero_op_asks_for_the_hero_of_its_story() -> None:
             "Character_HR_BLAD",
         ],
     )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "container",
+    [item for item in CONTAINERS.resources if "coil" in item.name],
+    ids=lambda item: item.name,
+)
+def test_a_coil_offers_only_modifications_the_game_allows_on_the_card(
+    container: Resource,
+) -> None:
+    assert_only_fitting_modifications(_rolled(container, 40))

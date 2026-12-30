@@ -1,7 +1,11 @@
+from dataclasses import dataclass
+
 from savegame_editor.foundation.editor_error import EditorError
+from savegame_editor.foundation.text_cut import cut_last
 
 INT32_SIZE = 4
 INT64_SIZE = 8
+MOST_DIGITS = 9
 
 
 class UnrealFormatError(EditorError):
@@ -23,6 +27,34 @@ def string_bytes(text: str) -> bytes:
     wide = text.encode("utf-16-le") + b"\x00\x00"
 
     return int32_bytes(-(len(wide) // 2)) + wide
+
+
+@dataclass(frozen=True, slots=True)
+class StoredName:
+    text: str
+    number: int
+
+
+def stored_name(name: str) -> StoredName:
+    parts = cut_last(name, "_")
+    is_number = parts.after.isascii() and parts.after.isdecimal()
+    if not is_number or len(parts.after) > MOST_DIGITS:
+        return StoredName(text=name, number=0)
+
+    if str(int(parts.after)) != parts.after:
+        return StoredName(text=name, number=0)
+
+    return StoredName(text=parts.before, number=int(parts.after) + 1)
+
+
+def name_bytes(name: str) -> bytes:
+    stored = stored_name(name)
+
+    return string_bytes(stored.text) + int32_bytes(stored.number)
+
+
+def path_bytes(path: str) -> bytes:
+    return int32_bytes(-1) + name_bytes(path) + int32_bytes(0)
 
 
 class Reader:
@@ -67,8 +99,9 @@ class Reader:
 
     def name(self, *, numbered: bool) -> str:
         text = self.string()
-        if numbered:
-            self.skip(INT32_SIZE)
+        number = self.int32() if numbered else 0
+        if number > 0:
+            return f"{text}_{number - 1}"
 
         return text
 

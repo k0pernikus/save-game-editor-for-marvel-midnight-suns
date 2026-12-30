@@ -1,8 +1,13 @@
 from collections.abc import Collection
 
-from savegame_editor.containers.kits import HeroName, Kit
+from savegame_editor.containers.kits import HeroName, Kit, KitObject
 from savegame_editor.containers.object_ids import ids_in
-from savegame_editor.unreal_format.byte_reader import int32_bytes, string_bytes
+from savegame_editor.decks.card_catalogue import read_cards
+from savegame_editor.unreal_format.byte_reader import (
+    Reader,
+    int32_bytes,
+    string_bytes,
+)
 from savegame_editor.unreal_format.property_tags import find_property, properties
 
 END_OF_OBJECT = string_bytes("None") + int32_bytes(0)
@@ -63,3 +68,33 @@ def _required_heroes(kit: Kit) -> list[str]:
 def assert_operations_ask_for(actual_kit: Kit, expected_heroes: list[str]) -> None:
     actual = _required_heroes(actual_kit)
     assert actual == expected_heroes, f"operations ask for {actual}"
+
+
+def _options(card: KitObject) -> list[str]:
+    found = find_property(card.data, "TrainingTacticalModOptions", 0, numbered=True)
+    reader = Reader(card.data, found.value_offset)
+
+    return [reader.object_path() for _ in range(reader.int32())]
+
+
+def _fitting(item: KitObject) -> set[str]:
+    granted = find_property(item.data, "GrantedAbilities", 0, numbered=True)
+    abilities = item.data[granted.value_offset : granted.end]
+
+    return {
+        modification.path
+        for card in read_cards()
+        if string_bytes(card.ability) in abilities
+        for modification in card.modifications
+    }
+
+
+def assert_only_fitting_modifications(actual_kits: list[Kit]) -> None:
+    cards = [card for kit in actual_kits for card in kit.objects[1:]]
+    wrong = {
+        option
+        for card in cards
+        for option in _options(card)
+        if option not in _fitting(card)
+    }
+    assert not wrong, f"modifications that do not fit their card: {wrong}"
