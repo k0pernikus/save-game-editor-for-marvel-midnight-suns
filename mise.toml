@@ -17,7 +17,7 @@ typos = "latest"
 [tasks.ty]
 description = "Type-check the packages against their synced environment, for Windows and for Linux alike whatever the host"
 run = [
-  'uv sync --python 3.15 --project "{{config_root}}"',
+  'uv sync --inexact --python 3.15 --project "{{config_root}}"',
   'ty check --python-platform win32 --project "{{config_root}}" "{{config_root}}/packages"',
   'ty check --python-platform linux --project "{{config_root}}" "{{config_root}}/packages"',
 ]
