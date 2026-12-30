@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
 from savegame_editor.decks.wanted_deck import WantedDeck
+from savegame_editor.edited_copy.wanted_changes import ContainerContents
 from savegame_editor.hero_stats.stat_rules import (
     NO_BALANCE,
     NO_FRIENDSHIP,
@@ -38,6 +39,13 @@ def _card_text(owned: OwnedCard) -> str:
         parts.append(owned.modification.title)
 
     return ", ".join(parts)
+
+
+def _content_changes(contents: ContainerContents) -> Iterator[Change]:
+    if contents == "shuffled":
+        yield Change(
+            what="Contents of the containers", before="as saved", after=contents
+        )
 
 
 def _deck_changes(wanted: WantedDeck) -> Iterator[Change]:
@@ -101,9 +109,6 @@ def _stat_changes(wanted: WantedStats) -> Iterator[Change]:
 
 def change_list(form: Form) -> tuple[Change, ...]:
     wanted = changes(form)
-    shuffled = (
-        Change(what="Contents of the containers", before="as saved", after="shuffled"),
-    )
 
     return (
         *(
@@ -113,7 +118,7 @@ def change_list(form: Form) -> tuple[Change, ...]:
             for row in form.rows
             if row.is_changed
         ),
-        *(shuffled if wanted.contents == "shuffled" else ()),
+        *_content_changes(wanted.contents),
         *(change for deck in wanted.decks for change in _deck_changes(deck)),
         *(change for hero in wanted.stats for change in _stat_changes(hero)),
     )
