@@ -8,6 +8,7 @@ from savegame_editor.containers.container_totals import (
 )
 from savegame_editor.decks.deck_edits import with_decks
 from savegame_editor.edited_copy.wanted_changes import WantedChanges
+from savegame_editor.hero_stats.stat_edits import with_stats
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.resources.assignments import asset_amounts
 from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
@@ -35,7 +36,7 @@ def edited_save(
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
     decks = with_decks(amounts, wanted.decks, SystemRandom())
     history = with_container_totals(
-        _with_contents(decks, wanted),
+        _with_contents(with_stats(decks, wanted.stats), wanted),
         asset_amounts(CONTAINERS.resources, wanted.amounts),
     )
 

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import wx
 
 from savegame_editor.decks.wanted_deck import WantedDeck
+from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
@@ -35,6 +36,12 @@ class EditActions:
     change_deck: Callable[
         [
             WantedDeck,
+        ],
+        None,
+    ]
+    change_stats: Callable[
+        [
+            WantedStats,
         ],
         None,
     ]
@@ -74,6 +81,7 @@ class EditPane(wx.Panel):
             self.notebook,
             HeroActions(
                 change_deck=actions.change_deck,
+                change_stats=actions.change_stats,
                 offer_unfound=actions.offer_unfound_cards,
                 upgrade_every_deck=actions.upgrade_every_deck,
             ),

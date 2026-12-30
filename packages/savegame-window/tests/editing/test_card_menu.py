@@ -80,11 +80,13 @@ def test_unfound_cards_say_so_until_they_are_enabled() -> None:
 def test_upgrading_every_deck_leaves_modifications_and_upgraded_cards_alone() -> None:
     deck = _deck().recorded
     upgraded = replace(deck.cards[0], is_upgraded=True)
+    changed = replace(deck, cards=(upgraded, *deck.cards[1:]))
     form = opened_form(
         {},
         [
-            replace(deck, cards=(upgraded, *deck.cards[1:])),
+            changed,
         ],
+        [],
     )
 
     wanted = changes(with_every_deck_upgraded(form)).decks[0]

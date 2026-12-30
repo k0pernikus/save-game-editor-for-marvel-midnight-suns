@@ -130,7 +130,10 @@ def copy(
         found = found_resources(current_amounts(original.history))
         editable = editable_resources(found, add_unfound=add_unfound)
         wanted = WantedChanges(
-            amounts=expand_assignments(parsed, editable), contents=contents, decks=()
+            amounts=expand_assignments(parsed, editable),
+            contents=contents,
+            decks=(),
+            stats=(),
         )
         _print_skipped(parsed, editable)
         if wanted.count == 0:

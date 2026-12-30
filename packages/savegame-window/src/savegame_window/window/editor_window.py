@@ -6,6 +6,7 @@ import wx
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
+from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_editor.save_folder.campaign_saves import (
     CampaignSave,
@@ -22,6 +23,7 @@ from savegame_window.editing.form import (
     with_every_deck_upgraded,
     with_plenty,
     with_shuffled_contents,
+    with_stats,
     with_unfound_cards_offered,
     with_unfound_enabled,
     with_value,
@@ -84,6 +86,7 @@ class EditorWindow(wx.Frame):
                 edit=self._edit,
                 enable=self._enable,
                 change_deck=self._change_deck,
+                change_stats=self._change_stats,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
@@ -199,7 +202,7 @@ class EditorWindow(wx.Frame):
 
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
-        self.form = opened_form(opened.recorded, opened.decks)
+        self.form = opened_form(opened.recorded, opened.decks, opened.stats)
         self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
 
@@ -218,6 +221,9 @@ class EditorWindow(wx.Frame):
     def _change_deck(self, wanted: WantedDeck) -> None:
         self._show_decks(with_deck(self.form, wanted))
 
+    def _change_stats(self, wanted: WantedStats) -> None:
+        self._show_decks(with_stats(self.form, wanted))
+
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))
 
@@ -232,7 +238,8 @@ class EditorWindow(wx.Frame):
 
     def _undo(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
-            self._show_form(opened_form(self.opened.recorded, self.opened.decks))
+            opened = self.opened
+            self._show_form(opened_form(opened.recorded, opened.decks, opened.stats))
 
     def _save(self) -> None:
         opened = self.opened

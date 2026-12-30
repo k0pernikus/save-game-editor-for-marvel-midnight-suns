@@ -7,6 +7,7 @@ from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import CARDS_IN_A_DECK
 from savegame_editor.decks.wanted_deck import WantedDeck, with_every_upgrade
+from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_window.editing.card_menu import (
     CardGroup,
     card_menu,
@@ -16,6 +17,7 @@ from savegame_window.editing.card_menu import (
 from savegame_window.editing.form import Form
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.headings import section_heading
+from savegame_window.window.stat_panel import StatPanel
 
 GAP = 8
 SCROLL_STEP = 16
@@ -31,6 +33,12 @@ class HeroActions:
     change_deck: Callable[
         [
             WantedDeck,
+        ],
+        None,
+    ]
+    change_stats: Callable[
+        [
+            WantedStats,
         ],
         None,
     ]
@@ -66,6 +74,7 @@ class HeroPage(wx.Panel):
         self.rows = [
             DeckRow(self.list, place, row_actions) for place in range(CARDS_IN_A_DECK)
         ]
+        self.stats = StatPanel(self.list, self._stats, actions.change_stats)
         self.enable = wx.Button(self, label="Enable cards not found yet")
         self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
         self.upgrade_every_deck = wx.Button(self, label="Upgrade all cards")
@@ -97,6 +106,7 @@ class HeroPage(wx.Panel):
 
         padding = wx.BoxSizer(wx.VERTICAL)
         padding.Add(grid, 0, wx.EXPAND | wx.ALL, gap)
+        padding.Add(self.stats, 0, wx.EXPAND | wx.ALL, gap)
         self.list.SetSizer(padding)
         about = wx.StaticText(self, label=ABOUT_THE_SPARES)
         layout = wx.BoxSizer(wx.VERTICAL)
@@ -111,6 +121,9 @@ class HeroPage(wx.Panel):
 
     def _deck(self) -> WantedDeck:
         return next(deck for deck in self.form.decks if deck.recorded.hero == self.hero)
+
+    def _stats(self) -> WantedStats:
+        return next(hero for hero in self.form.stats if hero.recorded.hero == self.hero)
 
     def _menu(self, place: int) -> tuple[CardGroup, ...]:
         return card_menu(
@@ -158,6 +171,11 @@ class HeroPage(wx.Panel):
         self.summary.SetLabel(deck_summary(wanted))
         for row in self.rows:
             row.show(wanted)
+
+        has_stats = self.hero in {hero.recorded.hero for hero in self.form.stats}
+        self.stats.Show(has_stats)
+        if has_stats:
+            self.stats.show(self._stats())
 
         self.upgrade_deck.Enable(not wanted.is_fully_upgraded)
         self.upgrade_every_deck.Enable(

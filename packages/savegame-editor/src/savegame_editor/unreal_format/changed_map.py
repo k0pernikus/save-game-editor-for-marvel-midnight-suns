@@ -1,4 +1,4 @@
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
@@ -16,7 +16,7 @@ from savegame_editor.unreal_format.property_tags import (
 )
 
 END_OF_STRUCT = name_bytes(END_OF_PROPERTIES)
-PartKind = Literal["ObjectProperty", "StructProperty"]
+PartKind = Literal["EnumProperty", "IntProperty", "ObjectProperty", "StructProperty"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +26,7 @@ class MapShape:
 
 
 BY_PATH = MapShape(key="ObjectProperty", value="StructProperty")
+BY_CHOICE = MapShape(key="EnumProperty", value="IntProperty")
 BY_ID = MapShape(key="StructProperty", value="ObjectProperty")
 
 
@@ -39,6 +40,10 @@ class ChangedMap:
 def _take_part(reader: Reader, kind: PartKind) -> bytes:
     start = reader.offset
     match kind:
+        case "EnumProperty":
+            reader.name(numbered=True)
+        case "IntProperty":
+            reader.int32()
         case "ObjectProperty":
             reader.object_path()
         case "StructProperty":
@@ -62,6 +67,16 @@ def read_changed_map(data: bytes, found: Property, shape: MapShape) -> ChangedMa
         raise UnrealFormatError(f"the map {found.name} has an unexpected size")
 
     return ChangedMap(shape=shape, removed=removed, entries=entries)
+
+
+def changed_map_in(
+    data: bytes, fields: Iterable[Property], name: str, shape: MapShape
+) -> ChangedMap:
+    for found in fields:
+        if found.name == name:
+            return read_changed_map(data, found, shape)
+
+    return ChangedMap(shape=shape)
 
 
 def followed_by(earlier: ChangedMap, later: ChangedMap) -> ChangedMap:

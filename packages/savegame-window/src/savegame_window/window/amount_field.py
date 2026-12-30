@@ -1,8 +1,7 @@
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import wx
-
-from savegame_editor.resources.resource import Resource
 
 
 def _select_on_focus(child: wx.Window) -> None:
@@ -16,18 +15,25 @@ def _select_all(event: wx.FocusEvent, text: wx.TextCtrl) -> None:
     wx.CallAfter(text.SelectAll)
 
 
+@dataclass(frozen=True, slots=True)
+class FieldLimits:
+    label: str
+    highest: int
+    step: int
+
+
 class AmountField(wx.SpinCtrlDouble):
     def __init__(
-        self, parent: wx.Window, resource: Resource, when_changed: Callable[[], None]
+        self, parent: wx.Window, limits: FieldLimits, when_changed: Callable[[], None]
     ) -> None:
         super().__init__(
             parent,
             min=0,
-            max=resource.highest,
-            inc=resource.step,
-            name=resource.label,
+            max=limits.highest,
+            inc=limits.step,
+            name=limits.label,
         )
-        self.highest = resource.highest
+        self.highest = limits.highest
         self.SetDigits(0)
         self.Bind(wx.EVT_SPINCTRLDOUBLE, lambda _: when_changed())
         self.Bind(wx.EVT_TEXT, lambda _: when_changed())

@@ -5,7 +5,7 @@ import wx
 
 from savegame_editor.resources.resource import CategoryTitle, ResourceName, SectionTitle
 from savegame_window.editing.form import Form, Row
-from savegame_window.window.amount_field import AmountField
+from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
 
 GAP = 8
@@ -73,7 +73,13 @@ class AmountPage(wx.Panel):
         controls = RowControls(
             label=wx.StaticText(self.list, label=row.resource.label),
             field=AmountField(
-                self.list, row.resource, lambda: self._report(row.resource.name)
+                self.list,
+                FieldLimits(
+                    label=row.resource.label,
+                    highest=row.resource.highest,
+                    step=row.resource.step,
+                ),
+                lambda: self._report(row.resource.name),
             ),
             note=wx.StaticText(self.list, label="not found yet"),
         )

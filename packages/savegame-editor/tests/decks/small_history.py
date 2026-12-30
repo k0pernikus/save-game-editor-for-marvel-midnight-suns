@@ -14,6 +14,12 @@ from savegame_editor.decks.owned_decks import (
     GEAR_CLASS,
     slot_key,
 )
+from savegame_editor.hero_stats.owned_stats import (
+    BALANCE_CLASS,
+    BONUS_FIELD,
+    bonus_key,
+)
+from savegame_editor.hero_stats.stat_rules import StatName
 from savegame_editor.inventory.inventory_versions import INVENTORY_CLASS
 from savegame_editor.unreal_format.byte_reader import (
     int32_bytes,
@@ -23,6 +29,7 @@ from savegame_editor.unreal_format.byte_reader import (
     string_bytes,
 )
 from savegame_editor.unreal_format.changed_map import (
+    BY_CHOICE,
     BY_ID,
     BY_PATH,
     END_OF_STRUCT,
@@ -31,12 +38,14 @@ from savegame_editor.unreal_format.changed_map import (
 )
 from savegame_editor.unreal_format.property_bytes import (
     map_property,
+    number_property,
     object_property,
     struct_property,
 )
 
 COLLECTION = ObjectId(1)
 HUNTER = ObjectId(2)
+BALANCE = ObjectId(3)
 FIRST_CARD = 10
 NEXT_ID = 100
 FRAME = 1
@@ -108,6 +117,12 @@ def _slots(numbers: Mapping[int, int], cards: Mapping[int, Card]) -> bytes:
     }
 
     return map_bytes(DECK_FIELD, ChangedMap(shape=BY_PATH, entries=entries))
+
+
+def _bonuses(values: Mapping[StatName, int]) -> bytes:
+    entries = {bonus_key(name): int32_bytes(value) for name, value in values.items()}
+
+    return map_bytes(BONUS_FIELD, ChangedMap(shape=BY_CHOICE, entries=entries))
 
 
 def _gear(number: int, card: Card, owner: ObjectId) -> SmallObject:
@@ -203,10 +218,26 @@ def small_history(
                 _id_field("ObjectID", HUNTER)
                 + _slots(held, cards)
                 + map_bytes(FOUND_FIELD, found)
+                + number_property("CharacterLevel", 10)
+                + number_property("TotalCharacterLevelXP", 1500)
+                + _bonuses(
+                    {
+                        "Crit": 10,
+                        "Power": 4,
+                    }
+                )
+                + _id_field("BalanceStateID", BALANCE)
                 + END_OF_OBJECT,
             ),
             SmallObject(
                 PLAYER_CLASS, hunter, _slots(added_later, cards) + END_OF_OBJECT
+            ),
+            SmallObject(
+                BALANCE_CLASS,
+                -1,
+                number_property("BalanceValue", -59)
+                + _id_field("ObjectID", BALANCE)
+                + END_OF_OBJECT,
             ),
             *[
                 _gear(number, card, COLLECTION if number in listed else HUNTER)

@@ -11,6 +11,7 @@ from savegame_editor.edited_copy.wanted_changes import (
     ContainerContents,
     WantedChanges,
 )
+from savegame_editor.hero_stats.stat_rules import HeroStats, WantedStats
 from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.resources.resource import (
     CategoryTitle,
@@ -40,6 +41,7 @@ class Form:
     contents: ContainerContents = "kept"
     decks: tuple[WantedDeck, ...] = ()
     is_unfound_card_offered: bool = False
+    stats: tuple[WantedStats, ...] = ()
 
     @property
     def can_shuffle(self) -> bool:
@@ -51,8 +53,13 @@ class Form:
         return [row for row in self.rows if row.category == category]
 
 
-def opened_form(recorded: Mapping[ResourceName, int], decks: Sequence[Deck]) -> Form:
+def opened_form(
+    recorded: Mapping[ResourceName, int],
+    decks: Sequence[Deck],
+    stats: Sequence[HeroStats],
+) -> Form:
     return Form(
+        stats=tuple(WantedStats(recorded=hero, current=hero) for hero in stats),
         decks=tuple(unchanged(deck) for deck in decks),
         rows=tuple(
             Row(
@@ -112,6 +119,16 @@ def with_deck(form: Form, wanted: WantedDeck) -> Form:
     )
 
 
+def with_stats(form: Form, wanted: WantedStats) -> Form:
+    return replace(
+        form,
+        stats=tuple(
+            wanted if hero.recorded.hero == wanted.recorded.hero else hero
+            for hero in form.stats
+        ),
+    )
+
+
 def with_every_deck_upgraded(form: Form) -> Form:
     return replace(form, decks=tuple(with_every_upgrade(deck) for deck in form.decks))
 
@@ -129,4 +146,5 @@ def changes(form: Form) -> WantedChanges:
         amounts={row.resource.name: row.value for row in form.rows if row.is_changed},
         contents=form.contents,
         decks=tuple(deck for deck in form.decks if deck.change_count),
+        stats=tuple(hero for hero in form.stats if hero.change_count),
     )

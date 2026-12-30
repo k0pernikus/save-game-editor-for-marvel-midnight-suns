@@ -39,10 +39,8 @@ from savegame_editor.unreal_format.changed_map import (
     BY_ID,
     BY_PATH,
     END_OF_STRUCT,
-    ChangedMap,
-    MapShape,
+    changed_map_in,
     map_bytes,
-    read_changed_map,
     with_entries,
     without_entries,
 )
@@ -108,16 +106,6 @@ def _placed(wanted: WantedDeck, new_ids: Iterator[ObjectId]) -> PlacedDeck:
     )
 
 
-def _changed_field(
-    history: bytes, version: ObjectVersion, name: str, shape: MapShape
-) -> ChangedMap:
-    for found in version.fields:
-        if found.name == name:
-            return read_changed_map(history, found, shape)
-
-    return ChangedMap(shape=shape)
-
-
 def _slot_entry(held: Held) -> bytes:
     return b"".join(
         [
@@ -150,7 +138,9 @@ def _hero_fields(
     return {
         name: map_bytes(
             name,
-            with_entries(_changed_field(history, version, name, BY_PATH), entries),
+            with_entries(
+                changed_map_in(history, version.fields, name, BY_PATH), entries
+            ),
         )
         for name, entries in fields.items()
         if entries
@@ -227,7 +217,7 @@ def _collection_fields(
     if not left and not joined:
         return {}
 
-    current = _changed_field(history, version, COLLECTION_FIELD, BY_ID)
+    current = changed_map_in(history, version.fields, COLLECTION_FIELD, BY_ID)
     changed = with_entries(without_entries(current, joined), left)
     if version.item.previous_version == NO_PREVIOUS_VERSION:
         changed = replace(changed, removed=())
