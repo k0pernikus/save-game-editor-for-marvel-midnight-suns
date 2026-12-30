@@ -9,3 +9,4 @@ build/
 dist/
 *.sav
 !packages/*/tests/**/snapshots/*.sav
+.claude/settings.local.json
