@@ -1,32 +1,60 @@
 name: release
 
 on:
-  push:
-    tags:
-      - v*
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+
 jobs:
+  version:
+    name: work out the version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5.8.0
+      - id: next
+        run: tools/next-version.sh
+
   checks:
+    needs: version
     uses: ./.github/workflows/checks.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
 
   release:
-    needs: checks
+    name: publish ${{ needs.version.outputs.version }}
+    needs:
+      - version
+      - checks
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
       attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v5.8.0
       - uses: actions/download-artifact@v8.0.2
         with:
           pattern: totally-legit-savegame-editor-*
           path: builds
       - name: name each program after its system
         run: tools/collect-release.sh builds release
+      - name: write the release notes
+        run: tools/release-notes.sh "$VERSION" notes.md
       - name: attest that this repository built the programs
         uses: actions/attest@v4.2.2
         with:
@@ -36,9 +64,11 @@ jobs:
           for program in release/*; do
             gh attestation verify "$program" --repo "$GITHUB_REPOSITORY"
           done
-        env:
-          GH_TOKEN: ${{ github.token }}
       - name: publish the release
-        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" release/* --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md
+
+  picture:
+    needs: release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/picture.yml

@@ -6,6 +6,11 @@ on:
       - "**"
   pull_request:
   workflow_call:
+    inputs:
+      version:
+        description: the release these programs are built for
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -63,6 +68,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes libgtk-3-0t64 libnotify4 libsdl2-2.0-0 libsm6 libxtst6 xdotool xvfb
+      - name: name the build after its release
+        if: inputs.version
+        run: git tag "$VERSION"
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
       - run: mise run ${{ matrix.task }}
       - name: ask the command line program for its help
         if: matrix.task == 'build-command'

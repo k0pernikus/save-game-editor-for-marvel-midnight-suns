@@ -15,13 +15,27 @@ To run the command line program from the source, put `uv run --python 3.15` in f
 
 ## README picture
 
-A GitHub Action draws it for every release and publishes it on the `pictures` branch. To refresh it in between, run `gh workflow run picture`.
+The release workflow draws it and publishes it on the `pictures` branch. To refresh it in between, run `gh workflow run picture`.
+
+## Versions
+
+Versions follow [Semantic Versioning](https://semver.org/) from the player's point of view. [Commitizen](https://commitizen-tools.github.io/commitizen/) works out the next one from the commit messages since the last release:
+
+| Commit | Next version | Use it for |
+|:---|:---|:---|
+| `fix:`, `perf:`, `refactor:` | 1.0.**1** | Something works that did not before |
+| `feat:` | 1.**1**.0 | The editor can do something new |
+| `feat!:` or `BREAKING CHANGE:` in the message | **2**.0.0 | Commands or resource names of the command line change, or saves that used to work no longer do |
+| `docs:`, `test:`, `ci:`, `chore:` | no release | Nothing a player notices |
+
+A commit hook rejects messages in any other form. The tag of a release is the only place that holds the version, so there is no number to raise in a file. The title of the editor shows it, or the short commit in a build that is not a release.
 
 ## Release
 
-The title of the editor shows the version tag it was built from, or the short commit if there is none. Push a version tag to release. GitHub then runs every check, builds the four programs, attests them and publishes the release. Attestations need a public repository, so in a private one the run fails before anything is published.
+Releases are built and published by GitHub alone. Builds on your own computer are for development.
 
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+gh workflow run release
 ```
+
+The workflow works out the version, runs every check, builds the four programs, attests them, and publishes them with a list of changes. The tag comes last, so a run that fails leaves nothing behind. It stops if there is nothing new to release. Attestations need a public repository.
