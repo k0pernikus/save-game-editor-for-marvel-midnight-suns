@@ -77,6 +77,14 @@ def _options(card: KitObject) -> list[str]:
     return [reader.object_path() for _ in range(reader.int32())]
 
 
+def _applied(card: KitObject) -> list[str]:
+    return [
+        Reader(card.data, found.value_offset).object_path()
+        for found in properties(card.data, 0, numbered=True)
+        if found.name == "TrainingTacticalMod"
+    ]
+
+
 def _fitting(item: KitObject) -> set[str]:
     granted = find_property(item.data, "GrantedAbilities", 0, numbered=True)
     abilities = item.data[granted.value_offset : granted.end]
@@ -94,7 +102,7 @@ def assert_only_fitting_modifications(actual_kits: list[Kit]) -> None:
     wrong = {
         option
         for card in cards
-        for option in _options(card)
+        for option in (*_options(card), *_applied(card))
         if option not in _fitting(card)
     }
     assert not wrong, f"modifications that do not fit their card: {wrong}"

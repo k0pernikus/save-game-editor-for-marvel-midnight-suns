@@ -19,7 +19,7 @@ PROGRESS = Progress(
 
 def _demo_window() -> EditorWindow:
     window = EditorWindow(Path("no-saves-are-read"), TITLE)
-    form = opened_form(RECORDED, [], [])
+    form = opened_form(RECORDED, [], [], 0)
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
     window.editing.show_save(OPENED.title, form, PROGRESS)

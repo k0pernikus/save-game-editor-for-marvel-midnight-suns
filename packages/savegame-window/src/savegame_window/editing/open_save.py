@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.containers.regions import region_labels
 from savegame_editor.containers.roster import roster_labels
+from savegame_editor.decks.misplaced_modifications import misplaced_cards
 from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_rules import HeroStats
@@ -22,6 +23,7 @@ class OpenSave:
     recorded: Mapping[ResourceName, int]
     decks: tuple[Deck, ...]
     stats: tuple[HeroStats, ...]
+    misplaced: int
     progress: Progress
 
 
@@ -45,6 +47,7 @@ def open_save(source: CampaignSave) -> OpenSave:
         recorded=recorded | containers,
         decks=owned_decks(save.history),
         stats=owned_stats(save.history),
+        misplaced=len(misplaced_cards(save.history)),
         progress=Progress(
             heroes=roster_labels(save.history), regions=region_labels(save.history)
         ),

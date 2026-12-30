@@ -22,6 +22,7 @@ from savegame_window.editing.form import (
     with_deck,
     with_every_deck_upgraded,
     with_plenty,
+    with_repaired_modifications,
     with_shuffled_contents,
     with_stats,
     with_unfound_cards_offered,
@@ -70,6 +71,10 @@ def _find_saves(folder: Path) -> FoundSaves | NoSaves:
     return FoundSaves(saves=saves)
 
 
+def _form_of(opened: OpenSave) -> Form:
+    return opened_form(opened.recorded, opened.decks, opened.stats, opened.misplaced)
+
+
 class EditorWindow(wx.Frame):
     def __init__(self, folder: Path, title: str) -> None:
         super().__init__(None, title=title)
@@ -91,6 +96,7 @@ class EditorWindow(wx.Frame):
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
                 shuffle=self._shuffle,
+                repair=self._repair,
                 undo=self._undo,
                 save=self._save,
             ),
@@ -202,7 +208,7 @@ class EditorWindow(wx.Frame):
 
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
-        self.form = opened_form(opened.recorded, opened.decks, opened.stats)
+        self.form = _form_of(opened)
         self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
 
@@ -236,10 +242,12 @@ class EditorWindow(wx.Frame):
     def _shuffle(self) -> None:
         self._show_form(with_shuffled_contents(self.form))
 
+    def _repair(self) -> None:
+        self._show_form(with_repaired_modifications(self.form))
+
     def _undo(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
-            opened = self.opened
-            self._show_form(opened_form(opened.recorded, opened.decks, opened.stats))
+            self._show_form(_form_of(self.opened))
 
     def _save(self) -> None:
         opened = self.opened

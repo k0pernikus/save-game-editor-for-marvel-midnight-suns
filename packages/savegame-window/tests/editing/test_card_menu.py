@@ -95,6 +95,7 @@ def test_upgrading_every_deck_leaves_modifications_and_upgraded_cards_alone() ->
             changed,
         ],
         [],
+        0,
     )
 
     wanted = changes(with_every_deck_upgraded(form)).decks[0]

@@ -17,6 +17,8 @@ Greyed-out rows are things you have not found in the game yet. You can enable th
 
 Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade all cards** those of all heroes.
 
+Version 1.1.0 and older put cards with modifications that do not belong on them into Gamma Coils. If your save has such cards, **Repair modifications** under **Containers** replaces them.
+
 The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
 
 Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. A friendship level set here may come without the rewards of the game: fill up its points instead to level up in the game.

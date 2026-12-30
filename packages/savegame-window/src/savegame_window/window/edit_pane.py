@@ -49,6 +49,7 @@ class EditActions:
     upgrade_every_deck: Callable[[], None]
     plenty: Callable[[], None]
     shuffle: Callable[[], None]
+    repair: Callable[[], None]
     undo: Callable[[], None]
     save: Callable[[], None]
 
@@ -108,7 +109,11 @@ class EditPane(wx.Panel):
 
     def _add_containers(self, actions: EditActions) -> ContainerPage:
         page = ContainerPage(
-            self.notebook, actions.edit, actions.enable, actions.shuffle
+            self.notebook,
+            actions.edit,
+            actions.enable,
+            actions.shuffle,
+            actions.repair,
         )
         self.notebook.AddPage(page, CONTAINERS.title)
 

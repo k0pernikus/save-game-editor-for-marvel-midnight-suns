@@ -26,6 +26,7 @@ from savegame_editor.unreal_format.byte_reader import (
 from savegame_editor.unreal_format.property_tags import (
     GUID_SIZE,
     find_property,
+    properties,
     with_value,
 )
 
@@ -116,6 +117,10 @@ def _with_field(data: bytes, name: str, value: bytes) -> bytes:
     return with_value(data, find_property(data, name, 0, numbered=True), value)
 
 
+def _has_field(data: bytes, name: str) -> bool:
+    return any(found.name == name for found in properties(data, 0, numbered=True))
+
+
 def _path_in(data: bytes, field: str, marker: str) -> str:
     found = find_property(data, field, 0, numbered=True)
     start = data.index(marker.encode(), found.value_offset, found.end)
@@ -137,7 +142,7 @@ def _asset_name(path: str) -> str:
 
 
 def rolled_card(example: KitObject, card: Card, chance: Random) -> KitObject:
-    chosen = chance.sample(card.modifications, UPGRADES_PER_CARD)
+    applied, *chosen = chance.sample(card.modifications, 1 + UPGRADES_PER_CARD)
     fields = {
         "GearCategory": path_bytes(
             asset_in(f"{ITEMS}/Gear/Categories", asset=f"GearCategory_{card.kind}")
@@ -152,6 +157,9 @@ def rolled_card(example: KitObject, card: Card, chance: Random) -> KitObject:
     }
     old_ability = _path_in(example.data, "GrantedAbilities", "/Game/")
     data = with_text(example.data, old_ability, card.ability)
+    if _has_field(data, "TrainingTacticalMod"):
+        fields["TrainingTacticalMod"] = path_bytes(applied.path)
+
     for name, value in fields.items():
         data = _with_field(data, name, value)
 
