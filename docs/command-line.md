@@ -13,10 +13,10 @@ savegame-editor show LETS_TRY
 ## Make an edited copy
 
 ```powershell
-savegame-editor copy LETS_TRY MY_RUN credits=5000 intel=500
+savegame-editor copy LETS_TRY credits=5000 intel=500
 ```
 
-This copies `LETS_TRY` to a new save called `MY_RUN`. Names can use letters, digits, `_` and `-`.
+This writes a new save called `LETS_TRY_modified_000`. The next copy of `LETS_TRY` is `LETS_TRY_modified_001`. A copy of a copy gets a number of its own: `LETS_TRY_modified_000_000`.
 
 The number is the new total, not an amount to add, so it can also lower a resource.
 
@@ -25,31 +25,31 @@ The number is the new total, not an amount to add, so it can also lower a resour
 Raise all essences:
 
 ```powershell
-savegame-editor copy LETS_TRY ESSENCES attack-essence=1000 skill-essence=1000 heroic-essence=1000
+savegame-editor copy LETS_TRY attack-essence=1000 skill-essence=1000 heroic-essence=1000
 ```
 
 Raise every reagent you have already found:
 
 ```powershell
-savegame-editor copy LETS_TRY REAGENTS all-reagents=99
+savegame-editor copy LETS_TRY all-reagents=99
 ```
 
 Set all reagents, but give one of them its own amount. Later values win:
 
 ```powershell
-savegame-editor copy LETS_TRY MUSHROOMS all-reagents=50 oyster-mushroom=99
+savegame-editor copy LETS_TRY all-reagents=50 oyster-mushroom=99
 ```
 
 Get every gift:
 
 ```powershell
-savegame-editor copy LETS_TRY GIFTS all-gifts=5
+savegame-editor copy LETS_TRY all-gifts=5
 ```
 
 ## Verify a save
 
 ```powershell
-savegame-editor verify MY_RUN
+savegame-editor verify LETS_TRY_modified_000
 ```
 
 The game stores two checksums in every save and rejects the save if they do not match. `verify` recalculates both, then checks that the save can be unpacked and its inventory read. It stops with an error if anything is wrong. `copy` runs the same checksum test on every save it writes.
@@ -61,7 +61,7 @@ By default, only resources the save already knows can be changed. Something you 
 `--add-unfound` adds them anyway:
 
 ```powershell
-savegame-editor copy LETS_TRY EVERYTHING all-reagents=99 --add-unfound
+savegame-editor copy LETS_TRY all-reagents=99 --add-unfound
 ```
 
 This may affect quests that ask you to find a reagent, such as everbloom.

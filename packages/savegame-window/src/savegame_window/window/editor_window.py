@@ -3,6 +3,7 @@ from pathlib import Path
 
 import wx
 
+from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_editor.save_folder.campaign_saves import (
@@ -22,9 +23,7 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.open_save import (
     OpenSave,
-    WrittenCopy,
     open_save,
-    write_modified_copy,
 )
 from savegame_window.window.background_work import run_in_background
 from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
@@ -217,7 +216,9 @@ class EditorWindow(wx.Frame):
         wanted = changes(self.form)
         self._start()
         run_in_background(
-            lambda: write_modified_copy(opened, wanted), self._show_written, self._fail
+            lambda: write_modified_copy(opened.save, opened.source.path, wanted),
+            self._show_written,
+            self._fail,
         )
 
     def _show_written(self, copy: WrittenCopy) -> None:

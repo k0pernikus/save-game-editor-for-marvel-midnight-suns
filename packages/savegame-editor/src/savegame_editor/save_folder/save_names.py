@@ -1,4 +1,3 @@
-import string
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -7,21 +6,10 @@ from savegame_editor.foundation.text_cut import cut
 
 MANUAL_SAVE_PREFIX = "ManualSave_"
 SAVE_SUFFIX = ".sav"
-MAX_NAME_LENGTH = 24
-NAME_CHARACTERS = frozenset(string.ascii_letters + string.digits + "_-")
 
 
 class SaveNameError(EditorError):
     pass
-
-
-def checked_copy_name(text: str) -> str:
-    if not 1 <= len(text) <= MAX_NAME_LENGTH or not NAME_CHARACTERS.issuperset(text):
-        raise SaveNameError(
-            f"{text!r}: use 1 to {MAX_NAME_LENGTH} letters, digits, _ or -"
-        )
-
-    return text
 
 
 def matching_save(saves: Iterable[Path], text: str) -> Path:

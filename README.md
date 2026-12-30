@@ -23,8 +23,10 @@ Download [`totally-legit-savegame-editor-cli-windows.exe` or `totally-legit-save
 
 ```powershell
 .\savegame-editor show LETS_TRY
-.\savegame-editor copy LETS_TRY MY_RUN credits=5000 intel=500
+.\savegame-editor copy LETS_TRY credits=5000 intel=500
 ```
+
+The copy is called `LETS_TRY_modified_000`, the next one `LETS_TRY_modified_001`.
 
 All commands and names are in the [command line reference](docs/command-line.md).
 

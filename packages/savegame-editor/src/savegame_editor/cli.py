@@ -1,13 +1,9 @@
-import uuid
 from collections.abc import Generator
 from contextlib import contextmanager
 
 import rich_click as click
 
-from savegame_editor.edited_copy.edited_save import (
-    edited_save,
-    write_new_save,
-)
+from savegame_editor.edited_copy.modified_copy import write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.inventory.amounts import (
     current_amounts,
@@ -29,10 +25,6 @@ from savegame_editor.save_file.save_codec import (
     decode_save,
 )
 from savegame_editor.save_folder.game_folder import find_save
-from savegame_editor.save_folder.save_names import (
-    checked_copy_name,
-    copy_file_name,
-)
 
 
 @contextmanager
@@ -98,18 +90,14 @@ def verify(save: str) -> None:
 
 @cli.command(help="Write an edited copy of a save as a new save.")
 @click.argument("save")
-@click.argument("new_name")
 @click.argument("assignments", nargs=-1, required=True)
 @click.option(
     "--add-unfound",
     is_flag=True,
     help="Also add resources this save has not found yet. Gifts never need this.",
 )
-def copy(
-    save: str, new_name: str, assignments: tuple[str, ...], *, add_unfound: bool
-) -> None:
+def copy(save: str, assignments: tuple[str, ...], *, add_unfound: bool) -> None:
     with _errors_for_the_command_line():
-        name = checked_copy_name(new_name)
         parsed = [parse_assignment(text) for text in assignments]
         source = find_save(save)
         original = decode_save(source.read_bytes())
@@ -120,17 +108,9 @@ def copy(
         if not wanted:
             raise click.UsageError("nothing to change in this save")
 
-        edited = edited_save(
-            original,
-            wanted,
-            name,
-            (uuid)  # well-actually: multi-line
-            .uuid4()
-            .bytes,
-        )
-        existing = [file.name for file in source.parent.iterdir()]
-        target = source.parent / copy_file_name(existing, name)
-        written = write_new_save(edited, target)
-        click.echo(f"written: {target}")
-        _print_checksums(written)
-        _print_amounts(edited.history)
+        written = write_modified_copy(original, source, wanted)
+        content = written.path.read_bytes()
+        click.echo(f"saved as: {written.title}")
+        click.echo(f"written: {written.path}")
+        _print_checksums(content)
+        _print_amounts(decode_save(content).history)

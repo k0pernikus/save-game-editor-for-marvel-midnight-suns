@@ -22,7 +22,7 @@ def edited_save(
     return renamed(replace(original, history=history), title, save_id)
 
 
-def write_new_save(save: SaveFile, target: Path) -> bytes:
+def write_new_save(save: SaveFile, target: Path) -> None:
     content = encode_save(save)
     if decode_save(content) != save:
         raise SaveFormatError("the edited save does not decode to the intended content")
@@ -30,8 +30,5 @@ def write_new_save(save: SaveFile, target: Path) -> bytes:
     with target.open("xb") as stream:
         stream.write(content)
 
-    written = target.read_bytes()
-    if written != content:
+    if target.read_bytes() != content:
         raise SaveFormatError(f"{target} was not written correctly, delete it")
-
-    return written

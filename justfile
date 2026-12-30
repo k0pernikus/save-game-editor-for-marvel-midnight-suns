@@ -23,7 +23,7 @@ show save:
 verify save:
     uv run --python 3.15 --project "{{justfile_directory()}}" savegame-editor verify "$@"
 
-copy save new_name +assignments:
+copy save +assignments:
     uv run --python 3.15 --project "{{justfile_directory()}}" savegame-editor copy "$@"
 
 hooks:

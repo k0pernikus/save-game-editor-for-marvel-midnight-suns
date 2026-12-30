@@ -7,7 +7,7 @@ from savegame_editor.save_folder.save_names import (
     copy_file_name,
 )
 
-MODIFIED_MARKER = "_modified_"
+MODIFIED = "_modified"
 NAME_WITHOUT_LETTERS = "save"
 KEPT_SYMBOLS = frozenset("_-")
 
@@ -22,12 +22,14 @@ def _is_number(text: str) -> bool:
     return text.isascii() and text.isdigit()
 
 
-def _original_title(title: str) -> str:
-    parts = cut_last(title, MODIFIED_MARKER)
-    if parts.matched and _is_number(parts.after):
-        return parts.before
+def _is_a_copy(title: str) -> bool:
+    parts = cut_last(title, f"{MODIFIED}_")
 
-    return title
+    return parts.matched and _is_number(parts.after.replace("_", ""))
+
+
+def _numbered_title(title: str) -> str:
+    return title if _is_a_copy(title) else f"{title}{MODIFIED}"
 
 
 def _file_part(title: str) -> str:
@@ -36,9 +38,9 @@ def _file_part(title: str) -> str:
     return "".join(kept) or NAME_WITHOUT_LETTERS
 
 
-def _modified_number(file_name: str, file_part: str) -> str:
+def _copy_number(file_name: str, file_part: str) -> str:
     named = cut(file_name, "__")
-    parts = cut_last(named.after.removesuffix(SAVE_SUFFIX), MODIFIED_MARKER)
+    parts = cut_last(named.after.removesuffix(SAVE_SUFFIX), "_")
     if parts.before.lower() != file_part.lower():
         return ""
 
@@ -47,13 +49,13 @@ def _modified_number(file_name: str, file_part: str) -> str:
 
 def modified_copy_name(title: str, existing: Iterable[str]) -> CopyName:
     file_names = list(existing)
-    original = _original_title(title)
-    file_part = _file_part(original)
-    texts = [_modified_number(name, file_part) for name in file_names]
+    numbered = _numbered_title(title)
+    file_part = _file_part(numbered)
+    texts = [_copy_number(name, file_part) for name in file_names]
     numbers = [int(text) for text in texts if _is_number(text)]
-    suffix = f"{MODIFIED_MARKER}{max(numbers, default=-1) + 1:03}"
+    suffix = f"_{max(numbers, default=-1) + 1:03}"
 
     return CopyName(
-        title=f"{original}{suffix}",
+        title=f"{numbered}{suffix}",
         file_name=copy_file_name(file_names, f"{file_part}{suffix}"),
     )
