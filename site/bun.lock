@@ -7,6 +7,7 @@
       "devDependencies": {
         "@astrojs/ts-content-mapper": "^0.2.1",
         "@biomejs/biome": "^2.6.12",
+        "@fontsource/saira-stencil-one": "^6.0.1",
         "@types/node": "^26.6.12",
         "astro": "^7.5.4",
         "typescript": "^7.1.2",
@@ -117,6 +118,8 @@
     "@emnapi/runtime": ["@emnapi/runtime@2.0.0-beta.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ayb/PyyLzpwRyFVxeC0uoEHu59QlB1iWGcGsOpXQcaB/Dc+uGfBmNmpCHp3HmTT0t8lSsMmg3j7+tdJW/TlHjQ=="],
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
+
+    "@fontsource/saira-stencil-one": ["@fontsource/saira-stencil-one@6.0.1", "", {}, "sha512-IiSZLBuIjR2cHf3TIOmm9rwtdaBMNv7ruowKtyPd620kGnDNna3VpkkX55hSgmJM9ZhjZR7nOEbndYBbJVZ/9w=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

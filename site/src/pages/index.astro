@@ -1,7 +1,8 @@
 ---
-import { Font, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import icon from "../icon.svg";
 import { latestRelease, REPOSITORY } from "../release";
+import "@fontsource/saira-stencil-one/latin.css";
 import "../page.css";
 
 const release = await latestRelease();
@@ -28,7 +29,6 @@ const published = release.published.toLocaleDateString("en", {
     <meta property="og:image" content={picture} />
     <link rel="icon" type="image/svg+xml" href={icon.src} />
     <link rel="canonical" href={Astro.url.href} />
-    <Font cssVariable="--font-stamp" preload />
   </head>
   <body>
     <header>

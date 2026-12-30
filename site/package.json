@@ -11,6 +11,7 @@
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@biomejs/biome": "^2.6.12",
+    "@fontsource/saira-stencil-one": "^6.0.1",
     "@types/node": "^26.6.12",
     "astro": "^7.5.4",
     "typescript": "^7.1.2"
