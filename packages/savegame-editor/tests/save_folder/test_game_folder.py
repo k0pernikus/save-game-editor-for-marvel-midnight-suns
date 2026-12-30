@@ -4,6 +4,7 @@ import pytest
 from name_assertions import assert_game_folder
 
 from savegame_editor.save_folder.game_folder import default_game_folder
+from savegame_editor.save_folder.proton_folders import proton_documents
 
 
 @pytest.mark.integration
@@ -20,4 +21,4 @@ def test_proton_saves_in_a_second_steam_library_are_found(tmp_path: Path) -> Non
     saves = user / "My Documents/My Games/Marvel's Midnight Suns"
     saves.mkdir(parents=True)
 
-    assert_game_folder(default_game_folder(home), saves)
+    assert_game_folder(default_game_folder(proton_documents(home)), saves)

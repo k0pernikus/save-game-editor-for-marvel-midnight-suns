@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from savegame_editor.save_folder.proton_folders import proton_documents
+from savegame_editor.save_folder.document_folders import document_folders
 from savegame_editor.save_folder.save_names import (
     SAVE_SUFFIX,
     SaveNameError,
@@ -17,15 +17,11 @@ def saves_in(folder: Path) -> list[Path]:
     return [file for file in folder.iterdir() if file.suffix == SAVE_SUFFIX]
 
 
-def default_game_folder(home: Path) -> Path:
-    usual = home / "Documents" / GAME_FOLDER
-    if usual.is_dir():
-        return usual
-
-    candidates = [documents / GAME_FOLDER for documents in proton_documents(home)]
+def default_game_folder(documents: list[Path]) -> Path:
+    candidates = [folder / GAME_FOLDER for folder in documents]
     found = [folder for folder in candidates if folder.is_dir()]
 
-    return next(iter(found), usual)
+    return next(iter(found), candidates[0])
 
 
 def saves_below(folder: Path) -> list[Path]:
@@ -49,4 +45,6 @@ def find_save(text: str) -> Path:
     if path.is_file():
         return path
 
-    return matching_save(saves_below(default_game_folder(Path.home())), text)
+    return matching_save(
+        saves_below(default_game_folder(document_folders(Path.home()))), text
+    )

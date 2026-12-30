@@ -6,6 +6,7 @@ from pathlib import Path
 
 import wx
 
+from savegame_editor.save_folder.document_folders import document_folders
 from savegame_editor.save_folder.game_folder import default_game_folder
 from savegame_window.version import running_version
 from savegame_window.window.editor_window import TITLE, EditorWindow
@@ -41,7 +42,8 @@ def main() -> None:
     sys.excepthook = lambda _kind, error, _trace: _show_crash(error)
     threading.excepthook = _show_background_crash
     window = EditorWindow(
-        default_game_folder(Path.home()), f"{TITLE} ({running_version()})"
+        default_game_folder(document_folders(Path.home())),
+        f"{TITLE} ({running_version()})",
     )
     window.Show()
     app.MainLoop()
