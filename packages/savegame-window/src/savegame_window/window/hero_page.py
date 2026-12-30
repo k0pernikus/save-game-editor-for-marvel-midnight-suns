@@ -23,6 +23,8 @@ GAP = 8
 SCROLL_STEP = 16
 HEADINGS = ("Card", "Type", "Upgrade", "Modification")
 COLUMNS = len(HEADINGS)
+NARROWEST_DESCRIPTION = 200
+DESCRIPTION_GAP = 6
 ABOUT_THE_SPARES = (
     "A card you replace goes to your collection. Spare copies there are used first."
 )
@@ -93,21 +95,35 @@ class HeroPage(wx.Panel):
         top.Add(self.heroes, 0, middle)
         top.Add(self.summary, 1, middle | wx.LEFT, 2 * gap)
         top.Add(self.upgrade_deck, 0, middle | wx.LEFT, gap)
-        grid = wx.FlexGridSizer(COLUMNS, gap, 2 * gap)
-        grid.AddGrowableCol(COLUMNS - 1)
-        for title in HEADINGS:
-            grid.Add(section_heading(self.list, title))
+        grid = wx.GridBagSizer(self.FromDIP(DESCRIPTION_GAP), 2 * gap)
+        for column, title in enumerate(HEADINGS):
+            grid.Add(section_heading(self.list, title), wx.GBPosition(0, column))
 
-        for row in self.rows:
-            for control in row.controls:
+        for number, row in enumerate(self.rows):
+            line = 2 * number + 1
+            for column, control in enumerate(row.controls):
                 control.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
                 last = control == row.modification
-                grid.Add(control, 0, wx.EXPAND if last else middle)
+                grid.Add(
+                    control,
+                    wx.GBPosition(line, column),
+                    flag=wx.EXPAND if last else middle,
+                )
 
+            grid.Add(
+                row.description,
+                wx.GBPosition(line + 1, 0),
+                wx.GBSpan(1, COLUMNS),
+                wx.BOTTOM,
+                gap,
+            )
+
+        grid.AddGrowableCol(COLUMNS - 1)
         padding = wx.BoxSizer(wx.VERTICAL)
         padding.Add(grid, 0, wx.EXPAND | wx.ALL, gap)
         padding.Add(self.stats, 0, wx.EXPAND | wx.ALL, gap)
         self.list.SetSizer(padding)
+        self.list.Bind(wx.EVT_SIZE, self._fit_descriptions)
         about = wx.StaticText(self, label=ABOUT_THE_SPARES)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(top, 0, wx.EXPAND | wx.ALL, gap)
@@ -166,12 +182,36 @@ class HeroPage(wx.Panel):
         self.heroes.SetSelection(heroes.index(self.hero))
         self._show_deck()
 
+    def _description_width(self) -> int:
+        scrollbar = wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X, self)
+        borders = 2 * self.FromDIP(GAP) + scrollbar
+        available = (
+            (self.list)  # well-actually: multi-line
+            .GetSize()
+            .width
+        ) - borders
+
+        return max(available, self.FromDIP(NARROWEST_DESCRIPTION))
+
+    def _describe(self) -> None:
+        width = self._description_width()
+        for row in self.rows:
+            row.describe(self._deck(), width)
+
+        self.list.FitInside()
+
+    def _fit_descriptions(self, event: wx.SizeEvent) -> None:
+        event.Skip()
+        if self.form.decks:
+            self._describe()
+
     def _show_deck(self) -> None:
         wanted = self._deck()
         self.summary.SetLabel(deck_summary(wanted))
         for row in self.rows:
             row.show(wanted)
 
+        self._describe()
         has_stats = self.hero in {hero.recorded.hero for hero in self.form.stats}
         self.stats.Show(has_stats)
         if has_stats:

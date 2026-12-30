@@ -2,367 +2,822 @@
   "modifications": {
     "AbilityModCollection_AddFreeWithKeyword": {
       "title": "Free",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityModCollection_AddFreeWithKeyword.AbilityModCollection_AddFreeWithKeyword"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityModCollection_AddFreeWithKeyword.AbilityModCollection_AddFreeWithKeyword",
+      "effect": {
+        "text": "Free.",
+        "heroism_cost": 0,
+        "heroism_gain": -2
+      }
     },
     "AbilityMod_AddHeroism1_AddTaunt": {
       "title": "+1 Heroism Generated, Apply Taunt",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddHeroism1_AddTaunt.AbilityMod_AddHeroism1_AddTaunt"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddHeroism1_AddTaunt.AbilityMod_AddHeroism1_AddTaunt",
+      "effect": {
+        "text": "+1 Heroism. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     "AbilityMod_AddHeroism2_AddTaunt_Multi": {
       "title": "+2 Heroism Generated, Apply Taunt",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddHeroism2_AddTaunt_Multi.AbilityMod_AddHeroism2_AddTaunt_Multi"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddHeroism2_AddTaunt_Multi.AbilityMod_AddHeroism2_AddTaunt_Multi",
+      "effect": {
+        "text": "+2 Heroism. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     "AbilityMod_AddMoves1": {
       "title": "+1 Move",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddMoves1.AbilityMod_AddMoves1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddMoves1.AbilityMod_AddMoves1",
+      "effect": {
+        "text": "+1 Move this turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_AddRedraws1": {
       "title": "+1 Redraw",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws1.AbilityMod_AddRedraws1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws1.AbilityMod_AddRedraws1",
+      "effect": {
+        "text": "+1 Redraw.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_AddRedraws2": {
       "title": "+2 Redraws",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws2.AbilityMod_AddRedraws2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddRedraws2.AbilityMod_AddRedraws2",
+      "effect": {
+        "text": "+2 Redraws.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_AddTargetedKnockback": {
       "title": "Knockback",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddTargetedKnockback.AbilityMod_AddTargetedKnockback"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_AddTargetedKnockback.AbilityMod_AddTargetedKnockback",
+      "effect": {
+        "text": "Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_DecreaseHeroismCost1": {
       "title": "-1 Heroism Cost",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_DecreaseHeroismCost1.AbilityMod_DecreaseHeroismCost1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_DecreaseHeroismCost1.AbilityMod_DecreaseHeroismCost1",
+      "effect": {
+        "text": "-1 Heroism cost.",
+        "heroism_cost": -1,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_Draw1": {
       "title": "Draw 1",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1.AbilityMod_Draw1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1.AbilityMod_Draw1",
+      "effect": {
+        "text": "Draw a card.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_Draw1_Caster": {
       "title": "Draw 1 (Hero)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1_Caster.AbilityMod_Draw1_Caster"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw1_Caster.AbilityMod_Draw1_Caster",
+      "effect": {
+        "text": "Draw a card of this hero.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_Draw2": {
       "title": "Draw 2",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw2.AbilityMod_Draw2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_Draw2.AbilityMod_Draw2",
+      "effect": {
+        "text": "Draw 2 cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_DrawLastAttack1": {
       "title": "Draw Last Attack",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_DrawLastAttack1.AbilityMod_DrawLastAttack1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_DrawLastAttack1.AbilityMod_DrawLastAttack1",
+      "effect": {
+        "text": "Draw the last Attack played.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfCasterFullHP_Damage_Attack100": {
       "title": "Increased Damage at Full Health (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack100.AbilityMod_IfCasterFullHP_Damage_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack100.AbilityMod_IfCasterFullHP_Damage_Attack100",
+      "effect": {
+        "text": "If this hero has full Health, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfCasterFullHP_Damage_Attack25": {
       "title": "Increased Damage at Full Health (25% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack25.AbilityMod_IfCasterFullHP_Damage_Attack25"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack25.AbilityMod_IfCasterFullHP_Damage_Attack25",
+      "effect": {
+        "text": "If this hero has full Health, +25% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfCasterFullHP_Damage_Attack50": {
       "title": "Increased Damage at Full Health (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack50.AbilityMod_IfCasterFullHP_Damage_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfCasterFullHP_Damage_Attack50.AbilityMod_IfCasterFullHP_Damage_Attack50",
+      "effect": {
+        "text": "If this hero has full Health, +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetBlocking_Damage_Attack100": {
       "title": "Increased Damage to Blocking Targets (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetBlocking_Damage_Attack100.AbilityMod_IfTargetBlocking_Damage_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetBlocking_Damage_Attack100.AbilityMod_IfTargetBlocking_Damage_Attack100",
+      "effect": {
+        "text": "If target has Block, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetFullHP_Damage_Attack100": {
       "title": "Increased Damage to Undamaged Targets (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack100.AbilityMod_IfTargetFullHP_Damage_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack100.AbilityMod_IfTargetFullHP_Damage_Attack100",
+      "effect": {
+        "text": "If target has full Health, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetFullHP_Damage_Attack50": {
       "title": "Increased Damage to Undamaged Targets (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack50.AbilityMod_IfTargetFullHP_Damage_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetFullHP_Damage_Attack50.AbilityMod_IfTargetFullHP_Damage_Attack50",
+      "effect": {
+        "text": "If target has full Health, +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetNotFullHP_Damage_Attack100": {
       "title": "Increased Damage to Damaged Targets (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetNotFullHP_Damage_Attack100.AbilityMod_IfTargetNotFullHP_Damage_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetNotFullHP_Damage_Attack100.AbilityMod_IfTargetNotFullHP_Damage_Attack100",
+      "effect": {
+        "text": "If target is not at full Health, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetStunned_Damage_Attack200": {
       "title": "Increased Damage to Stunned Targets (200% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetStunned_Damage_Attack200.AbilityMod_IfTargetStunned_Damage_Attack200"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetStunned_Damage_Attack200.AbilityMod_IfTargetStunned_Damage_Attack200",
+      "effect": {
+        "text": "If target has Stun, +200% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IfTargetingCaster_Damage_Attack50": {
       "title": "Increased Damage if Targeted (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetingCaster_Damage_Attack50.AbilityMod_IfTargetingCaster_Damage_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IfTargetingCaster_Damage_Attack50.AbilityMod_IfTargetingCaster_Damage_Attack50",
+      "effect": {
+        "text": "If target is targeting this hero, +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseAreaRadius_100": {
       "title": "Moderate Increase to Area of Effect",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseAreaRadius_100.AbilityMod_IncreaseAreaRadius_100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseAreaRadius_100.AbilityMod_IncreaseAreaRadius_100",
+      "effect": {
+        "text": "Moderately larger area.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseAreaRadius_50": {
       "title": "Minor Increase to Area of Effect",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseAreaRadius_50.AbilityMod_IncreaseAreaRadius_50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseAreaRadius_50.AbilityMod_IncreaseAreaRadius_50",
+      "effect": {
+        "text": "Slightly larger area.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseChain1": {
       "title": "Chain +1",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseChain1.AbilityMod_IncreaseChain1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseChain1.AbilityMod_IncreaseChain1",
+      "effect": {
+        "text": "+1 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseDamage_Attack15": {
       "title": "Increased Damage (15% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack15.AbilityMod_IncreaseDamage_Attack15"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack15.AbilityMod_IncreaseDamage_Attack15",
+      "effect": {
+        "text": "+15% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseDamage_Attack20": {
       "title": "Increased Damage (20% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack20.AbilityMod_IncreaseDamage_Attack20"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack20.AbilityMod_IncreaseDamage_Attack20",
+      "effect": {
+        "text": "+20% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseDamage_Attack25": {
       "title": "Increased Damage (25% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack25.AbilityMod_IncreaseDamage_Attack25"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack25.AbilityMod_IncreaseDamage_Attack25",
+      "effect": {
+        "text": "+25% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseDamage_Attack33": {
       "title": "Increased Damage (33% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack33.AbilityMod_IncreaseDamage_Attack33"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack33.AbilityMod_IncreaseDamage_Attack33",
+      "effect": {
+        "text": "+33% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseDamage_Attack50": {
       "title": "Increased Damage (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack50.AbilityMod_IncreaseDamage_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseDamage_Attack50.AbilityMod_IncreaseDamage_Attack50",
+      "effect": {
+        "text": "+50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseHeroismGenerated1": {
       "title": "+1 Heroism Generated",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated1.AbilityMod_IncreaseHeroismGenerated1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated1.AbilityMod_IncreaseHeroismGenerated1",
+      "effect": {
+        "text": "+1 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     "AbilityMod_IncreaseHeroismGenerated2": {
       "title": "+2 Heroism Generated",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated2.AbilityMod_IncreaseHeroismGenerated2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseHeroismGenerated2.AbilityMod_IncreaseHeroismGenerated2",
+      "effect": {
+        "text": "+2 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     "AbilityMod_IncreaseLineWidth_25": {
       "title": "Minor Increase to Width",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseLineWidth_25.AbilityMod_IncreaseLineWidth_25"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseLineWidth_25.AbilityMod_IncreaseLineWidth_25",
+      "effect": {
+        "text": "Slightly wider line.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_IncreaseLineWidth_50": {
       "title": "Moderate Increase to Width",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseLineWidth_50.AbilityMod_IncreaseLineWidth_50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_IncreaseLineWidth_50.AbilityMod_IncreaseLineWidth_50",
+      "effect": {
+        "text": "Moderately wider line.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_AddHeroism1_Multitarget": {
       "title": "+1 Heroism for each KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddHeroism1_Multitarget.AbilityMod_OnKO_AddHeroism1_Multitarget"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddHeroism1_Multitarget.AbilityMod_OnKO_AddHeroism1_Multitarget",
+      "effect": {
+        "text": "+1 Heroism for each KO.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_AddHeroism2": {
       "title": "+2 Heroism on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddHeroism2.AbilityMod_OnKO_AddHeroism2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddHeroism2.AbilityMod_OnKO_AddHeroism2",
+      "effect": {
+        "text": "On KO, +2 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_AddMoves1": {
       "title": "+1 Moves on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddMoves1.AbilityMod_OnKO_AddMoves1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddMoves1.AbilityMod_OnKO_AddMoves1",
+      "effect": {
+        "text": "On KO, +1 Move.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_AddRedraws1": {
       "title": "+1 Redraws on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddRedraws1.AbilityMod_OnKO_AddRedraws1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_AddRedraws1.AbilityMod_OnKO_AddRedraws1",
+      "effect": {
+        "text": "On KO, +1 Redraw.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_Draw1": {
       "title": "Draw a Card on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1.AbilityMod_OnKO_Draw1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1.AbilityMod_OnKO_Draw1",
+      "effect": {
+        "text": "On KO, draw a card.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_Draw1_Caster": {
       "title": "Draw a Hero Card on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Caster.AbilityMod_OnKO_Draw1_Caster"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Caster.AbilityMod_OnKO_Draw1_Caster",
+      "effect": {
+        "text": "On KO, draw a card of this hero.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_Draw1_Chain": {
       "title": "Draw a Card for each KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Chain.AbilityMod_OnKO_Draw1_Chain"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Chain.AbilityMod_OnKO_Draw1_Chain",
+      "effect": {
+        "text": "Draw a card for each KO.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_Draw1_Multitarget": {
       "title": "Draw a Card for each KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Multitarget.AbilityMod_OnKO_Draw1_Multitarget"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw1_Multitarget.AbilityMod_OnKO_Draw1_Multitarget",
+      "effect": {
+        "text": "Draw a card for each KO.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnKO_Draw2": {
       "title": "Draw 2 Cards on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw2.AbilityMod_OnKO_Draw2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/OnKOMods/AbilityMod_OnKO_Draw2.AbilityMod_OnKO_Draw2",
+      "effect": {
+        "text": "On KO, draw 2 cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnRedraw_AddHeroism1": {
       "title": "Redraw to Gain 1 Heroism",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddHeroism1.AbilityMod_OnRedraw_AddHeroism1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddHeroism1.AbilityMod_OnRedraw_AddHeroism1",
+      "effect": {
+        "text": "On redraw, +1 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "AbilityMod_OnRedraw_AddMoves1": {
       "title": "Redraw to Gain 1 Move",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddMoves1.AbilityMod_OnRedraw_AddMoves1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/AbilityMod_OnRedraw_AddMoves1.AbilityMod_OnRedraw_AddMoves1",
+      "effect": {
+        "text": "On redraw, +1 Move this turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddBlock_Attack100": {
       "title": "Give Block (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddBlock_Attack100.GenericAbilityMod_AddBlock_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddBlock_Attack100.GenericAbilityMod_AddBlock_Attack100",
+      "effect": {
+        "text": "Give Block equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddBlock_Attack200": {
       "title": "Give Block (200% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddBlock_Attack200.GenericAbilityMod_AddBlock_Attack200"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddBlock_Attack200.GenericAbilityMod_AddBlock_Attack200",
+      "effect": {
+        "text": "Give Block equal to 200% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddCure": {
       "title": "Cure",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddCure.GenericAbilityMod_AddCure"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddCure.GenericAbilityMod_AddCure",
+      "effect": {
+        "text": "Cure.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_10Chance_Stun": {
       "title": "10% Stun Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_10Chance_Stun.GenericAbilityMod_AddEffect_10Chance_Stun"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_10Chance_Stun.GenericAbilityMod_AddEffect_10Chance_Stun",
+      "effect": {
+        "text": "10% chance to apply Stun.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_25Chance_Bleeding1": {
       "title": "25% Bleed Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Bleeding1.GenericAbilityMod_AddEffect_25Chance_Bleeding1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Bleeding1.GenericAbilityMod_AddEffect_25Chance_Bleeding1",
+      "effect": {
+        "text": "25% chance to apply 1 Bleed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_25Chance_Marked1": {
       "title": "25% Marked Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Marked1.GenericAbilityMod_AddEffect_25Chance_Marked1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Marked1.GenericAbilityMod_AddEffect_25Chance_Marked1",
+      "effect": {
+        "text": "25% chance to apply 1 Marked.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_25Chance_Stun": {
       "title": "25% Stun Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Stun.GenericAbilityMod_AddEffect_25Chance_Stun"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Stun.GenericAbilityMod_AddEffect_25Chance_Stun",
+      "effect": {
+        "text": "25% chance to apply Stun.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_25Chance_Vulnerable1": {
       "title": "25% Vulnerable Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Vulnerable1.GenericAbilityMod_AddEffect_25Chance_Vulnerable1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_25Chance_Vulnerable1.GenericAbilityMod_AddEffect_25Chance_Vulnerable1",
+      "effect": {
+        "text": "25% chance to apply 1 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_50Chance_Bleeding1": {
       "title": "50% Bleed Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Bleeding1.GenericAbilityMod_AddEffect_50Chance_Bleeding1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Bleeding1.GenericAbilityMod_AddEffect_50Chance_Bleeding1",
+      "effect": {
+        "text": "50% chance to apply 1 Bleed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_50Chance_Marked1": {
       "title": "50% Marked Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Marked1.GenericAbilityMod_AddEffect_50Chance_Marked1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Marked1.GenericAbilityMod_AddEffect_50Chance_Marked1",
+      "effect": {
+        "text": "50% chance to apply 1 Marked.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddEffect_50Chance_Vulnerable1": {
       "title": "50% Vulnerable Chance",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Vulnerable1.GenericAbilityMod_AddEffect_50Chance_Vulnerable1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddEffect_50Chance_Vulnerable1.GenericAbilityMod_AddEffect_50Chance_Vulnerable1",
+      "effect": {
+        "text": "50% chance to apply 1 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_AddLifesteal": {
       "title": "Lifesteal",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddLifesteal.GenericAbilityMod_AddLifesteal"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_AddLifesteal.GenericAbilityMod_AddLifesteal",
+      "effect": {
+        "text": "Lifesteal.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyBleeding1": {
       "title": "Apply 1 Bleeding",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding1.GenericAbilityMod_ApplyBleeding1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding1.GenericAbilityMod_ApplyBleeding1",
+      "effect": {
+        "text": "Apply 1 Bleed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyBleeding2": {
       "title": "Apply 2 Bleeding",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding2.GenericAbilityMod_ApplyBleeding2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyBleeding2.GenericAbilityMod_ApplyBleeding2",
+      "effect": {
+        "text": "Apply 2 Bleed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyCounter1": {
       "title": "Apply 1 Counter",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyCounter1.GenericAbilityMod_ApplyCounter1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyCounter1.GenericAbilityMod_ApplyCounter1",
+      "effect": {
+        "text": "Apply 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyFast2": {
       "title": "Apply 2 Fast",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyFast2.GenericAbilityMod_ApplyFast2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyFast2.GenericAbilityMod_ApplyFast2",
+      "effect": {
+        "text": "Apply 2 Fast.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyMarked1": {
       "title": "Apply 1 Marked",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyMarked1.GenericAbilityMod_ApplyMarked1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyMarked1.GenericAbilityMod_ApplyMarked1",
+      "effect": {
+        "text": "Apply 1 Marked.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyMarked2": {
       "title": "Apply 2 Marked",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyMarked2.GenericAbilityMod_ApplyMarked2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyMarked2.GenericAbilityMod_ApplyMarked2",
+      "effect": {
+        "text": "Apply 2 Marked.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyShielded1": {
       "title": "Apply 1 Resist",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded1.GenericAbilityMod_ApplyShielded1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded1.GenericAbilityMod_ApplyShielded1",
+      "effect": {
+        "text": "Apply 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyShielded2": {
       "title": "Apply 2 Resist",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded2.GenericAbilityMod_ApplyShielded2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded2.GenericAbilityMod_ApplyShielded2",
+      "effect": {
+        "text": "Apply 2 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyShielded3": {
       "title": "Apply 3 Resist",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded3.GenericAbilityMod_ApplyShielded3"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyShielded3.GenericAbilityMod_ApplyShielded3",
+      "effect": {
+        "text": "Apply 3 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyStrengthen1": {
       "title": "Apply 1 Strengthened",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyStrengthen1.GenericAbilityMod_ApplyStrengthen1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyStrengthen1.GenericAbilityMod_ApplyStrengthen1",
+      "effect": {
+        "text": "Apply 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyStrengthen2": {
       "title": "Apply 2 Strengthened",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyStrengthen2.GenericAbilityMod_ApplyStrengthen2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyStrengthen2.GenericAbilityMod_ApplyStrengthen2",
+      "effect": {
+        "text": "Apply 2 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyVulnerable1": {
       "title": "Apply 1 Vulnerable",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyVulnerable1.GenericAbilityMod_ApplyVulnerable1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyVulnerable1.GenericAbilityMod_ApplyVulnerable1",
+      "effect": {
+        "text": "Apply 1 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyVulnerable2": {
       "title": "Apply 2 Vulnerable",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyVulnerable2.GenericAbilityMod_ApplyVulnerable2"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyVulnerable2.GenericAbilityMod_ApplyVulnerable2",
+      "effect": {
+        "text": "Apply 2 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_ApplyWeaken1": {
       "title": "Apply 1 Weak",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyWeaken1.GenericAbilityMod_ApplyWeaken1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_ApplyWeaken1.GenericAbilityMod_ApplyWeaken1",
+      "effect": {
+        "text": "Apply 1 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_GainBlock_Attack100": {
       "title": "Gain Block (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_GainBlock_Attack100.GenericAbilityMod_GainBlock_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_GainBlock_Attack100.GenericAbilityMod_GainBlock_Attack100",
+      "effect": {
+        "text": "Gain Block equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_GainCounter1": {
       "title": "Gain 1 Counter",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_GainCounter1.GenericAbilityMod_GainCounter1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_GainCounter1.GenericAbilityMod_GainCounter1",
+      "effect": {
+        "text": "Gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_HealSelf_Attack100": {
       "title": "Recover Health (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_HealSelf_Attack100.GenericAbilityMod_HealSelf_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_HealSelf_Attack100.GenericAbilityMod_HealSelf_Attack100",
+      "effect": {
+        "text": "Recover Health equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_Heal_Attack100": {
       "title": "Restore Health (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_Heal_Attack100.GenericAbilityMod_Heal_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_Heal_Attack100.GenericAbilityMod_Heal_Attack100",
+      "effect": {
+        "text": "Restore Health equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainBlock_Attack100": {
       "title": "Gain Block on KO (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack100.GenericAbilityMod_OnKO_GainBlock_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack100.GenericAbilityMod_OnKO_GainBlock_Attack100",
+      "effect": {
+        "text": "On KO, gain Block equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainBlock_Attack50": {
       "title": "Gain Block on KO (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack50.GenericAbilityMod_OnKO_GainBlock_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainBlock_Attack50.GenericAbilityMod_OnKO_GainBlock_Attack50",
+      "effect": {
+        "text": "On KO, gain Block equal to 50% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainConcealed": {
       "title": "Gain Concealed on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainConcealed.GenericAbilityMod_OnKO_GainConcealed"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainConcealed.GenericAbilityMod_OnKO_GainConcealed",
+      "effect": {
+        "text": "On KO, gain Concealed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainCounter": {
       "title": "Gain Counter on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainCounter.GenericAbilityMod_OnKO_GainCounter"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainCounter.GenericAbilityMod_OnKO_GainCounter",
+      "effect": {
+        "text": "On KO, gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainShielded": {
       "title": "Gain 1 Resist on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainShielded.GenericAbilityMod_OnKO_GainShielded"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainShielded.GenericAbilityMod_OnKO_GainShielded",
+      "effect": {
+        "text": "On KO, gain 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnKO_GainStrengthen": {
       "title": "Gain 1 Strengthened on KO",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainStrengthen.GenericAbilityMod_OnKO_GainStrengthen"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnKO_GainStrengthen.GenericAbilityMod_OnKO_GainStrengthen",
+      "effect": {
+        "text": "On KO, gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_CureSelf": {
       "title": "Redraw to Cure",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_CureSelf.GenericAbilityMod_OnRedraw_CureSelf"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_CureSelf.GenericAbilityMod_OnRedraw_CureSelf",
+      "effect": {
+        "text": "On redraw, Cure this hero.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainBlock_Attack100": {
       "title": "Redraw to Gain Block (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack100.GenericAbilityMod_OnRedraw_GainBlock_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack100.GenericAbilityMod_OnRedraw_GainBlock_Attack100",
+      "effect": {
+        "text": "On redraw, gain Block equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainBlock_Attack50": {
       "title": "Redraw to Gain Block (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack50.GenericAbilityMod_OnRedraw_GainBlock_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainBlock_Attack50.GenericAbilityMod_OnRedraw_GainBlock_Attack50",
+      "effect": {
+        "text": "On redraw, gain Block equal to 50% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainConceal1": {
       "title": "Redraw to Gain Concealed",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainConceal1.GenericAbilityMod_OnRedraw_GainConceal1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainConceal1.GenericAbilityMod_OnRedraw_GainConceal1",
+      "effect": {
+        "text": "On redraw, gain Concealed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainCounter1": {
       "title": "Redraw to Gain 1 Counter",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainCounter1.GenericAbilityMod_OnRedraw_GainCounter1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainCounter1.GenericAbilityMod_OnRedraw_GainCounter1",
+      "effect": {
+        "text": "On redraw, gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainFast1": {
       "title": "Redraw to Gain 1 Fast",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainFast1.GenericAbilityMod_OnRedraw_GainFast1"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainFast1.GenericAbilityMod_OnRedraw_GainFast1",
+      "effect": {
+        "text": "On redraw, gain 1 Fast.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_GainShielded": {
       "title": "Redraw to Gain 1 Resist",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainShielded.GenericAbilityMod_OnRedraw_GainShielded"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_GainShielded.GenericAbilityMod_OnRedraw_GainShielded",
+      "effect": {
+        "text": "On redraw, gain 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_HealSelf_Attack100": {
       "title": "Redraw to Recover Health (100% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack100.GenericAbilityMod_OnRedraw_HealSelf_Attack100"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack100.GenericAbilityMod_OnRedraw_HealSelf_Attack100",
+      "effect": {
+        "text": "On redraw, recover Health equal to 100% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "GenericAbilityMod_OnRedraw_HealSelf_Attack50": {
       "title": "Redraw to Recover Health (50% Offense)",
-      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack50.GenericAbilityMod_OnRedraw_HealSelf_Attack50"
+      "path": "/Game/Coda/Templates/TacticalMods/AbilityMods/GenericMods/GenericAbilityMod_OnRedraw_HealSelf_Attack50.GenericAbilityMod_OnRedraw_HealSelf_Attack50",
+      "effect": {
+        "text": "On redraw, recover Health equal to 50% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "TacticalMod_FullForceful": {
       "title": "Forceful Knockback",
-      "path": "/Game/Coda/Templates/TacticalMods/TacticalMod_FullForceful.TacticalMod_FullForceful"
+      "path": "/Game/Coda/Templates/TacticalMods/TacticalMod_FullForceful.TacticalMod_FullForceful",
+      "effect": {
+        "text": "Turns Knockback into Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     "TacticalMod_FullQuick": {
       "title": "Quick",
-      "path": "/Game/Coda/Templates/TacticalMods/TacticalMod_FullQuick.TacticalMod_FullQuick"
+      "path": "/Game/Coda/Templates/TacticalMods/TacticalMod_FullQuick.TacticalMod_FullQuick",
+      "effect": {
+        "text": "Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     }
   },
   "cards": [
@@ -418,7 +873,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Quick. If target has Bleed, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Strike",
@@ -461,7 +926,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 2.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 3.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Relentless",
@@ -516,7 +991,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target was damaged this turn, +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "If target was damaged this turn, +150% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Reaper",
@@ -565,7 +1050,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Bleed on the target to deal remaining Bleed damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Consume all Bleed on the target to deal remaining Bleed damage. On KO, gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Make 'em Bleed",
@@ -598,7 +1093,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "The next 2 Blade damage cards apply 2 Bleed. Draw 1 Blade card.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "The next 3 Blade damage cards apply 2 Bleed. Draw 2 Blade cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "The Hunger",
@@ -631,7 +1136,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Marked to every enemy with Bleed. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 2 Marked to every enemy with Bleed. Free. Recover Health equal to 100% Offense for each enemy with Bleed.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Stake",
@@ -688,7 +1203,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Lifesteal.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+25% Offense damage. Lifesteal.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Savage",
@@ -740,7 +1265,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has Block, +200% Offense damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+100% Offense damage. If target has Block, +200% Offense damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Daywalker",
@@ -779,7 +1314,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 4.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 4. Draw a card for each KO.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Glaive",
@@ -820,7 +1365,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and apply 2 Bleed to each enemy in an area. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and apply 2 Bleed to each enemy in an area. Exhaust. If target has Bleed, +200% Offense damage.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Punch",
@@ -880,7 +1435,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Knockback. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Punch",
@@ -938,7 +1503,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Taunt. Quick. Draw a card.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Shield Bash",
@@ -1000,7 +1575,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume 25% Block to deal the same amount as extra damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Consume 33% Block to deal the same amount as extra damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Brooklyn Handshake",
@@ -1042,7 +1627,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. If target was damaged this turn, Forceful.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback. If target was damaged this turn, Forceful. On KO, draw 2 cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Tactician",
@@ -1074,7 +1669,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain Block equal to 30% Health. Draw 2 cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain Block equal to 30% Health. Draw 2 cards. Give Block equal to 15% Health to all allies.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Dig In",
@@ -1110,7 +1715,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Select an ally. Taunt all enemies targeting them. Gain Block equal to 50% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Select an ally. Taunt all enemies targeting them. Gain Block equal to 50% Health. Gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "The Best Defense",
@@ -1142,7 +1757,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Captain America gains Block equal to damage dealt for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Captain America gains Block equal to damage dealt for 2 turns. Draw 2 Captain America cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Shield Bounce",
@@ -1185,7 +1810,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and Taunt each enemy in an area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and Taunt each enemy in an area. Apply 1 Weak.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "SPANG!",
@@ -1225,7 +1860,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target is targeting Captain America, +100% Offense damage.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "If target is targeting Captain America, +100% Offense damage. On KO, draw 2 cards.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Shield Charge",
@@ -1263,7 +1908,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Block to damage each enemy in a line. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Block to damage each enemy in a line. Exhaust. Draw a card for each target.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Knee Strike",
@@ -1323,7 +1978,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt. Gain Block equal to damage dealt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+25% Offense damage. Taunt. Gain Block equal to damage dealt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Cosmic Ray",
@@ -1366,7 +2031,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target is targeting Captain Marvel, +75% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "If target is targeting Captain Marvel, +75% Offense damage. On KO, gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Jab",
@@ -1424,7 +2099,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Taunt. Quick. If Captain Marvel has Binary, Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "One Step Ahead",
@@ -1456,7 +2141,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw Captain Marvel cards until you have 3 in your hand.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw Captain Marvel cards until you have 4 in your hand.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Bring It On",
@@ -1492,7 +2187,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt each enemy in an area. Gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Taunt each enemy in an area. Gain 1 Counter. If Captain Marvel has Binary, gain 2 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Regroup",
@@ -1529,7 +2234,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain Block equal to 25% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain Block equal to 25% Health. Recover 33% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Fists of Radiance",
@@ -1575,7 +2290,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Knockback. On KO, draw a Captain Marvel card.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Photon Beam",
@@ -1617,7 +2342,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and Taunt each enemy in a line.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and Taunt each enemy in a line. Moderately wider line.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Rain of Blows",
@@ -1674,7 +2409,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Heroism to deal damage (50% Offense for each Heroism). Consume all Block.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Heroism to deal damage (60% Offense for each Heroism). Consume all Block.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Supernova",
@@ -1716,7 +2461,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in an area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy in an area. Moderately larger area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Death From Above",
@@ -1777,7 +2532,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "En Fuego: +25% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "En Fuego: +33% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Shot",
@@ -1822,7 +2587,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Quick. If target will be KO'd, Chain to another target.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Boom, Headshot",
@@ -1881,7 +2656,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "En Fuego: +1 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. En Fuego: +1 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Spread the Love",
@@ -1926,7 +2711,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 2.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 1. En Fuego: +1 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Overpowered",
@@ -1988,7 +2783,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "En Fuego: +50% Offense damage. Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "En Fuego: +50% Offense damage. Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "All Together Now",
@@ -2020,7 +2825,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 1 card. En Fuego: +1 card.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 1 card. En Fuego: +1 card. The next 2 ally ability KOs count towards En Fuego.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Hey #^*face!",
@@ -2057,7 +2872,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Exhaust. En Fuego: +1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Exhaust. En Fuego: +1 Resist. Gain 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Pain Piñata",
@@ -2101,7 +2926,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in an area. En Fuego: +25% area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy in an area. En Fuego: +25% area.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Mag Dump",
@@ -2159,7 +2994,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "En Fuego: Reduce Heroism cost by 1.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+150% Offense damage. En Fuego: Reduce Heroism cost by 1.",
+        "heroism_cost": 5,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Burning Sensation",
@@ -2215,7 +3060,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Exhaust. En Fuego: Double damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+25% Offense damage. Exhaust. En Fuego: Double damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Winds of Watoomb",
@@ -2276,7 +3131,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback. Quick. Enhanced with 3 Heroism: Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Bolt of Balthakk",
@@ -2337,7 +3202,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Enhanced with 4 Heroism: +75% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Enhanced with 4 and 6 Heroism: +75% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Agamotto's Gaze",
@@ -2369,7 +3244,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw the last 2 Attacks played. Start next turn with 4 Card Plays.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw the last 2 Attacks played. Start next turn with 4 Card Plays. Give drawn Attacks +50% Offense damage until played or discarded.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Blessing of the Vishanti",
@@ -2407,7 +3292,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Give hero cards in your hand +50% Offense damage until played or discarded.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Give hero cards in your hand +50% Offense damage for the rest of the mission.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Astral Meditation",
@@ -2442,7 +3337,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Restore 1 Combat Item used this mission. +2 Redraws. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Restore 2 Combat Items used this mission. +2 Redraws. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Vapors of Valtorr",
@@ -2489,7 +3394,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Concealed to Doctor Strange or an ally.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Apply Concealed to Doctor Strange or an ally. Restore Health equal to 200% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Axe of Angarruumus",
@@ -2545,7 +3460,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Weak. Enhanced with 4 Heroism: +150% Offense damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 2 Weak. Enhanced with 4 and 6 Heroism: +150% Offense damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Crimson Bands of Cyttorak",
@@ -2580,7 +3505,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Bind.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply Bind. Apply 1 Vulnerable.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Shield of the Seraphim",
@@ -2615,7 +3550,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 1 Resist to Doctor Strange and all allies. Enhanced with 6 Heroism: +1 Resist.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 1 Resist to Doctor Strange and all allies. Enhanced with 6 Heroism: +1 Resist. Cure Doctor Strange and all allies.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Seven Suns of Cinnibus",
@@ -2659,7 +3604,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in an area. Enhanced with 5, 7, and 9 Heroism: +100% Offense damage. Exhaust.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy in an area. Enhanced with 4, 6, and 8 Heroism: +100% Offense damage. Exhaust.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Lash",
@@ -2719,7 +3674,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback in any direction. Ghost Rider takes 100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback in any direction. Ghost Rider takes 100% Offense damage. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Retribution",
@@ -2780,7 +3745,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Discard a random card.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback. Discard a random card. Gain 2 Souls.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Hellmouth",
@@ -2817,7 +3792,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Create a Drop with an increased chance to KO enemies for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Create a Drop with an increased chance to KO enemies for 2 turns. Gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Straight To Hell",
@@ -2853,7 +3838,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Replace Ghost Rider with a Drop until next turn. Final.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Replace Ghost Rider with a Drop until next turn. Final. Recover 33% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Immolate",
@@ -2890,7 +3885,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Enemies KO'd by Ghost Rider will explode for 50% Offense damage for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Enemies KO'd by Ghost Rider will explode for 75% Offense damage for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Drain Soul",
@@ -2931,7 +3936,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 2. Lifesteal. Give all Drain Soul cards +1 Chain and +1 Heroism cost.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 2. Lifesteal. Give all Drain Soul cards +1 Chain and +1 Heroism cost. Full Combo: Gain 1 Soul.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Hell Ride",
@@ -2975,7 +3990,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in a line. Discard your hand.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Damage each enemy in a line. Discard your hand.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Judgment",
@@ -3015,7 +4040,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume 25% Health to damage an enemy (2 damage for each Health). Also damage everything nearby.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume 25% Health to damage an enemy (2 damage for each Health). Also damage all nearby enemies.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Hell's Fury",
@@ -3072,7 +4107,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "While in hand, this gains +50% Offense damage the next time Ghost Rider is damaged by an attack or Ghost Rider ability.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. While in hand, this gains +50% Offense damage the next time Ghost Rider is damaged by an attack or Ghost Rider ability.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Penance Stare",
@@ -3127,7 +4172,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume 50% Health to deal damage (4 for each Health). Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume 50% Health to deal damage (4 for each Health). Exhaust. Fill the Souls meter.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Charge",
@@ -3185,7 +4240,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. 25% chance to apply Stun.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Holy Flame",
@@ -3241,7 +4306,17 @@
         "AbilityMod_AddTargetedKnockback",
         "GenericAbilityMod_AddLifesteal",
         "TacticalMod_FullQuick"
-      ]
+      ],
+      "plain": {
+        "text": "Damage an enemy OR restore Health equal to 200% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Damage an enemy OR restore Health equal to 200% Offense. On redraw, +1 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Slash",
@@ -3300,7 +4375,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Quick. Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Slash",
@@ -3362,7 +4447,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Wild Strike",
@@ -3423,7 +4518,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+100% Offense damage. Gain 1 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Holy Spark",
@@ -3483,7 +4588,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage an enemy OR Cure. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Damage an enemy OR Cure. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Last Sight",
@@ -3532,7 +4647,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "On KO, gain Concealed.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. On KO, gain Concealed.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Merciless",
@@ -3587,7 +4712,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has Stun, +400% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "If target has Stun or Bind, +400% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Morning Star",
@@ -3647,7 +4782,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Give all Morning Star cards +50% Offense damage. (Maximum 150% Offense.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Give all Morning Star cards +50% Offense damage. (Maximum 250% Offense.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Dark Heal",
@@ -3692,7 +4837,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Restore an ally to full Health. Cure. The Hunter takes 25% Health damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Restore an ally to full Health. Cure. The Hunter takes 15% Health damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Fortify",
@@ -3728,7 +4883,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Counter and Block equal to 20% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain 2 Counter and Block equal to 20% Health.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Heal",
@@ -3770,7 +4935,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Restore Health equal to 300% Offense.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Restore Health equal to 300% Offense. If overhealed, draw 2 cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Inspire",
@@ -3804,7 +4979,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Change the cost of a random Heroic card in your hand to 0.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Change the cost of a random Heroic card in your hand to 0. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Dark Blessing",
@@ -3842,7 +5027,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "The Hunter takes 150% Offense damage. Upgrade all cards in your hand until they are played or discarded.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "The Hunter takes 150% Offense damage. Upgrade all cards in your hand for the rest of the mission.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Deadly Ground",
@@ -3879,7 +5074,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Summon 1 Light and 1 Dark explosive.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Summon 1 Light and 1 Dark explosive. Summon an additional Light or Dark explosive.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Holy Gift",
@@ -3915,7 +5120,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "The next Hunter card played is not discarded. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "The next hero card played is not discarded. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Call To Arms",
@@ -3950,7 +5165,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Double all Heroism gains for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Double all Heroism gains for 1 turn. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Mindbender",
@@ -3987,7 +5212,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Target an enemy. They attack their nearest ally. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Target an enemy. They attack their nearest ally twice. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Wrath",
@@ -4020,7 +5255,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Give Hunter cards in the hand Critical. All Hunter cards are Critical when drawn for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Give Hunter cards in the hand Critical. All Hunter cards are Critical when drawn for 2 turns. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Whip",
@@ -4077,7 +5322,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback in any direction. Discard a random card.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Forceful Knockback in any direction. Discard a random card.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "All Out",
@@ -4134,7 +5389,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Discard all Hunter cards.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Discard all Hunter cards. Draw 2 Hunter cards.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Bands of Fire",
@@ -4181,7 +5446,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback in any direction.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Knockback in any direction. On KO, draw a card.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Fury",
@@ -4234,7 +5509,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 1 Vulnerable. Final.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 1 Vulnerable. Final. Apply 2 Marked.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Guarding Strike",
@@ -4292,7 +5577,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "While in hand, gain Block equal to 10% Health each turn.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "While in hand, gain Block equal to 15% Health each turn.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Holy Burst",
@@ -4335,7 +5630,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy and restore Health equal to 200% Offense to each ally in an area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy and restore Health equal to 300% Offense to each ally in an area. Larger area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Mindbreaker",
@@ -4371,7 +5676,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Berserk.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 3 Berserk.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Patience",
@@ -4429,7 +5744,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "While in hand, reduce this card's cost by 1 each turn. Exhaust.",
+        "heroism_cost": 6,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+100% Offense damage. While in hand, reduce this card's cost by 1 each turn. Exhaust.",
+        "heroism_cost": 6,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Annihilation",
@@ -4473,7 +5798,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Heroism to damage each enemy in an area (50% Offense for each Heroism). Exhaust.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Heroism to damage each enemy in an area (75% Offense for each Heroism). Exhaust.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Bladestorm",
@@ -4514,7 +5849,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and Forceful Knockback each enemy in an area.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and Forceful Knockback each enemy in an area. Draw a card for each KO.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Summon Charlie",
@@ -4545,7 +5890,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Summon Charlie for 2 turns. Draw 2 Charlie cards. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Summon Charlie for 3 turns. Draw 2 Charlie cards. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Smash",
@@ -4597,7 +5952,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Stun. Gain 1 Rage. (This does not consume Rage.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Apply Stun. Gain 1 Rage. (This does not consume Rage.) If target has full Health, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Crush",
@@ -4640,7 +6005,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has Stun, +150% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "If target has Stun, +150% Offense damage. On KO, this does not consume Rage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Gamma Kick",
@@ -4698,7 +6073,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. Taunt. Apply 1 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Challenging Roar",
@@ -4734,7 +6119,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt. Gain 1 Rage for each enemy targeting Hulk.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Taunt. Gain 1 Rage for each enemy targeting Hulk. Gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Always Angry",
@@ -4771,7 +6166,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Rage to recover 33% Health per Rage. Overhealing increases Hulk maximum Health. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Consume all Rage to recover 33% Health per Rage. Overhealing increases Hulk maximum Health. Exhaust. Increase maximum Rage by 1.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Rampage",
@@ -4813,7 +6218,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 3. Taunt.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 3. Taunt. Full Combo: +1 Heroism.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Thunderclap",
@@ -4855,7 +6270,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback and apply Stun to each enemy in a line.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+33% Offense damage. Knockback and apply Stun to each enemy in a line.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Seismic Slam",
@@ -4897,7 +6322,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and Taunt each enemy in an area.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and Taunt each enemy in an area. Moderately larger area.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Mighty Blow",
@@ -4948,7 +6383,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. If target has Stun, +200% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Worldbreaker",
@@ -4988,7 +6433,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and Forceful Knockback every enemy. Exhaust.",
+        "heroism_cost": 6,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and Forceful Knockback every enemy. Exhaust. +1 Rage for each KO.",
+        "heroism_cost": 6,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Blast",
@@ -5043,7 +6498,17 @@
         "AbilityMod_IfTargetFullHP_Damage_Attack50",
         "GenericAbilityMod_AddLifesteal",
         "TacticalMod_FullQuick"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Redraw to add Forceful.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Knockback. Redraw to add Forceful.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Blast",
@@ -5096,7 +6561,17 @@
         "AbilityMod_IfTargetFullHP_Damage_Attack100",
         "AbilityMod_IfTargetFullHP_Damage_Attack50",
         "GenericAbilityMod_AddLifesteal"
-      ]
+      ],
+      "plain": {
+        "text": "Quick. Redraw to add Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Quick. Redraw to add Knockback. Draw an Iron Man card.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Mark Target",
@@ -5123,7 +6598,17 @@
         "AbilityMod_DrawLastAttack1",
         "AbilityModCollection_AddFreeWithKeyword",
         "GenericAbilityMod_GainCounter1"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Marked and 2 Vulnerable.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Apply 2 Marked and 2 Vulnerable. Redraw to add \"Nearby enemies gain 2 Marked\".",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Heads Up",
@@ -5167,7 +6652,17 @@
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_Heal_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Give Block equal to 200% Offense to Iron Man or an ally.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Give Block equal to 200% Offense to Iron Man or an ally. +2 Redraws.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "New Plan",
@@ -5197,7 +6692,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Double your current Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Double your current Heroism. Draw a Heroic card.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Leave It to Me",
@@ -5227,7 +6732,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 2 Iron Man cards. +2 Redraws.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 2 Iron Man cards. +2 Redraws. Gain 2 Fast.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Surgical Strike",
@@ -5268,7 +6783,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 1 for each Iron Man card in your hand.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 1 for each Iron Man card in your hand.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Precision",
@@ -5289,7 +6814,17 @@
         "AbilityMod_AddRedraws2",
         "AbilityMod_DrawLastAttack1",
         "GenericAbilityMod_GainCounter1"
-      ]
+      ],
+      "plain": {
+        "text": "The next Iron Man card played is not discarded. Free.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "The next Iron Man card played is not discarded. Free. Redraw to reduce Heroism cost by 1.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Air Superiority",
@@ -5322,7 +6857,17 @@
         "AbilityMod_OnKO_Draw1_Multitarget",
         "AbilityMod_IfCasterFullHP_Damage_Attack25",
         "GenericAbilityMod_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Damage every enemy. Redraw to add more damage.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Damage every enemy. Redraw to add more damage.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Hellfire Beam",
@@ -5353,7 +6898,17 @@
         "AbilityMod_Draw1",
         "AbilityMod_IfCasterFullHP_Damage_Attack25",
         "GenericAbilityMod_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in a line. Redraw to add +50% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy in a line. Redraw to add +50% Offense damage. +1 Redraw for each KO.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Quick Soulslash",
@@ -5413,7 +6968,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback. Quick. +1 Move this turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Soul Blast",
@@ -5461,7 +7026,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. On KO, gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Kick",
@@ -5522,7 +7097,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Trap Door",
@@ -5582,7 +7167,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Move an enemy.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Move an enemy.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Limbo Portal",
@@ -5605,7 +7200,17 @@
         "AbilityMod_AddRedraws2",
         "AbilityMod_DrawLastAttack1",
         "GenericAbilityMod_GainCounter1"
-      ]
+      ],
+      "plain": {
+        "text": "Create a Portal. Free. (Replaces current Portal!)",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Create a Portal. Free. (Replaces current Portal!) On redraw, +1 Move this turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Limbo's Grasp",
@@ -5644,7 +7249,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "For the rest of the mission, deal +150% Offense damage to enemies knocked through a Portal.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "For the rest of the mission, deal +150% Offense damage to enemies knocked through a Portal. Create a Portal.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Gather",
@@ -5686,7 +7301,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage and move each enemy in an area toward its center.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage and move each enemy in an area toward its center. Moderately larger area.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Banish",
@@ -5721,7 +7346,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Replace an enemy with a Drop until next turn.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Replace an enemy or ally with a Drop until next turn.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Reinforcement",
@@ -5757,7 +7392,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Summon a hero from the Abbey for 1 turn. Draw 2 of their cards. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Summon a hero from the Abbey for 2 turns. Draw 2 of their cards. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Darkchylde",
@@ -5791,7 +7436,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Invulnerable. Taunt all enemies. Exhaust.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Gain 1 Invulnerable. Taunt all enemies. Exhaust. Gain 1 Counter.",
+        "heroism_cost": 4,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Claw",
@@ -5846,7 +7501,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has Bleed, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. If target has Bleed, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Claw",
@@ -5905,7 +7570,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Quick. Lifesteal.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Savage Swipe",
@@ -5958,7 +7633,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. If target has Bleed, Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Charm",
@@ -5995,7 +7680,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Target an enemy minion. They attack a random ally.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Target an enemy. They attack a random ally.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Cornered",
@@ -6031,7 +7726,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Counter and 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain 2 Counter and 2 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Mist Form",
@@ -6069,7 +7774,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain Concealed. The next Morbius Attack deals +50% Offense damage. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain Concealed. The next Morbius Attack deals +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Shadow Strike",
@@ -6109,7 +7824,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 3.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 3. Draw a Morbius card for each target.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Echolocate",
@@ -6158,7 +7883,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 1 Weak and 1 Marked.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 1 Weak and 1 Marked. If target has Bleed, +100% Offense damage.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Feeding Frenzy",
@@ -6216,7 +7951,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Bleed on the target to deal remaining Bleed damage immediately.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Bleed on the target to deal remaining Bleed damage immediately. Lifesteal.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Undying Fury",
@@ -6274,7 +8019,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage an enemy with Bleed. Exhaust.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage an enemy with Bleed.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Curse",
@@ -6327,7 +8082,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Roulette: Apply 1 Marked, Stun, 1 Vulnerable, or 1 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Roulette: Apply 2 Marked, Stun, 2 Vulnerable, or 2 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Blood for Blood",
@@ -6375,7 +8140,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "On KO, restore Health equal to 100% Offense to Nico or an ally (selected randomly).",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "On KO, restore Health equal to 200% Offense to Nico or an ally (selected randomly).",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Witchfire",
@@ -6416,7 +8191,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage a random enemy. On KO, recast Witchfire. (Maximum 1 recast.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Damage a random enemy. On KO, recast Witchfire. (Maximum 3 recasts.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Blood Magic",
@@ -6455,7 +8240,17 @@
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_Heal_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Roulette: Apply 2 Blood Magic, 2 Counter, 2 Fast, or 2 Strengthened to Nico or an ally.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Roulette: Apply 2 Blood Magic, 2 Counter, 2 Fast, or 2 Strengthened to Nico or an ally. Draw 1 of their cards.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Empower",
@@ -6488,7 +8283,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Change the cost of all Heroic cards in your hand to 0 until end of turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Change the cost of all Heroic cards in your hand to 0 until end of turn. Draw a Heroic card.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Restore",
@@ -6535,7 +8340,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Restore all Health. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Restore all Health. Exhaust. If target has less than 50% HP, do not discard.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Double Up",
@@ -6568,7 +8383,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Roulette: Generate a copy of each Attack, Skill, or Heroic in your hand. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Roulette: Generate a copy of each Attack, Skill, or Heroic in your hand.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Swarm",
@@ -6626,7 +8451,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Deal 100% Offense, 200% Offense, or 250% Offense damage (selected randomly when drawn).",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Deal 100% Offense, 200% Offense, 250% Offense, or 300% Offense damage (selected randomly when drawn).",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Witchstorm",
@@ -6667,7 +8502,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Target an enemy. Damage them or random nearby enemies 4 times.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Target an enemy. Damage them or random nearby enemies 4 times.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Crack the Sky",
@@ -6706,7 +8551,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Heroism to damage a random enemy once for each Heroism. Gain 1 Heroism for each KO. Exhaust.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Consume all Heroism to damage a random enemy once for each Heroism. Gain 1 Heroism for each KO. Exhaust.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Chain Strike",
@@ -6749,7 +8604,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target will be KO'd, Chain to another target. (Maximum 2 targets.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "If target will be KO'd, Chain to another target. (Maximum 4 targets.)",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Kick",
@@ -6803,7 +8668,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback. Quick. If target was damaged this turn, +100% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Special Delivery",
@@ -6851,7 +8726,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback towards Spider-Man.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback towards Spider-Man. On KO, +1 Move.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Spider Sense",
@@ -6883,7 +8768,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 2 Spider-Man cards. Gain 1 Fast.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 2 Spider-Man cards. Gain 1 Fast. Gain 1 Resist.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Opportunist",
@@ -6919,7 +8814,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "+2 Moves this turn. The next 2 Spider-Man environment attacks cost 0 Heroism.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "+2 Moves this turn. The next 2 Spider-Man environment attacks cost 0 Heroism and deal +50% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Webslinger",
@@ -6953,7 +8858,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Strengthened. Free. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Gain 1 Strengthened. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "THWIP!",
@@ -6988,7 +8903,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Bind.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply Bind. Environment attacks against the target deal 50% increased damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Up Here!",
@@ -7045,7 +8970,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Weak.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply 2 Weak. Nearby enemies take 50% Offense damage.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Web Throw",
@@ -7102,7 +9037,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback in any direction. Nearby enemies take 50% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Forceful Knockback in any direction. Nearby enemies take 50% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Infernal Spider",
@@ -7132,7 +9077,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "The next 3 Spider-Man cards are Free. Exhaust.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "The next 3 Spider-Man cards are Free. Exhaust. Draw a Spider-Man card.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Hex Bolt",
@@ -7176,7 +9131,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 1. Give all Hex Bolt cards +1 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 2. Give all Hex Bolt cards +1 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Hex Field",
@@ -7220,7 +9185,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy near Scarlet Witch.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Damage each enemy near Scarlet Witch.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Toss",
@@ -7280,7 +9255,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback in any direction. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Unleashed",
@@ -7318,7 +9303,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Increase size of Scarlet Witch area abilities by 100% for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Increase size of Scarlet Witch area abilities by 160% for 2 turns.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Hex Mark",
@@ -7355,7 +9350,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Marked to each enemy in an area.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Apply 3 Marked to each enemy in an area.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Chaos Field",
@@ -7392,7 +9397,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "For 2 turns, allies near Scarlet Witch gain 1 Resist at the end of the turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "For 2 turns, allies near Scarlet Witch gain 1 Resist and recover Health equal to 200% Offense at the end of the turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Hex Charge",
@@ -7427,7 +9442,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Target an enemy to explode at start of their next turn for 100% Offense damage. If KO'd, they explode for 200% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Target an enemy to explode at start of their next turn for 200% Offense damage. If KO'd, they explode for 300% Offense damage.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Detonate",
@@ -7452,7 +9477,17 @@
         "AbilityMod_DrawLastAttack1",
         "AbilityModCollection_AddFreeWithKeyword",
         "GenericAbilityMod_GainCounter1"
-      ]
+      ],
+      "plain": {
+        "text": "Detonate an explosive with 100% increased damage and radius. On redraw, +1 Heroism.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Detonate an explosive with 100% increased damage and radius. On redraw, +1 Heroism. Scarlet Witch and allies are immune.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Chaos Reigns",
@@ -7487,7 +9522,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Select an area. Enemies within the area attack each other.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Select an area. Enemies within the area attack each other. 50% chance for each enemy to attack twice.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "No More",
@@ -7521,7 +9566,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Health to damage each enemy near Scarlet Witch (1 for each Health). Exhaust.",
+        "heroism_cost": 5,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Health to damage each enemy near Scarlet Witch (1 for each Health). Exhaust. Draw a card for each KO.",
+        "heroism_cost": 5,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Gale Force",
@@ -7584,7 +9639,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Forceful Knockback. Next Turn: Add Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Forceful Knockback. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Vortex",
@@ -7632,7 +9697,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Knockback each enemy in an area.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Knockback each enemy in an area. Next Turn: Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Arc",
@@ -7675,7 +9750,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 1. Next Turn: +2 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 1. Next Turn: +3 Chain.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Overload",
@@ -7703,7 +9788,17 @@
         "AbilityMod_DrawLastAttack1",
         "AbilityModCollection_AddFreeWithKeyword",
         "GenericAbilityMod_GainCounter1"
-      ]
+      ],
+      "plain": {
+        "text": "Destroy a Conduit to apply Stun to all nearby enemies. On redraw, gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Destroy a Conduit to apply Stun to all nearby enemies. On redraw, gain 1 Strengthened. Next Turn: Increased area of effect.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Stormshield",
@@ -7740,7 +9835,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 2 Resist to all allies. While in hand, Storm gains 1 Resist each turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "While in hand, Storm gains 1 Resist each turn. Apply 2 Resist and 1 Counter to all allies.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Goddess' Blessing",
@@ -7772,7 +9877,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 1 Storm card. Activate Next Turn on all Storm cards in your hand.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 2 Storm cards. Activate Next Turn on all Storm cards in your hand.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Crushing Blow",
@@ -7828,7 +9943,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Next Turn: More damage and +1 Heroism cost.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Next Turn: More damage and +1 Heroism cost.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Live Wire",
@@ -7863,7 +9988,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Stun.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply Stun. While in hand, Storm has +50% Offense.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Call the Lightning",
@@ -7905,7 +10040,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in an area. Next Turn: Increased area of effect.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Damage each enemy in an area. Next Turn: Increased area of effect.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Hellstorm",
@@ -7961,7 +10106,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Deal 150% Offense damage for each Storm card in your hand. Next Turn: Draw 2 Storm cards. Exhaust.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Deal 150% Offense damage for each Storm card in your hand. Next Turn: Draw 3 Storm cards. Exhaust.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Tendril Strike",
@@ -8006,7 +10161,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 2.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 2. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Web Toss",
@@ -8068,7 +10233,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Unusable on Grounded targets. Knockback in any direction.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Unusable on Grounded targets. Forceful Knockback in any direction.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Lethal Embrace",
@@ -8122,7 +10297,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has full Health, +150% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. If target has full Health, +150% Offense damage.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Symbiotic Senses",
@@ -8154,7 +10339,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 1 Venom Attack or Heroic card. The next Venom Attack card played does not consume Ravenous.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 1 Venom Attack or Heroic card. The next 2 Venom Attack cards played do not consume Ravenous.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Insatiable Hunger",
@@ -8189,7 +10384,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Gain 1 Ravenous. Gain 1 additional Ravenous at the start of next turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Gain 1 Ravenous. Gain 1 additional Ravenous at the start of next turn. Free.",
+        "heroism_cost": 0,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Assimilation",
@@ -8226,7 +10431,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Venom Attacks and Heroics gain Quick and \"On KO, draw a Venom Attack or Heroic card\" until end of turn. Exhaust.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Venom Attacks and Heroics gain Quick and \"On KO, draw a Venom Attack or Heroic card\" until end of turn. Exhaust. Gain 1 Ravenous.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Tasty Brains",
@@ -8271,7 +10486,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Lifesteal.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Lifesteal. On KO, the next Venom Attack card played does not consume Ravenous.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Devouring Strike",
@@ -8311,7 +10536,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 4.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 4.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Symbiote Bind",
@@ -8346,7 +10581,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Apply Bind.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Apply Bind. Draw a Venom card for each attack against the target this turn.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Spike Burst",
@@ -8388,7 +10633,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Damage each enemy in an area. 10% chance to apply Bind to each target.",
+        "heroism_cost": 3,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Damage each enemy in an area. 10% chance to apply Bind to each target.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Chain Swipes",
@@ -8432,7 +10687,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 3. Taunt.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Chain 3. Taunt. Full Combo: Apply 1 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Quick Swipe",
@@ -8491,7 +10756,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+50% Offense damage. Taunt. Quick.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Power Slash",
@@ -8551,7 +10826,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Apply 1 Vulnerable. Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "Apply 1 Vulnerable. Forceful Knockback.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Lethal Pounce",
@@ -8595,7 +10880,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 2. Full Combo: Gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      },
+      "upgraded": {
+        "text": "+25% Offense damage. Chain 2. Full Combo: Gain 1 Strengthened.",
+        "heroism_cost": 0,
+        "heroism_gain": 1
+      }
     },
     {
       "title": "Berserk",
@@ -8627,7 +10922,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Draw 2 Wolverine cards. Wolverine cards gain Lifesteal for 1 turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Draw 3 Wolverine cards. Wolverine cards gain Lifesteal for 1 turn.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Stink of Fear",
@@ -8663,7 +10968,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Taunt each enemy in an area. Gain 1 Counter.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Taunt each enemy in an area. Gain 1 Counter. Apply 1 Weak.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Rapid Healing",
@@ -8700,7 +11015,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_GainConceal1",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100"
-      ]
+      ],
+      "plain": {
+        "text": "Restore 50% Health to Wolverine. Cure. Playable when Wolverine is unable to act.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      },
+      "upgraded": {
+        "text": "Restore 75% Health to Wolverine. Cure. Playable when Wolverine is unable to act.",
+        "heroism_cost": 0,
+        "heroism_gain": 2
+      }
     },
     {
       "title": "Eviscerate",
@@ -8741,7 +11066,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Chain 4. Taunt.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Chain 4. Taunt. If any target is KO'd, gain 1 Counter.",
+        "heroism_cost": 2,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Piercing Slash",
@@ -8793,7 +11128,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack50",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "If target has Block, +100% Offense damage.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "If target has Block, +150% Offense damage.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     },
     {
       "title": "Midnight Special",
@@ -8829,7 +11174,17 @@
         "GenericAbilityMod_OnRedraw_GainBlock_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack100",
         "GenericAbilityMod_OnRedraw_HealSelf_Attack50"
-      ]
+      ],
+      "plain": {
+        "text": "Consume all Heroism to damage a random enemy once for each Heroism. Damage increases by 25% Offense with each attack. Exhaust.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      },
+      "upgraded": {
+        "text": "Consume all Heroism to damage a random enemy once for each Heroism. Damage increases by 25% Offense with each attack. Exhaust. +1 Heroism for each KO.",
+        "heroism_cost": 1,
+        "heroism_gain": 0
+      }
     }
   ]
 }

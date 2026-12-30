@@ -15,6 +15,7 @@ from savegame_editor.decks.wanted_deck import (
     with_modification,
     with_upgrade,
 )
+from savegame_window.editing.card_description import card_description
 from savegame_window.editing.card_menu import CardGroup, marked_title
 
 CARD_WIDTH = 180
@@ -69,6 +70,8 @@ class DeckRow:
         self.kind = wx.StaticText(parent)
         self.upgraded = wx.CheckBox(parent, label="Upgraded")
         self.modification = wx.ComboBox(parent, style=wx.CB_READONLY)
+        self.description = wx.StaticText(parent)
+        self.described = ("", 0)
         self.is_filled = False
         self.card.SetMinSize(parent.FromDIP(wx.Size(CARD_WIDTH, -1)))
         self.modification.SetMinSize(parent.FromDIP(wx.Size(MODIFICATION_WIDTH, -1)))
@@ -80,7 +83,12 @@ class DeckRow:
 
     @property
     def controls(self) -> Sequence[wx.Window]:
-        return (self.card, self.kind, self.upgraded, self.modification)
+        return (
+            self.card,
+            self.kind,
+            self.upgraded,
+            self.modification,
+        )
 
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
@@ -100,6 +108,15 @@ class DeckRow:
         self.is_filled = False
         if not FILLS_SLOWLY or self.modification.HasFocus():
             self._fill()
+
+    def describe(self, wanted: WantedDeck, width: int) -> None:
+        text = card_description(wanted.cards[self.place])
+        if (text, width) == self.described:
+            return
+
+        self.described = (text, width)
+        self.description.SetLabelText(text)
+        self.description.Wrap(width)
 
     def _fill(self) -> None:
         wanted = self.actions.deck()

@@ -16,9 +16,20 @@ LEGENDARY = 3
 
 
 @dataclass(frozen=True, slots=True)
+class CardEffect:
+    text: str
+    heroism_cost: int
+    heroism_gain: int
+
+
+WITHOUT_EFFECT = CardEffect(text="", heroism_cost=0, heroism_gain=0)
+
+
+@dataclass(frozen=True, slots=True)
 class Modification:
     title: str
     path: str
+    effect: CardEffect = WITHOUT_EFFECT
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +45,8 @@ class Card:
     bonus: str
     upgrade: tuple[str, ...]
     modifications: tuple[Modification, ...]
+    plain: CardEffect
+    upgraded: CardEffect
 
     @property
     def is_legendary(self) -> bool:
@@ -48,10 +61,22 @@ def _is_side(text: str) -> TypeIs[CardSide]:
     return text in CARD_SIDES
 
 
+def _effect(entry: object) -> CardEffect:
+    match entry:
+        case {
+            "text": str(text),
+            "heroism_cost": int(cost),
+            "heroism_gain": int(gain),
+        }:
+            return CardEffect(text=text, heroism_cost=cost, heroism_gain=gain)
+        case _:
+            raise InventoryError("the card list has a damaged effect")
+
+
 def _modification(entry: object) -> Modification:
     match entry:
-        case {"title": str(title), "path": str(path)}:
-            return Modification(title=title, path=path)
+        case {"title": str(title), "path": str(path), "effect": effect}:
+            return Modification(title=title, path=path, effect=_effect(effect))
         case _:
             raise InventoryError("the card list has a damaged modification")
 
@@ -70,6 +95,8 @@ def _card(entry: object, modifications: Mapping[str, Modification]) -> Card:
             "bonus": str(bonus),
             "upgrade": list(upgrade),
             "modifications": list(fitting),
+            "plain": plain,
+            "upgraded": upgraded,
         } if _is_kind(kind) and _is_side(side):
             return Card(
                 title=title,
@@ -83,6 +110,8 @@ def _card(entry: object, modifications: Mapping[str, Modification]) -> Card:
                 bonus=bonus,
                 upgrade=tuple(upgrade),
                 modifications=tuple(modifications[name] for name in fitting),
+                plain=_effect(plain),
+                upgraded=_effect(upgraded),
             )
         case _:
             raise InventoryError("the card list has a damaged card")
