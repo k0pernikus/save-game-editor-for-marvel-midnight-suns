@@ -8,6 +8,7 @@ import "../page.css";
 const release = await latestRelease();
 const github = `https://github.com/${REPOSITORY}`;
 const nexus = "https://www.nexusmods.com/marvelsmidnightsuns/mods/463";
+const steam = "https://store.steampowered.com/app/368260/";
 const picture = `https://raw.githubusercontent.com/${REPOSITORY}/pictures/window.png`;
 const summary =
   "Save editor for currencies (credits, gloss, intel), resources (essences, reagents), items (gamma coils, intel caches, artifacts) and gifts.";
@@ -34,7 +35,7 @@ const published = release.published.toLocaleDateString("en", {
     <header>
       <p class="stamp" aria-hidden="true">Totally legit</p>
       <h1>Totally Legit Savegame Editor</h1>
-      <p class="game">for Marvel's Midnight Suns</p>
+      <p class="game">for <a href={steam}>Marvel's Midnight Suns</a></p>
       <p class="summary">{summary}</p>
       <ul class="downloads">
         {
