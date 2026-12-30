@@ -46,7 +46,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-This tool was created with the help of [Claude](https://claude.ai), an AI by Anthropic.
+This tool was created with the help of [Claude](https://claude.ai).
 
 ## License
 
