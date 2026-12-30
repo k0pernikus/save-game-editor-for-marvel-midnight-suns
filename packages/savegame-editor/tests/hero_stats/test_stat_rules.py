@@ -1,6 +1,7 @@
 import pytest
 
 from savegame_editor.containers.kits import HeroName, ObjectId
+from savegame_editor.hero_stats.combat_bonuses import WITHOUT_BONUS
 from savegame_editor.hero_stats.stat_rules import (
     NO_BALANCE,
     STATS,
@@ -25,6 +26,7 @@ BLADE = HeroStats(
     },
     balance=NO_BALANCE,
     friendship=Friendship(object_id=ObjectId(99), level=1, points=18),
+    combat_bonus=WITHOUT_BONUS,
 )
 
 

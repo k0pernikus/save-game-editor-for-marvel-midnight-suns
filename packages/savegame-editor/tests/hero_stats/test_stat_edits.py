@@ -1,3 +1,4 @@
+from dataclasses import replace
 from random import Random
 
 import pytest
@@ -6,6 +7,11 @@ from small_history import hunter_card, small_history
 from savegame_editor.decks.deck_edits import with_decks
 from savegame_editor.decks.owned_decks import owned_decks
 from savegame_editor.decks.wanted_deck import unchanged, with_card
+from savegame_editor.hero_stats.combat_bonuses import (
+    WITHOUT_BONUS,
+    CombatBonus,
+    read_combat_bonuses,
+)
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_edits import with_stats
 from savegame_editor.hero_stats.stat_rules import (
@@ -82,3 +88,40 @@ def test_unchanged_stats_leave_the_save_alone() -> None:
     )
 
     assert kept == HISTORY
+
+
+def _with_combat_bonus(history: bytes, bonus: CombatBonus) -> bytes:
+    recorded = owned_stats(history)[0]
+    wanted = replace(recorded, combat_bonus=bonus)
+
+    return with_stats(
+        history,
+        [
+            WantedStats(recorded=recorded, current=wanted),
+        ],
+    )
+
+
+@pytest.mark.integration
+def test_every_combat_bonus_is_written_and_can_be_taken_away() -> None:
+    for bonus in read_combat_bonuses():
+        rested = _with_combat_bonus(HISTORY, bonus)
+        tired = _with_combat_bonus(rested, WITHOUT_BONUS)
+
+        assert owned_stats(rested)[0].combat_bonus == bonus
+        assert owned_stats(tired)[0].combat_bonus == WITHOUT_BONUS
+
+
+@pytest.mark.integration
+def test_a_numbered_combat_bonus_is_stored_like_in_the_game() -> None:
+    redraws = next(
+        bonus
+        for bonus in read_combat_bonuses()
+        if bonus.effect == "Start the mission with +2 Redraws."
+    )
+    stored = (
+        b"/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraRedraws_2."
+        b"CombatBonus_ExtraRedraws\x00\x03\x00\x00\x00"
+    )
+
+    assert stored in _with_combat_bonus(HISTORY, redraws)

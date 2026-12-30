@@ -10,6 +10,7 @@ from savegame_editor.hero_stats.owned_stats import (
     BALANCE_CLASS,
     BALANCE_FIELD,
     BONUS_FIELD,
+    COMBAT_BONUS_FIELD,
     EXPERIENCE_FIELD,
     FRIENDSHIP_CLASS,
     FRIENDSHIP_LEVEL_FIELD,
@@ -48,6 +49,11 @@ def _hero_fields(
     if wanted.is_level_changed:
         fields[LEVEL_FIELD] = number_property(LEVEL_FIELD, stats.level)
         fields[EXPERIENCE_FIELD] = number_property(EXPERIENCE_FIELD, stats.experience)
+
+    if wanted.is_combat_bonus_changed:
+        fields[COMBAT_BONUS_FIELD] = object_property(
+            COMBAT_BONUS_FIELD, stats.combat_bonus.path
+        )
 
     bonuses = {
         bonus_key(name): int32_bytes(bonus)

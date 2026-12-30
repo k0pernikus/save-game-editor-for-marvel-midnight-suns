@@ -39,7 +39,7 @@ from savegame_window.window.save_pane import SavePane
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
 WINDOW_WIDTH = 1060
-WINDOW_HEIGHT = 690
+WINDOW_HEIGHT = 710
 SMALLEST_WIDTH = 970
 SMALLEST_HEIGHT = 420
 ORIGINAL_IS_SAFE = "Your original save stays as it is."

@@ -3,6 +3,11 @@ from dataclasses import dataclass, replace
 
 import wx
 
+from savegame_editor.hero_stats.combat_bonuses import (
+    WITHOUT_BONUS,
+    CombatBonus,
+    read_combat_bonuses,
+)
 from savegame_editor.hero_stats.stat_rules import (
     CLOSEST_FRIENDSHIP,
     HIGHEST_LEVEL,
@@ -25,6 +30,7 @@ from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
 
 GAP = 8
+ABOUT_THE_BONUS = "Works in the next mission of this hero and is then used up."
 FIELD_WIDTH = 90
 FIELDS_IN_A_ROW = 3
 DARK, LIGHT = 0, 1
@@ -52,6 +58,24 @@ def _set_unless_typing(field: AmountField, value: int) -> None:
     is_typing = bool(focused) and focused.GetParent() == field
     if not is_typing and field.amount != value:
         field.SetValue(value)
+
+
+def _bonus_choices(wanted: WantedStats) -> list[CombatBonus]:
+    choices = [
+        WITHOUT_BONUS,
+        *read_combat_bonuses(),
+    ]
+    if wanted.recorded.combat_bonus not in choices:
+        choices.append(wanted.recorded.combat_bonus)
+
+    return choices
+
+
+def _bonus_label(bonus: CombatBonus) -> str:
+    if not bonus.effect:
+        return bonus.title
+
+    return f"{bonus.title}: {bonus.effect}"
 
 
 class StatPanel(wx.Panel):
@@ -127,6 +151,15 @@ class StatPanel(wx.Panel):
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(section_heading(self, "Stats"), 0, wx.BOTTOM, gap)
         layout.Add(self.grid, 0, wx.EXPAND)
+        bonus_label = wx.StaticText(self, label="Combat bonus")
+        self.bonus = wx.Choice(self)
+        self.bonus.SetToolTip(ABOUT_THE_BONUS)
+        self.bonus.Bind(wx.EVT_CHOICE, self._edit_bonus)
+        self.bonus.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
+        bonus = wx.BoxSizer(wx.HORIZONTAL)
+        bonus.Add(bonus_label, 0, middle | wx.RIGHT, gap)
+        bonus.Add(self.bonus, 1)
+        layout.Add(bonus, 0, wx.EXPAND | wx.TOP, gap)
         self.SetSizer(layout)
 
     def _new_field(
@@ -215,6 +248,31 @@ class StatPanel(wx.Panel):
                 )
             )
 
+    def _edit_bonus(self, event: wx.CommandEvent) -> None:
+        stats = (
+            (self)  # well-actually: multi-line
+            .wanted()
+            .current
+        )
+        picked = _bonus_choices(self.wanted())[event.GetSelection()]
+        self._change(replace(stats, combat_bonus=picked))
+
+    def _scroll_instead(self, event: wx.MouseEvent) -> None:
+        parent = self.GetParent()
+        (
+            (parent)  # well-actually: multi-line
+            .GetEventHandler()
+            .ProcessEvent(event)
+        )
+
+    def _show_bonus(self, wanted: WantedStats) -> None:
+        choices = _bonus_choices(wanted)
+        labels = [_bonus_label(bonus) for bonus in choices]
+        if self.bonus.GetItems() != labels:
+            self.bonus.Set(labels)
+
+        self.bonus.SetSelection(choices.index(wanted.current.combat_bonus))
+
     def _leave(self, event: wx.FocusEvent) -> None:
         event.Skip()
         wx.CallAfter(self._show_all)
@@ -263,5 +321,7 @@ class StatPanel(wx.Panel):
 
         if friendship is not NO_FRIENDSHIP:
             self._show_friendship(friendship)
+
+        self._show_bonus(wanted)
 
         self.Layout()

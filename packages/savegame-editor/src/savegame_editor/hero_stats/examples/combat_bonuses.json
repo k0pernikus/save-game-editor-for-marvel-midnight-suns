@@ -1,0 +1,239 @@
+{
+  "combat_bonuses": [
+    {
+      "title": "Adaptive",
+      "effect": "Start the mission with +2 Redraws.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraRedraws_2.CombatBonus_ExtraRedraws_2"
+    },
+    {
+      "title": "Adaptive",
+      "effect": "Start the mission with +3 Redraws.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraRedraws_3.CombatBonus_ExtraRedraws_3"
+    },
+    {
+      "title": "Adaptive",
+      "effect": "Start the mission with +4 Redraws.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraRedraws_4.CombatBonus_ExtraRedraws_4"
+    },
+    {
+      "title": "Adaptive",
+      "effect": "Start the mission with +5 Redraws.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraRedraws_5.CombatBonus_ExtraRedraws_5"
+    },
+    {
+      "title": "Demolition Squad",
+      "effect": "Radius of area of effect abilities increased by 50% for all heroes.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AOERadius50_All.CombatBonus_AOERadius50_All"
+    },
+    {
+      "title": "Demolitionist",
+      "effect": "Radius of area of effect abilities increased by 50%.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AOERadius50.CombatBonus_AOERadius50"
+    },
+    {
+      "title": "Energized",
+      "effect": "All Heroic cards in the starting hand cost 0 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_StartingHand_HeroicCardsCost0.CombatBonus_StartingHand_HeroicCardsCost0"
+    },
+    {
+      "title": "Enlightened",
+      "effect": "Draw 1 additional card at the start of the first 2 turns.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_IncHandSizeBy1_2.CombatBonus_IncHandSizeBy1_2"
+    },
+    {
+      "title": "Enlightened",
+      "effect": "Draw 1 additional card at the start of the first 3 turns.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_IncHandSizeBy1_3.CombatBonus_IncHandSizeBy1_3"
+    },
+    {
+      "title": "Enlightened",
+      "effect": "Draw 2 additional cards at the start of the first 2 turns.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_IncHandSizeBy2_2.CombatBonus_IncHandSizeBy2_2"
+    },
+    {
+      "title": "Enlightened",
+      "effect": "Draw 2 additional cards at the start of the first 4 turns.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_IncHandSizeBy2_4.CombatBonus_IncHandSizeBy2_4"
+    },
+    {
+      "title": "Environmentalist",
+      "effect": "Environment Attacks deal +50% damage.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_EnvExtraDamage50.CombatBonus_EnvExtraDamage50"
+    },
+    {
+      "title": "Environmentalist",
+      "effect": "Environment Attacks deal +75% damage.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_EnvExtraDamage75.CombatBonus_EnvExtraDamage75"
+    },
+    {
+      "title": "Environmentalist",
+      "effect": "Environment Attacks deal +100% damage.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_EnvExtraDamage100.CombatBonus_EnvExtraDamage100"
+    },
+    {
+      "title": "Fleet Footed",
+      "effect": "Start the mission with +2 Moves.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraMoves_2.CombatBonus_ExtraMoves_2"
+    },
+    {
+      "title": "Fleet Footed",
+      "effect": "Start the mission with +3 Moves.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraMoves_3.CombatBonus_ExtraMoves_3"
+    },
+    {
+      "title": "Fleet Footed",
+      "effect": "Start the mission with +4 Moves.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraMoves_4.CombatBonus_ExtraMoves_4"
+    },
+    {
+      "title": "Fleet Footed",
+      "effect": "Start the mission with +5 Moves.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_ExtraMoves5.CombatBonus_ExtraMoves5"
+    },
+    {
+      "title": "Focused",
+      "effect": "Start the first turn with 4 Card Plays.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AddCardPlays_1.CombatBonus_AddCardPlays_1"
+    },
+    {
+      "title": "Focused",
+      "effect": "Start the first turn with 5 Card Plays.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AddCardPlays_2.CombatBonus_AddCardPlays_2"
+    },
+    {
+      "title": "Focused",
+      "effect": "Start the first turn with 6 Card Plays.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AddCardPlays_3.CombatBonus_AddCardPlays_3"
+    },
+    {
+      "title": "Invigorated",
+      "effect": "Gain 1 Strengthened at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Strengthened_1.CombatBonus_Strengthened_1"
+    },
+    {
+      "title": "Invigorated",
+      "effect": "Gain 2 Strengthened at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Strengthened_2.CombatBonus_Strengthened_2"
+    },
+    {
+      "title": "Invigorated",
+      "effect": "Gain 3 Strengthened at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Strengthened_3.CombatBonus_Strengthened_3"
+    },
+    {
+      "title": "Invigorated",
+      "effect": "Gain 2 Overpowered at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Overpowered_2.CombatBonus_Overpowered_2"
+    },
+    {
+      "title": "Marksman",
+      "effect": "Apply 1 Vulnerable to all enemies at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_4VulnerableEnemies_1.CombatBonus_4VulnerableEnemies_1"
+    },
+    {
+      "title": "Marksman",
+      "effect": "Apply 2 Vulnerable to all enemies at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_3VulnerableEnemies_2.CombatBonus_3VulnerableEnemies_2"
+    },
+    {
+      "title": "Marksman",
+      "effect": "Apply 1 Marked to all non-minion enemies at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AllEnemiesMarked_1.CombatBonus_AllEnemiesMarked_1"
+    },
+    {
+      "title": "Motivated",
+      "effect": "All Attacks are Critical for the entire mission.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AllAttacksCritical.CombatBonus_AllAttacksCritical"
+    },
+    {
+      "title": "Naturalist",
+      "effect": "Environment Attacks cost 1 less Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_EnvCostReduction_1.CombatBonus_EnvCostReduction_1"
+    },
+    {
+      "title": "Popular",
+      "effect": "Start the mission with 3 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_StartingHeroism_3.CombatBonus_StartingHeroism_3"
+    },
+    {
+      "title": "Popular",
+      "effect": "Start the mission with 4 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_StartingHeroism_4.CombatBonus_StartingHeroism_4"
+    },
+    {
+      "title": "Popular",
+      "effect": "Start the mission with 6 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_StartingHeroism_6.CombatBonus_StartingHeroism_6"
+    },
+    {
+      "title": "Popular",
+      "effect": "Start the mission with 8 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_StartingHeroism_8.CombatBonus_StartingHeroism_8"
+    },
+    {
+      "title": "Quick Thinking",
+      "effect": "Gain 2 Fast at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Fast_2.CombatBonus_Fast_2"
+    },
+    {
+      "title": "Quick Thinking",
+      "effect": "Gain 3 Fast at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Fast_3.CombatBonus_Fast_3"
+    },
+    {
+      "title": "Quick Thinking",
+      "effect": "Gain 4 Fast at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Fast_4.CombatBonus_Fast_4"
+    },
+    {
+      "title": "Team Player",
+      "effect": "Start the mission with a Hero Combo in your hand.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_HeroCombo.CombatBonus_HeroCombo"
+    },
+    {
+      "title": "Team Player",
+      "effect": "Start the mission with a Hero Combo in your hand and 2 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_HeroCombo_StartingHeroism_2.CombatBonus_HeroCombo_StartingHeroism_2"
+    },
+    {
+      "title": "Team Player",
+      "effect": "Start the mission with a Hero Combo in your hand and 4 Heroism.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_HeroCombo_StartingHeroism_4.CombatBonus_HeroCombo_StartingHeroism_4"
+    },
+    {
+      "title": "Thick Skin",
+      "effect": "Gain 2 Resist at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Resist_2.CombatBonus_Resist_2"
+    },
+    {
+      "title": "Thick Skin",
+      "effect": "Gain 3 Resist at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Resist_3.CombatBonus_Resist_3"
+    },
+    {
+      "title": "Thick Skin",
+      "effect": "Gain 4 Resist at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Resist_4.CombatBonus_Resist_4"
+    },
+    {
+      "title": "Vigilant",
+      "effect": "Gain 1 Counter at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Counter_1.CombatBonus_Counter_1"
+    },
+    {
+      "title": "Vigilant",
+      "effect": "Gain 2 Counter at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Counter_2.CombatBonus_Counter_2"
+    },
+    {
+      "title": "Vigilant",
+      "effect": "Gain 4 Counter at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_Counter_4.CombatBonus_Counter_4"
+    },
+    {
+      "title": "Well Rested",
+      "effect": "All heroes gain 1 Resist at mission start.",
+      "path": "/Game/Coda/Templates/CombatBonuses/CombatBonus_AllHeroesResist_1.CombatBonus_AllHeroesResist_1"
+    }
+  ]
+}

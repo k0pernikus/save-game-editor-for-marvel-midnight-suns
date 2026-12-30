@@ -9,6 +9,11 @@ from savegame_editor.containers.object_versions import (
     object_versions,
 )
 from savegame_editor.containers.roster import PLAYER_CLASS, roster_ids
+from savegame_editor.hero_stats.combat_bonuses import (
+    WITHOUT_BONUS,
+    CombatBonus,
+    combat_bonus_at,
+)
 from savegame_editor.hero_stats.stat_rules import (
     NO_BALANCE,
     NO_FRIENDSHIP,
@@ -31,6 +36,7 @@ BONUS_FIELD = "StatRewards"
 LEVEL_FIELD = "CharacterLevel"
 EXPERIENCE_FIELD = "TotalCharacterLevelXP"
 BALANCE_FIELD = "BalanceValue"
+COMBAT_BONUS_FIELD = "CombatBonus"
 FRIENDSHIP_CLASS = "/Script/CodaGame.GameState_CharacterFriendshipData"
 FRIENDSHIP_LEVEL_FIELD = "FriendLevelIndex"
 FRIENDSHIP_POINTS_FIELD = "FriendshipXP"
@@ -87,6 +93,13 @@ def _friendship(
     )
 
 
+def _combat_bonus(hero: LatestFields) -> CombatBonus:
+    if COMBAT_BONUS_FIELD not in hero.values:
+        return WITHOUT_BONUS
+
+    return combat_bonus_at(Reader(hero.values[COMBAT_BONUS_FIELD], 0).object_path())
+
+
 def owned_stats(history: bytes) -> tuple[HeroStats, ...]:
     bonuses = _bonuses(history)
     fields = {
@@ -111,6 +124,7 @@ def owned_stats(history: bytes) -> tuple[HeroStats, ...]:
             },
             balance=_balance(history, hero),
             friendship=_friendship(fields[number], friends),
+            combat_bonus=_combat_bonus(fields[number]),
         )
         for hero, number in roster_ids(history).items()
         if hero in known and number in bonuses

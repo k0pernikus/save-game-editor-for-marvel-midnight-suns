@@ -21,6 +21,8 @@ The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
 
 Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. A friendship level set here may come without the rewards of the game: fill up its points instead to level up in the game.
 
+Each hero can also get a combat bonus for the next mission, such as Well Rested.
+
 ## Linux and Steam Deck
 
 Download [`totally-legit-savegame-editor-gui-linux.tar.xz`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the program in the folder. This build is untested. It looks for the saves of Proton by itself and needs Ubuntu 24.04 or a system of similar age.

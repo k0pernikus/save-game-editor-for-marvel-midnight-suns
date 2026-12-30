@@ -6,6 +6,7 @@ from importlib.resources import files
 from typing import Literal
 
 from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
+from savegame_editor.hero_stats.combat_bonuses import CombatBonus
 from savegame_editor.inventory.object_table import InventoryError
 
 StatName = Literal[
@@ -88,6 +89,7 @@ class HeroStats:
     bonuses: Mapping[StatName, int]
     balance: Balance | NO_BALANCE
     friendship: Friendship | NO_FRIENDSHIP
+    combat_bonus: CombatBonus
 
 
 def _factors(entry: object) -> HeroFactors:
@@ -248,11 +250,16 @@ class WantedStats:
         return self.current.friendship != self.recorded.friendship
 
     @property
+    def is_combat_bonus_changed(self) -> bool:
+        return self.current.combat_bonus != self.recorded.combat_bonus
+
+    @property
     def change_count(self) -> int:
         others = (
             self.is_level_changed,
             self.is_balance_changed,
             self.is_friendship_changed,
+            self.is_combat_bonus_changed,
         )
 
         return len(self.changed_bonuses) + sum(others)
