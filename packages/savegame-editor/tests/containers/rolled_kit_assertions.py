@@ -1,8 +1,9 @@
 from collections.abc import Collection
 
 from savegame_editor.containers.kits import HeroName, Kit
+from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.unreal_format.byte_reader import int32_bytes, string_bytes
-from savegame_editor.unreal_format.property_tags import properties
+from savegame_editor.unreal_format.property_tags import find_property, properties
 
 END_OF_OBJECT = string_bytes("None") + int32_bytes(0)
 
@@ -40,3 +41,27 @@ def assert_readable_to_the_end(actual_kit: Kit) -> None:
         ].startswith(END_OF_OBJECT)
     ]
     assert not unread, f"sizes do not fit the contents of {unread}"
+
+
+def _required_heroes(kit: Kit) -> list[str]:
+    operations = [
+        item.data
+        for item in kit.objects
+        if item.class_name.endswith("GameState_HeroOp")
+    ]
+    slots = [
+        (data, find_property(data, "GeneratedJobSlots", 0, numbered=True))
+        for data in operations
+    ]
+    found = [
+        ids_in(data[slot.value_offset : slot.end])[-1].number for data, slot in slots
+    ]
+
+    return [kit.heroes[number] if number > 0 else "anyone" for number in found]
+
+
+def assert_operations_ask_for(
+    actual_kits: list[Kit], expected_heroes: Collection[str]
+) -> None:
+    actual = {hero for kit in actual_kits for hero in _required_heroes(kit)}
+    assert actual == set(expected_heroes), f"operations ask for {actual}"

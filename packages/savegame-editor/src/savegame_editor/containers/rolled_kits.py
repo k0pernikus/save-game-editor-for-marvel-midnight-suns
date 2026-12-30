@@ -12,7 +12,7 @@ from savegame_editor.containers.kits import (
 )
 from savegame_editor.containers.loot import Card, read_loot
 from savegame_editor.containers.nested_text import with_text
-from savegame_editor.containers.object_ids import id_property
+from savegame_editor.containers.object_ids import id_property, ids_in
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.asset_path import AssetPath, asset_in
 from savegame_editor.unreal_format.byte_reader import (
@@ -35,6 +35,8 @@ ARTIFACT_KINDS = ("Bowl", "Knife", "Necklace", "Wand", "Book")
 FEWEST_HEROES = 3
 MOST_HEROES = 5
 UPGRADES_PER_CARD = 2
+OPERATIONS_PER_REQUIREMENT = 4
+ANYONE = ObjectId(0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -251,33 +253,60 @@ def _rolled_artifact(kit: Kit, rarity: int, chance: Random) -> Kit:
     return replace(kit, objects=(replace(item, data=data),))
 
 
-def _with_operation(item: KitObject, operation: str) -> KitObject:
+def _with_required_hero(data: bytes, hero: ObjectId) -> bytes:
+    slots = find_property(data, "GeneratedJobSlots", 0, numbered=True)
+    found = ids_in(data[slots.value_offset : slots.end])[-1]
+    start = slots.value_offset + found.offset
+
+    return data[:start] + int32_bytes(hero) + data[start + INT32_SIZE :]
+
+
+def _rolled_requirement(heroes: Collection[ObjectId], chance: Random) -> ObjectId:
+    if not heroes or chance.randrange(OPERATIONS_PER_REQUIREMENT) > 0:
+        return ANYONE
+
+    return chance.choice(sorted(heroes))
+
+
+def _rolled_operation(
+    item: KitObject, operation: str, heroes: Collection[ObjectId], chance: Random
+) -> KitObject:
     if not item.class_name.endswith("GameState_HeroOp"):
         return item
 
     data = _with_field(item.data, "HeroOpNarrative", _object_value(operation))
+    located = _with_field(data, "SelectedLocationIndex", int32_bytes(0))
+    required = _rolled_requirement(heroes, chance)
 
-    return replace(
-        item, data=_with_field(data, "SelectedLocationIndex", int32_bytes(0))
-    )
+    return replace(item, data=_with_required_hero(located, required))
 
 
-def _rolled_cache(kit: Kit, rarity: int, chance: Random) -> Kit:
+def _rolled_cache(
+    kit: Kit, rarity: int, team: Collection[HeroName], chance: Random
+) -> Kit:
     cache, *contents = kit.objects
     intel = asset_in(CURRENCIES, asset="Currency_Intel")
     amount = TIERS[rarity].intel.roll(chance)
     operations = chance.sample(read_loot().operations, len(contents))
+    fighters = {card.hero for card in read_loot().cards if card.hero in team}
+    companions = sorted(
+        fighters
+        - {
+            PLAYER,
+        }
+    )
+    heroes = {ObjectId(number): hero for number, hero in enumerate(companions, 1)}
     rolled = [
-        _with_operation(item, operation)
+        _rolled_operation(item, operation, heroes, chance)
         for item, operation in zip(contents, operations, strict=True)
     ]
 
-    return replace(
-        kit,
+    return Kit(
         objects=(
             replace(cache, data=_with_amount(cache.data, intel, amount)),
             *rolled,
         ),
+        heroes=heroes,
     )
 
 
@@ -288,7 +317,7 @@ def rolled_kit(container: AssetPath, team: Collection[HeroName], chance: Random)
         case "Artifact_Mystic":
             return _rolled_artifact(kit, rarity, chance)
         case "Artifact_Tactics":
-            return _rolled_cache(kit, rarity, chance)
+            return _rolled_cache(kit, rarity, team, chance)
         case _:
             return _rolled_coil(
                 kit,

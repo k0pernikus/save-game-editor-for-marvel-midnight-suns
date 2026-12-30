@@ -5,6 +5,7 @@ from kit_assertions import assert_links_only_to_itself_and_heroes
 from rolled_kit_assertions import (
     assert_contents_vary,
     assert_only_heroes_of,
+    assert_operations_ask_for,
     assert_readable_to_the_end,
 )
 
@@ -50,3 +51,23 @@ def test_a_rolled_container_stays_readable(container: Resource) -> None:
 
     assert_readable_to_the_end(kit)
     assert_links_only_to_itself_and_heroes(kit)
+
+
+@pytest.mark.integration
+def test_some_hero_ops_ask_for_a_hero_of_the_roster_but_never_the_hunter() -> None:
+    cache = next(item for item in CONTAINERS.resources if item.name == "intel-cache")
+    chance = Random(11)
+    kits = [rolled_kit(cache.asset, THIRD_NIGHT, chance) for _ in range(60)]
+
+    assert_operations_ask_for(
+        kits,
+        {
+            "anyone",
+        }
+        | (
+            THIRD_NIGHT
+            - {
+                PLAYER,
+            }
+        ),
+    )
