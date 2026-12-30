@@ -22,14 +22,11 @@ def _is_number(text: str) -> bool:
     return text.isascii() and text.isdigit()
 
 
-def _is_a_copy(title: str) -> bool:
+def _original_title(title: str) -> str:
     parts = cut_last(title, f"{MODIFIED}_")
+    is_a_copy = parts.matched and _is_number(parts.after.replace("_", ""))
 
-    return parts.matched and _is_number(parts.after.replace("_", ""))
-
-
-def _numbered_title(title: str) -> str:
-    return title if _is_a_copy(title) else f"{title}{MODIFIED}"
+    return parts.before if is_a_copy else title
 
 
 def _file_part(title: str) -> str:
@@ -49,7 +46,7 @@ def _copy_number(file_name: str, file_part: str) -> str:
 
 def modified_copy_name(title: str, existing: Iterable[str]) -> CopyName:
     file_names = list(existing)
-    numbered = _numbered_title(title)
+    numbered = f"{_original_title(title)}{MODIFIED}"
     file_part = _file_part(numbered)
     texts = [_copy_number(name, file_part) for name in file_names]
     numbers = [int(text) for text in texts if _is_number(text)]

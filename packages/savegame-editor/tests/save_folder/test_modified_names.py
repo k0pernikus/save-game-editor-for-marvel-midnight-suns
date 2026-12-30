@@ -30,10 +30,18 @@ from savegame_editor.save_folder.modified_names import (
         pytest.param(
             "LETS_TRY_modified_003",
             CopyName(
-                title="LETS_TRY_modified_003_005",
-                file_name="ManualSave_21__LETS_TRY_modified_003_005.sav",
+                title="LETS_TRY_modified_008",
+                file_name="ManualSave_21__LETS_TRY_modified_008.sav",
             ),
-            id="copy-of-a-copy-gets-its-own-number",
+            id="copy-of-a-copy-counts-on-as-well",
+        ),
+        pytest.param(
+            "LETS_TRY_modified_003_004",
+            CopyName(
+                title="LETS_TRY_modified_008",
+                file_name="ManualSave_21__LETS_TRY_modified_008.sav",
+            ),
+            id="stacked-numbers-of-older-copies-are-dropped",
         ),
     ],
 )
