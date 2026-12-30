@@ -6,6 +6,7 @@ import wx
 from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
+from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.headings import heading
@@ -120,9 +121,9 @@ class EditPane(wx.Panel):
         self.prompt.SetLabel(text)
         self._show_editor(is_open=False)
 
-    def show_save(self, title: str, form: Form, roster: tuple[str, ...]) -> None:
+    def show_save(self, title: str, form: Form, progress: Progress) -> None:
         self.title.SetLabelText(f'"{title}"')
-        self.containers.show_roster(roster)
+        self.containers.show_progress(progress)
         self.show_form(form)
         self._show_editor(is_open=True)
 

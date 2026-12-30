@@ -8,10 +8,13 @@ from savegame_picture.demo_saves import DEMO_SAVES, OPENED, RECORDED
 from savegame_picture.window_picture import save_picture
 from savegame_window.app import use_sharp_text
 from savegame_window.editing.form import opened_form
+from savegame_window.editing.progress import Progress
 from savegame_window.window.editor_window import TITLE, EditorWindow
 
 OFF_SCREEN = wx.Point(-6000, 100)
-ROSTER = ("The Hunter", "Blade", "Captain Marvel")
+PROGRESS = Progress(
+    heroes=("The Hunter", "Blade", "Captain Marvel"), regions=("New York",)
+)
 
 
 def _demo_window() -> EditorWindow:
@@ -19,7 +22,7 @@ def _demo_window() -> EditorWindow:
     form = opened_form(RECORDED)
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
-    window.editing.show_save(OPENED.title, form, ROSTER)
+    window.editing.show_save(OPENED.title, form, PROGRESS)
     window.editing.show_progress(
         form, "Your original save stays as it is.", is_busy=False
     )

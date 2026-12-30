@@ -2,12 +2,14 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from savegame_editor.containers.container_totals import container_totals
+from savegame_editor.containers.regions import region_labels
 from savegame_editor.containers.roster import roster_labels
 from savegame_editor.inventory.amounts import current_amounts
 from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
+from savegame_window.editing.progress import Progress
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +17,7 @@ class OpenSave:
     source: CampaignSave
     save: SaveFile
     recorded: Mapping[ResourceName, int]
-    roster: tuple[str, ...]
+    progress: Progress
 
 
 def open_save(source: CampaignSave) -> OpenSave:
@@ -36,5 +38,7 @@ def open_save(source: CampaignSave) -> OpenSave:
         source=source,
         save=save,
         recorded=recorded | containers,
-        roster=roster_labels(save.history),
+        progress=Progress(
+            heroes=roster_labels(save.history), regions=region_labels(save.history)
+        ),
     )

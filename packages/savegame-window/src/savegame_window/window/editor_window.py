@@ -193,7 +193,7 @@ class EditorWindow(wx.Frame):
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
         self.form = opened_form(opened.recorded)
-        self.editing.show_save(opened.source.title, self.form, opened.roster)
+        self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
 
     def _edit(self, name: ResourceName, value: int) -> None:

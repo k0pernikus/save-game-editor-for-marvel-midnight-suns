@@ -7,6 +7,11 @@ from savegame_editor.unreal_format.byte_reader import Reader
 REGION_CLASS = "/Script/CodaGame.GameState_CodaRegion"
 RegionName = NewType("RegionName", str)
 NEW_YORK = RegionName("Region_NewYork")
+REGION_LABELS = {
+    NEW_YORK: "New York",
+    RegionName("Region_Southwest"): "Southwest",
+    RegionName("Region_Transia"): "Transia",
+}
 
 
 def unlocked_regions(history: bytes) -> frozenset[RegionName]:
@@ -23,3 +28,9 @@ def unlocked_regions(history: bytes) -> frozenset[RegionName]:
             NEW_YORK,
         }
     )
+
+
+def region_labels(history: bytes) -> tuple[str, ...]:
+    unlocked = unlocked_regions(history)
+
+    return tuple(label for name, label in REGION_LABELS.items() if name in unlocked)

@@ -1,4 +1,4 @@
-from collections.abc import Collection, Iterator, Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from random import Random
 
@@ -8,16 +8,17 @@ from savegame_editor.containers.history_edits import (
     grown_number,
     grown_object,
 )
-from savegame_editor.containers.kits import HeroName, Kit, KitObject, ObjectId
+from savegame_editor.containers.kits import HeroName, Kit, KitObject, ObjectId, kit_of
+from savegame_editor.containers.loot import Operation
 from savegame_editor.containers.object_ids import (
     id_property,
     ids_in,
     object_id_of,
     with_ids,
 )
-from savegame_editor.containers.regions import RegionName, unlocked_regions
-from savegame_editor.containers.rolled_kits import Progress, rolled_kit
+from savegame_editor.containers.rolled_kits import rolled_kit
 from savegame_editor.containers.roster import roster_ids
+from savegame_editor.containers.stories import dealt_operations, story_progress
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.inventory.object_table import (
@@ -59,7 +60,7 @@ class FrameStates:
 class Destination:
     owner: ObjectId
     heroes: Mapping[HeroName, ObjectId]
-    regions: Collection[RegionName]
+    operations: Iterator[Operation]
     result: int
 
 
@@ -219,10 +220,11 @@ def _new_containers(
     chance: Random,
 ) -> Iterator[NewContainer]:
     first_id = next_id
-    progress = Progress(team=destination.heroes.keys(), regions=destination.regions)
     for template, amount in wanted.items():
         for _ in range(amount):
-            kit = rolled_kit(template, progress, chance)
+            kit = rolled_kit(
+                template, destination.heroes.keys(), destination.operations, chance
+            )
             yield _new_container(template, kit, first_id, destination)
             first_id += len(kit.objects)
 
@@ -238,6 +240,17 @@ def _grown_map(
         grown_number(history, target.value_offset + INT32_SIZE, count),
         Edit(offset=target.end, replaced=0, data=entries),
     ]
+
+
+def _operation_count(wanted: Mapping[AssetPath, int]) -> int:
+    operations = [
+        amount
+        for template, amount in wanted.items()
+        for item in kit_of(template).objects
+        if item.class_name.endswith("GameState_HeroOp")
+    ]
+
+    return sum(operations)
 
 
 def with_containers(
@@ -256,7 +269,13 @@ def with_containers(
     destination = Destination(
         owner=object_id_of(history, objects[inventory].data_offset),
         heroes=roster_ids(history),
-        regions=unlocked_regions(history),
+        operations=iter(
+            dealt_operations(
+                story_progress(history),
+                _operation_count(wanted),
+                chance,
+            )
+        ),
         result=place.result,
     )
     added = list(_new_containers(wanted, next_id.number, destination, chance))

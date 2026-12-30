@@ -1339,44 +1339,1620 @@
   },
   "operations": [
     {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Unique/HeroOpNarrative_Adorable.HeroOpNarrative_Adorable",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Unique/HeroOpNarrative_EatTheRIch.HeroOpNarrative_EatTheRIch",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_VENM"
+      ],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Unique/HeroOpNarrative_HomelessShelter.HeroOpNarrative_HomelessShelter",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Unique/HeroOpNarrative_NotLiketheBrochure.HeroOpNarrative_NotLiketheBrochure",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": false
+    },
+    {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_AssetHYDRABOB.HeroOpNarrative_Repeatable_AssetHYDRABOB",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_AgentDobalina",
+        "HeroOpNarrative_Unique_SHIELD_Intro"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ130"
+      ],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Repeatable/HeroOpNarrative_Repeatable_CleaningCrew.HeroOpNarrative_Repeatable_CleaningCrew",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_MAGK"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_TickTickBoom"
+      ],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_DefendingTheBoroughs.HeroOpNarrative_Repeatable_DefendingTheBoroughs",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_HandInHand"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ190"
+      ],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Repeatable/HeroOpNarrative_Repeatable_HomelessShelter.HeroOpNarrative_Repeatable_HomelessShelter",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_HomelessShelter"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Hydra_Repeatable_A.HeroOpNarrative_Repeatable_Hydra_Repeatable_A",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_Jelby.HeroOpNarrative_Repeatable_Jelby",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Jelby"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_JusticeLikeLightning.HeroOpNarrative_Repeatable_JusticeLikeLightning",
-      "region": "Region_Southwest"
+      "region": "Region_Southwest",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_ShockToTheSystem"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_KnightMoves.HeroOpNarrative_Repeatable_KnightMoves",
-      "region": "Region_Transia"
+      "region": "Region_Transia",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_RecoverTheNewMenagerie"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_MarcoPolo.HeroOpNarrative_Repeatable_MarcoPolo",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_ColdWetDarkMarcoPolo"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_MidnightHumanSnack.HeroOpNarrative_Repeatable_MidnightHumanSnack",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_MidnightHumanSnack"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_MyNameIsWade.HeroOpNarrative_Repeatable_MyNameIsWade",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Repeatable_MyNameIsWade"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationGARNETRAIN.HeroOpNarrative_Repeatable_OperationGARNETRAIN",
-      "region": "Region_Transia"
+      "region": "Region_Transia",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_AsFastAsInhumanlyPossible",
+        "HeroOpNarrative_Unique_NotTodaySatana",
+        "HeroOpNarrative_Unique_RecoverTheNewMenagerie",
+        "HeroOpNarrative_Unique_TheReturned"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationLONELYBALLAST.HeroOpNarrative_Repeatable_OperationLONELYBALLAST",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_NorthernPolarity",
+        "HeroOpNarrative_Unique_NowYouSeeMe",
+        "HeroOpNarrative_Unique_OriginalSin",
+        "HeroOpNarrative_Unique_ThatYouDoSoWell",
+        "HeroOpNarrative_Unique_WerewolfByDay",
+        "HeroOpNarrative_Unique_WhoDares"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_OperationSHADOWHARVEST.HeroOpNarrative_Repeatable_OperationSHADOWHARVEST",
-      "region": "Region_Southwest"
+      "region": "Region_Southwest",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_3006PiecesOfSilver",
+        "HeroOpNarrative_Unique_FriendlyHellfire",
+        "HeroOpNarrative_Unique_GunNunsOnTheRun",
+        "HeroOpNarrative_Unique_IceSkatingUphill",
+        "HeroOpNarrative_Unique_JustTheWayWeWere",
+        "HeroOpNarrative_Unique_ShockToTheSystem"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_PlayingWithFirearms.HeroOpNarrative_Repeatable_PlayingWithFirearms",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_DDPL"
+      ],
+      "after": [
+        "HeroOpNarrative_Repeatable_PlayingWithFirearms"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_ReturnToSender.HeroOpNarrative_Repeatable_ReturnToSender",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_DDPL"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_ReturnToSender"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumInaccessum.HeroOpNarrative_Repeatable_SanctumInaccessum",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_HolyOfHolies"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": true
     },
     {
       "path": "/Game/Coda/Templates/HeroOpNarratives/Repeatable/HeroOpNarrative_Repeatable_SanctumRuinosum.HeroOpNarrative_Repeatable_SanctumRuinosum",
-      "region": "Region_NewYork"
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_HolyOfUnwholies"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ190"
+      ],
+      "dlc_heroes": [],
+      "repeats": true
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Repeatable/HeroOpNarrative_Repeatable_TheHuntisOn.HeroOpNarrative_Repeatable_TheHuntisOn",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_AsSeenOnline"
+      ],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": true
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_3006PiecesOfSilver.HeroOpNarrative_Unique_3006PiecesOfSilver",
+      "region": "Region_Southwest",
+      "heroes": [
+        "Character_HR_WLVR"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_AgentDobalina.HeroOpNarrative_Unique_AgentDobalina",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_AntiVampyreRobots.HeroOpNarrative_Unique_AntiVampyreRobots",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Transia/HeroOpNarrative_Unique_AsFastAsInhumanlyPossible.HeroOpNarrative_Unique_AsFastAsInhumanlyPossible",
+      "region": "Region_Transia",
+      "heroes": [
+        "Character_HR_SRLW"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroTransia"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_AsSeenOnline.HeroOpNarrative_Unique_AsSeenOnline",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_WerewolvesofNewYork"
+      ],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_BankBling.HeroOpNarrative_Unique_BankBling",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_BrooklynBridgeKiller.HeroOpNarrative_Unique_BrooklynBridgeKiller",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_CantStoptheMusic.HeroOpNarrative_Unique_CantStoptheMusic",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_ColdWetDarkMarcoPolo.HeroOpNarrative_Unique_ColdWetDarkMarcoPolo",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_DDPL"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_DemonFire.HeroOpNarrative_Unique_DemonFire",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_EnemyOfMyFrenemy.HeroOpNarrative_Unique_EnemyOfMyFrenemy",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_EyesWide.HeroOpNarrative_Unique_EyesWide",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_FailedExperiment.HeroOpNarrative_Unique_FailedExperiment",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [
+        "Quest_X3_MQ20"
+      ],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_ForgetMeNot.HeroOpNarrative_Unique_ForgetMeNot",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_FriendlyHellfire.HeroOpNarrative_Unique_FriendlyHellfire",
+      "region": "Region_Southwest",
+      "heroes": [
+        "Character_HR_GHSR"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_GunNunsOnTheRun.HeroOpNarrative_Unique_GunNunsOnTheRun",
+      "region": "Region_Southwest",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_OriginalSin",
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_HandInHand.HeroOpNarrative_Unique_HandInHand",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_PowerMan",
+        "HeroOpNarrative_Unique_PowerOfAttorney",
+        "HeroOpNarrative_Unique_PowerWithin",
+        "HeroOpNarrative_Unique_PowerZoomLens"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ130"
+      ],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HankPym_01.HeroOpNarrative_Unique_HankPym_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HankPym_02.HeroOpNarrative_Unique_HankPym_02",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_CPTM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_HankPym_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HankPym_03.HeroOpNarrative_Unique_HankPym_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_HankPym_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HeelBeforeMODOG.HeroOpNarrative_Unique_HeelBeforeMODOG",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Hellcat_01.HeroOpNarrative_Unique_Hellcat_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Hellcat_02.HeroOpNarrative_Unique_Hellcat_02",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_BLAD"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_Hellcat_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Hellcat_03.HeroOpNarrative_Unique_Hellcat_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Hellcat_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Hellcat_04.HeroOpNarrative_Unique_Hellcat_04",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Hellcat_03"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HolyOfHolies.HeroOpNarrative_Unique_HolyOfHolies",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_HolyOfUnwholies.HeroOpNarrative_Unique_HolyOfUnwholies",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_HolyOfHolies"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ130"
+      ],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_IceSkatingUphill.HeroOpNarrative_Unique_IceSkatingUphill",
+      "region": "Region_Southwest",
+      "heroes": [
+        "Character_HR_BLAD"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_IntoTheSpiderHearse.HeroOpNarrative_Unique_IntoTheSpiderHearse",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Ironheart_01.HeroOpNarrative_Unique_Ironheart_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Ironheart_02.HeroOpNarrative_Unique_Ironheart_02",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_IRNM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_Ironheart_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Ironheart_03.HeroOpNarrative_Unique_Ironheart_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Ironheart_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Jelby.HeroOpNarrative_Unique_Jelby",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_DDPL"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_JustTheWayWeWere.HeroOpNarrative_Unique_JustTheWayWeWere",
+      "region": "Region_Southwest",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_KamalaKhan_01.HeroOpNarrative_Unique_KamalaKhan_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_KamalaKhan_02.HeroOpNarrative_Unique_KamalaKhan_02",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_CPTM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_KamalaKhan_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_KamalaKhan_03.HeroOpNarrative_Unique_KamalaKhan_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_KamalaKhan_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_KamalaKhan_04.HeroOpNarrative_Unique_KamalaKhan_04",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_KamalaKhan_03"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Lagoon.HeroOpNarrative_Unique_Lagoon",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_DDPL"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_LightsCameraAction.HeroOpNarrative_Unique_LightsCameraAction",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_MindBender.HeroOpNarrative_Unique_MindBender",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_MissingMistrial.HeroOpNarrative_Unique_MissingMistrial",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_MonsterMetropolis.HeroOpNarrative_Unique_MonsterMetropolis",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_MoonKnight_01.HeroOpNarrative_Unique_MoonKnight_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_MoonKnight_02.HeroOpNarrative_Unique_MoonKnight_02",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_MoonKnight_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_MoonKnight_03.HeroOpNarrative_Unique_MoonKnight_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_MoonKnight_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_MyNameIsWade.HeroOpNarrative_Unique_MyNameIsWade",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_DDPL"
+      ],
+      "after": [],
+      "met": [
+        "Character_HR_DDPL"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_NorthernPolarity.HeroOpNarrative_Unique_NorthernPolarity",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Transia/HeroOpNarrative_Unique_NotTodaySatana.HeroOpNarrative_Unique_NotTodaySatana",
+      "region": "Region_Transia",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroTransia"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_NowYouSeeMe.HeroOpNarrative_Unique_NowYouSeeMe",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_SPDR"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [
+        "Character_HR_SPDR"
+      ],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_OriginalSin.HeroOpNarrative_Unique_OriginalSin",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_CPTA"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [
+        "Character_HR_CPTA"
+      ],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_PlayingWithFirearms.HeroOpNarrative_Unique_PlayingWithFirearms",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_DDPL"
+      ],
+      "after": [],
+      "met": [
+        "Character_HR_DDPL"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_PowerMan.HeroOpNarrative_Unique_PowerMan",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_EnemyOfMyFrenemy"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_PowerOfAttorney.HeroOpNarrative_Unique_PowerOfAttorney",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_EnemyOfMyFrenemy"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ70"
+      ],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_PowerWithin.HeroOpNarrative_Unique_PowerWithin",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_EnemyOfMyFrenemy"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/TheDefenders/HeroOpNarrative_Unique_PowerZoomLens.HeroOpNarrative_Unique_PowerZoomLens",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_EnemyOfMyFrenemy"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Transia/HeroOpNarrative_Unique_RecoverTheNewMenagerie.HeroOpNarrative_Unique_RecoverTheNewMenagerie",
+      "region": "Region_Transia",
+      "heroes": [
+        "Character_HR_MAGK"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroTransia"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Deadpool/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_ReturnToSender.HeroOpNarrative_Unique_ReturnToSender",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_DDPL"
+      ],
+      "after": [
+        "HeroOpNarrative_Repeatable_AssetHYDRABOB"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_DDPL"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_SHIELDIntroNYC.HeroOpNarrative_Unique_SHIELDIntroNYC",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELD_Intro"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_SHIELDIntroSouthwest.HeroOpNarrative_Unique_SHIELDIntroSouthwest",
+      "region": "Region_Southwest",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELD_Intro"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ130"
+      ],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Transia/HeroOpNarrative_Unique_SHIELDIntroTransia.HeroOpNarrative_Unique_SHIELDIntroTransia",
+      "region": "Region_Transia",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELD_Intro"
+      ],
+      "met": [],
+      "quests": [
+        "Quest_NQ190"
+      ],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_SHIELD_Intro.HeroOpNarrative_Unique_SHIELD_Intro",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_ShangChi_01.HeroOpNarrative_Unique_ShangChi_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_ShangChi_02.HeroOpNarrative_Unique_ShangChi_02",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_ShangChi_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_ShangChi_03.HeroOpNarrative_Unique_ShangChi_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_ShangChi_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_SheHulk_01.HeroOpNarrative_Unique_SheHulk_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_SheHulk_03.HeroOpNarrative_Unique_SheHulk_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SheHulk_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Southwest/HeroOpNarrative_Unique_ShockToTheSystem.HeroOpNarrative_Unique_ShockToTheSystem",
+      "region": "Region_Southwest",
+      "heroes": [
+        "Character_HR_CPTM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroSouthwest"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_SightUnseen.HeroOpNarrative_Unique_SightUnseen",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Synapse_01.HeroOpNarrative_Unique_Synapse_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Synapse_02.HeroOpNarrative_Unique_Synapse_02",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Synapse_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Synapse_03.HeroOpNarrative_Unique_Synapse_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Synapse_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Synapse_04.HeroOpNarrative_Unique_Synapse_04",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Synapse_03"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_TakeABao.HeroOpNarrative_Unique_TakeABao",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_ThatYouDoSoWell.HeroOpNarrative_Unique_ThatYouDoSoWell",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_NICO"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_TheMonstersAreBackinTown.HeroOpNarrative_Unique_TheMonstersAreBackinTown",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_GHSR"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_WerewolvesofNewYork"
+      ],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_Transia/HeroOpNarrative_Unique_TheReturned.HeroOpNarrative_Unique_TheReturned",
+      "region": "Region_Transia",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroTransia"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_TheseVampsOnThisPlane.HeroOpNarrative_Unique_TheseVampsOnThisPlane",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_TickTickBoom.HeroOpNarrative_Unique_TickTickBoom",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_MAGK"
+      ],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_UndergroundRiver.HeroOpNarrative_Unique_UndergroundRiver",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_VampyreMom.HeroOpNarrative_Unique_VampyreMom",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Storm/Templates/HeroOpNarrative/HeroOpNarrative_Unique_VampyreTeleporter.HeroOpNarrative_Unique_VampyreTeleporter",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_STRM"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_STRM"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Vision_01.HeroOpNarrative_Unique_Vision_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Vision_02.HeroOpNarrative_Unique_Vision_02",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Vision_01"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Vision_03.HeroOpNarrative_Unique_Vision_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Vision_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Wasp_01.HeroOpNarrative_Unique_Wasp_01",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Wasp_02.HeroOpNarrative_Unique_Wasp_02",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Wasp_02"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/HeroOpNarrative_Unique_Wasp_03.HeroOpNarrative_Unique_Wasp_03",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_Wasp_03"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_WerewolfByDay.HeroOpNarrative_Unique_WerewolfByDay",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_CPTM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/DLC_Morbius/Templates/HeroOpNarrative/Unique/HeroOpNarrative_Unique_WerewolvesofNewYork.HeroOpNarrative_Unique_WerewolvesofNewYork",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [],
+      "met": [
+        "Character_HR_MRBS"
+      ],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_MRBS"
+      ],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/SHIELD_NYC/HeroOpNarrative_Unique_WhoDares.HeroOpNarrative_Unique_WhoDares",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_IRNM"
+      ],
+      "after": [
+        "HeroOpNarrative_Unique_SHIELDIntroNYC"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_Beast.HeroOpNarrative_Unique_XMen_Beast",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_ProfessorX"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_BeastPost_2.HeroOpNarrative_Unique_XMen_BeastPost",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_Teamup"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_KittyPryde.HeroOpNarrative_Unique_XMen_KittyPryde",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_Nightcrawler"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_KittyPrydePost_2.HeroOpNarrative_Unique_XMen_KittyPrydePost",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_Teamup"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_Nightcrawler.HeroOpNarrative_Unique_XMen_Nightcrawler",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_Beast"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_ProfessorX.HeroOpNarrative_Unique_XMen_ProfessorX",
+      "region": "Region_Southwest",
+      "heroes": [
+        "Character_HR_WLVR"
+      ],
+      "after": [],
+      "met": [
+        "Character_HR_WLVR"
+      ],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_ProfessorXPost.HeroOpNarrative_Unique_XMen_ProfessorXPost",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_Teamup"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/Coda/Templates/HeroOpNarratives/Unique/XMen/HeroOpNarrative_Unique_XMen_Teamup.HeroOpNarrative_Unique_XMen_Teamup",
+      "region": "Region_NewYork",
+      "heroes": [],
+      "after": [
+        "HeroOpNarrative_Unique_XMen_KittyPryde"
+      ],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [],
+      "repeats": false
+    },
+    {
+      "path": "/Game/DLC_Venom/Templates/HeroOpsNarrative/Unique/HeroOpNarrative_WeirdScience.HeroOpNarrative_WeirdScience",
+      "region": "Region_NewYork",
+      "heroes": [
+        "Character_HR_VENM"
+      ],
+      "after": [],
+      "met": [],
+      "quests": [],
+      "dlc_heroes": [
+        "Character_HR_VENM"
+      ],
+      "repeats": false
     }
   ]
 }
