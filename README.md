@@ -44,6 +44,10 @@ If this fails, the file was not built here or was changed. Do not run it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Credits
+
+This tool was created with the help of [Claude](https://claude.ai), an AI by Anthropic.
+
 ## License
 
 [MIT](LICENSE)
