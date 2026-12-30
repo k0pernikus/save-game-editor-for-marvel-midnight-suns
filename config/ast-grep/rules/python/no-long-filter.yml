@@ -1,0 +1,15 @@
+---
+id: python-no-long-filter
+language: Python
+severity: error
+message: "a comprehension filter joins three or more conditions: give the condition a name as a predicate function."
+note: "The rule sees an and or an or whose left side is another and or or, anywhere under the if of a comprehension. It cannot see a third condition hidden in brackets; ruff's PLR0916 holds the same rule for if statements."
+
+rule:
+  kind: boolean_operator
+  has:
+    kind: boolean_operator
+    field: left
+  inside:
+    kind: if_clause
+    stopBy: end

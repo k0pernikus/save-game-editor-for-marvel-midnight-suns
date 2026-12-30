@@ -1,0 +1,13 @@
+---
+id: python-no-type-test
+language: Python
+severity: error
+message: "isinstance asks a value what kind it is: parse it into its type where it enters, and tell the cases of a union apart with match."
+note: "The rule sees every call of isinstance. It does not see a class pattern in a match, which is how the cases of a union of our own types are told apart."
+
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: "^isinstance$"

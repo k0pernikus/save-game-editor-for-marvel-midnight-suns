@@ -1,0 +1,82 @@
+name: checks
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ruff
+            steps: --step ruff --step ruff-format
+          - name: ty
+            steps: --step ty
+          - name: well-actually
+            steps: --step actually
+          - name: tests and remaining checks
+            steps: --skip-step ruff --skip-step ruff-format --skip-step ty --skip-step actually
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.8.0
+      - run: hk check --all ${{ matrix.steps }}
+
+  build:
+    name: build ${{ matrix.name }}
+    needs: check
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gui-windows
+            runner: windows-latest
+            task: build-window
+            file: window/Totally Legit Savegame Editor for Marvel's Midnight Suns.exe
+          - name: gui-linux
+            runner: ubuntu-24.04
+            task: build-window
+            file: window/Totally Legit Savegame Editor for Marvel's Midnight Suns
+          - name: cli-windows
+            runner: windows-latest
+            task: build-command
+            file: command/savegame-editor.exe
+          - name: cli-linux
+            runner: ubuntu-22.04
+            task: build-command
+            file: command/savegame-editor
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.8.0
+      - name: install the libraries the window is built with
+        if: matrix.name == 'gui-linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libgtk-3-0t64 libnotify4 libsdl2-2.0-0 libsm6 libxtst6 xdotool xvfb
+      - run: mise run ${{ matrix.task }}
+      - name: ask the command line program for its help
+        if: matrix.task == 'build-command'
+        run: ./dist/command/savegame-editor --help
+        shell: bash
+      - name: open and close the window
+        if: matrix.name == 'gui-windows'
+        run: tools/check-window.ps1
+        shell: pwsh
+      - name: open the window
+        if: matrix.name == 'gui-linux'
+        run: xvfb-run --auto-servernum tools/check-window.sh
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: totally-legit-savegame-editor-${{ matrix.name }}
+          path: dist/${{ matrix.file }}
+          if-no-files-found: error

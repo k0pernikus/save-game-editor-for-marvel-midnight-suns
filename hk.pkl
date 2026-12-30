@@ -1,0 +1,93 @@
+amends "package://github.com/jdx/hk/releases/download/v2.0.0/hk@2.0.0#/Config.pkl"
+
+import "package://github.com/jdx/hk/releases/download/v2.0.0/hk@2.0.0#/Builtins.pkl"
+
+min_hk_version = "2.0.0"
+
+local function mise(argv: List<String>): List<String> = List("mise", "exec", "--") + argv
+
+local function actually(argv: List<String>): List<String> =
+  mise(List("uv", "run", "--python", "3.15", "--project", ".", "actually") + argv)
+
+local checks = new Mapping<String, Step> {
+  ["typos"] {
+    check = new CommandSpec {
+      command = new Command { argv = mise(List("typos", "--force-exclude", "{{files}}")) }
+      effect = "read"
+    }
+  }
+  ["actually"] {
+    glob = "*.py"
+    stage = "*.py"
+    check = new CommandSpec {
+      command = new Command { argv = actually(List("check", "{{files}}")) }
+      effect = "read"
+    }
+    fix = new CommandSpec {
+      command = new Command { argv = actually(List("format", "{{files}}")) }
+      effect = "write"
+    }
+  }
+  ["ruff"] {
+    glob = "*.py"
+    depends = "ruff-format"
+    check = new CommandSpec {
+      command = new Command { argv = mise(List("ruff", "check", "{{files}}")) }
+      effect = "read"
+    }
+  }
+  ["ruff-format"] {
+    glob = "*.py"
+    stage = "*.py"
+    depends = "actually"
+    check = new CommandSpec {
+      command = new Command { argv = mise(List("ruff", "format", "--check", "{{files}}")) }
+      effect = "read"
+    }
+    fix = new CommandSpec {
+      command = new Command { argv = mise(List("ruff", "format", "{{files}}")) }
+      effect = "write"
+    }
+  }
+  ["ast-grep-scan"] {
+    glob = List("*.py", "sgconfig.yml", "config/ast-grep/rules/**/*.yml")
+    check = new CommandSpec {
+      command = new Command { argv = mise(List("ast-grep", "scan", "packages")) }
+      effect = "read"
+    }
+  }
+  ["ast-grep-test"] {
+    glob = List("sgconfig.yml", "config/ast-grep/**/*.yml")
+    check = new CommandSpec {
+      command = new Command { argv = mise(List("ast-grep", "test", "--skip-snapshot-tests")) }
+      effect = "read"
+    }
+  }
+  ["ty"] {
+    glob = "*.py"
+    check = new CommandSpec {
+      command = new Command { argv = List("mise", "run", "ty") }
+      effect = "read"
+    }
+  }
+  ["test-unit"] {
+    glob = List("*.py", "packages/*/tests/**/snapshots/**")
+    check = new CommandSpec {
+      command = new Command { argv = List("mise", "run", "test-unit") }
+      effect = "read"
+    }
+  }
+  ["pkl-format"] = Builtins.pkl_format
+}
+
+steps = checks
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+  }
+  ["pre-push"] {
+    steps = checks
+  }
+}

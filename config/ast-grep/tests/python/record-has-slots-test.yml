@@ -1,0 +1,45 @@
+---
+id: python-record-has-slots
+
+valid:
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Size:
+        width: int
+        height: int
+  - |
+    @dataclass(frozen=True, slots=True, order=True)
+    class Date:
+        year: int
+        month: int
+        day: int
+  - |
+    @dataclass(slots=True)
+    class Walk:
+        seen: list[str]
+  - |
+    @click.command(help="Print the resources of a save.")
+    def main() -> None:
+        report()
+
+invalid:
+  - |
+    @dataclass
+    class Size:
+        width: int
+        height: int
+  - |
+    @dataclass(frozen=True)
+    class Size:
+        width: int
+        height: int
+  - |
+    @dataclass(frozen=True, slots=False)
+    class Size:
+        width: int
+        height: int
+  - |
+    @dataclass()
+    class Size:
+        width: int
+        height: int

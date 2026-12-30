@@ -1,0 +1,36 @@
+---
+id: python-no-string-statement
+
+valid:
+  - |
+    @click.command(help="Print the resources of a save.")
+    def main() -> None:
+        report()
+  - |
+    def label(name):
+        return f"Saved as {name}"
+  - |
+    BANNER = """
+    Savegame Editor
+    """
+  - |
+    def report(name):
+        click.echo("written: " + name)
+
+invalid:
+  - |
+    def main() -> None:
+        """Print the resources of a save."""
+        report()
+  - |
+    """The tools of the editor."""
+    import sys
+  - |
+    class Section:
+        "A section and its resources."
+
+        name: str
+  - |
+    def main() -> None:
+        report()
+        "the report is written"

@@ -1,0 +1,14 @@
+---
+id: python-no-none-for-a-left-out-argument
+language: Python
+severity: error
+message: "This parameter defaults to None, so the function itself makes up the empty value for an argument its caller left out: give it a real default, split the function in two, or default it to a sentinel() that says what leaving it out means."
+note: "The rule sees a parameter of a function or a lambda whose default is None. It leaves a None passed in a call alone, such as click.option(default=None), which is how click itself marks an option the caller left out."
+
+rule:
+  any:
+    - kind: default_parameter
+    - kind: typed_default_parameter
+  has:
+    field: value
+    kind: none

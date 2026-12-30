@@ -1,0 +1,38 @@
+---
+id: python-no-type-test
+
+valid:
+  - |
+    def name_of(table):
+        value = table.get("name")
+        if not guards.is_text(value):
+            raise RecordError("name must be a text")
+
+        return value
+  - |
+    def children(value):
+        if guards.is_block(value):
+            return value
+
+        return ()
+  - |
+    def is_answered(answer):
+        match answer:
+            case Unanswered():
+                return False
+            case Accepted() | Refused():
+                return True
+
+invalid:
+  - |
+    def name_of(table):
+        value = table.get("name")
+        if not isinstance(value, str):
+            raise RecordError("name must be a text")
+
+        return value
+  - |
+    def children(value):
+        return value if isinstance(value, tuple) else ()
+  - |
+    numbers = [value for value in values if isinstance(value, int | float)]

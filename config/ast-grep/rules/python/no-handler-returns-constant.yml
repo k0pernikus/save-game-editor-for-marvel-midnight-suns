@@ -1,0 +1,32 @@
+---
+id: python-no-handler-returns-constant
+language: Python
+severity: error
+message: "an except handler returns a constant or an empty value, so the failure reaches every caller as an ordinary result: test for the absence before the call, let the exception pass, raise a named error from it, or return a record that carries the reason."
+note: "The rule sees, inside an except clause up to the enclosing function, a bare return, a return of a string, a number, a bool, None or a negative number, a return of an empty tuple, list or dict, and a return of tuple, list, dict, set, frozenset, str, int, float, bool or bytes called with no argument. It cannot see a constant returned after the handler through a flag; review checks that."
+
+rule:
+  kind: return_statement
+  inside:
+    kind: except_clause
+    stopBy:
+      kind: function_definition
+  any:
+    - regex: "^return$"
+    - has:
+        any:
+          - kind: string
+          - kind: integer
+          - kind: float
+          - kind: "true"
+          - kind: "false"
+          - kind: none
+          - kind: unary_operator
+          - kind: tuple
+            regex: '^\(\s*\)$'
+          - kind: list
+            regex: '^\[\s*\]$'
+          - kind: dictionary
+            regex: '^\{\s*\}$'
+          - kind: call
+            regex: '^(tuple|list|dict|set|frozenset|str|int|float|bool|bytes)\(\s*\)$'

@@ -1,0 +1,30 @@
+---
+id: python-no-nested-container
+
+valid:
+  - |
+    def read(saves: list[Path]) -> dict[AssetPath, Amount]:
+        return found(saves)
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Section:
+        title: SectionTitle
+        resources: tuple[Resource, ...]
+  - |
+    def report(when_read: Callable[[list[Path]], None]) -> None:
+        when_read(found())
+  - |
+    rows = [list(row) for row in table]
+
+invalid:
+  - |
+    SECTIONS: dict[Category, dict[str, list[str]]] = {}
+  - |
+    def groups() -> list[list[str]]:
+        return found()
+  - |
+    class Report:
+        rows: tuple[Mapping[str, int], ...]
+  - |
+    def show(names: Mapping[str, frozenset[str]]) -> None:
+        render(names)

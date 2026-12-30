@@ -1,0 +1,26 @@
+[project]
+name = "savegame-picture"
+version = "0.1.0"
+description = "Draws the README picture of the editor."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Philipp Kretzschmar" }]
+requires-python = ">=3.15"
+dependencies = [
+    "rich-click>=1.8",
+    "savegame-editor",
+    "savegame-window",
+    "wxpython>=4.4.0",
+]
+
+[project.scripts]
+savegame-picture = "savegame_picture.cli:cli"
+
+[tool.uv.sources]
+savegame-editor = { workspace = true }
+savegame-window = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

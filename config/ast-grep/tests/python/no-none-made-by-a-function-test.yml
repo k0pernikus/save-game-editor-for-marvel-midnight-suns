@@ -1,0 +1,60 @@
+---
+id: python-no-none-made-by-a-function
+
+valid:
+  - |
+    NOT_A_HEADER = sentinel("NOT_A_HEADER")
+
+
+    def header_in(line: str) -> Header | NOT_A_HEADER:
+        if not line.startswith("["):
+            return NOT_A_HEADER
+
+        return Header(line)
+  - |
+    def program(name: str) -> str | None:
+        return shutil.which(name)
+  - |
+    def save(path: Path) -> None:
+        if path.exists():
+            return
+
+        path.touch()
+  - |
+    def program(name: str) -> str | None:
+        def told() -> None:
+            return None
+
+        return shutil.which(name)
+  - |
+    def still_runs(program: Program) -> bool:
+        return program.poll() is None
+
+invalid:
+  - |
+    def header_in(line: str) -> Header | None:
+        if not line.startswith("["):
+            return None
+
+        return Header(line)
+  - |
+    def first(items: list[str]) -> str | None:
+        return items[0] if items else None
+  - |
+    def first(items: list[str]) -> None | str:
+        return None if not items else items[0]
+  - |
+    def found(name: str) -> Optional[str]:
+        if name not in KNOWN:
+            return None
+
+        return KNOWN[name]
+  - |
+    def reader(path: Path) -> Reader:
+        def line_of(number: int) -> str | None:
+            if number > LAST:
+                return None
+
+            return LINES[number]
+
+        return Reader(line_of)

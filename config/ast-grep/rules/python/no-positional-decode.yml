@@ -1,0 +1,41 @@
+---
+id: python-no-positional-decode
+language: Python
+severity: error
+message: "the parts of a split text are read by position: cut the text with savegame_editor.foundation.text_cut, or return a record from a small parse function."
+note: "The rule sees an unpacking assignment and an integer index straight on a call of partition, rpartition, split or rsplit, in brackets or not. It cannot see a split result that is first bound to a name and indexed later; review checks that."
+
+utils:
+  split-call:
+    kind: call
+    has:
+      field: function
+      kind: attribute
+      has:
+        field: attribute
+        regex: "^(partition|rpartition|split|rsplit)$"
+  split-result:
+    any:
+      - matches: split-call
+      - kind: parenthesized_expression
+        has:
+          matches: split-call
+
+rule:
+  any:
+    - kind: assignment
+      all:
+        - has:
+            field: left
+            kind: pattern_list
+        - has:
+            field: right
+            matches: split-result
+    - kind: subscript
+      all:
+        - has:
+            field: value
+            matches: split-result
+        - has:
+            field: subscript
+            kind: integer

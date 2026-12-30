@@ -1,0 +1,26 @@
+---
+id: python-no-record-tuple
+language: Python
+severity: error
+message: "a tuple type with a fixed number of members stands for a value with parts: give it a frozen, slotted dataclass and read its parts by name. A tuple of any length of one kind, tuple[T, ...], stays."
+note: "The rule sees tuple[...] in an annotation, a type alias or any other expression, unless its last member is the ellipsis. The rule cannot see a tuple that is only built and unpacked inside an expression; review checks that."
+
+rule:
+  any:
+    - kind: generic_type
+      all:
+        - has:
+            kind: identifier
+            regex: "^tuple$"
+        - has:
+            kind: type_parameter
+            not:
+              regex: '\.\.\.\s*,?\s*\]$'
+    - kind: subscript
+      all:
+        - has:
+            field: value
+            kind: identifier
+            regex: "^tuple$"
+        - not:
+            regex: '\.\.\.\s*,?\s*\]$'

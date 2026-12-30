@@ -1,0 +1,41 @@
+name: picture
+
+on:
+  push:
+    tags:
+      - v*
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picture
+
+jobs:
+  picture:
+    name: draw the README picture
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: pictures
+          path: pictures
+      - uses: jdx/mise-action@v5.8.0
+      - run: mise run picture
+      - name: publish the picture if it changed
+        working-directory: pictures
+        run: |
+          cp ../build/picture/window.png window.png
+          git add window.png
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "docs: draw the editor as of ${GITHUB_SHA::7}"
+          git push origin pictures

@@ -1,0 +1,72 @@
+---
+id: python-no-nested-if
+
+valid:
+  - |
+    def rank(score, limit):
+        if score < 0:
+            raise ValueError(score)
+
+        if score > limit:
+            return "high"
+
+        return "low"
+  - |
+    def chooser(strict):
+        if strict:
+
+            def choose(score):
+                if score > 0:
+                    return "kept"
+
+                return "dropped"
+
+            return choose
+
+        return str
+  - |
+    def kept(scores):
+        for score in scores:
+            if score > 0:
+                yield score
+  - |
+    def kind(token):
+        match token:
+            case "open":
+                return "block"
+            case _:
+                return "word" if token else "nothing"
+
+invalid:
+  - |
+    def rank(score, limit):
+        if score >= 0:
+            if score > limit:
+                return "high"
+
+        return "low"
+  - |
+    def first_kept(groups, strict):
+        if strict:
+            for group in groups:
+                if group:
+                    return group
+
+        return ()
+  - |
+    def read(path, strict):
+        if strict:
+            with path.open() as file:
+                if file.readable():
+                    return file.read()
+
+        return ""
+  - |
+    def kind(token, strict):
+        if strict:
+            match token:
+                case "open":
+                    if token:
+                        return "block"
+
+        return "word"

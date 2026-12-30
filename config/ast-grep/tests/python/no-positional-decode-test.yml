@@ -1,0 +1,49 @@
+---
+id: python-no-positional-decode
+
+valid:
+  - |
+    def key_of(entry):
+        return cut(entry, ":").before
+  - |
+    def words(line):
+        return tuple(line.split(" "))
+  - |
+    def clock_seconds(clock):
+        match clock.split(":"):
+            case [hours, minutes, seconds]:
+                return int(hours) * 3600 + int(minutes) * 60 + int(seconds)
+            case _:
+                raise ValueError(clock)
+  - |
+    def swapped(first, second):
+        first, second = second, first
+
+        return first
+
+invalid:
+  - |
+    def key_of(entry):
+        key, _, _ = entry.partition(":")
+
+        return key
+  - |
+    def key_of(entry):
+        return entry.partition(":")[0]
+  - |
+    def last_word(line):
+        *_, last = line.split(" ")
+
+        return last
+  - |
+    def name_of(path):
+        _, _, name = (
+            path
+            .strip()
+            .rpartition("/")
+        )
+
+        return name
+  - |
+    def tail(line):
+        return line.rsplit(" ", 1)[1]

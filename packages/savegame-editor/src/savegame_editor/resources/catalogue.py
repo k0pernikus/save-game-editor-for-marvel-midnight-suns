@@ -1,0 +1,15 @@
+from savegame_editor.resources.currencies import CURRENCY_SECTIONS
+from savegame_editor.resources.gifts import GIFT_SECTIONS
+from savegame_editor.resources.reagents import REAGENT_SECTIONS
+from savegame_editor.resources.resource import Category
+
+REAGENTS = Category(title="Reagents", sections=REAGENT_SECTIONS, must_be_found=True)
+GIFTS = Category(title="Gifts", sections=GIFT_SECTIONS, must_be_found=False)
+CATEGORIES = (
+    Category(title="Resources", sections=CURRENCY_SECTIONS, must_be_found=True),
+    REAGENTS,
+    GIFTS,
+)
+RESOURCES = tuple(
+    resource for category in CATEGORIES for resource in category.resources
+)

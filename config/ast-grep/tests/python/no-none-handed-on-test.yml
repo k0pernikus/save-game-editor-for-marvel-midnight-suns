@@ -1,0 +1,52 @@
+---
+id: python-no-none-handed-on
+
+valid:
+  - |
+    def selection(save: str | None) -> str | ALL_SAVES:
+        if save is None:
+            return ALL_SAVES
+
+        return checked(save)
+  - |
+    @cli.command(help="Show what is in each save.")
+    @click.option("--save")
+    def show(save: str | None) -> None:
+        render(selection(save))
+  - |
+    @pytest.mark.parametrize("raw", [None, "a"])
+    def test_selection_names_all_saves(raw: str | None) -> None:
+        assert_selection(selection(raw))
+  - |
+    def started(cwd: Path | None, folder: Path) -> bool:
+        launch(cwd=folder)
+
+        return cwd == folder
+  - |
+    def label(found: str | None) -> str:
+        match found:
+            case None:
+                return "nothing"
+            case _:
+                return shown(found)
+  - |
+    def sent(name: str, limit: int | EVERY_SAVE) -> None:
+        send(name, limit)
+
+invalid:
+  - |
+    def verify(folder: Path, save: str | None) -> None:
+        report(selected(folder, selection(save)))
+  - |
+    def sub(command: list[str], *, cwd: Path | None) -> str:
+        return capture(command, cwd=cwd)
+  - |
+    def pick_and_run(title: str | None = None) -> None:
+        run(chosen(title))
+  - |
+    def grouped(title: str | None, note: Optional[str]) -> None:
+        handle(Copy(title=title, note=note))
+  - |
+    @wraps(func)
+    def grouped(title: str | None) -> None:
+        func(source=title)

@@ -1,0 +1,13 @@
+---
+id: python-no-string-statement
+language: Python
+severity: error
+message: "a string stands alone as a statement, docstrings included: a click command takes its text as help=, and the code carries no other free text."
+note: "The rule sees every expression statement that is only a string, at the top of a module, class or function and anywhere else. ruff's B018 skips strings and its D rules ask for docstrings, so neither holds this."
+
+rule:
+  kind: expression_statement
+  has:
+    any:
+      - kind: string
+      - kind: concatenated_string

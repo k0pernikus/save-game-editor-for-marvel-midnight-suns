@@ -1,0 +1,44 @@
+name: release
+
+on:
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: totally-legit-savegame-editor-*
+          path: builds
+      - name: name each program after its system
+        run: tools/collect-release.sh builds release
+      - name: attest that this repository built the programs
+        uses: actions/attest@v4.2.2
+        with:
+          subject-path: release/*
+      - name: check the programs the way a user would
+        run: |
+          for program in release/*; do
+            gh attestation verify "$program" --repo "$GITHUB_REPOSITORY"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: publish the release
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

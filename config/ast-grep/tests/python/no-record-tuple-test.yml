@@ -1,0 +1,41 @@
+---
+id: python-no-record-tuple
+
+valid:
+  - |
+    def show(names: tuple[str, ...]) -> None:
+        render(names)
+  - |
+    type Block = tuple[Entry, ...]
+  - |
+    def order(row):
+        return (row.section, row.name)
+  - |
+    offsets: dict[str, tuple[int, ...]] = {}
+  - |
+    found = cast(tuple[int, ...], rows)
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Size:
+        width: int
+        height: int
+
+invalid:
+  - |
+    def size() -> tuple[int, int]:
+        return measured()
+  - |
+    type Rgb = tuple[int, int, int]
+  - |
+    class Picture:
+        size: tuple[int, int]
+  - |
+    rows: list[tuple[str, int]] = []
+  - |
+    def place(spot: tuple[tuple[int, ...], str]) -> None:
+        mark(spot)
+  - |
+    found = cast(tuple[int, int], rows)
+  - |
+    def only() -> tuple[int]:
+        return measured()

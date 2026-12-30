@@ -1,0 +1,79 @@
+---
+id: python-no-none-handed-on
+language: Python
+severity: error
+message: "This function takes a value that may be None and hands it to another call without testing it, so the None travels one layer further: parse it where it comes in and take the parsed value here."
+note: "The rule sees a parameter whose type names None, handed by its own name to a call, in a function that never compares it with None and never matches on it. It leaves a click command alone, which may hand click's None to the function that parses it, and a test, which may hand None to the function it tests. It does not see a value handed on under another name, or one that is tested and handed on all the same."
+utils:
+  may-be-none:
+    any:
+      - kind: none
+        inside:
+          kind: binary_operator
+      - kind: none
+        inside:
+          kind: type
+          inside:
+            kind: union_type
+      - kind: generic_type
+        has:
+          kind: identifier
+          regex: "^Optional$"
+
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: parameters
+        has:
+          all:
+            - any:
+                - kind: typed_parameter
+                  has:
+                    kind: identifier
+                    pattern: $VALUE
+                - kind: typed_default_parameter
+                  has:
+                    field: name
+                    pattern: $VALUE
+            - has:
+                field: type
+                has:
+                  stopBy: end
+                  matches: may-be-none
+    - has:
+        field: body
+        has:
+          stopBy: end
+          kind: argument_list
+          any:
+            - has:
+                kind: identifier
+                pattern: $VALUE
+            - has:
+                kind: keyword_argument
+                has:
+                  field: value
+                  pattern: $VALUE
+    - not:
+        has:
+          field: body
+          has:
+            stopBy: end
+            any:
+              - pattern: $VALUE is None
+              - pattern: $VALUE is not None
+              - kind: match_statement
+                has:
+                  field: subject
+                  pattern: $VALUE
+    - not:
+        has:
+          field: name
+          regex: "^test_"
+    - not:
+        inside:
+          kind: decorated_definition
+          has:
+            kind: decorator
+            regex: "\\.(command|group)\\b"

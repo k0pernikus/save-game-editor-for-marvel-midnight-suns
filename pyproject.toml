@@ -1,0 +1,118 @@
+[project]
+name = "savegame-tools"
+version = "0.0.0"
+requires-python = ">=3.15"
+dependencies = ["savegame-editor", "savegame-picture", "savegame-window"]
+
+[dependency-groups]
+dev = ["pytest", "well-actually>=0.13.0"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+savegame-editor = { workspace = true }
+savegame-picture = { workspace = true }
+savegame-window = { workspace = true }
+
+[tool.ruff]
+target-version = "py315"
+src = ["packages/*/src"]
+
+[tool.ruff.lint]
+preview = true
+select = [
+    "F",
+    "E",
+    "W",
+    "UP",
+    "B",
+    "SIM",
+    "I",
+    "RET",
+    "FBT",
+    "C4",
+    "ERA",
+    "PIE",
+    "PLR",
+    "PLE",
+    "EM",
+    "TD006",
+    "T20",
+    "SLF",
+    "ANN401",
+    "RUF008",
+    "RUF009",
+    "RUF012",
+    "RUF013",
+    "RUF100",
+    "TRY002",
+    "TRY004",
+    "BLE001",
+    "PT011",
+    "ISC001",
+    "ISC002",
+    "PTH",
+    "PERF",
+    "PLW0603",
+    "PLW1510",
+    "DTZ",
+    "N818",
+    "S105",
+    "S106",
+    "S110",
+    "S112",
+    "TID251",
+]
+ignore = ["RET504", "B028", "FBT001", "PLR0911", "EM101", "EM102", "E501"]
+
+[tool.ruff.lint.pylint]
+max-bool-expr = 2
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"re".msg = "A regex states a smaller grammar than the format it reads; use the format's parser."
+"glob".msg = "A wildcard pattern is a regex in disguise; list the folder and compare a suffix or a name."
+"fnmatch".msg = "A wildcard pattern is a regex in disguise; list the folder and compare a suffix or a name."
+"sys.argv".msg = "A program declares and names its arguments with a rich-click command."
+"argparse".msg = "Build the command with rich-click."
+"typing.cast".msg = "A cast asserts a type nobody checked; narrow with a TypeIs guard."
+"typing.NamedTuple".msg = "A value with parts is a frozen, slotted dataclass."
+"collections.namedtuple".msg = "A value with parts is a frozen, slotted dataclass."
+"unittest.mock".msg = "Push the decision into a pure function and test it with plain data."
+"pytest_mock".msg = "Push the decision into a pure function and test it with plain data."
+"freezegun".msg = "Pass the instant as a value."
+"pyfakefs".msg = "Use tmp_path."
+
+[tool.ty.environment]
+python = ".venv"
+extra-paths = [
+    "packages/savegame-editor/src",
+    "packages/savegame-picture/src",
+    "packages/savegame-window/src",
+    "packages/savegame-window/tests/editing",
+    "packages/savegame-editor/tests/save_folder",
+    "packages/savegame-editor/tests/inventory",
+    "packages/savegame-editor/tests/resources",
+    "packages/savegame-editor/tests/save_file",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "packages/savegame-editor/tests",
+    "packages/savegame-window/tests",
+]
+pythonpath = [
+    "packages/savegame-window/tests/editing",
+    "packages/savegame-editor/tests/save_folder",
+    "packages/savegame-editor/tests/inventory",
+    "packages/savegame-editor/tests/resources",
+    "packages/savegame-editor/tests/save_file",
+]
+addopts = "--strict-markers"
+markers = [
+    "unit: pure logic in isolation",
+    "integration: real local files",
+]

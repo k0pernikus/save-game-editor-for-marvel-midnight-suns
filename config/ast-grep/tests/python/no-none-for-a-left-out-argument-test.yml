@@ -1,0 +1,43 @@
+---
+id: python-no-none-for-a-left-out-argument
+
+valid:
+  - |
+    def text(found: str, absent: str = "") -> str:
+        return found
+  - |
+    A_FREE_NAME = sentinel("A_FREE_NAME")
+
+
+    def chosen_title(title: str | A_FREE_NAME = A_FREE_NAME) -> str:
+        if title is A_FREE_NAME:
+            return free_title()
+
+        return title
+  - |
+    @click.command(help="Copy a save.")
+    @click.option("--title", type=str, default=None, callback=left_out_as(A_FREE_NAME))
+    def copy(title: str | A_FREE_NAME) -> None:
+        write(title)
+  - |
+    def run(command: list[str]) -> None:
+        subprocess.run(command, cwd=None, check=True)
+  - |
+    def named(context: click.Context, option: click.Parameter, value: str | None) -> str | A_FREE_NAME:
+        if value is None:
+            return A_FREE_NAME
+
+        return value
+
+invalid:
+  - |
+    def load_save(key, name=None):
+        return key
+  - |
+    def load_save(key: str, name: str | None = None) -> Save:
+        return key
+  - |
+    def load_save(key: str, *, name: str = None) -> Save:
+        return key
+  - |
+    pick = lambda found=None: found

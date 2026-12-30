@@ -1,0 +1,32 @@
+---
+id: python-record-has-slots
+language: Python
+severity: error
+message: "a dataclass without slots=True can take attributes it never declared: write @dataclass(frozen=True, slots=True) for a value, and slots=True on every dataclass."
+note: "The rule sees a dataclass decorator, bare or called, that does not pass slots=True. It does not see whether the record is frozen, which review checks."
+
+rule:
+  kind: decorator
+  any:
+    - has:
+        kind: identifier
+        regex: "^dataclass$"
+    - has:
+        kind: call
+        all:
+          - has:
+              field: function
+              kind: identifier
+              regex: "^dataclass$"
+          - not:
+              has:
+                field: arguments
+                has:
+                  kind: keyword_argument
+                  all:
+                    - has:
+                        field: name
+                        regex: "^slots$"
+                    - has:
+                        field: value
+                        kind: "true"

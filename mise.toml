@@ -1,0 +1,49 @@
+[settings]
+lockfile = true
+
+[env]
+PYTHONUNBUFFERED = "1"
+
+[tools]
+hk = "latest"
+pkl = "latest"
+just = "latest"
+uv = "latest"
+ruff = "latest"
+ast-grep = "latest"
+ty = "latest"
+typos = "latest"
+
+[tasks.ty]
+description = "Type-check the packages against their synced environment, for Windows and for Linux alike whatever the host"
+run = [
+  'uv sync --python 3.15 --project "{{config_root}}"',
+  'ty check --python-platform win32 --project "{{config_root}}" "{{config_root}}/packages"',
+  'ty check --python-platform linux --project "{{config_root}}" "{{config_root}}/packages"',
+]
+
+[tasks.test-unit]
+description = "Run the unit tests of the packages"
+run = 'uv run --python 3.15 --project "{{config_root}}" pytest'
+
+[tasks.picture]
+description = "Draw the picture of the editor for the README"
+run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{config_root}}/build/picture/window.png"'
+
+[tasks.build-command]
+description = "Build the command line program as one executable file for the host's system into dist/command, in place of older builds"
+run = [
+  '''uv run --python 3.15 --no-project python -c "import pathlib, shutil; [shutil.rmtree(folder) for folder in map(pathlib.Path, ('dist/command', 'build/command')) if folder.exists()]"''',
+  'uv run --python 3.15 --project "{{config_root}}/packages/savegame-editor" --package savegame-editor --group build pyinstaller --onefile --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --name savegame-editor --distpath "{{config_root}}/dist/command" --workpath "{{config_root}}/build/command" --specpath "{{config_root}}/build/command" "{{config_root}}/packages/savegame-editor/src/savegame_editor/__main__.py"',
+]
+
+[tasks.build-window]
+description = "Build the window as one executable file for the host's system into dist/window, in place of older builds"
+run = [
+  '''uv run --python 3.15 --no-project python -c "import pathlib, shutil; [shutil.rmtree(folder) for folder in map(pathlib.Path, ('dist/window', 'build/window')) if folder.exists()]"''',
+  '''uv run --python 3.15 --project "{{config_root}}/packages/savegame-window" --package savegame-window --group build pyinstaller --onefile --noconfirm --exclude-module ssl --exclude-module _ssl --exclude-module _hashlib --exclude-module pydoc_data --exclude-module wx.adv --exclude-module wx.html --windowed --name "Totally Legit Savegame Editor for Marvel's Midnight Suns" --distpath "{{config_root}}/dist/window" --workpath "{{config_root}}/build/window" --specpath "{{config_root}}/build/window" "{{config_root}}/packages/savegame-window/src/savegame_window/__main__.py"''',
+]
+
+[tasks.build]
+description = "Build both programs"
+depends = ["build-command", "build-window"]

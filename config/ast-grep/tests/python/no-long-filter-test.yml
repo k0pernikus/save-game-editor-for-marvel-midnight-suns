@@ -1,0 +1,35 @@
+---
+id: python-no-long-filter
+
+valid:
+  - |
+    def recent(saves, limit):
+        return [save for save in saves if save.readable and save.size >= limit]
+  - |
+    def is_edited(save, limit):
+        return save.readable and save.size >= limit and not save.damaged
+  - |
+    def edited(saves, limit):
+        return {save.name for save in saves if is_edited(save, limit)}
+
+invalid:
+  - |
+    def edited(saves, limit):
+        return [
+            save
+            for save in saves
+            if save.readable and save.size >= limit and not save.damaged
+        ]
+  - |
+    def names(saves):
+        return {save.name for save in saves if save.readable and save.named or save.edited}
+  - |
+    def sizes(saves, limit):
+        return {
+            save.name: save.size
+            for save in saves
+            if save.readable or save.size >= limit or save.edited
+        }
+  - |
+    def any_edited(saves):
+        return any(True for save in saves if save.readable and save.named and save.edited)

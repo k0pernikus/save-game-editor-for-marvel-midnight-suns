@@ -1,0 +1,18 @@
+---
+id: python-no-nested-container
+language: Python
+severity: error
+message: "a container of containers says how the data is stored and not what it is: give the inner container a frozen, slotted dataclass with named fields and hold a sequence of those."
+note: "The rule sees dict, list, set, frozenset, tuple and their abstract forms inside the brackets of one another. The rule cannot see two parallel mappings that share their keys, or one plain text standing for two different things; review checks that."
+
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: "^(dict|list|set|frozenset|tuple|Mapping|MutableMapping|Sequence|Collection|Iterable|Iterator)$"
+  inside:
+    kind: generic_type
+    stopBy: end
+    has:
+      kind: identifier
+      regex: "^(dict|list|set|frozenset|tuple|Mapping|MutableMapping|Sequence|Collection|Iterable|Iterator)$"

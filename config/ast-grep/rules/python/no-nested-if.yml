@@ -1,0 +1,16 @@
+---
+id: python-no-nested-if
+language: Python
+severity: error
+message: "an if under another if, whatever sits between them: guard with an early exit, or move the inner branch into a function with a name."
+note: "The rule sees an if under an if through any loop, with, try, match or else, and stops at the enclosing function, class or lambda. It cannot see a trick that hides the nesting in an expression; review checks that."
+
+rule:
+  kind: if_statement
+  inside:
+    kind: if_statement
+    stopBy:
+      any:
+        - kind: function_definition
+        - kind: class_definition
+        - kind: lambda

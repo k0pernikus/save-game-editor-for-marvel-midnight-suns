@@ -1,0 +1,236 @@
+from dataclasses import dataclass
+from pathlib import Path
+
+import wx
+
+from savegame_editor.foundation.editor_error import EditorError
+from savegame_editor.resources.resource import CategoryTitle, ResourceName
+from savegame_editor.save_folder.campaign_saves import (
+    CampaignSave,
+    ListedSave,
+    UnreadableSave,
+    list_campaign_saves,
+)
+from savegame_editor.save_folder.game_folder import saves_below
+from savegame_window.editing.form import (
+    Form,
+    changes,
+    opened_form,
+    with_plenty,
+    with_unfound_enabled,
+    with_value,
+)
+from savegame_window.editing.open_save import (
+    OpenSave,
+    WrittenCopy,
+    open_save,
+    write_modified_copy,
+)
+from savegame_window.window.background_work import run_in_background
+from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
+from savegame_window.window.save_pane import SavePane
+
+TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
+GAP = 12
+WINDOW_WIDTH = 910
+WINDOW_HEIGHT = 640
+SMALLEST_WIDTH = 820
+SMALLEST_HEIGHT = 420
+ORIGINAL_IS_SAFE = "Your original save stays as it is."
+SAVED = "Saved. Load this save from the game's menu."
+NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
+NO_COPY_YET = sentinel("NO_COPY_YET")
+
+
+@dataclass(frozen=True, slots=True)
+class FoundSaves:
+    saves: list[ListedSave]
+
+
+@dataclass(frozen=True, slots=True)
+class NoSaves:
+    reason: str
+
+
+def _find_saves(folder: Path) -> FoundSaves | NoSaves:
+    try:
+        saves = list_campaign_saves(saves_below(folder))
+    except (EditorError, OSError) as error:
+        return NoSaves(reason=str(error))
+
+    if not saves:
+        return NoSaves(reason=f"{folder} has none")
+
+    return FoundSaves(saves=saves)
+
+
+class EditorWindow(wx.Frame):
+    def __init__(self, folder: Path) -> None:
+        super().__init__(None, title=TITLE)
+        self.folder = folder
+        self.opened: OpenSave | NO_SAVE_OPEN = NO_SAVE_OPEN
+        self.form = Form(rows=())
+        self.last_copy: Path | NO_COPY_YET = NO_COPY_YET
+        self.is_busy = False
+        panel = wx.Panel(self)
+        self.saves = SavePane(panel, self._pick, self._choose_folder)
+        self.editing = EditPane(
+            panel,
+            EditActions(
+                edit=self._edit,
+                enable=self._enable,
+                plenty=self._plenty,
+                undo=self._undo,
+                save=self._save,
+            ),
+        )
+        gap = self.FromDIP(GAP)
+        columns = wx.BoxSizer(wx.HORIZONTAL)
+        columns.Add(self.saves, 0, wx.EXPAND | wx.ALL, gap)
+        columns.Add(self.editing, 1, wx.EXPAND | wx.TOP | wx.BOTTOM | wx.RIGHT, gap)
+        panel.SetSizer(columns)
+        self.SetClientSize(self.FromDIP(wx.Size(WINDOW_WIDTH, WINDOW_HEIGHT)))
+        self.SetMinSize(self.FromDIP(wx.Size(SMALLEST_WIDTH, SMALLEST_HEIGHT)))
+        self.Bind(wx.EVT_CLOSE, self._close)
+        self.Bind(wx.EVT_ACTIVATE, self._return_to_window)
+        self._refresh_list()
+
+    def _return_to_window(self, event: wx.ActivateEvent) -> None:
+        event.Skip()
+        if event.GetActive() and not self.is_busy:
+            self._refresh_list()
+
+    def _show_form(self, form: Form) -> None:
+        self.form = form
+        self.editing.show_form(form)
+        self._show_progress()
+
+    def _notice(self) -> str:
+        opened = self.opened
+        if opened is not NO_SAVE_OPEN and opened.source.path == self.last_copy:
+            return SAVED
+
+        return ORIGINAL_IS_SAFE
+
+    def _show_progress(self) -> None:
+        self.saves.Enable(not self.is_busy)
+        self.editing.show_progress(self.form, self._notice(), self.is_busy)
+
+    def _start(self) -> None:
+        self.is_busy = True
+        self._show_progress()
+
+    def _finish(self) -> None:
+        self.is_busy = False
+        self._show_progress()
+
+    def _fail(self, reason: str) -> None:
+        self._finish()
+        if self.opened is NO_SAVE_OPEN:
+            self.editing.show_prompt(PICK_A_SAVE)
+
+        wx.MessageBox(reason, TITLE, wx.OK | wx.ICON_ERROR, self)
+
+    def _refresh_list(self) -> None:
+        found = _find_saves(self.folder)
+        match found:
+            case NoSaves():
+                self.saves.show_none(found.reason)
+            case FoundSaves():
+                self.saves.show(found.saves)
+                self._select_opened()
+
+    def _choose_folder(self) -> None:
+        with wx.DirDialog(self, "Where are your saves?") as dialog:
+            if dialog.ShowModal() != wx.ID_OK:
+                return
+
+            self.folder = Path(dialog.GetPath())
+
+        self._refresh_list()
+
+    def _may_drop_changes(self) -> bool:
+        if not changes(self.form):
+            return True
+
+        answer = wx.MessageBox(
+            "You have changes that are not saved. Drop them?",
+            TITLE,
+            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
+            self,
+        )
+
+        return answer == wx.YES
+
+    def _pick(self, picked: ListedSave) -> None:
+        opened = self.opened
+        if opened is not NO_SAVE_OPEN and opened.source.path == picked.path:
+            return
+
+        if not self._may_drop_changes():
+            self._select_opened()
+
+            return
+
+        match picked:
+            case UnreadableSave():
+                self._fail(f"{picked.path.name} can't be read: {picked.reason}")
+            case CampaignSave():
+                self._open(picked)
+
+    def _select_opened(self) -> None:
+        if self.opened is not NO_SAVE_OPEN:
+            self.saves.select(self.opened.source.path)
+
+    def _open(self, picked: CampaignSave) -> None:
+        self.opened = NO_SAVE_OPEN
+        self.form = Form(rows=())
+        self.editing.show_prompt(f"Opening {picked.title}...")
+        self._start()
+        run_in_background(lambda: open_save(picked), self._show_opened, self._fail)
+
+    def _show_opened(self, opened: OpenSave) -> None:
+        self.opened = opened
+        self.form = opened_form(opened.recorded)
+        self.editing.show_save(opened.source.title, self.form)
+        self._finish()
+
+    def _edit(self, name: ResourceName, value: int) -> None:
+        self.form = with_value(self.form, name, value)
+        self._show_progress()
+
+    def _enable(self, category: CategoryTitle) -> None:
+        self._show_form(with_unfound_enabled(self.form, category))
+
+    def _plenty(self) -> None:
+        self._show_form(with_plenty(self.form))
+
+    def _undo(self) -> None:
+        if self.opened is not NO_SAVE_OPEN:
+            self._show_form(opened_form(self.opened.recorded))
+
+    def _save(self) -> None:
+        opened = self.opened
+        if opened is NO_SAVE_OPEN:
+            return
+
+        wanted = changes(self.form)
+        self._start()
+        run_in_background(
+            lambda: write_modified_copy(opened, wanted), self._show_written, self._fail
+        )
+
+    def _show_written(self, copy: WrittenCopy) -> None:
+        self.is_busy = False
+        self.last_copy = copy.path
+        self._undo()
+        self._refresh_list()
+        self.saves.select(copy.path)
+
+    def _close(self, event: wx.CloseEvent) -> None:
+        if self.is_busy or not self._may_drop_changes():
+            event.Veto()
+
+            return
+
+        self.Destroy()

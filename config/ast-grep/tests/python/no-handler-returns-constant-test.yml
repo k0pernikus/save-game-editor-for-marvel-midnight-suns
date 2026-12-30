@@ -1,0 +1,78 @@
+---
+id: python-no-handler-returns-constant
+
+valid:
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError as error:
+            raise ReadError(f"unreadable: {error}") from error
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError as error:
+            return Unreadable(reason=str(error))
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            raise
+  - |
+    def reader(fallback):
+        try:
+            return parse
+        except ValueError as error:
+
+            def read(text):
+                return ""
+
+            return read
+
+invalid:
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            return None
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            return ""
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            return -1
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            return ()
+  - |
+    def read(text):
+        try:
+            return parse(text)
+        except ValueError:
+            return dict()
+  - |
+    def skip(text):
+        try:
+            write(parse(text))
+        except ValueError:
+            return
+  - |
+    def runs(process):
+        try:
+            process.wait(0)
+        except TimeoutError:
+            return False
+
+        return True

@@ -1,0 +1,40 @@
+---
+id: python-no-none-made-by-a-function
+language: Python
+severity: error
+message: "This function makes a None of its own to say that it found nothing, and the None says nothing about why: raise an error that names what was looked for, or return a sentinel() named for the absence in a union with the value."
+note: "The rule sees `return None`, and a returned conditional with None as one arm, in a function whose return type names None as a member of a union or as Optional[...]. It leaves a function alone that only hands back what a library returned. It does not see a None that reaches the return through a name."
+utils:
+  may-be-none:
+    any:
+      - kind: none
+        inside:
+          kind: binary_operator
+      - kind: none
+        inside:
+          kind: type
+          inside:
+            kind: union_type
+      - kind: generic_type
+        has:
+          kind: identifier
+          regex: "^Optional$"
+
+rule:
+  kind: return_statement
+  all:
+    - any:
+        - pattern: return None
+        - has:
+            kind: conditional_expression
+            has:
+              kind: none
+    - inside:
+        stopBy:
+          kind: function_definition
+        kind: function_definition
+        has:
+          field: return_type
+          has:
+            stopBy: end
+            matches: may-be-none

@@ -1,0 +1,53 @@
+---
+id: python-no-none-held-by-a-record
+
+valid:
+  - |
+    NEVER_EDITED = sentinel("NEVER_EDITED")
+
+
+    @dataclass(frozen=True, slots=True)
+    class Save:
+        edited_at: Date | NEVER_EDITED
+  - |
+    class CopyChoices(TypedDict):
+        title: str | None
+        amount: int | None
+  - |
+    class ReleaseResponse(LibraryModel):
+        published_at: str | None = None
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Watch:
+        stop: Callable[[], None]
+  - |
+    type Value = str | int | None | list[Value]
+  - |
+    def program(name: str) -> str:
+        found: str | None = shutil.which(name)
+        if found is None:
+            raise ProgramMissingError(name)
+
+        return found
+
+invalid:
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Save:
+        edited_at: Date | None
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Save:
+        edited_at: None | Date
+  - |
+    @dataclass(frozen=True, slots=True)
+    class Inventory:
+        labels: dict[str, str | None]
+  - |
+    @dataclasses.dataclass(frozen=True, slots=True)
+    class Save:
+        note: Optional[str]
+  - |
+    class Window:
+        def __init__(self) -> None:
+            self.opened_title: str | None = None

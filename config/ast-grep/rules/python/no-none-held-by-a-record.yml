@@ -1,0 +1,48 @@
+---
+id: python-no-none-held-by-a-record
+language: Python
+severity: error
+message: "A record of ours holds a value that may be None, so every reader of the record has to ask again: make the field required, split the record into one per case, or name the absence with a sentinel() in the union."
+note: "The rule sees a field of a dataclass and an attribute set on self whose type names None as a member of a union, or Optional[...]. It leaves a class that mirrors a shape from outside our code alone: a TypedDict, or a model of a library. It does not see a field without an annotation."
+utils:
+  may-be-none:
+    any:
+      - kind: none
+        inside:
+          kind: binary_operator
+      - kind: none
+        inside:
+          kind: type
+          inside:
+            kind: union_type
+      - kind: generic_type
+        has:
+          kind: identifier
+          regex: "^Optional$"
+
+rule:
+  kind: assignment
+  all:
+    - has:
+        field: type
+        has:
+          stopBy: end
+          matches: may-be-none
+    - any:
+        - inside:
+            kind: expression_statement
+            inside:
+              kind: block
+              inside:
+                kind: class_definition
+                inside:
+                  kind: decorated_definition
+                  has:
+                    kind: decorator
+                    regex: dataclass
+        - has:
+            field: left
+            kind: attribute
+            has:
+              field: object
+              regex: "^self$"

@@ -1,0 +1,136 @@
+import uuid
+from collections.abc import Generator
+from contextlib import contextmanager
+
+import rich_click as click
+
+from savegame_editor.edited_copy.edited_save import (
+    edited_save,
+    write_new_save,
+)
+from savegame_editor.foundation.editor_error import EditorError
+from savegame_editor.inventory.amounts import (
+    current_amounts,
+)
+from savegame_editor.inventory.object_table import (
+    read_objects,
+)
+from savegame_editor.resources.assignments import (
+    Assignment,
+    editable_resources,
+    expand_assignments,
+    found_resources,
+    parse_assignment,
+)
+from savegame_editor.resources.catalogue import REAGENTS, RESOURCES
+from savegame_editor.resources.resource import ResourceName
+from savegame_editor.save_file.checksum import read_checksums
+from savegame_editor.save_file.save_codec import (
+    decode_save,
+)
+from savegame_editor.save_folder.game_folder import find_save
+from savegame_editor.save_folder.save_names import (
+    checked_copy_name,
+    copy_file_name,
+)
+
+
+@contextmanager
+def _errors_for_the_command_line() -> Generator[None]:
+    try:
+        yield
+    except EditorError as error:
+        raise click.ClickException(str(error)) from error
+
+
+def _print_amounts(history: bytes) -> None:
+    amounts = current_amounts(history)
+    for resource in RESOURCES:
+        if resource.asset in amounts:
+            amount = amounts[resource.asset].value
+            click.echo(f"{resource.name:20}{amount:>12}")
+
+
+def _print_checksums(content: bytes) -> None:
+    for checksum in read_checksums(content):
+        click.echo(
+            f"{checksum.part} checksum: stored {checksum.stored:08x}, "
+            f"computed {checksum.computed:08x}"
+        )
+
+
+def _print_skipped(
+    assignments: list[Assignment], editable: frozenset[ResourceName]
+) -> None:
+    names = [reagent.name for reagent in REAGENTS.resources]
+    skipped = [name for name in names if name not in editable]
+    targets = {assignment.target for assignment in assignments}
+    if skipped and REAGENTS in targets:
+        click.echo(f"skipped, not found yet: {', '.join(skipped)}", err=True)
+
+
+@click.group(
+    help="Totally Legit Savegame Editor for Marvel's Midnight Suns. Shows, copies and verifies saves."
+)
+def cli() -> None:
+    pass
+
+
+@cli.command(help="Print the resources of a save.")
+@click.argument("save")
+def show(save: str) -> None:
+    with _errors_for_the_command_line():
+        _print_amounts(decode_save(find_save(save).read_bytes()).history)
+
+
+@cli.command(help="Check a save's checksums and that its inventory can be read.")
+@click.argument("save")
+def verify(save: str) -> None:
+    with _errors_for_the_command_line():
+        path = find_save(save)
+        content = path.read_bytes()
+        click.echo(path)
+        _print_checksums(content)
+        history = decode_save(content).history
+        click.echo(f"game objects: {len(read_objects(history))}")
+        click.echo(f"inventory entries: {len(current_amounts(history))}")
+
+
+@cli.command(help="Write an edited copy of a save as a new save.")
+@click.argument("save")
+@click.argument("new_name")
+@click.argument("assignments", nargs=-1, required=True)
+@click.option(
+    "--add-unfound",
+    is_flag=True,
+    help="Also add resources this save has not found yet. Gifts never need this.",
+)
+def copy(
+    save: str, new_name: str, assignments: tuple[str, ...], *, add_unfound: bool
+) -> None:
+    with _errors_for_the_command_line():
+        name = checked_copy_name(new_name)
+        parsed = [parse_assignment(text) for text in assignments]
+        source = find_save(save)
+        original = decode_save(source.read_bytes())
+        found = found_resources(current_amounts(original.history))
+        editable = editable_resources(found, add_unfound=add_unfound)
+        wanted = expand_assignments(parsed, editable)
+        _print_skipped(parsed, editable)
+        if not wanted:
+            raise click.UsageError("nothing to change in this save")
+
+        edited = edited_save(
+            original,
+            wanted,
+            name,
+            (uuid)  # well-actually: multi-line
+            .uuid4()
+            .bytes,
+        )
+        existing = [file.name for file in source.parent.iterdir()]
+        target = source.parent / copy_file_name(existing, name)
+        written = write_new_save(edited, target)
+        click.echo(f"written: {target}")
+        _print_checksums(written)
+        _print_amounts(edited.history)
