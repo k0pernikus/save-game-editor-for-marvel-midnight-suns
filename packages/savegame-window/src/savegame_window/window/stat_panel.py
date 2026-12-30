@@ -25,6 +25,7 @@ from savegame_editor.hero_stats.stat_rules import (
     with_level,
     with_shown_value,
 )
+from savegame_window.editing.balance_text import balance_text
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
 
@@ -32,8 +33,8 @@ GAP = 8
 ABOUT_THE_BONUS = "Works in the next mission of this hero and is then used up."
 FIELD_WIDTH = 90
 FIELDS_IN_A_ROW = 3
-DARK, LIGHT = 0, 1
-SIDES = ("Dark", "Light")
+SLIDER_WIDTH = 220
+BALANCE_PAGE = 20
 MOST_POINTS = 99
 ABOUT_THE_POINTS = (
     "With enough points, the hero levels up in the game and brings the rewards."
@@ -125,19 +126,9 @@ class StatPanel(wx.Panel):
             )
             for stat in STATS
         ]
-        self.balance_label = wx.StaticText(self, label="Balance")
-        self.side = wx.Choice(self, choices=list(SIDES))
-        self.side.SetSelection(DARK)
-        self.side.Bind(wx.EVT_CHOICE, lambda _: self._edit_balance(self.balance.amount))
-        self.balance = self._new_field("Balance", MOST_BALANCE, self._edit_balance)
-        middle = wx.ALIGN_CENTER_VERTICAL
-        balance = wx.BoxSizer(wx.HORIZONTAL)
-        balance.Add(self.side, 0, wx.RIGHT, gap)
-        balance.Add(self.balance)
-        self.grid.Add(self.balance_label, 0, middle)
-        self.grid.Add(balance, 0, middle)
         self.below = wx.FlexGridSizer(2, gap, gap)
         self.below.AddGrowableCol(1)
+        self._add_balance()
         self._add_friendship()
         self._add_bonus()
         layout = wx.BoxSizer(wx.VERTICAL)
@@ -145,6 +136,33 @@ class StatPanel(wx.Panel):
         layout.Add(self.grid, 0, wx.EXPAND)
         layout.Add(self.below, 0, wx.EXPAND | wx.TOP, gap)
         self.SetSizer(layout)
+
+    def _add_balance(self) -> None:
+        gap = self.FromDIP(GAP)
+        middle = wx.ALIGN_CENTER_VERTICAL
+        self.balance_label = wx.StaticText(self, label="Balance")
+        self.dark = wx.StaticText(self, label="Dark")
+        self.balance = wx.Slider(
+            self,
+            minValue=-MOST_BALANCE,
+            maxValue=MOST_BALANCE,
+            size=self.FromDIP(wx.Size(SLIDER_WIDTH, -1)),
+            style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS,
+        )
+        self.balance.SetName("Balance")
+        self.balance.SetTickFreq(MOST_BALANCE)
+        self.balance.SetPageSize(BALANCE_PAGE)
+        self.balance.Bind(wx.EVT_SLIDER, self._edit_balance)
+        self.balance.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
+        self.light = wx.StaticText(self, label="Light")
+        self.balance_value = wx.StaticText(self)
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(self.dark, 0, middle)
+        row.Add(self.balance, 0, middle)
+        row.Add(self.light, 0, middle | wx.RIGHT, 2 * gap)
+        row.Add(self.balance_value, 0, middle)
+        self.below.Add(self.balance_label, 0, middle)
+        self.below.Add(row, 0, middle)
 
     def _add_friendship(self) -> None:
         gap = self.FromDIP(GAP)
@@ -217,8 +235,7 @@ class StatPanel(wx.Panel):
         wanted = self.wanted()
         self._change(with_level(wanted.recorded, wanted.current, value))
 
-    def _edit_balance(self, value: int) -> None:
-        signed = -value if self.side.GetSelection() == DARK else value
+    def _edit_balance(self, event: wx.CommandEvent) -> None:
         self._change(
             with_balance(
                 (
@@ -226,7 +243,7 @@ class StatPanel(wx.Panel):
                     .wanted()
                     .current
                 ),
-                signed,
+                event.GetInt(),
             )
         )
 
@@ -273,10 +290,8 @@ class StatPanel(wx.Panel):
         self.points_needed.SetLabel(f"of {points_needed(friendship.level)} points")
 
     def _show_balance(self, value: int) -> None:
-        if value != 0:
-            self.side.SetSelection(LIGHT if value > 0 else DARK)
-
-        _set_unless_typing(self.balance, abs(value))
+        self.balance.SetValue(value)
+        self.balance_value.SetLabel(balance_text(value))
 
     def show(self, wanted: WantedStats) -> None:
         stats = wanted.current
@@ -288,7 +303,13 @@ class StatPanel(wx.Panel):
 
         balance = stats.balance
         has_balance = balance is not NO_BALANCE
-        for control in (self.balance_label, self.side, self.balance):
+        for control in (
+            self.balance_label,
+            self.dark,
+            self.balance,
+            self.light,
+            self.balance_value,
+        ):
             control.Show(has_balance)
 
         if balance is not NO_BALANCE:
