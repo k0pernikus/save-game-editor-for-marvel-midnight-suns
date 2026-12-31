@@ -81,14 +81,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.version.outputs.version }}
 
-  picture:
-    needs: release
-    permissions:
-      contents: write
-    uses: ./.github/workflows/picture.yml
-
   page:
-    needs: picture
+    needs: release
     permissions:
       contents: read
       pages: write

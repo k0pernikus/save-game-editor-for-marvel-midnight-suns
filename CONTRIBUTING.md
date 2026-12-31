@@ -7,7 +7,7 @@ Needs [mise](https://mise.jdx.dev/). Trust the folder once with `mise trust`, th
 | `just prepare-development-environment` | Installs the tools and the git hooks |
 | `just ci` | Runs every check: ruff, ty, well-actually, ast-grep, typos and the tests |
 | `just fix` | Formats the code |
-| `mise run picture` | Draws the pictures of the editor into `build/picture/`, on Windows. |
+| `mise run pictures` | Draws the pictures of the editor for the web page into `site/public/pictures/`, on Windows. |
 | `just window` | Starts the graphical editor from the source |
 | `just build` | Builds both programs for your system into `dist/`, in place of older builds |
 
@@ -19,7 +19,7 @@ The editor is made for Windows, and changes are tried out there. The Linux build
 
 ## Pictures
 
-Each release draws the pictures of the editor, with made-up saves, and publishes them on the `pictures` branch. The README, the web page and the description on Nexus Mods show them from there, so nobody takes screenshots by hand. To refresh them in between, run `gh workflow run picture`.
+The `page` workflow draws the pictures of the editor, with made-up saves, from the commit it publishes. They are part of the web page, and the README and the description on Nexus Mods show them from there. Nobody takes screenshots by hand. They follow the order of the tabs: Resources, Combat items, Containers, Heroes, then the preview. All have the size of the largest one.
 
 ## Web page
 
@@ -29,7 +29,7 @@ In `site/`, after `mise trust` and `mise install`:
 
 | Command | What it does |
 |:---|:---|
-| `mise run preview` | Shows the page while you work on it |
+| `mise run preview` | Shows the page while you work on it. Run `mise run pictures` in the main folder once for its pictures. |
 | `mise run check` | Checks format, style and types |
 | `mise run build` | Builds the page into `site/dist/` |
 
