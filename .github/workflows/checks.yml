@@ -76,9 +76,12 @@ jobs:
           VERSION: ${{ inputs.version }}
       - run: mise run ${{ matrix.task }}
       - name: ask the command line program for its help
-        if: matrix.task == 'build-command'
+        if: matrix.name == 'cli-windows'
         run: ./dist/command/savegame-editor/savegame-editor --help
-        shell: bash
+        shell: pwsh
+      - name: ask the command line program for its help
+        if: matrix.name == 'cli-linux'
+        run: ./dist/command/savegame-editor/savegame-editor --help
       - name: open and close the window
         if: matrix.name == 'gui-windows'
         run: tools/check-window.ps1

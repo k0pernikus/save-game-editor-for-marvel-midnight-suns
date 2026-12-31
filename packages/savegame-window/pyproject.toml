@@ -18,9 +18,6 @@ savegame-window = "savegame_window.app:main"
 [tool.uv.sources]
 savegame-editor = { workspace = true }
 
-[dependency-groups]
-build = ["pyinstaller>=6.22.3"]
-
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"

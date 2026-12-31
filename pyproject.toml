@@ -2,7 +2,7 @@
 name = "savegame-tools"
 version = "0.0.0"
 requires-python = ">=3.15"
-dependencies = ["savegame-editor", "savegame-picture", "savegame-window"]
+dependencies = ["savegame-bundle", "savegame-editor", "savegame-picture", "savegame-window"]
 
 [dependency-groups]
 dev = ["commitizen>=4.21.3", "pytest", "well-actually>=0.13.0"]
@@ -23,6 +23,7 @@ package = false
 members = ["packages/*"]
 
 [tool.uv.sources]
+savegame-bundle = { workspace = true }
 savegame-editor = { workspace = true }
 savegame-picture = { workspace = true }
 savegame-window = { workspace = true }
@@ -98,6 +99,7 @@ max-bool-expr = 2
 [tool.ty.environment]
 python = ".venv"
 extra-paths = [
+    "packages/savegame-bundle/src",
     "packages/savegame-editor/src",
     "packages/savegame-picture/src",
     "packages/savegame-window/src",
