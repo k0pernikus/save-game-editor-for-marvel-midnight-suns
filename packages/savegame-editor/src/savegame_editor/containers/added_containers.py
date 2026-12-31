@@ -3,33 +3,20 @@ from dataclasses import dataclass
 from random import Random
 
 from savegame_editor.containers.added_objects import (
+    ListedGroup,
     NewObject,
-    added_object_edits,
-    grown_map,
     owner_field,
     placement,
     with_field,
-)
-from savegame_editor.containers.history_edits import (
-    applied,
-    grown_object,
+    with_listed_groups,
 )
 from savegame_editor.containers.kits import HeroName, Kit, ObjectId, kit_of
 from savegame_editor.containers.loot import Operation
-from savegame_editor.containers.object_ids import (
-    id_property,
-    with_ids,
-)
+from savegame_editor.containers.object_ids import with_ids
 from savegame_editor.containers.rolled_kits import rolled_kit
 from savegame_editor.containers.roster import roster_ids
 from savegame_editor.containers.stories import dealt_operations, story_progress
 from savegame_editor.inventory.asset_path import AssetPath
-from savegame_editor.unreal_format.byte_reader import (
-    path_bytes,
-)
-from savegame_editor.unreal_format.property_tags import (
-    find_property,
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,18 +26,12 @@ class Destination:
     operations: Iterator[Operation]
 
 
-@dataclass(frozen=True, slots=True)
-class NewContainer:
-    template: AssetPath
-    objects: tuple[NewObject, ...]
-
-
 def _new_container(
     template: AssetPath,
     kit: Kit,
     first_id: int,
     destination: Destination,
-) -> NewContainer:
+) -> ListedGroup:
     own_ids = {
         item.object_id: ObjectId(first_id + number)
         for number, item in enumerate(kit.objects)
@@ -65,7 +46,7 @@ def _new_container(
         *moved[1:],
     ]
 
-    return NewContainer(
+    return ListedGroup(
         template=template,
         objects=tuple(
             NewObject(
@@ -83,7 +64,7 @@ def _new_containers(
     next_id: int,
     destination: Destination,
     chance: Random,
-) -> Iterator[NewContainer]:
+) -> Iterator[ListedGroup]:
     first_id = next_id
     for template, amount in wanted.items():
         for _ in range(amount):
@@ -124,20 +105,5 @@ def with_containers(
         ),
     )
     added = list(_new_containers(wanted, place.next_id.number, destination, chance))
-    new = [item for container in added for item in container.objects]
-    owned = b"".join(
-        id_property(container.objects[0].object_id) + path_bytes(container.template)
-        for container in added
-    )
-    owned_objects = find_property(
-        history, "ObjectSet", place.inventory.data_offset, numbered=True
-    )
 
-    return applied(
-        history,
-        [
-            *added_object_edits(history, place, new),
-            grown_object(history, place.inventory, len(owned)),
-            *grown_map(history, owned_objects, owned, len(added)),
-        ],
-    )
+    return with_listed_groups(history, place, added)

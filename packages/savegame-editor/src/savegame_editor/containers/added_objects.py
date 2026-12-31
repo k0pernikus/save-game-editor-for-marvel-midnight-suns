@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from savegame_editor.containers.history_edits import (
     Edit,
+    applied,
     grown_number,
     grown_object,
 )
@@ -13,6 +14,7 @@ from savegame_editor.containers.object_ids import (
     ids_in,
     object_id_of,
 )
+from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.inventory.object_table import (
     NO_PREVIOUS_VERSION,
@@ -27,6 +29,7 @@ from savegame_editor.unreal_format.byte_reader import (
     int32_bytes,
     int64_bytes,
     name_bytes,
+    path_bytes,
     string_bytes,
 )
 from savegame_editor.unreal_format.property_bytes import (
@@ -57,6 +60,12 @@ class NewObject:
     item: KitObject
     object_id: ObjectId
     data: bytes
+
+
+@dataclass(frozen=True, slots=True)
+class ListedGroup:
+    template: AssetPath
+    objects: tuple[NewObject, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -219,3 +228,26 @@ def added_object_edits(
             data=b"".join(int64_bytes(len(data)) + data for data in stored),
         ),
     ]
+
+
+def with_listed_groups(
+    history: bytes, place: Placement, groups: Sequence[ListedGroup]
+) -> bytes:
+    owned = b"".join(
+        id_property(group.objects[0].object_id) + path_bytes(group.template)
+        for group in groups
+    )
+    owned_objects = find_property(
+        history, "ObjectSet", place.inventory.data_offset, numbered=True
+    )
+
+    return applied(
+        history,
+        [
+            *added_object_edits(
+                history, place, [item for group in groups for item in group.objects]
+            ),
+            grown_object(history, place.inventory, len(owned)),
+            *grown_map(history, owned_objects, owned, len(groups)),
+        ],
+    )

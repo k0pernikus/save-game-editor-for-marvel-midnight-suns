@@ -3,10 +3,8 @@ from collections.abc import Collection, Mapping
 from random import SystemRandom
 
 from savegame_editor.containers.added_containers import with_containers
-from savegame_editor.containers.owned_containers import (
-    owned_containers,
-    without_containers,
-)
+from savegame_editor.containers.listed_objects import without_objects
+from savegame_editor.containers.owned_containers import owned_containers
 from savegame_editor.inventory.asset_path import AssetPath
 
 
@@ -33,9 +31,7 @@ def with_container_totals(history: bytes, wanted: Mapping[AssetPath, int]) -> by
         if total > have[template]
     }
 
-    return with_containers(
-        without_containers(history, unwanted), missing, SystemRandom()
-    )
+    return with_containers(without_objects(history, unwanted), missing, SystemRandom())
 
 
 def with_shuffled_containers(

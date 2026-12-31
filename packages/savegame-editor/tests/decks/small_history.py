@@ -2,15 +2,13 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from random import Random
 
+from savegame_editor.containers.hero_maps import EQUIPPED_FIELD, FOUND, FOUND_FIELD
 from savegame_editor.containers.kits import PLAYER, ObjectId, example_card
 from savegame_editor.containers.object_ids import id_property, ids_in, with_ids
 from savegame_editor.containers.rolled_kits import rolled_card
 from savegame_editor.containers.roster import PLAYER_CLASS
 from savegame_editor.decks.card_catalogue import Card, read_cards
-from savegame_editor.decks.deck_edits import FOUND
 from savegame_editor.decks.owned_decks import (
-    DECK_FIELD,
-    FOUND_FIELD,
     GEAR_CLASS,
     slot_key,
 )
@@ -118,7 +116,7 @@ def _slots(numbers: Mapping[int, int], cards: Mapping[int, Card]) -> bytes:
         for place, number in numbers.items()
     }
 
-    return map_bytes(DECK_FIELD, ChangedMap(shape=BY_PATH, entries=entries))
+    return map_bytes(EQUIPPED_FIELD, ChangedMap(shape=BY_PATH, entries=entries))
 
 
 def _bonuses(values: Mapping[StatName, int]) -> bytes:

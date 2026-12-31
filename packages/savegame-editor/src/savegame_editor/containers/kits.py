@@ -11,6 +11,7 @@ from savegame_editor.inventory.object_table import InventoryError
 ObjectId = NewType("ObjectId", int)
 HeroName = NewType("HeroName", str)
 PLAYER = HeroName("Character_HR_HNTR")
+CARETAKER = HeroName("Character_HR_CRTK")
 
 RARITY_WITHOUT_AN_EXAMPLE = {
     "Artifact_Mystic_Rarity2": 1,
@@ -55,8 +56,8 @@ def _kit_object(entry: object) -> KitObject:
             raise InventoryError("a container of the editor has a damaged object")
 
 
-def _read_kit(name: str) -> Kit:
-    source = files("savegame_editor.containers") / "examples" / f"{name}.json"
+def read_kit(name: str, package: str = "savegame_editor.containers") -> Kit:
+    source = files(package) / "examples" / f"{name}.json"
     match json.loads(source.read_text(encoding="utf-8")):
         case {"heroes": dict(heroes), "states": list(states)}:
             return Kit(
@@ -71,7 +72,7 @@ def _read_kit(name: str) -> Kit:
 
 
 def example_card() -> KitObject:
-    return _read_kit("EnemyLoot_Equipment_Hydra_Rarity0").objects[1]
+    return read_kit("EnemyLoot_Equipment_Hydra_Rarity0").objects[1]
 
 
 def _with_rarity(data: bytes, old: int, new: str) -> bytes:
@@ -83,12 +84,12 @@ def _with_rarity(data: bytes, old: int, new: str) -> bytes:
 def kit_of(container: AssetPath) -> Kit:
     name = container.rpartition(".")[-1]
     if name not in RARITY_WITHOUT_AN_EXAMPLE:
-        return _read_kit(name)
+        return read_kit(name)
 
     old = RARITY_WITHOUT_AN_EXAMPLE[name]
     kind = name[: -len("Rarity0")]
     wanted = name[-len("Rarity0") :]
-    example = _read_kit(f"{kind}Rarity{old}")
+    example = read_kit(f"{kind}Rarity{old}")
 
     return replace(
         example,

@@ -42,7 +42,7 @@ def _template_name(history: bytes, item: GameObject) -> HeroName:
     return HeroName(Reader(history, found.value_offset).string())
 
 
-def _heroes(history: bytes) -> Mapping[HeroName, ObjectId]:
+def hero_ids(history: bytes) -> Mapping[HeroName, ObjectId]:
     return {
         _template_name(history, item): object_id_of(history, item.data_offset)
         for item in read_objects(history)
@@ -52,7 +52,7 @@ def _heroes(history: bytes) -> Mapping[HeroName, ObjectId]:
 
 
 def known_heroes(history: bytes) -> frozenset[HeroName]:
-    return frozenset(_heroes(history))
+    return frozenset(hero_ids(history))
 
 
 def roster_ids(history: bytes) -> Mapping[HeroName, ObjectId]:
@@ -67,7 +67,7 @@ def roster_ids(history: bytes) -> Mapping[HeroName, ObjectId]:
         raise InventoryError("the Hunter is missing in this save")
 
     recruited = {
-        name: number for name, number in _heroes(history).items() if number in joined
+        name: number for name, number in hero_ids(history).items() if number in joined
     }
 
     return recruited | {

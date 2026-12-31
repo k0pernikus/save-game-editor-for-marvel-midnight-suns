@@ -1,33 +1,28 @@
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 
-from savegame_editor.containers.joined_heroes import HERO_CLASS
+from savegame_editor.containers.hero_maps import (
+    EMPTY_MAP,
+    EQUIPPED_FIELD,
+    FOUND_FIELD,
+    OWNED,
+    SLOTS,
+    hero_maps,
+)
 from savegame_editor.containers.kits import HeroName, ObjectId
 from savegame_editor.containers.object_ids import id_property, ids_in, object_id_of
 from savegame_editor.containers.object_versions import (
     LatestFields,
     latest_fields,
-    object_versions,
 )
-from savegame_editor.containers.roster import HERO_LABELS, PLAYER_CLASS, roster_ids
+from savegame_editor.containers.roster import HERO_LABELS, roster_ids
 from savegame_editor.decks.card_catalogue import Card, Modification, read_cards
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.unreal_format.byte_reader import Reader, int32_bytes, path_bytes
-from savegame_editor.unreal_format.changed_map import (
-    BY_PATH,
-    ChangedMap,
-    followed_by,
-    read_changed_map,
-)
-from savegame_editor.unreal_format.property_bytes import flag_property
 
 GEAR_CLASS = "/Script/CodaGame.GameState_Gear"
-SLOTS = "/Game/Coda/Templates/Items/EquipmentSlots"
 CARDS_IN_A_DECK = 8
-DECK_FIELD = "EquippedItemMap"
-FOUND_FIELD = "AbilityDataMap"
-OWNED = flag_property("bOwned")
 NO_MODIFICATION = Modification(title="No modification", path="None")
 NEW_CARD = sentinel("NEW_CARD")
 
@@ -107,18 +102,6 @@ def _owned_cards(gear: Mapping[ObjectId, LatestFields]) -> Iterator[OwnedCard]:
             yield _owned_card(number, fields, cards[ability], known)
 
 
-def _changed_maps(history: bytes, name: str) -> Mapping[ObjectId, ChangedMap]:
-    maps: dict[ObjectId, ChangedMap] = {}
-    for version in object_versions(history, (HERO_CLASS, PLAYER_CLASS)):
-        for found in version.fields:
-            if found.name == name:
-                earlier = maps.get(version.object_id, ChangedMap(shape=BY_PATH))
-                later = read_changed_map(history, found, BY_PATH)
-                maps[version.object_id] = followed_by(earlier, later)
-
-    return maps
-
-
 def inventory_id(history: bytes) -> ObjectId:
     first = inventory_versions(history)[-1]
 
@@ -140,8 +123,8 @@ def owned_decks(history: bytes) -> tuple[Deck, ...]:
         for number, fields in gear.items()
         if number in cards and _owner(fields) == collection
     ]
-    slots = _changed_maps(history, DECK_FIELD)
-    found = _changed_maps(history, FOUND_FIELD)
+    slots = hero_maps(history, EQUIPPED_FIELD)
+    found = hero_maps(history, FOUND_FIELD)
     heroes = roster_ids(history)
     decks: list[Deck] = []
     for hero in HERO_LABELS:
@@ -159,7 +142,7 @@ def owned_decks(history: bytes) -> tuple[Deck, ...]:
         if len(in_deck) == CARDS_IN_A_DECK:
             abilities = (
                 (found)  # well-actually: multi-line
-                .get(owner, ChangedMap(shape=BY_PATH))
+                .get(owner, EMPTY_MAP)
                 .entries
             )
             decks.append(

@@ -9,6 +9,7 @@ from savegame_editor.containers.added_objects import (
     owner_field,
     placement,
 )
+from savegame_editor.containers.hero_maps import EQUIPPED_FIELD, FOUND, FOUND_FIELD
 from savegame_editor.containers.history_edits import Edit, applied
 from savegame_editor.containers.joined_heroes import HERO_CLASS
 from savegame_editor.containers.kits import ObjectId, example_card
@@ -19,8 +20,6 @@ from savegame_editor.containers.rolled_kits import rolled_card
 from savegame_editor.containers.roster import PLAYER_CLASS
 from savegame_editor.decks.card_catalogue import Card
 from savegame_editor.decks.owned_decks import (
-    DECK_FIELD,
-    FOUND_FIELD,
     GEAR_CLASS,
     NEW_CARD,
     NO_MODIFICATION,
@@ -45,7 +44,6 @@ from savegame_editor.unreal_format.changed_map import (
     without_entries,
 )
 from savegame_editor.unreal_format.property_bytes import (
-    flag_property,
     number_property,
     object_property,
     objects_property,
@@ -53,16 +51,6 @@ from savegame_editor.unreal_format.property_bytes import (
 )
 
 COLLECTION_FIELD = "ObjectSet"
-FOUND = b"".join(
-    [
-        flag_property("bRevealed"),
-        flag_property("bOwned"),
-        number_property("CurrentMasteryXP", 0),
-        number_property("CurrentMasteryLevel", 1),
-        number_property("NumTimesTrainingModApplied", 0),
-        END_OF_STRUCT,
-    ]
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,7 +119,7 @@ def _hero_fields(
         if held.owned.card.ability not in recorded.found
     }
     fields = {
-        DECK_FIELD: slots,
+        EQUIPPED_FIELD: slots,
         FOUND_FIELD: found,
     }
 
