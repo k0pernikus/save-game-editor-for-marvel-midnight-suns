@@ -17,9 +17,9 @@ SHA256 = "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
 ADDRESS = f"https://www.python.org/ftp/python/{PYTHON}/python-{PYTHON}-embed-amd64.zip"
 SERIES = f"{sys.version_info.major}.{sys.version_info.minor}"
 STEM = f"python{SERIES.replace('.', '')}"
-RUNTIME = (f"{STEM}.dll", "libffi-8.dll", "vcruntime140.dll", "vcruntime140_1.dll")
+BESIDE_THE_PROGRAM = (f"{STEM}.dll", "vcruntime140.dll")
 LIBRARY = "lib"
-CPP_RUNTIME = "msvcp140.dll"
+APP = "app"
 
 
 def _official_python(cache: Path) -> Path:
@@ -73,19 +73,29 @@ def _write_python(
     official: zipfile.ZipFile, needed: frozenset[Path], folder: Path
 ) -> None:
     modules = [file.name for file in needed if file.suffix == ".pyd"]
-    for name in (*RUNTIME, *modules):
+    library = folder / LIBRARY
+    for name in BESIDE_THE_PROGRAM:
         official.extract(name, folder)
 
-    (folder / "LICENSE-Python.txt").write_bytes(official.read("LICENSE.txt"))
-    _write_library(official, needed, folder / LIBRARY)
+    for name in ("libffi-8.dll", *modules):
+        official.extract(name, library)
+
+    (library / "LICENSE-Python.txt").write_bytes(official.read("LICENSE.txt"))
+    _write_library(official, needed, library)
+
+
+def _write_cpp_runtime(official: zipfile.ZipFile, wx: Path) -> None:
+    official.extract("vcruntime140_1.dll", wx)
     system = Path(os.environ["SYSTEMROOT"]) / "System32"
-    shutil.copy2(system / CPP_RUNTIME, folder)
+    shutil.copy2(system / "msvcp140.dll", wx)
 
 
 def _write_starter(program: Program, official: zipfile.ZipFile, folder: Path) -> None:
     if program.has_window:
         starter = files("savegame_bundle") / "starters" / "sitecustomize.py"
-        (folder / "app" / "sitecustomize.py").write_bytes(starter.read_bytes())
+        app = folder / LIBRARY / APP
+        (app / "sitecustomize.py").write_bytes(starter.read_bytes())
+        _write_cpp_runtime(official, app / "wx")
         (folder / f"{program.name}.exe").write_bytes(official.read("pythonw.exe"))
 
         return
@@ -101,8 +111,7 @@ def _write_starter(program: Program, official: zipfile.ZipFile, folder: Path) ->
 def _write_search_path(program: Program, folder: Path) -> None:
     lines = [
         LIBRARY,
-        ".",
-        "app",
+        f"{LIBRARY}/{APP}",
     ]
     if program.has_window:
         lines.append("import site")
@@ -114,7 +123,7 @@ def write_windows_folder(program: Program, target: Path, cache: Path) -> None:
     root = target / program.name
     folder = root if program.has_window else root / "python"
     needed = needed_modules(program.package)
-    app = folder / "app"
+    app = folder / LIBRARY / APP
     app.mkdir(parents=True)
     fill_app_folder(app, needed.of_others)
     with zipfile.ZipFile(_official_python(cache)) as official:
