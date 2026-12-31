@@ -12,7 +12,6 @@ const steam = "https://store.steampowered.com/app/368260/";
 const pictures = `https://raw.githubusercontent.com/${REPOSITORY}/pictures`;
 const picture = `${pictures}/heroes.png`;
 const more = [
-  { file: "stats", shows: "The level, stats and combat bonus of a hero" },
   { file: "combat-items", shows: "The combat items, sorted by rarity" },
   { file: "containers", shows: "Gamma coils, intel caches and artifacts" },
   { file: "window", shows: "Currencies, essences, blueprints and keys" },
@@ -71,7 +70,7 @@ const published = release.published.toLocaleDateString("en", {
       <Image
         class="window"
         src={picture}
-        alt="The editor with a list of saves on the left and the deck of a hero on the right"
+        alt="The editor with a list of saves on the left and the deck and the stats of a hero on the right"
         inferSize
         loading="eager"
       />

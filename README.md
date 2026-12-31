@@ -4,7 +4,7 @@ Gives you more credits, essences, intel, reagents, gifts, combat items and other
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
-![The deck of a hero in the editor](../pictures/heroes.png)
+![The deck and the stats of a hero in the editor](../pictures/heroes.png)
 
 ## Windows
 
@@ -27,8 +27,6 @@ Under each card you read what it does, with its upgrade and modification, and ho
 Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards.
 
 Each hero can also get a combat bonus for the next mission, such as Well Rested.
-
-![The stats of a hero](../pictures/stats.png)
 
 ## Keyboard
 
