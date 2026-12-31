@@ -1,0 +1,87 @@
+name: nexus
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: the release to put on Nexus Mods, such as v1.2.0
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: nexus
+
+jobs:
+  pack:
+    name: pack ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      attestations: read
+    outputs:
+      number: ${{ steps.pack.outputs.number }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: fetch the published programs
+        run: gh release download "$VERSION" --dir release
+      - name: check that this repository built them
+        run: |
+          for program in release/*; do
+            gh attestation verify "$program" --repo "$GITHUB_REPOSITORY"
+          done
+      - id: pack
+        run: |
+          tools/pack-for-nexus.sh "${VERSION#v}" release nexus
+          echo "number=${VERSION#v}" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nexus
+          path: nexus/*
+          if-no-files-found: error
+
+  upload:
+    name: upload ${{ matrix.title }}
+    needs: pack
+    runs-on: ubuntu-latest
+    environment:
+      name: nexus
+      url: https://www.nexusmods.com/marvelsmidnightsuns/mods/463?tab=files
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - title: Savegame Editor for Windows
+            archive: Windows
+            file: 8759613
+            category: main
+          - title: Savegame Editor for Linux
+            archive: Linux
+            file: 8759625
+            category: optional
+          - title: Command line version
+            archive: command-line
+            file: 8759634
+            category: optional
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: nexus
+      - uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ matrix.file }}
+          filename: totally-legit-savegame-editor-${{ needs.pack.outputs.number }}-${{ matrix.archive }}.zip
+          version: ${{ needs.pack.outputs.number }}
+          display_name: ${{ matrix.title }}
+          category: ${{ matrix.category }}
+          archive_existing_version: true
+          allow_mod_manager_download: false
+          update_mod_version: ${{ matrix.category == 'main' }}

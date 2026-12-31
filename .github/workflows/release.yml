@@ -66,6 +66,21 @@ jobs:
       - name: publish the release
         run: gh release create "$VERSION" release/* --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md
 
+  nexus:
+    name: hand it to the nexus workflow
+    needs:
+      - version
+      - release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run nexus.yml --ref main --field version="$VERSION"
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+
   picture:
     needs: release
     permissions:

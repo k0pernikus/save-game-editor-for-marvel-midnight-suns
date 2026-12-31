@@ -33,6 +33,20 @@ In `site/`, after `mise trust` and `mise install`:
 | `mise run check` | Checks format, style and types |
 | `mise run build` | Builds the page into `site/dist/` |
 
+## Nexus Mods
+
+GitHub maintains the [page on Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463). Changes made on Nexus itself get overwritten.
+
+| What | Where it comes from |
+|:---|:---|
+| Summary and description | `nexus/`, sent whenever it changes on `main` |
+| Files | Each release, through the `nexus` workflow |
+| Tags | `nexus/tags.txt`. Nexus only lets you change them on its site, so the `nexus page` workflow compares them and fails if they differ. |
+
+If an upload fails, open its run on GitHub and choose **Re-run failed jobs**, so files that made it are not uploaded twice. Pictures and permissions are only on Nexus.
+
+The [API key](https://www.nexusmods.com/settings/api-keys) is the secret `NEXUSMODS_API_KEY` of the GitHub environment `nexus`, which only `main` can use. Never give the key to a step that does not need it, and pin every action in a job that has it to a commit.
+
 ## Versions
 
 Versions follow [Semantic Versioning](https://semver.org/) from the player's point of view. [Commitizen](https://commitizen-tools.github.io/commitizen/) works out the next one from the commit messages since the last release:
@@ -54,4 +68,4 @@ Releases are built and published by GitHub alone. Builds on your own computer ar
 gh workflow run release
 ```
 
-The workflow works out the version, runs every check, builds the four programs, attests them, and publishes them with a list of changes. The tag comes last, so a run that fails leaves nothing behind. It stops if there is nothing new to release. Attestations need a public repository.
+The workflow works out the version, runs every check, builds the four programs, attests them, publishes them with a list of changes, and hands them to Nexus Mods. The tag comes last, so a run that fails leaves nothing behind. It stops if there is nothing new to release. Attestations need a public repository.

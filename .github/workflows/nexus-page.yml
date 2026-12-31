@@ -1,0 +1,45 @@
+name: nexus page
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - nexus/**
+      - tools/check-nexus-tags.sh
+      - tools/update-nexus-page.sh
+      - .github/workflows/nexus-page.yml
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nexus-page
+
+jobs:
+  update:
+    name: update the page on Nexus Mods
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    environment:
+      name: nexus
+      url: https://www.nexusmods.com/marvelsmidnightsuns/mods/463
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: tools/update-nexus-page.sh
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+
+  tags:
+    name: compare the tags on Nexus Mods
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/check-nexus-tags.sh
