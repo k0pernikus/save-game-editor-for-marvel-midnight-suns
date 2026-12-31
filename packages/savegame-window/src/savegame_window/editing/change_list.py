@@ -23,10 +23,6 @@ class Change:
     before: str
     after: str
 
-    @property
-    def text(self) -> str:
-        return f"{self.before} -> {self.after}"
-
 
 def _card_text(owned: OwnedCard) -> str:
     parts = [

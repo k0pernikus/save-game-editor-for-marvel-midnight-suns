@@ -85,7 +85,10 @@ def _opened() -> Form:
 
 
 def _lines(form: Form) -> list[str]:
-    return [f"{change.what}: {change.text}" for change in change_list(form)]
+    return [
+        f"{change.what}: {change.before} -> {change.after}"
+        for change in change_list(form)
+    ]
 
 
 @pytest.mark.integration

@@ -3,10 +3,10 @@ import wx
 from savegame_window.editing.change_list import Change
 
 GAP = 12
-NAME_WIDTH = 230
-TEXT_WIDTH = 430
+COLUMNS = ("Change", "From", "To")
+NARROWEST_COLUMN = 180
+WIDEST_LIST = 1000
 HEIGHT = 380
-TEXT_COLUMN = 1
 
 
 class PreviewDialog(wx.Dialog):
@@ -18,22 +18,23 @@ class PreviewDialog(wx.Dialog):
         )
         gap = self.FromDIP(GAP)
         self.list = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
-        self.list.AppendColumn("Change", width=self.FromDIP(NAME_WIDTH))
-        self.list.AppendColumn("From -> To", width=self.FromDIP(TEXT_WIDTH))
+        for title in COLUMNS:
+            self.list.AppendColumn(title)
+
         for change in changes:
             self.list.Append(
                 [
                     change.what,
-                    change.text,
+                    change.before,
+                    change.after,
                 ]
             )
 
-        self.list.SetColumnWidth(TEXT_COLUMN, wx.LIST_AUTOSIZE)
-        needed = self.list.GetColumnWidth(TEXT_COLUMN)
-        self.list.SetColumnWidth(TEXT_COLUMN, max(needed, self.FromDIP(TEXT_WIDTH)))
-        size = self.FromDIP(wx.Size(NAME_WIDTH + TEXT_WIDTH, HEIGHT))
+        needed = sum(self._fitted_width(column) for column in range(len(COLUMNS)))
+        largest = self.FromDIP(wx.Size(WIDEST_LIST, HEIGHT))
         scrollbar = wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X, self)
-        self.list.SetInitialSize(wx.Size(size.width + 2 * scrollbar, size.height))
+        width = min(needed + 2 * scrollbar, largest.width)
+        self.list.SetInitialSize(wx.Size(width, largest.height))
         about = wx.StaticText(self, label="Nothing is saved yet.")
         close = wx.Button(self, wx.ID_CANCEL, "Close")
         close.SetDefault()
@@ -46,3 +47,10 @@ class PreviewDialog(wx.Dialog):
         self.SetSizerAndFit(layout)
         self.SetEscapeId(wx.ID_CANCEL)
         self.CentreOnParent()
+
+    def _fitted_width(self, column: int) -> int:
+        self.list.SetColumnWidth(column, wx.LIST_AUTOSIZE)
+        width = max(self.list.GetColumnWidth(column), self.FromDIP(NARROWEST_COLUMN))
+        self.list.SetColumnWidth(column, width)
+
+        return width
