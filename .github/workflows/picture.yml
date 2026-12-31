@@ -25,9 +25,10 @@ jobs:
           path: pictures
       - uses: jdx/mise-action@v5.8.0
       - run: mise run picture
-      - name: publish the pictures that changed
+      - name: publish the pictures of this commit
         working-directory: pictures
         run: |
+          git rm --quiet ./*.png
           cp ../build/picture/*.png .
           git add ./*.png
           if git diff --cached --quiet; then

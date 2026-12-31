@@ -10,6 +10,8 @@ from savegame_editor.foundation.editor_error import EditorError
 WITH_CURRENT_CONTENT = 2
 SHOW_THE_TITLE_AS = 0x86
 ACTIVE = 1
+CHANGE_THE_CUES = 0x128
+UNDERLINE_THE_LETTERS = 0x20002
 BETWEEN_LOOKS = 0.2
 LONGEST_DISPATCH = 10
 EQUAL_LOOKS = 5
@@ -45,6 +47,7 @@ def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     handle = ctypes.c_void_p(window.GetHandle())
     target = ctypes.c_void_p(canvas.GetHandle())
     user.SetFocus(ctypes.c_void_p())
+    user.SendMessageW(handle, CHANGE_THE_CUES, UNDERLINE_THE_LETTERS, ctypes.c_void_p())
     user.SendMessageW(handle, SHOW_THE_TITLE_AS, ACTIVE, ctypes.c_void_p())
     ctypes.windll.dwmapi.DwmFlush()
     if not user.PrintWindow(handle, target, WITH_CURRENT_CONTENT):
