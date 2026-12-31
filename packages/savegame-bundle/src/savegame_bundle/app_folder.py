@@ -17,6 +17,7 @@ WX_LIBRARIES = (
     "libwx_baseu_net-",
     "libwx_gtk3u_core-",
 )
+WX_HELPERS = "wxpython.libs"
 NOT_SHIPPED = shutil.ignore_patterns("__pycache__", "py.typed", "*.pyi")
 
 
@@ -55,6 +56,10 @@ def _copy_needed_files(package: str, files: frozenset[Path], app: Path) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
 
+    helpers = source.parent / WX_HELPERS
+    if package == "wx" and helpers.is_dir():
+        shutil.copytree(helpers, app / WX_HELPERS)
+
 
 def _copy_package(package: str, files: frozenset[Path], app: Path) -> None:
     if package in ONLY_NEEDED_FILES:
@@ -65,14 +70,20 @@ def _copy_package(package: str, files: frozenset[Path], app: Path) -> None:
     shutil.copytree(_package_folder(package), app / package, ignore=NOT_SHIPPED)
 
 
-def fill_app_folder(app: Path, files: frozenset[Path], version: str) -> None:
+def _write_version(window: Path) -> None:
+    from savegame_window.version import source_version
+
+    built = window / "version.txt"
+    built.write_text(source_version(), encoding="utf-8")
+
+
+def fill_app_folder(app: Path, files: frozenset[Path]) -> None:
     for package in _packages(files):
         _copy_package(package, files, app)
 
     window = app / "savegame_window"
     if window.is_dir():
-        built = window / "version.txt"
-        built.write_text(version, encoding="utf-8")
+        _write_version(window)
 
 
 def _compiled(folder: Path, app: Path, *, is_readable: bool) -> None:

@@ -12,7 +12,7 @@ exec "$here/python/bin/{python}" -I -m {package} "$@"
 """
 
 
-def write_linux_folder(program: Program, target: Path, version: str) -> None:
+def write_linux_folder(program: Program, target: Path) -> None:
     root = target / program.name
     needed = needed_modules(program.package)
     base = Path(sys.base_prefix)
@@ -25,7 +25,7 @@ def write_linux_folder(program: Program, target: Path, version: str) -> None:
 
     app = library / "site-packages"
     app.mkdir(parents=True)
-    fill_app_folder(app, needed.of_others, version)
+    fill_app_folder(app, needed.of_others)
     precompile(app)
     starter = root / program.name
     starter.write_text(

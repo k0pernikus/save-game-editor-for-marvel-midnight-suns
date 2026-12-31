@@ -456,6 +456,10 @@ source = { editable = "packages/savegame-bundle" }
 dependencies = [
     { name = "rich-click" },
     { name = "savegame-editor" },
+]
+
+[package.optional-dependencies]
+window = [
     { name = "savegame-window" },
 ]
 
@@ -463,8 +467,9 @@ dependencies = [
 requires-dist = [
     { name = "rich-click", specifier = ">=1.8" },
     { name = "savegame-editor", editable = "packages/savegame-editor" },
-    { name = "savegame-window", editable = "packages/savegame-window" },
+    { name = "savegame-window", marker = "extra == 'window'", editable = "packages/savegame-window" },
 ]
+provides-extras = ["window"]
 
 [[package]]
 name = "savegame-editor"

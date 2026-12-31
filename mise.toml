@@ -32,11 +32,11 @@ run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{conf
 
 [tasks.build-command]
 description = "Build the command line program as a folder for the host's system into dist/command, in place of older builds"
-run = 'uv run --python 3.15 --project "{{config_root}}" savegame-bundle command "{{config_root}}/dist/command" --cache "{{config_root}}/build/python"'
+run = 'uv run --managed-python --python 3.15 --project "{{config_root}}/packages/savegame-bundle" --package savegame-bundle savegame-bundle command "{{config_root}}/dist/command" --cache "{{config_root}}/build/python"'
 
 [tasks.build-window]
 description = "Build the window as a folder for the host's system into dist/window, in place of older builds"
-run = 'uv run --python 3.15 --project "{{config_root}}" savegame-bundle window "{{config_root}}/dist/window" --cache "{{config_root}}/build/python"'
+run = 'uv run --managed-python --python 3.15 --project "{{config_root}}/packages/savegame-bundle" --package savegame-bundle --extra window savegame-bundle window "{{config_root}}/dist/window" --cache "{{config_root}}/build/python"'
 
 [tasks.build]
 description = "Build both programs"

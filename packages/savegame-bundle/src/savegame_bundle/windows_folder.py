@@ -12,18 +12,18 @@ from savegame_bundle.bundle_error import BundleError
 from savegame_bundle.needed_modules import library_folder, needed_modules
 from savegame_bundle.program import Program
 
-PYTHON = "3.15.0"
-SHA256 = "a6999bcbcbe56f937159ef79c2630260eca99f65f7860bc5cd20430324079a44"
+PYTHON = "3.15.3"
+SHA256 = "7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50"
 ADDRESS = f"https://www.python.org/ftp/python/{PYTHON}/python-{PYTHON}-embed-amd64.zip"
-STEM = f"python{sys.version_info.major}{sys.version_info.minor}"
+SERIES = f"{sys.version_info.major}.{sys.version_info.minor}"
+STEM = f"python{SERIES.replace('.', '')}"
 RUNTIME = (f"{STEM}.dll", "libffi-8.dll", "vcruntime140.dll", "vcruntime140_1.dll")
 CPP_RUNTIME = "msvcp140.dll"
 
 
 def _official_python(cache: Path) -> Path:
-    running = ".".join(str(part) for part in sys.version_info[:3])
-    if running != PYTHON:
-        raise BundleError(f"this is Python {running}, the bundle is made for {PYTHON}")
+    if not PYTHON.startswith(f"{SERIES}."):
+        raise BundleError(f"this is Python {SERIES}, the bundle is made for {PYTHON}")
 
     archive = cache / f"python-{PYTHON}-embed-amd64.zip"
     if not archive.is_file():
@@ -110,15 +110,13 @@ def _write_search_path(program: Program, folder: Path) -> None:
     (folder / f"{STEM}._pth").write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_windows_folder(
-    program: Program, target: Path, cache: Path, version: str
-) -> None:
+def write_windows_folder(program: Program, target: Path, cache: Path) -> None:
     root = target / program.name
     folder = root if program.has_window else root / "python"
     needed = needed_modules(program.package)
     app = folder / "app"
     app.mkdir(parents=True)
-    fill_app_folder(app, needed.of_others, version)
+    fill_app_folder(app, needed.of_others)
     with zipfile.ZipFile(_official_python(cache)) as official:
         _write_python(official, needed.of_python, folder)
         _write_starter(program, official, folder)
