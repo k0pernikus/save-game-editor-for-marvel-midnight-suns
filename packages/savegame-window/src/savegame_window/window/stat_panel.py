@@ -28,13 +28,14 @@ from savegame_editor.hero_stats.stat_rules import (
 from savegame_window.editing.balance_text import balance_text
 from savegame_window.editing.labels import STATS as STATS_LABEL
 from savegame_window.window.amount_field import AmountField, FieldLimits
-from savegame_window.window.headings import section_heading
+from savegame_window.window.capped_sizer import CappedSizer
 
 GAP = 8
 ABOUT_THE_BONUS = "Works in the next mission of this hero and is then used up."
 FIELD_WIDTH = 90
 FIELDS_IN_A_ROW = 3
 SLIDER_WIDTH = 220
+WIDEST_BONUS = 480
 BALANCE_PAGE = 20
 MOST_POINTS = 99
 ABOUT_THE_POINTS = (
@@ -101,10 +102,9 @@ class StatPanel(wx.Panel):
         self.wanted = wanted
         self.when_changed = when_changed
         gap = self.FromDIP(GAP)
+        section = wx.StaticBoxSizer(wx.VERTICAL, self, STATS_LABEL)
+        self.box = section.GetStaticBox()
         self.grid = wx.FlexGridSizer(2 * FIELDS_IN_A_ROW, gap, gap)
-        for column in range(1, 2 * FIELDS_IN_A_ROW, 2):
-            self.grid.AddGrowableCol(column)
-
         self.level = self._add_field("Level", HIGHEST_LEVEL, self._edit_level)
         self.fields = [
             StatField(
@@ -132,19 +132,17 @@ class StatPanel(wx.Panel):
         self._add_balance()
         self._add_friendship()
         self._add_bonus()
-        layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(section_heading(self, STATS_LABEL), 0, wx.BOTTOM, gap)
-        layout.Add(self.grid, 0, wx.EXPAND)
-        layout.Add(self.below, 0, wx.EXPAND | wx.TOP, gap)
-        self.SetSizer(layout)
+        section.Add(self.grid, 0, wx.ALL, gap)
+        section.Add(self.below, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
+        self.SetSizer(section)
 
     def _add_balance(self) -> None:
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL
-        self.balance_label = wx.StaticText(self, label="Balance")
-        self.dark = wx.StaticText(self, label="Dark")
+        self.balance_label = wx.StaticText(self.box, label="Balance")
+        self.dark = wx.StaticText(self.box, label="Dark")
         self.balance = wx.Slider(
-            self,
+            self.box,
             minValue=-MOST_BALANCE,
             maxValue=MOST_BALANCE,
             size=self.FromDIP(wx.Size(SLIDER_WIDTH, -1)),
@@ -155,8 +153,8 @@ class StatPanel(wx.Panel):
         self.balance.SetPageSize(BALANCE_PAGE)
         self.balance.Bind(wx.EVT_SLIDER, self._edit_balance)
         self.balance.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
-        self.light = wx.StaticText(self, label="Light")
-        self.balance_value = wx.StaticText(self)
+        self.light = wx.StaticText(self.box, label="Light")
+        self.balance_value = wx.StaticText(self.box)
         row = wx.BoxSizer(wx.HORIZONTAL)
         row.Add(self.dark, 0, middle)
         row.Add(self.balance, 0, middle)
@@ -168,11 +166,11 @@ class StatPanel(wx.Panel):
     def _add_friendship(self) -> None:
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL
-        self.friend_label = wx.StaticText(self, label="Friendship")
-        self.friend_level = wx.StaticText(self)
+        self.friend_label = wx.StaticText(self.box, label="Friendship")
+        self.friend_level = wx.StaticText(self.box)
         self.points = self._new_field("Points", MOST_POINTS, self._edit_points)
         self.points.SetToolTip(ABOUT_THE_POINTS)
-        self.points_needed = wx.StaticText(self)
+        self.points_needed = wx.StaticText(self.box)
         row = wx.BoxSizer(wx.HORIZONTAL)
         row.Add(self.friend_level, 0, middle | wx.RIGHT, 2 * gap)
         row.Add(self.points)
@@ -181,13 +179,14 @@ class StatPanel(wx.Panel):
         self.below.Add(row, 0, middle)
 
     def _add_bonus(self) -> None:
-        label = wx.StaticText(self, label="Combat bonus")
-        self.bonus = wx.Choice(self)
+        label = wx.StaticText(self.box, label="Combat bonus")
+        self.bonus = wx.Choice(self.box)
         self.bonus.SetToolTip(ABOUT_THE_BONUS)
         self.bonus.Bind(wx.EVT_CHOICE, self._edit_bonus)
         self.bonus.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.below.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
-        self.below.Add(self.bonus, 0, wx.EXPAND)
+        bonus = CappedSizer(self.bonus, self.FromDIP(WIDEST_BONUS))
+        self.below.Add(bonus, 0, wx.EXPAND)
 
     def _new_field(
         self,
@@ -201,7 +200,7 @@ class StatPanel(wx.Panel):
         ],
     ) -> AmountField:
         limits = FieldLimits(label=label, highest=highest, step=1)
-        field = AmountField(self, limits, lambda: edit(field.amount))
+        field = AmountField(self.box, limits, lambda: edit(field.amount))
         field.SetMinSize(self.FromDIP(wx.Size(FIELD_WIDTH, -1)))
         for child in field.GetChildren():
             child.Bind(wx.EVT_KILL_FOCUS, self._leave)
@@ -219,7 +218,7 @@ class StatPanel(wx.Panel):
             None,
         ],
     ) -> AmountField:
-        name = wx.StaticText(self, label=label)
+        name = wx.StaticText(self.box, label=label)
         field = self._new_field(label, highest, edit)
         middle = wx.ALIGN_CENTER_VERTICAL
         self.grid.Add(name, 0, middle)
