@@ -91,37 +91,25 @@ def _write_cpp_runtime(official: zipfile.ZipFile, wx: Path) -> None:
 
 
 def _write_starter(program: Program, official: zipfile.ZipFile, folder: Path) -> None:
+    app = folder / LIBRARY / APP
+    starter = files("savegame_bundle") / "starters" / f"{program.starter}.py"
+    (app / "sitecustomize.py").write_bytes(starter.read_bytes())
+    (folder / f"{program.name}.exe").write_bytes(official.read(program.python))
     if program.has_window:
-        starter = files("savegame_bundle") / "starters" / "sitecustomize.py"
-        app = folder / LIBRARY / APP
-        (app / "sitecustomize.py").write_bytes(starter.read_bytes())
         _write_cpp_runtime(official, app / "wx")
-        (folder / f"{program.name}.exe").write_bytes(official.read("pythonw.exe"))
-
-        return
-
-    official.extract("python.exe", folder)
-    (folder.parent / f"{program.name}.cmd").write_text(
-        f'@"%~dp0{folder.name}\\python.exe" -m {program.package} %*\n',
-        encoding="ascii",
-        newline="\r\n",
-    )
 
 
-def _write_search_path(program: Program, folder: Path) -> None:
+def _write_search_path(folder: Path) -> None:
     lines = [
         LIBRARY,
         f"{LIBRARY}/{APP}",
+        "import site",
     ]
-    if program.has_window:
-        lines.append("import site")
-
     (folder / f"{STEM}._pth").write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_windows_folder(program: Program, target: Path, cache: Path) -> None:
-    root = target / program.name
-    folder = root if program.has_window else root / "python"
+    folder = target / program.name
     needed = needed_modules(program.package)
     app = folder / LIBRARY / APP
     app.mkdir(parents=True)
@@ -130,5 +118,5 @@ def write_windows_folder(program: Program, target: Path, cache: Path) -> None:
         _write_python(official, needed.of_python, folder)
         _write_starter(program, official, folder)
 
-    _write_search_path(program, folder)
+    _write_search_path(folder)
     precompile(app)
