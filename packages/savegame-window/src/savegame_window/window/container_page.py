@@ -1,10 +1,9 @@
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from typing import override
 
 import wx
 
 from savegame_editor.containers.regions import REGION_LABELS
-from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.resources.catalogue import CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form
@@ -56,28 +55,22 @@ class ContainerPage(AmountPage):
     def _add_progress(self, layout: wx.Sizer) -> None:
         gap = self.FromDIP(GAP)
         side = wx.BoxSizer(wx.VERTICAL)
-        self.heroes = self._add_names(side, "Heroes in your roster", HERO_LABELS)
-        self.regions = self._add_names(side, "Unlocked regions", REGION_LABELS)
+        side.Add(
+            section_heading(self, "Unlocked regions"), 0, wx.TOP, self.FromDIP(2 * GAP)
+        )
+        self.regions = tuple(
+            wx.StaticText(self, label=label) for label in REGION_LABELS.values()
+        )
+        for name in self.regions:
+            side.Add(name, 0, wx.LEFT | wx.TOP, self.FromDIP(NAME_GAP))
+
         body = wx.BoxSizer(wx.HORIZONTAL)
         layout.Detach(self.list)
         body.Add(self.list, 1, wx.EXPAND)
         body.Add(side, 0, wx.LEFT | wx.RIGHT, gap)
         layout.Insert(0, body, 1, wx.EXPAND)
 
-    def _add_names[Name](
-        self, side: wx.Sizer, title: str, labels: Mapping[Name, str]
-    ) -> tuple[wx.StaticText, ...]:
-        names = tuple(wx.StaticText(self, label=label) for label in labels.values())
-        side.Add(section_heading(self, title), 0, wx.TOP, self.FromDIP(2 * GAP))
-        for name in names:
-            side.Add(name, 0, wx.LEFT | wx.TOP, self.FromDIP(NAME_GAP))
-
-        return names
-
     def show_progress(self, progress: Progress) -> None:
-        for name in self.heroes:
-            name.Show(name.GetLabel() in progress.heroes)
-
         for name in self.regions:
             name.Show(name.GetLabel() in progress.regions)
 

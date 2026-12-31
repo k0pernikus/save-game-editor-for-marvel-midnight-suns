@@ -22,6 +22,7 @@ from savegame_window.editing.labels import (
     letter,
     tab_title,
 )
+from savegame_window.editing.tab_rows import next_enabled
 from savegame_window.window.capped_sizer import CappedSizer
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.focus import focus_kept
@@ -46,6 +47,8 @@ ABOUT_THE_TABS = (
 )
 DECK = "Deck"
 NO_FULL_DECK = "No hero in this save has a full deck yet."
+ALL_HEROES = tuple(HERO_LABELS)
+HERO_TAB_TITLES = [tab_title(label) for label in HERO_LABELS.values()]
 
 
 @dataclass(frozen=True, slots=True)
@@ -203,7 +206,7 @@ class HeroPage(wx.Panel):
         )
 
     def _pick_hero(self, number: int) -> None:
-        self.hero = self.form.decks[number].recorded.hero
+        self.hero = ALL_HEROES[number]
         with focus_kept(self.heroes.SetFocus):
             self.heroes.SetFocus()
             self.show(self.form)
@@ -228,8 +231,17 @@ class HeroPage(wx.Panel):
         if self.has_hero(pressed):
             self.pick_letter(pressed)
 
+    def _pickable_letters(self) -> list[str]:
+        return [
+            pickable
+            for pickable, is_enabled in zip(
+                self._letters(), self.heroes.enabled, strict=True
+            )
+            if is_enabled
+        ]
+
     def has_hero(self, pressed: str) -> bool:
-        return self.heroes.IsShown() and pressed in self._letters()
+        return self.heroes.IsShown() and pressed in self._pickable_letters()
 
     def pick_letter(self, pressed: str) -> None:
         self._pick_hero(
@@ -239,9 +251,10 @@ class HeroPage(wx.Panel):
         )
 
     def move(self, step: int) -> None:
-        count = len(self.form.decks)
-        if count > 0:
-            self._pick_hero((self.heroes.selected + step) % count)
+        if self.form.decks:
+            self._pick_hero(
+                next_enabled(self.heroes.enabled, self.heroes.selected, step)
+            )
 
     def start(self) -> None:
         self.heroes.SetFocus()
@@ -252,9 +265,8 @@ class HeroPage(wx.Panel):
 
     def show(self, form: Form) -> None:
         self.form = form
-        heroes = [deck.recorded.hero for deck in form.decks]
-        labels = [tab_title(HERO_LABELS[hero]) for hero in heroes]
-        has_decks = bool(heroes)
+        with_decks = {deck.recorded.hero for deck in form.decks}
+        has_decks = bool(with_decks)
         self.empty.Show(not has_decks)
         self.heroes.Show(has_decks)
         self.content.Show(has_decks)
@@ -265,10 +277,14 @@ class HeroPage(wx.Panel):
 
             return
 
-        if self.hero not in heroes:
-            self.hero = heroes[0]
+        if self.hero not in with_decks:
+            self.hero = next(hero for hero in ALL_HEROES if hero in with_decks)
 
-        self.heroes.show(labels, heroes.index(self.hero))
+        self.heroes.show(
+            HERO_TAB_TITLES,
+            ALL_HEROES.index(self.hero),
+            tuple(hero in with_decks for hero in ALL_HEROES),
+        )
         self._show_deck()
 
     def _description_width(self) -> int:

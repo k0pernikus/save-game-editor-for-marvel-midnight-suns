@@ -10,6 +10,7 @@ from savegame_editor.foundation.editor_error import EditorError
 WITH_CURRENT_CONTENT = 2
 SHOW_THE_TITLE_AS = 0x86
 ACTIVE = 1
+INACTIVE = 0
 CHANGE_THE_CUES = 0x128
 UNDERLINE_THE_LETTERS = 0x20002
 BETWEEN_LOOKS = 0.2
@@ -36,7 +37,7 @@ def _handle_events(seconds: float) -> None:
             loop.ProcessIdle()
 
 
-def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
+def _drawn(window: wx.TopLevelWindow, *, is_active: bool) -> wx.Bitmap:
     if sys.platform != "win32":
         raise PictureError("the picture shows the Windows editor: run this on Windows")
 
@@ -48,7 +49,9 @@ def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     target = ctypes.c_void_p(canvas.GetHandle())
     user.SetFocus(ctypes.c_void_p())
     user.SendMessageW(handle, CHANGE_THE_CUES, UNDERLINE_THE_LETTERS, ctypes.c_void_p())
-    user.SendMessageW(handle, SHOW_THE_TITLE_AS, ACTIVE, ctypes.c_void_p())
+    user.SendMessageW(
+        handle, SHOW_THE_TITLE_AS, ACTIVE if is_active else INACTIVE, ctypes.c_void_p()
+    )
     ctypes.windll.dwmapi.DwmFlush()
     if not user.PrintWindow(handle, target, WITH_CURRENT_CONTENT):
         raise PictureError("Windows did not draw the window")
@@ -58,13 +61,13 @@ def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     return bitmap
 
 
-def _drawn_to_the_end(window: wx.TopLevelWindow) -> wx.Bitmap:
+def _drawn_to_the_end(window: wx.TopLevelWindow, *, is_active: bool) -> wx.Bitmap:
     window.Refresh()
     looks: list[bytes] = []
     end = time.monotonic() + LONGEST_WAIT
     while time.monotonic() < end:
         _handle_events(BETWEEN_LOOKS)
-        bitmap = _drawn(window)
+        bitmap = _drawn(window, is_active=is_active)
         image = bitmap.ConvertToImage()
         looks = [
             *looks,
@@ -76,25 +79,50 @@ def _drawn_to_the_end(window: wx.TopLevelWindow) -> wx.Bitmap:
     raise PictureError("the window did not come to rest")
 
 
-def save_picture(window: wx.TopLevelWindow, target: Path) -> None:
-    bitmap = _drawn_to_the_end(window)
-    border = (
-        (
-            (window)  # well-actually: multi-line
-            .GetSize()
-            .width
-        )
-        - (
-            (window)  # well-actually: multi-line
-            .GetClientSize()
-            .width
-        )
-    ) // 2
+def _border(window: wx.TopLevelWindow) -> int:
+    outer = window.GetSize()
+    inner = window.GetClientSize()
+
+    return (outer.width - inner.width) // 2
+
+
+def _visible(window: wx.TopLevelWindow, *, is_active: bool) -> wx.Bitmap:
+    bitmap = _drawn_to_the_end(window, is_active=is_active)
+    border = _border(window)
     visible = wx.Rect(
         border, 0, bitmap.GetWidth() - 2 * border, bitmap.GetHeight() - border
     )
-    picture = bitmap.GetSubBitmap(visible)
+
+    return bitmap.GetSubBitmap(visible)
+
+
+def _written(picture: wx.Bitmap, target: Path) -> None:
     image = picture.ConvertToImage()
     target.parent.mkdir(parents=True, exist_ok=True)
     if not image.SaveFile(str(target), wx.BITMAP_TYPE_PNG):
         raise PictureError(f"{target} could not be written")
+
+
+def _offset(window: wx.TopLevelWindow, dialog: wx.TopLevelWindow) -> wx.Point:
+    behind = window.GetPosition()
+    over = dialog.GetPosition()
+
+    return wx.Point(
+        over.x + _border(dialog) - behind.x - _border(window), over.y - behind.y
+    )
+
+
+def save_picture(window: wx.TopLevelWindow, target: Path) -> None:
+    _written(_visible(window, is_active=True), target)
+
+
+def save_overlay(
+    window: wx.TopLevelWindow, dialog: wx.TopLevelWindow, target: Path
+) -> None:
+    behind = _visible(window, is_active=False)
+    over = _visible(dialog, is_active=True)
+    place = _offset(window, dialog)
+    canvas = wx.MemoryDC(behind)
+    canvas.DrawBitmap(over, place.x, place.y)
+    canvas.SelectObject(wx.NullBitmap)
+    _written(behind, target)

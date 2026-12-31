@@ -25,6 +25,7 @@ class TabBar(wx.Control):
         super().__init__(parent, style=wx.BORDER_NONE)
         self.SetBackgroundStyle(wx.BG_STYLE_PAINT)
         self.titles: list[str] = []
+        self.enabled: tuple[bool, ...] = ()
         self.selected = 0
         self.pick = pick
         self.tabs: list[wx.Rect] = []
@@ -34,8 +35,9 @@ class TabBar(wx.Control):
         self.Bind(wx.EVT_SET_FOCUS, self._redraw)
         self.Bind(wx.EVT_KILL_FOCUS, self._redraw)
 
-    def show(self, titles: list[str], selected: int) -> None:
+    def show(self, titles: list[str], selected: int, enabled: tuple[bool, ...]) -> None:
         self.selected = selected
+        self.enabled = enabled
         if titles != self.titles:
             self.titles = titles
             self._place_tabs()
@@ -91,10 +93,13 @@ class TabBar(wx.Control):
     def _click(self, event: wx.MouseEvent) -> None:
         self.SetFocus()
         for number, tab in enumerate(self.tabs):
-            if tab.Contains(event.GetPosition()):
+            if not tab.Contains(event.GetPosition()):
+                continue
+
+            if self.enabled[number]:
                 self.pick(number)
 
-                return
+            return
 
     def _paint(self, _: wx.PaintEvent) -> None:
         canvas = wx.AutoBufferedPaintDC(self)
@@ -108,6 +113,9 @@ class TabBar(wx.Control):
         colour = wx.SystemSettings.GetColour
         tab = self.tabs[number]
         text = colour(wx.SYS_COLOUR_WINDOWTEXT)
+        if not self.enabled[number]:
+            text = colour(wx.SYS_COLOUR_GRAYTEXT)
+
         canvas.SetPen(wx.Pen(colour(wx.SYS_COLOUR_GRAYTEXT)))
         canvas.SetBrush(wx.TRANSPARENT_BRUSH)
         if number == self.selected:

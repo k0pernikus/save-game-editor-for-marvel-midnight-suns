@@ -1,6 +1,6 @@
 import pytest
 
-from savegame_window.editing.tab_rows import TabPlace, tab_places
+from savegame_window.editing.tab_rows import TabPlace, next_enabled, tab_places
 
 
 @pytest.mark.unit
@@ -27,3 +27,29 @@ def test_a_tab_moves_to_the_next_row_when_it_does_not_fit(
         second,
         third,
     ]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("current", "step", "expected"),
+    [
+        (0, 1, 2),
+        (2, 1, 5),
+        (5, 1, 0),
+        (0, -1, 5),
+        (5, -1, 2),
+        (2, -1, 0),
+    ],
+)
+def test_stepping_skips_tabs_that_cannot_be_picked_and_wraps(
+    current: int, step: int, expected: int
+) -> None:
+    enabled = [
+        True,
+        False,
+        True,
+        False,
+        False,
+        True,
+    ]
+    assert next_enabled(enabled, current, step) == expected

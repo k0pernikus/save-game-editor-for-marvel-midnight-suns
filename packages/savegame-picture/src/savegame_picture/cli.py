@@ -4,15 +4,14 @@ from pathlib import Path
 import rich_click as click
 import wx
 
-from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.wanted_deck import with_every_upgrade
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.hero_stats.stat_rules import with_level
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_folder.campaign_saves import ListedSave
-from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS, HEROES
+from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS
 from savegame_picture.demo_saves import CARRIED, DEMO_SAVES, OPENED, RECORDED
-from savegame_picture.window_picture import PictureError, save_picture
+from savegame_picture.window_picture import PictureError, save_overlay, save_picture
 from savegame_window.app import use_sharp_text
 from savegame_window.editing.change_list import change_list
 from savegame_window.editing.form import (
@@ -27,11 +26,10 @@ from savegame_window.window.editor_window import TITLE, EditorWindow
 from savegame_window.window.preview_dialog import PreviewDialog
 
 OFF_SCREEN = wx.Point(-6000, 100)
-PROGRESS = Progress(
-    heroes=tuple(HERO_LABELS[hero] for hero in HEROES), regions=("New York",)
-)
+PROGRESS = Progress(regions=("New York",))
+FIRST_TAB = 0
 TAB_PICTURES = {
-    0: "window.png",
+    FIRST_TAB: "window.png",
     3: "combat-items.png",
     4: "containers.png",
     5: "heroes.png",
@@ -86,38 +84,62 @@ def _demo_window(form: Form) -> EditorWindow:
     return window
 
 
-def _hidden_height(window: EditorWindow, tab: int) -> int:
+def _tab_list(window: EditorWindow, tab: int) -> wx.ScrolledWindow:
     window.editing.notebook.ChangeSelection(tab)
-    content = window.editing.pages[tab].list
+
+    return window.editing.pages[tab].list
+
+
+def _missing_height(window: EditorWindow, tab: int) -> int:
+    content = _tab_list(window, tab)
+    layout = content.GetSizer()
+    wanted = layout.GetMinSize()
+    shown = content.GetClientSize()
+
+    return wanted.height - shown.height
+
+
+def _hidden_height(window: EditorWindow, tab: int) -> int:
+    content = _tab_list(window, tab)
     whole = content.GetVirtualSize()
     shown = content.GetClientSize()
 
     return whole.height - shown.height
 
 
-def _fit_the_largest_tab(window: EditorWindow) -> None:
+def _fit_to_the_tab(window: EditorWindow, tab: int, name: str) -> None:
     size = window.GetSize()
-    hidden = max(_hidden_height(window, tab) for tab in TAB_PICTURES)
-    window.SetSize(wx.Size(size.width, size.height + hidden))
-    if any(_hidden_height(window, tab) > 0 for tab in TAB_PICTURES):
-        raise PictureError("a tab does not fit into its picture")
+    window.SetSize(wx.Size(size.width, size.height + _missing_height(window, tab)))
+    if _hidden_height(window, tab) > 0:
+        raise PictureError(f"the tab of {name} does not fit into its picture")
+
+
+def _centre_over(window: EditorWindow, dialog: PreviewDialog) -> None:
+    room = window.GetSize()
+    size = dialog.GetSize()
+    place = window.GetPosition()
+    dialog.SetPosition(
+        wx.Point(
+            place.x + (room.width - size.width) // 2,
+            place.y + (room.height - size.height) // 2,
+        )
+    )
 
 
 def _draw_preview(window: EditorWindow, folder: Path) -> None:
+    name = "preview.png"
+    _fit_to_the_tab(window, FIRST_TAB, name)
     dialog = PreviewDialog(window, change_list(_changed_form()))
-    dialog.SetMaxSize(LARGER_THAN_THE_SCREEN)
-    dialog.SetSize(window.GetSize())
-    dialog.SetPosition(OFF_SCREEN)
+    _centre_over(window, dialog)
     dialog.ShowWithoutActivating()
-    save_picture(dialog, folder / "preview.png")
+    save_overlay(window, dialog, folder / name)
     dialog.Destroy()
 
 
 def _draw(folder: Path) -> None:
     window = _demo_window(_demo_form())
-    _fit_the_largest_tab(window)
     for tab, name in TAB_PICTURES.items():
-        window.editing.notebook.ChangeSelection(tab)
+        _fit_to_the_tab(window, tab, name)
         save_picture(window, folder / name)
 
     _draw_preview(window, folder)

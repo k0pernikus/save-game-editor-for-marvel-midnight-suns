@@ -21,3 +21,13 @@ def tab_places(widths: Sequence[int], room: int, gap: int) -> list[TabPlace]:
         left += width + gap
 
     return places
+
+
+def next_enabled(enabled: Sequence[bool], current: int, step: int) -> int:
+    count = len(enabled)
+    for distance in range(1, count + 1):
+        candidate = (current + distance * step) % count
+        if enabled[candidate]:
+            return candidate
+
+    raise ValueError("no tab can be picked")

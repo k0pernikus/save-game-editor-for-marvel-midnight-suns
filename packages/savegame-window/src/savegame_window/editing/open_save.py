@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from savegame_editor.combat_items.owned_items import item_amounts
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.containers.regions import region_labels
-from savegame_editor.containers.roster import roster_labels
 from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_rules import HeroStats
@@ -58,7 +57,5 @@ def open_save(source: CampaignSave) -> OpenSave:
         },
         decks=owned_decks(save.history),
         stats=owned_stats(save.history),
-        progress=Progress(
-            heroes=roster_labels(save.history), regions=region_labels(save.history)
-        ),
+        progress=Progress(regions=region_labels(save.history)),
     )

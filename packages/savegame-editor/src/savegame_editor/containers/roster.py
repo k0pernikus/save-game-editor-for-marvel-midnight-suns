@@ -73,9 +73,3 @@ def roster_ids(history: bytes) -> Mapping[HeroName, ObjectId]:
     return recruited | {
         PLAYER: object_id_of(history, players[-1].data_offset),
     }
-
-
-def roster_labels(history: bytes) -> tuple[str, ...]:
-    present = roster_ids(history).keys()
-
-    return tuple(label for hero, label in HERO_LABELS.items() if hero in present)
