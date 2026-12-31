@@ -56,12 +56,18 @@ def _copy_needed_files(package: str, files: frozenset[Path], app: Path) -> None:
             shutil.copy2(file, target)
 
 
+def _copy_package(package: str, files: frozenset[Path], app: Path) -> None:
+    if package in ONLY_NEEDED_FILES:
+        _copy_needed_files(package, files, app)
+
+        return
+
+    shutil.copytree(_package_folder(package), app / package, ignore=NOT_SHIPPED)
+
+
 def fill_app_folder(app: Path, files: frozenset[Path], version: str) -> None:
     for package in _packages(files):
-        if package in ONLY_NEEDED_FILES:
-            _copy_needed_files(package, files, app)
-        else:
-            shutil.copytree(_package_folder(package), app / package, ignore=NOT_SHIPPED)
+        _copy_package(package, files, app)
 
     window = app / "savegame_window"
     if window.is_dir():

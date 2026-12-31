@@ -98,6 +98,18 @@ def _write_starter(program: Program, official: zipfile.ZipFile, folder: Path) ->
     )
 
 
+def _write_search_path(program: Program, folder: Path) -> None:
+    lines = [
+        f"{STEM}.zip",
+        ".",
+        "app",
+    ]
+    if program.has_window:
+        lines.append("import site")
+
+    (folder / f"{STEM}._pth").write_text("\n".join(lines), encoding="utf-8")
+
+
 def write_windows_folder(
     program: Program, target: Path, cache: Path, version: str
 ) -> None:
@@ -111,8 +123,5 @@ def write_windows_folder(
         _write_python(official, needed.of_python, folder)
         _write_starter(program, official, folder)
 
-    site = "import site\n" if program.has_window else ""
-    (folder / f"{STEM}._pth").write_text(
-        f"{STEM}.zip\n.\napp\n{site}", encoding="utf-8"
-    )
+    _write_search_path(program, folder)
     precompile(app)
