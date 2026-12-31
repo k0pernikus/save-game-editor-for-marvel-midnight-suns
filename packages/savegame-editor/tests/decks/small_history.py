@@ -66,11 +66,11 @@ def hunter_card(title: str) -> Card:
     )
 
 
-def _id_field(name: str, number: int) -> bytes:
+def id_field(name: str, number: int) -> bytes:
     return struct_property(name, "StateObjectID", id_property(ObjectId(number)))
 
 
-def _results(entries: Mapping[int, int]) -> bytes:
+def results(entries: Mapping[int, int]) -> bytes:
     states = b"".join(
         id_property(ObjectId(number)) + int32_bytes(index)
         for number, index in entries.items()
@@ -108,7 +108,7 @@ def _slots(numbers: Mapping[int, int], cards: Mapping[int, Card]) -> bytes:
     entries = {
         slot_key(place): b"".join(
             [
-                _id_field("ItemId", number),
+                id_field("ItemId", number),
                 object_property("ItemTemplate", cards[number].gear),
                 END_OF_STRUCT,
             ]
@@ -139,7 +139,7 @@ def _gear(number: int, card: Card, owner: ObjectId) -> SmallObject:
     )
 
 
-def _stored(objects: Sequence[SmallObject]) -> bytes:
+def stored(objects: Sequence[SmallObject]) -> bytes:
     table = b"".join(
         string_bytes(item.class_name)
         + int32_bytes(FRAME)
@@ -188,17 +188,17 @@ def small_history(
     )
     hunter = FIRST_INVENTORY + 1
 
-    return _stored(
+    return stored(
         [
             SmallObject(
                 "/Script/TurnBasedCore.GameStateHistory",
                 -1,
-                _id_field("NextObjectID", NEXT_ID) + END_OF_OBJECT,
+                id_field("NextObjectID", NEXT_ID) + END_OF_OBJECT,
             ),
             SmallObject(
                 "/Script/TurnBasedCore.GameStateFrame",
                 -1,
-                _results(
+                results(
                     {
                         COLLECTION: FIRST_INVENTORY,
                     }
@@ -208,14 +208,14 @@ def small_history(
             SmallObject(
                 INVENTORY_CLASS,
                 -1,
-                _id_field("ObjectID", COLLECTION)
+                id_field("ObjectID", COLLECTION)
                 + map_bytes("ObjectSet", collection)
                 + END_OF_OBJECT,
             ),
             SmallObject(
                 PLAYER_CLASS,
                 -1,
-                _id_field("ObjectID", HUNTER)
+                id_field("ObjectID", HUNTER)
                 + _slots(held, cards)
                 + map_bytes(FOUND_FIELD, found)
                 + number_property("CharacterLevel", 10)
@@ -226,8 +226,8 @@ def small_history(
                         "Power": 4,
                     }
                 )
-                + _id_field("BalanceStateID", BALANCE)
-                + _id_field("FriendDataID", FRIENDSHIP)
+                + id_field("BalanceStateID", BALANCE)
+                + id_field("FriendDataID", FRIENDSHIP)
                 + END_OF_OBJECT,
             ),
             SmallObject(
@@ -237,14 +237,14 @@ def small_history(
                 BALANCE_CLASS,
                 -1,
                 number_property("BalanceValue", -59)
-                + _id_field("ObjectID", BALANCE)
+                + id_field("ObjectID", BALANCE)
                 + END_OF_OBJECT,
             ),
             SmallObject(
                 FRIENDSHIP_CLASS,
                 -1,
                 number_property("FriendshipXP", 18)
-                + _id_field("ObjectID", FRIENDSHIP)
+                + id_field("ObjectID", FRIENDSHIP)
                 + END_OF_OBJECT,
             ),
             *[

@@ -15,6 +15,7 @@ TAB_TITLES = (
     "&Resources",
     "Re&agents",
     "&Gifts",
+    "Combat &items",
     "&Containers",
     "&Heroes",
 )
@@ -52,6 +53,7 @@ ALWAYS_SHOWN = (
     SAVE,
     *TAB_TITLES,
 )
+ON_THE_COMBAT_ITEMS_TAB = (enable_label("combat items"),)
 ON_THE_CONTAINERS_TAB = (
     enable_label("containers"),
     SHUFFLE,

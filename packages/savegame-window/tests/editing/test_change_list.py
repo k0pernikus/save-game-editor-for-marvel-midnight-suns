@@ -74,6 +74,7 @@ def _opened() -> Form:
         {
             CREDITS: 11,
         },
+        {},
         [
             _deck(),
         ],

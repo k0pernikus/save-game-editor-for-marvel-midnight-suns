@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from savegame_editor.combat_items.owned_items import item_amounts
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.containers.regions import region_labels
 from savegame_editor.containers.roster import roster_labels
@@ -8,7 +9,7 @@ from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_rules import HeroStats
 from savegame_editor.inventory.amounts import current_amounts
-from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
+from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
@@ -20,6 +21,7 @@ class OpenSave:
     source: CampaignSave
     save: SaveFile
     recorded: Mapping[ResourceName, int]
+    carried: Mapping[ResourceName, int]
     decks: tuple[Deck, ...]
     stats: tuple[HeroStats, ...]
     progress: Progress
@@ -34,6 +36,12 @@ def open_save(source: CampaignSave) -> OpenSave:
         if resource.asset in amounts
     }
 
+    items = item_amounts(save.history)
+    stored = {
+        item.name: items.stored.get(item.asset, 0)
+        for item in COMBAT_ITEMS.resources
+        if item.asset in items.found
+    }
     totals = container_totals(save.history)
     containers = {
         container.name: totals[container.asset] for container in CONTAINERS.resources
@@ -42,7 +50,12 @@ def open_save(source: CampaignSave) -> OpenSave:
     return OpenSave(
         source=source,
         save=save,
-        recorded=recorded | containers,
+        recorded=recorded | stored | containers,
+        carried={
+            item.name: items.carried[item.asset]
+            for item in COMBAT_ITEMS.resources
+            if item.asset in items.carried
+        },
         decks=owned_decks(save.history),
         stats=owned_stats(save.history),
         progress=Progress(

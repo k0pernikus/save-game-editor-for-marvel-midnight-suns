@@ -29,6 +29,7 @@ class Row:
     recorded: int
     value: int
     enabled: bool
+    carried: int = 0
 
     @property
     def is_changed(self) -> bool:
@@ -55,6 +56,7 @@ class Form:
 
 def opened_form(
     recorded: Mapping[ResourceName, int],
+    carried: Mapping[ResourceName, int],
     decks: Sequence[Deck],
     stats: Sequence[HeroStats],
 ) -> Form:
@@ -69,6 +71,7 @@ def opened_form(
                 recorded=recorded.get(resource.name, 0),
                 value=recorded.get(resource.name, 0),
                 enabled=resource.name in recorded or not category.must_be_found,
+                carried=carried.get(resource.name, 0),
             )
             for category in CATEGORIES
             for section in category.sections

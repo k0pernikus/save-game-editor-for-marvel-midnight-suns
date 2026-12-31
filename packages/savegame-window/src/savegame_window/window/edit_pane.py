@@ -5,7 +5,7 @@ import wx
 
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
-from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
+from savegame_editor.resources.catalogue import AMOUNTS, COMBAT_ITEMS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
@@ -90,7 +90,10 @@ class EditPane(wx.Panel):
         self.plenty = _button(self.editor, PLENTY, actions.plenty)
         self.notebook = wx.Notebook(self.editor)
         self.notebook.Bind(wx.EVT_CHAR_HOOK, self._move_by_arrow)
-        amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
+        amounts = [
+            self._add_page(category.title, actions)
+            for category in (*AMOUNTS, COMBAT_ITEMS)
+        ]
         self.containers = self._add_containers(actions)
         self.heroes = HeroPage(
             self.notebook,

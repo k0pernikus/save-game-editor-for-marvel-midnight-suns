@@ -46,6 +46,12 @@ Get every gift:
 savegame-editor copy LETS_TRY all-gifts=5
 ```
 
+Get 5 of every combat item you have owned before:
+
+```powershell
+savegame-editor copy LETS_TRY all-combat-items=5
+```
+
 Roll new contents for the gamma coils, intel caches and artifacts you own:
 
 ```powershell
@@ -62,7 +68,7 @@ The game stores two checksums in every save and rejects the save if they do not 
 
 ## Resources you have not found yet
 
-By default, only resources the save already knows can be changed. Something you found and used up counts as found, even at 0. Naming an unfound resource stops with an error, and `all-reagents` skips unfound reagents.
+By default, only resources the save already knows can be changed. Something you found and used up counts as found, even at 0. Naming an unfound resource stops with an error, and `all-reagents` and `all-combat-items` skip unfound ones. A combat item counts as found once you have owned it.
 
 `--add-unfound` adds them anyway:
 
@@ -71,6 +77,8 @@ savegame-editor copy LETS_TRY all-reagents=99 --add-unfound
 ```
 
 This may affect quests that ask you to find a reagent, such as everbloom.
+
+Combat items added this way do not come with their recipe. Leave out `dread-mark` (Morbius), `effort-maximizer` (Deadpool) and `symbiote-bomb` (Venom) if you do not own the DLC.
 
 Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm and Venom DLCs, so leave out `all-gifts` if you do not own them.
 
@@ -86,5 +94,9 @@ Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm
 | Numbered gifts | `gift-book01` to `21`, `gift-candles01` to `08`, `gift-comic01` to `12`, `gift-musicbox01` to `08`, `gift-snackbox01` to `08` |
 | Abbey gifts | `gift-crystalball`, `gift-dagger`, `gift-goblet`, `gift-photoframe`, `gift-rootbeer`, `gift-skull`, `gift-tapercandle`, `gift-vase` |
 | DLC comics | `gift-comic-deadpool`, `gift-comic-morbius`, `gift-comic-storm`, `gift-comic-venom` |
+| Common combat items | `agility-serum`, `battlefield-scanner`, `charm-of-clarity`, `focusing-lens`, `healing-salve`, `mercury-totem`, `nanotech-weave`, `recovery-nanobot`, `strength-tonic` |
+| Rare combat items | `anti-material-charm`, `armor-piercing-charm`, `blessed-blade`, `focusing-beacon`, `fury-totem`, `greater-healing-salve`, `greater-strength-tonic`, `ironoak-charm`, `nanite-edge`, `rune-of-aggression`, `targeting-module`, `vampiric-essence` |
+| Epic combat items | `battlefield-scanner-mk-ii`, `dread-mark`, `greater-charm-of-clarity`, `major-strength-tonic`, `neural-enhancer`, `obsidian-athame`, `rune-of-invigoration`, `rune-of-vertigo`, `symbiote-bomb`, `utility-belt`, `vial-of-shadows` |
+| Legendary combat items | `blessed-relic`, `channeling-hex`, `creed-repellent`, `cursed-effigy`, `effort-maximizer`, `gamma-agitator`, `gamma-reversion-pulse`, `habanero-dart`, `overdrive-serum`, `phoenix-flame`, `reality-anchor`, `revitalizing-swarm`, `symbiote-muffler`, `zinger-protocol` |
 | Containers | `gamma-coil`, `intel-cache`, `artifact`, each also as `rare-`, `epic-` and `legendary-` |
-| Groups | `all-reagents`, `all-gifts` |
+| Groups | `all-reagents`, `all-gifts`, `all-combat-items` |

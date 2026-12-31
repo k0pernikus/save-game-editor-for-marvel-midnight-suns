@@ -25,7 +25,7 @@ ARTIFACT = ResourceName("artifact")
 
 
 def _opened(recorded: Mapping[ResourceName, int]) -> Form:
-    return opened_form(recorded, [], [])
+    return opened_form(recorded, {}, [], [])
 
 
 @pytest.mark.unit
@@ -86,3 +86,21 @@ def test_a_shuffle_is_not_lost_by_a_later_edit() -> None:
     )
 
     assert_contents_are_shuffled(with_value(with_shuffled_contents(form), ARTIFACT, 3))
+
+
+@pytest.mark.unit
+def test_plenty_gives_no_combat_item_the_save_does_not_know() -> None:
+    known = ResourceName("healing-salve")
+    form = _opened(
+        {
+            known: 0,
+        }
+        | {gift.name: gift.plenty for gift in GIFTS.resources}
+    )
+
+    assert_changes(
+        with_plenty(form),
+        {
+            known: 5,
+        },
+    )

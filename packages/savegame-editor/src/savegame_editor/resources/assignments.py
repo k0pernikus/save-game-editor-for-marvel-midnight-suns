@@ -6,13 +6,13 @@ from savegame_editor.foundation.text_cut import cut
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.resources.catalogue import (
     CATEGORIES,
+    COMBAT_ITEMS,
     CONTAINERS,
+    FINDABLE,
     GIFTS,
     REAGENTS,
-    RESOURCES,
 )
 from savegame_editor.resources.resource import (
-    MAX_AMOUNT,
     Category,
     Resource,
     ResourceName,
@@ -23,7 +23,8 @@ type Target = Resource | Category
 TARGETS: Mapping[str, Target] = {
     "all-gifts": GIFTS,
     "all-reagents": REAGENTS,
-} | {resource.name: resource for resource in (*RESOURCES, *CONTAINERS.resources)}
+    "all-combat-items": COMBAT_ITEMS,
+} | {resource.name: resource for resource in (*FINDABLE, *CONTAINERS.resources)}
 
 
 class AssignmentError(EditorError):
@@ -45,7 +46,7 @@ def _highest(target: Target) -> int:
         case Resource():
             return target.highest
         case Category():
-            return MAX_AMOUNT
+            return min(resource.highest for resource in target.resources)
 
 
 def _is_amount(text: str, highest: int) -> bool:
@@ -69,7 +70,7 @@ def parse_assignment(text: str) -> Assignment:
 
 def found_resources(recorded_assets: Collection[AssetPath]) -> frozenset[ResourceName]:
     return frozenset(
-        resource.name for resource in RESOURCES if resource.asset in recorded_assets
+        resource.name for resource in FINDABLE if resource.asset in recorded_assets
     )
 
 
@@ -103,7 +104,7 @@ def _unfound_names(
 
     return [
         resource.name
-        for resource in RESOURCES
+        for resource in FINDABLE
         if resource in named and resource.name not in editable
     ]
 

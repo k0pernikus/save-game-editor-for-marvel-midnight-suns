@@ -2,6 +2,7 @@ from dataclasses import replace
 from pathlib import Path
 from random import SystemRandom
 
+from savegame_editor.combat_items.item_edits import with_item_totals
 from savegame_editor.containers.container_totals import (
     with_container_totals,
     with_shuffled_containers,
@@ -11,7 +12,7 @@ from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.hero_stats.stat_edits import with_stats
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.resources.assignments import asset_amounts
-from savegame_editor.resources.catalogue import CONTAINERS, RESOURCES
+from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS, RESOURCES
 from savegame_editor.save_file.save_codec import (
     SaveFile,
     decode_save,
@@ -36,7 +37,11 @@ def edited_save(
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
     decks = with_decks(amounts, wanted.decks, SystemRandom())
-    history = _with_containers(with_stats(decks, wanted.stats), wanted)
+    items = with_item_totals(
+        with_stats(decks, wanted.stats),
+        asset_amounts(COMBAT_ITEMS.resources, wanted.amounts),
+    )
+    history = _with_containers(items, wanted)
 
     return identified(replace(original, history=history), identity)
 

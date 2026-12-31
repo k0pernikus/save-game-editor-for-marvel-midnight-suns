@@ -3,6 +3,7 @@ from contextlib import contextmanager
 
 import rich_click as click
 
+from savegame_editor.combat_items.owned_items import item_amounts
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.edited_copy.modified_copy import write_modified_copy
 from savegame_editor.edited_copy.wanted_changes import ContainerContents, WantedChanges
@@ -20,7 +21,12 @@ from savegame_editor.resources.assignments import (
     found_resources,
     parse_assignment,
 )
-from savegame_editor.resources.catalogue import CONTAINERS, REAGENTS, RESOURCES
+from savegame_editor.resources.catalogue import (
+    COMBAT_ITEMS,
+    CONTAINERS,
+    REAGENTS,
+    RESOURCES,
+)
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_file.checksum import read_checksums
 from savegame_editor.save_file.save_codec import (
@@ -44,6 +50,11 @@ def _print_amounts(history: bytes) -> None:
             amount = amounts[resource.asset].value
             click.echo(f"{resource.name:20}{amount:>12}")
 
+    items = item_amounts(history)
+    for item in COMBAT_ITEMS.resources:
+        if item.asset in items.found:
+            click.echo(f"{item.name:26}{items.stored.get(item.asset, 0):>6}")
+
     totals = container_totals(history)
     for container in CONTAINERS.resources:
         if container.asset in totals:
@@ -61,10 +72,15 @@ def _print_checksums(content: bytes) -> None:
 def _print_skipped(
     assignments: list[Assignment], editable: frozenset[ResourceName]
 ) -> None:
-    names = [reagent.name for reagent in REAGENTS.resources]
-    skipped = [name for name in names if name not in editable]
     targets = {assignment.target for assignment in assignments}
-    if skipped and REAGENTS in targets:
+    skipped = [
+        resource.name
+        for category in (REAGENTS, COMBAT_ITEMS)
+        if category in targets
+        for resource in category.resources
+        if resource.name not in editable
+    ]
+    if skipped:
         click.echo(f"skipped, not found yet: {', '.join(skipped)}", err=True)
 
 
@@ -127,7 +143,10 @@ def copy(
         parsed = [parse_assignment(text) for text in assignments]
         source = find_save(save)
         original = decode_save(source.read_bytes())
-        found = found_resources(current_amounts(original.history))
+        found = found_resources(
+            current_amounts(original.history).keys()
+            | item_amounts(original.history).found
+        )
         editable = editable_resources(found, add_unfound=add_unfound)
         wanted = WantedChanges(
             amounts=expand_assignments(parsed, editable),

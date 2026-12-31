@@ -104,6 +104,10 @@ def _find_saves(folder: Path) -> FoundSaves | NoSaves:
     return FoundSaves(saves=saves)
 
 
+def _form_of(opened: OpenSave) -> Form:
+    return opened_form(opened.recorded, opened.carried, opened.decks, opened.stats)
+
+
 class EditorWindow(wx.Frame):
     def __init__(self, folder: Path, title: str) -> None:
         super().__init__(None, title=title)
@@ -320,7 +324,7 @@ class EditorWindow(wx.Frame):
 
     def _show_opened(self, opened: OpenSave) -> None:
         self.opened = opened
-        self.form = opened_form(opened.recorded, opened.decks, opened.stats)
+        self.form = _form_of(opened)
         self.history = UndoHistory()
         self.editing.show_save(opened.source.title, self.form, opened.progress)
         self._finish()
@@ -377,8 +381,7 @@ class EditorWindow(wx.Frame):
 
     def _undo_all(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
-            opened = self.opened
-            self._change_form(opened_form(opened.recorded, opened.decks, opened.stats))
+            self._change_form(_form_of(self.opened))
 
     def _save_changes(self) -> None:
         if changes(self.form).count > 0:

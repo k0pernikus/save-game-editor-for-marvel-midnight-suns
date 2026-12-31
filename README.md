@@ -1,6 +1,6 @@
 # Totally Legit Savegame Editor for Marvel's Midnight Suns
 
-Gives you more credits, essences, intel, reagents, gifts and other resources, and lets you change your heroes' decks and stats. Your original save is never changed. This is an unofficial fan project.
+Gives you more credits, essences, intel, reagents, gifts, combat items and other resources, and lets you change your heroes' decks and stats. Your original save is never changed. This is an unofficial fan project.
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
@@ -16,6 +16,8 @@ Gives you more credits, essences, intel, reagents, gifts and other resources, an
 
 Greyed-out rows are things you have not found in the game yet. You can enable them, but adding a reagent early may affect quests that ask you to find it.
 
+Under **Combat items** you change how many you own of each. Items you have equipped are not counted, the row shows them as `+1 equipped`. Items you enable do not come with their recipe.
+
 Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade all cards** those of all heroes.
 
 Under each card you read what it does, with its upgrade and modification, and how much Heroism it costs and gives. The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
@@ -29,7 +31,7 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 | Key | What it does |
 |:---|:---|
 | <kbd>Alt</kbd> + underlined letter | Presses that button or opens that tab. Windows shows the lines once you press <kbd>Alt</kbd>. |
-| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>5</kbd> | Next tab, or straight to one |
+| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>6</kbd> | Next tab, or straight to one |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero, in the same field |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, then a hero's letter | Opens that hero. <kbd>Alt</kbd>+<kbd>Shift</kbd> + letter does it from anywhere. |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Saves as a new save, takes back the last step |

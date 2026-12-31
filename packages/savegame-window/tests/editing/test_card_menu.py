@@ -91,6 +91,7 @@ def test_upgrading_every_deck_leaves_modifications_and_upgraded_cards_alone() ->
     changed = replace(deck, cards=(upgraded, *deck.cards[1:]))
     form = opened_form(
         {},
+        {},
         [
             changed,
         ],

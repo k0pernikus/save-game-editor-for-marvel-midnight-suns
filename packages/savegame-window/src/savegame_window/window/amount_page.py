@@ -13,6 +13,17 @@ GAP = 8
 FIELD_WIDTH = 130
 SCROLL_STEP = 16
 COLUMNS = 3
+NOT_FOUND = "not found yet"
+
+
+def _note(row: Row) -> str:
+    if not row.enabled:
+        return NOT_FOUND
+
+    if row.carried > 0:
+        return f"+{row.carried} equipped"
+
+    return ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,8 +93,9 @@ class AmountPage(wx.Panel):
                 ),
                 lambda: self._report(row.resource.name),
             ),
-            note=wx.StaticText(self.list, label="not found yet"),
+            note=wx.StaticText(self.list, label=NOT_FOUND),
         )
+        controls.note.SetMinSize(controls.note.GetBestSize())
         needed = controls.field.GetBestSize()
         width = max(needed.width, self.FromDIP(FIELD_WIDTH))
         controls.field.SetMinSize(wx.Size(width, -1))
@@ -92,9 +104,7 @@ class AmountPage(wx.Panel):
             controls.label, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, self.FromDIP(GAP)
         )
         self.grid.Add(controls.field, 0)
-        self.grid.Add(
-            controls.note, 0, wx.ALIGN_CENTER_VERTICAL | wx.RESERVE_SPACE_EVEN_IF_HIDDEN
-        )
+        self.grid.Add(controls.note, 0, wx.ALIGN_CENTER_VERTICAL)
 
         return controls
 
@@ -120,7 +130,7 @@ class AmountPage(wx.Panel):
             controls = self.controls[row.resource.name]
             controls.label.Enable(row.enabled)
             controls.field.Enable(row.enabled)
-            controls.note.Show(not row.enabled)
+            controls.note.SetLabel(_note(row))
             if controls.field.amount != row.value:
                 controls.field.SetValue(row.value)
 

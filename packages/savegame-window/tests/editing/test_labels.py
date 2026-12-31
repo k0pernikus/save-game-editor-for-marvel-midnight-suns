@@ -3,12 +3,13 @@ from collections import Counter
 import pytest
 
 from savegame_editor.containers.roster import HERO_LABELS
-from savegame_editor.resources.catalogue import AMOUNTS, CONTAINERS
+from savegame_editor.resources.catalogue import CATEGORIES
 from savegame_window.editing.labels import (
     ALWAYS_SHOWN,
     CHOOSE_FOLDER,
     HERO_TITLES,
     HEROES,
+    ON_THE_COMBAT_ITEMS_TAB,
     ON_THE_CONTAINERS_TAB,
     ON_THE_HEROES_TAB,
     TAB_TITLES,
@@ -29,6 +30,7 @@ def assert_every_letter_is_used_once(labels: tuple[str, ...]) -> None:
     "labels",
     [
         (*ALWAYS_SHOWN, enable_label("resources")),
+        (*ALWAYS_SHOWN, *ON_THE_COMBAT_ITEMS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_CONTAINERS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_HEROES_TAB),
         (*ALWAYS_SHOWN[1:], CHOOSE_FOLDER),
@@ -48,9 +50,8 @@ def test_every_hero_has_a_letter() -> None:
 @pytest.mark.unit
 def test_every_tab_has_a_letter() -> None:
     named = [without_letter(title) for title in TAB_TITLES]
-    categories = [category.title for category in AMOUNTS]
+    categories = [category.title for category in CATEGORIES]
     assert named == [
         *categories,
-        CONTAINERS.title,
         HEROES,
     ]
