@@ -5,6 +5,11 @@ set -euo pipefail
 : "${NEXUSMODS_API_KEY:?add the key to the nexus environment}"
 mod=21522081120719
 
+if grep --line-number --fixed-strings "[url]" nexus/description.bbcode; then
+    echo "Nexus drops links without a target: write [url=https://...]text[/url]" >&2
+    exit 1
+fi
+
 jq --null-input \
     --rawfile summary nexus/summary.txt \
     --rawfile description nexus/description.bbcode \
