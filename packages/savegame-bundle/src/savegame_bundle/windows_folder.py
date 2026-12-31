@@ -7,7 +7,7 @@ import zipfile
 from importlib.resources import files
 from pathlib import Path
 
-from savegame_bundle.app_folder import fill_app_folder, precompile
+from savegame_bundle.app_folder import compile_other_packages, fill_app_folder
 from savegame_bundle.bundle_error import BundleError
 from savegame_bundle.needed_modules import library_folder, needed_modules
 from savegame_bundle.program import Program
@@ -119,4 +119,4 @@ def write_windows_folder(program: Program, target: Path, cache: Path) -> None:
         _write_starter(program, official, folder)
 
     _write_search_path(folder)
-    precompile(app)
+    compile_other_packages(app)

@@ -86,24 +86,26 @@ def fill_app_folder(app: Path, files: frozenset[Path]) -> None:
         _write_version(window)
 
 
-def _compiled(folder: Path, app: Path, *, is_readable: bool) -> None:
+def _compile(folder: Path, app: Path) -> None:
     is_done = compileall.compile_dir(
         folder,
         quiet=1,
         stripdir=app,
-        legacy=not is_readable,
+        legacy=True,
         invalidation_mode=PycInvalidationMode.UNCHECKED_HASH,
     )
     if not is_done:
         raise BundleError(f"{folder.name} could not be compiled")
 
-    if is_readable:
-        return
-
     for source in [file for file in folder.rglob("*") if file.suffix == ".py"]:
         source.unlink()
 
 
-def precompile(app: Path) -> None:
-    for folder in [entry for entry in app.iterdir() if entry.is_dir()]:
-        _compiled(folder, app, is_readable=folder.name.startswith("savegame_"))
+def compile_other_packages(app: Path) -> None:
+    others = [
+        entry
+        for entry in app.iterdir()
+        if entry.is_dir() and not entry.name.startswith("savegame_")
+    ]
+    for folder in others:
+        _compile(folder, app)

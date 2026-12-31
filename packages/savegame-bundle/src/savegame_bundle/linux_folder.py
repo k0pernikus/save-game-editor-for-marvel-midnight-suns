@@ -2,7 +2,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from savegame_bundle.app_folder import fill_app_folder, precompile
+from savegame_bundle.app_folder import compile_other_packages, fill_app_folder
 from savegame_bundle.needed_modules import library_folder, needed_modules
 from savegame_bundle.program import Program
 
@@ -37,7 +37,7 @@ def write_linux_folder(program: Program, target: Path) -> None:
     app = library / "site-packages"
     app.mkdir(parents=True)
     fill_app_folder(app, needed.of_others)
-    precompile(app)
+    compile_other_packages(app)
     starter = root / program.name
     starter.write_text(
         STARTER.format(python=python, package=program.package), encoding="utf-8"
