@@ -18,6 +18,7 @@ ADDRESS = f"https://www.python.org/ftp/python/{PYTHON}/python-{PYTHON}-embed-amd
 SERIES = f"{sys.version_info.major}.{sys.version_info.minor}"
 STEM = f"python{SERIES.replace('.', '')}"
 RUNTIME = (f"{STEM}.dll", "libffi-8.dll", "vcruntime140.dll", "vcruntime140_1.dll")
+LIBRARY = "lib"
 CPP_RUNTIME = "msvcp140.dll"
 
 
@@ -59,14 +60,13 @@ def _write_library(
     with (
         official.open(f"{STEM}.zip") as stored,
         zipfile.ZipFile(stored) as whole,
-        zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as kept,
     ):
         missing = wanted - set(whole.namelist())
         if missing:
             raise BundleError(f"the official Python lacks {', '.join(sorted(missing))}")
 
         for name in sorted(wanted):
-            kept.writestr(name, whole.read(name))
+            whole.extract(name, target)
 
 
 def _write_python(
@@ -77,7 +77,7 @@ def _write_python(
         official.extract(name, folder)
 
     (folder / "LICENSE-Python.txt").write_bytes(official.read("LICENSE.txt"))
-    _write_library(official, needed, folder / f"{STEM}.zip")
+    _write_library(official, needed, folder / LIBRARY)
     system = Path(os.environ["SYSTEMROOT"]) / "System32"
     shutil.copy2(system / CPP_RUNTIME, folder)
 
@@ -100,7 +100,7 @@ def _write_starter(program: Program, official: zipfile.ZipFile, folder: Path) ->
 
 def _write_search_path(program: Program, folder: Path) -> None:
     lines = [
-        f"{STEM}.zip",
+        LIBRARY,
         ".",
         "app",
     ]
