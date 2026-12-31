@@ -7,7 +7,7 @@ Needs [mise](https://mise.jdx.dev/). Trust the folder once with `mise trust`, th
 | `just prepare-development-environment` | Installs the tools and the git hooks |
 | `just ci` | Runs every check: ruff, ty, well-actually, ast-grep, typos and the tests |
 | `just fix` | Formats the code |
-| `mise run picture` | Draws the picture of the README into `build/picture/`, on Windows. |
+| `mise run picture` | Draws the pictures of the editor into `build/picture/`, on Windows. |
 | `just window` | Starts the graphical editor from the source |
 | `just build` | Builds both programs for your system into `dist/`, in place of older builds |
 
@@ -17,9 +17,9 @@ To run the command line program from the source, put `uv run --python 3.15` in f
 
 The editor is made for Windows, and changes are tried out there. The Linux build is provided untested: GitHub builds it and checks that its window opens, nothing more. A change does not need a test on Linux.
 
-## README picture
+## Pictures
 
-The release workflow draws it and publishes it on the `pictures` branch. To refresh it in between, run `gh workflow run picture`.
+Each release draws the pictures of the editor, with made-up saves, and publishes them on the `pictures` branch. The README, the web page and the description on Nexus Mods show them from there, so nobody takes screenshots by hand. To refresh them in between, run `gh workflow run picture`.
 
 ## Web page
 
@@ -43,7 +43,7 @@ GitHub maintains the [page on Nexus Mods](https://www.nexusmods.com/marvelsmidni
 | Files | Each release, through the `nexus` workflow |
 | Tags | `nexus/tags.txt`. Nexus only lets you change them on its site, so the `nexus page` workflow compares them and fails if they differ. |
 
-If an upload fails, open its run on GitHub and choose **Re-run failed jobs**, so files that made it are not uploaded twice. Pictures and permissions are only on Nexus.
+If an upload fails, open its run on GitHub and choose **Re-run failed jobs**, so files that made it are not uploaded twice. The **Images** tab and the permissions are only on Nexus.
 
 The [API key](https://www.nexusmods.com/settings/api-keys) is the secret `NEXUSMODS_API_KEY` of the GitHub environment `nexus`, which only `main` can use. Never give the key to a step that does not need it, and pin every action in a job that has it to a commit.
 

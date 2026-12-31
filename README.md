@@ -4,7 +4,7 @@ Gives you more credits, essences, intel, reagents, gifts, combat items and other
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
-![The editor with a save open](../pictures/window.png)
+![The deck of a hero in the editor](../pictures/heroes.png)
 
 ## Windows
 
@@ -18,6 +18,8 @@ Greyed-out rows are things you have not found in the game yet. You can enable th
 
 Under **Combat items** you change how many you own of each. Items you have equipped are not counted, the row shows them as `+1 equipped`. Items you enable do not come with their recipe.
 
+![The combat items in the editor](../pictures/combat-items.png)
+
 Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade all cards** those of all heroes.
 
 Under each card you read what it does, with its upgrade and modification, and how much Heroism it costs and gives. The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
@@ -25,6 +27,8 @@ Under each card you read what it does, with its upgrade and modification, and ho
 Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards.
 
 Each hero can also get a combat bonus for the next mission, such as Well Rested.
+
+![The stats of a hero](../pictures/stats.png)
 
 ## Keyboard
 

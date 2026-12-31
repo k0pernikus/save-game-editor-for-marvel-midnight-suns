@@ -9,7 +9,14 @@ const release = await latestRelease();
 const github = `https://github.com/${REPOSITORY}`;
 const nexus = "https://www.nexusmods.com/marvelsmidnightsuns/mods/463";
 const steam = "https://store.steampowered.com/app/368260/";
-const picture = `https://raw.githubusercontent.com/${REPOSITORY}/pictures/window.png`;
+const pictures = `https://raw.githubusercontent.com/${REPOSITORY}/pictures`;
+const picture = `${pictures}/heroes.png`;
+const more = [
+  { file: "stats", shows: "The level, stats and combat bonus of a hero" },
+  { file: "combat-items", shows: "The combat items, sorted by rarity" },
+  { file: "containers", shows: "Gamma coils, intel caches and artifacts" },
+  { file: "window", shows: "Currencies, essences, blueprints and keys" },
+];
 const summary =
   "Save editor for currencies (credits, gloss, intel), resources (essences, reagents), items (combat items, gamma coils, intel caches, artifacts), gifts, hero decks and stats.";
 const published = release.published.toLocaleDateString("en", {
@@ -64,7 +71,7 @@ const published = release.published.toLocaleDateString("en", {
       <Image
         class="window"
         src={picture}
-        alt="The editor with a list of saves on the left and the amounts of the open save on the right"
+        alt="The editor with a list of saves on the left and the deck of a hero on the right"
         inferSize
         loading="eager"
       />
@@ -103,6 +110,22 @@ const published = release.published.toLocaleDateString("en", {
             Only tested with Steam saves on Windows. The Linux build is
             untested.
           </li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2>More pictures</h2>
+        <ul>
+          {
+            more.map(({ file, shows }) => (
+              <li>
+                <a href={`${pictures}/${file}.png`}>
+                  <Image src={`${pictures}/${file}.png`} alt={shows} inferSize />
+                </a>
+                <p>{shows}</p>
+              </li>
+            ))
+          }
         </ul>
       </section>
 
