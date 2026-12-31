@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 from savegame_editor.resources.catalogue import CONTAINERS, FINDABLE
@@ -10,7 +10,7 @@ def _demo_save(title: str, *, hour: int) -> CampaignSave:
     return CampaignSave(
         path=Path(f"{title}.sav"),
         title=title,
-        written_at=datetime(2026, 1, 1, hour, 30, tzinfo=UTC),
+        written_at=datetime(2026, 1, 1, hour, 30).astimezone(),
     )
 
 

@@ -8,17 +8,21 @@ import wx
 from savegame_editor.foundation.editor_error import EditorError
 
 WITH_CURRENT_CONTENT = 2
-SECONDS_TO_DRAW = 1.0
-PAUSE = 0.01
+SHOW_THE_TITLE_AS = 0x86
+ACTIVE = 1
+BETWEEN_LOOKS = 0.2
+LONGEST_DISPATCH = 10
+EQUAL_LOOKS = 5
+LONGEST_WAIT = 20.0
 
 
 class PictureError(EditorError):
     pass
 
 
-def _finish_drawing() -> None:
+def _handle_events(seconds: float) -> None:
     loop = wx.GUIEventLoop()
-    end = time.monotonic() + SECONDS_TO_DRAW
+    end = time.monotonic() + seconds
     with wx.EventLoopActivator(loop):
         while time.monotonic() < end:
             (
@@ -26,11 +30,8 @@ def _finish_drawing() -> None:
                 .GetApp()
                 .ProcessPendingEvents()
             )
-            while loop.Pending():
-                loop.Dispatch()
-
+            loop.DispatchTimeout(LONGEST_DISPATCH)
             loop.ProcessIdle()
-            time.sleep(PAUSE)
 
 
 def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
@@ -40,10 +41,13 @@ def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     size = window.GetSize()
     bitmap = wx.Bitmap(size.width, size.height, wx.BITMAP_SCREEN_DEPTH)
     canvas = wx.MemoryDC(bitmap)
-    ctypes.windll.dwmapi.DwmFlush()
+    user = ctypes.windll.user32
     handle = ctypes.c_void_p(window.GetHandle())
     target = ctypes.c_void_p(canvas.GetHandle())
-    if not ctypes.windll.user32.PrintWindow(handle, target, WITH_CURRENT_CONTENT):
+    user.SetFocus(ctypes.c_void_p())
+    user.SendMessageW(handle, SHOW_THE_TITLE_AS, ACTIVE, ctypes.c_void_p())
+    ctypes.windll.dwmapi.DwmFlush()
+    if not user.PrintWindow(handle, target, WITH_CURRENT_CONTENT):
         raise PictureError("Windows did not draw the window")
 
     canvas.SelectObject(wx.NullBitmap)
@@ -51,10 +55,26 @@ def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     return bitmap
 
 
-def save_picture(window: wx.TopLevelWindow, target: Path) -> None:
+def _drawn_to_the_end(window: wx.TopLevelWindow) -> wx.Bitmap:
     window.Refresh()
-    _finish_drawing()
-    bitmap = _drawn(window)
+    looks: list[bytes] = []
+    end = time.monotonic() + LONGEST_WAIT
+    while time.monotonic() < end:
+        _handle_events(BETWEEN_LOOKS)
+        bitmap = _drawn(window)
+        image = bitmap.ConvertToImage()
+        looks = [
+            *looks,
+            bytes(image.GetData()),
+        ][-EQUAL_LOOKS:]
+        if len(looks) == EQUAL_LOOKS and len(set(looks)) == 1:
+            return bitmap
+
+    raise PictureError("the window did not come to rest")
+
+
+def save_picture(window: wx.TopLevelWindow, target: Path) -> None:
+    bitmap = _drawn_to_the_end(window)
     border = (
         (
             (window)  # well-actually: multi-line
