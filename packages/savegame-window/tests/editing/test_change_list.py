@@ -102,6 +102,16 @@ def test_amounts_and_shuffled_contents_are_listed() -> None:
 
 
 @pytest.mark.integration
+def test_rarities_are_listed_with_what_they_belong_to() -> None:
+    form = with_value(_opened(), ResourceName("epic-gamma-coil"), 3)
+
+    assert _lines(with_value(form, ResourceName("epic-blueprint"), 2)) == [
+        "Blueprints, Epic: 0 -> 2",
+        "Gamma Coils, Epic: 0 -> 3",
+    ]
+
+
+@pytest.mark.integration
 def test_upgraded_cards_are_listed_with_their_place_and_spares() -> None:
     form = _opened()
 

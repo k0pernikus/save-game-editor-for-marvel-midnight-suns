@@ -13,8 +13,20 @@ from savegame_editor.hero_stats.stat_rules import (
     WantedStats,
     shown_value,
 )
+from savegame_editor.resources.resource import SectionTitle
 from savegame_window.editing.balance_text import balance_text
-from savegame_window.editing.form import Form, changes
+from savegame_window.editing.form import Form, Row, changes
+
+NEEDED_BY_THE_LABEL: frozenset[SectionTitle] = frozenset(
+    {
+        "Essences",
+        "Blueprints",
+        "Keys",
+        "Gamma Coils",
+        "Intel Caches",
+        "Artifacts",
+    }
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,6 +34,13 @@ class Change:
     what: str
     before: str
     after: str
+
+
+def _row_name(row: Row) -> str:
+    if row.section in NEEDED_BY_THE_LABEL:
+        return f"{row.section}, {row.resource.label}"
+
+    return row.resource.label
 
 
 def _card_text(owned: OwnedCard) -> str:
@@ -108,9 +127,7 @@ def change_list(form: Form) -> tuple[Change, ...]:
 
     return (
         *(
-            Change(
-                what=row.resource.label, before=str(row.recorded), after=str(row.value)
-            )
+            Change(what=_row_name(row), before=str(row.recorded), after=str(row.value))
             for row in form.rows
             if row.is_changed
         ),
