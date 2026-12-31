@@ -75,6 +75,7 @@ WINDOW_WIDTH = 1060
 WINDOW_HEIGHT = 740
 SMALLEST_WIDTH = 1040
 SMALLEST_HEIGHT = 420
+RESIZING_ENDS_AFTER = 250
 ORIGINAL_IS_SAFE = "Your original save stays as it is."
 SAVED = "Saved. Load this save from the game's menu."
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
@@ -142,6 +143,9 @@ class EditorWindow(wx.Frame):
         self.Bind(wx.EVT_CLOSE, self._close)
         use_shortcuts(self, self._shortcuts())
         self.Bind(wx.EVT_ACTIVATE, self._return_to_window)
+        self.resizing = wx.Timer(self)
+        self.Bind(wx.EVT_TIMER, lambda _: self.Refresh(), self.resizing)
+        self.Bind(wx.EVT_SIZE, self._redraw_after_resizing)
         self._refresh_list()
         self.saves.start()
 
@@ -198,6 +202,10 @@ class EditorWindow(wx.Frame):
     def _go_to_saves(self) -> None:
         if not self.is_busy:
             self.saves.use_letter()
+
+    def _redraw_after_resizing(self, event: wx.SizeEvent) -> None:
+        event.Skip()
+        self.resizing.StartOnce(RESIZING_ENDS_AFTER)
 
     def _return_to_window(self, event: wx.ActivateEvent) -> None:
         event.Skip()
