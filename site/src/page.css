@@ -175,6 +175,18 @@
     border-radius: 0.5rem;
   }
 
+  section > p,
+  pre {
+    margin-block-start: 0.75rem;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 0.8rem 1rem;
+    border-radius: 0.4rem;
+    background: var(--raised);
+  }
+
   .more {
     ul {
       display: grid;
@@ -201,18 +213,6 @@
       color: var(--faint);
       font-size: 0.925rem;
     }
-  }
-
-  section > p,
-  pre {
-    margin-block-start: 0.75rem;
-  }
-
-  pre {
-    overflow-x: auto;
-    padding: 0.8rem 1rem;
-    border-radius: 0.4rem;
-    background: var(--raised);
   }
 
   footer {
