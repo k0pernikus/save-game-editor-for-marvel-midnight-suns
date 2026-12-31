@@ -1,5 +1,6 @@
 import ctypes
 import sys
+import time
 from pathlib import Path
 
 import wx
@@ -7,13 +8,32 @@ import wx
 from savegame_editor.foundation.editor_error import EditorError
 
 WITH_CURRENT_CONTENT = 2
+SECONDS_TO_DRAW = 1.0
+PAUSE = 0.01
 
 
 class PictureError(EditorError):
     pass
 
 
-def _drawn(window: wx.Frame) -> wx.Bitmap:
+def _finish_drawing() -> None:
+    loop = wx.GUIEventLoop()
+    end = time.monotonic() + SECONDS_TO_DRAW
+    with wx.EventLoopActivator(loop):
+        while time.monotonic() < end:
+            (
+                (wx)  # well-actually: multi-line
+                .GetApp()
+                .ProcessPendingEvents()
+            )
+            while loop.Pending():
+                loop.Dispatch()
+
+            loop.ProcessIdle()
+            time.sleep(PAUSE)
+
+
+def _drawn(window: wx.TopLevelWindow) -> wx.Bitmap:
     if sys.platform != "win32":
         raise PictureError("the picture shows the Windows editor: run this on Windows")
 
@@ -31,7 +51,9 @@ def _drawn(window: wx.Frame) -> wx.Bitmap:
     return bitmap
 
 
-def save_picture(window: wx.Frame, target: Path) -> None:
+def save_picture(window: wx.TopLevelWindow, target: Path) -> None:
+    window.Refresh()
+    _finish_drawing()
     bitmap = _drawn(window)
     border = (
         (

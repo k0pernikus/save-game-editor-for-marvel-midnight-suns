@@ -27,8 +27,8 @@ description = "Run the unit tests of the packages"
 run = 'uv run --python 3.15 --project "{{config_root}}" pytest'
 
 [tasks.picture]
-description = "Draw the picture of the editor for the README"
-run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{config_root}}/build/picture/window.png"'
+description = "Draw the pictures of the editor"
+run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{config_root}}/build/picture"'
 
 [tasks.build-command]
 description = "Build the command line program as a folder for the host's system into dist/command, in place of older builds"

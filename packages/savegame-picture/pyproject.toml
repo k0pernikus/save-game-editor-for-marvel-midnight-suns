@@ -1,7 +1,7 @@
 [project]
 name = "savegame-picture"
 version = "0.0.0"
-description = "Draws the README picture of the editor."
+description = "Draws the pictures of the editor."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from pathlib import Path
 
-from savegame_editor.resources.catalogue import RESOURCES
+from savegame_editor.resources.catalogue import CONTAINERS, FINDABLE
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_folder.campaign_saves import CampaignSave, ListedSave
 
@@ -25,9 +25,16 @@ DEMO_SAVES: list[ListedSave] = [
 UNFOUND = {
     "epic-blueprint",
     "legendary-blueprint",
+    "mercury-totem",
+    "nanotech-weave",
+    "fury-totem",
 }
 RECORDED: dict[ResourceName, int] = {
-    resource.name: resource.plenty // 7
-    for resource in RESOURCES
+    resource.name: max(resource.plenty // 7, number % 4)
+    for number, resource in enumerate((*FINDABLE, *CONTAINERS.resources))
     if resource.name not in UNFOUND
+}
+CARRIED: dict[ResourceName, int] = {
+    ResourceName("focusing-lens"): 1,
+    ResourceName("healing-salve"): 1,
 }

@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   picture:
-    name: draw the README picture
+    name: draw the pictures
     runs-on: windows-latest
     defaults:
       run:
@@ -25,11 +25,11 @@ jobs:
           path: pictures
       - uses: jdx/mise-action@v5.8.0
       - run: mise run picture
-      - name: publish the picture if it changed
+      - name: publish the pictures that changed
         working-directory: pictures
         run: |
-          cp ../build/picture/window.png window.png
-          git add window.png
+          cp ../build/picture/*.png .
+          git add ./*.png
           if git diff --cached --quiet; then
             exit 0
           fi
