@@ -5,6 +5,7 @@ __pycache__/
 .vscode/
 .idea/
 mise.local.toml
+config/secrets.toml
 build/
 dist/
 *.sav
