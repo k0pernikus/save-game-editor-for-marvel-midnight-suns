@@ -75,6 +75,9 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
       - run: mise run ${{ matrix.task }}
+      - name: pack the program for its download
+        run: tools/pack-program.sh totally-legit-savegame-editor-${{ matrix.name }} dist/${{ matrix.folder }}
+        shell: bash
       - name: ask the command line program for its help
         if: matrix.name == 'cli-windows'
         run: ./dist/command/savegame-editor/savegame-editor.exe show --help
@@ -89,9 +92,6 @@ jobs:
       - name: open the window
         if: matrix.name == 'gui-linux'
         run: xvfb-run --auto-servernum tools/check-window.sh
-      - name: pack the program for its download
-        run: tools/pack-program.sh totally-legit-savegame-editor-${{ matrix.name }} dist/${{ matrix.folder }}
-        shell: bash
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: totally-legit-savegame-editor-${{ matrix.name }}
