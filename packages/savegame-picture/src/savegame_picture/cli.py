@@ -1,4 +1,3 @@
-from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
@@ -13,7 +12,7 @@ from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_folder.campaign_saves import ListedSave
 from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS, HEROES
 from savegame_picture.demo_saves import CARRIED, DEMO_SAVES, OPENED, RECORDED
-from savegame_picture.window_picture import save_picture
+from savegame_picture.window_picture import PictureError, save_picture
 from savegame_window.app import use_sharp_text
 from savegame_window.editing.change_list import change_list
 from savegame_window.editing.form import (
@@ -37,6 +36,7 @@ TAB_PICTURES = {
     4: "containers.png",
     5: "heroes.png",
 }
+LARGER_THAN_THE_SCREEN = wx.Size(4000, 4000)
 
 
 def _demo_form() -> Form:
@@ -71,6 +71,7 @@ def _keep_the_list(_: wx.ActivateEvent) -> None:
 
 def _demo_window(form: Form) -> EditorWindow:
     window = EditorWindow(Path("no-saves-are-read"), TITLE)
+    window.SetMaxSize(LARGER_THAN_THE_SCREEN)
     window.Bind(wx.EVT_ACTIVATE, _keep_the_list)
     window.saves.list.when_picked = _leave_closed
     window.saves.show(DEMO_SAVES)
@@ -85,30 +86,42 @@ def _demo_window(form: Form) -> EditorWindow:
     return window
 
 
-def _draw_editor(folder: Path) -> None:
-    window = _demo_window(_demo_form())
-    try:
-        for tab, name in TAB_PICTURES.items():
-            window.editing.notebook.ChangeSelection(tab)
-            save_picture(window, folder / name)
+def _hidden_height(window: EditorWindow, tab: int) -> int:
+    window.editing.notebook.ChangeSelection(tab)
+    content = window.editing.pages[tab].list
+    whole = content.GetVirtualSize()
+    shown = content.GetClientSize()
 
-        cards = window.editing.heroes.list
-        cards.Scroll(0, cards.GetScrollRange(wx.VERTICAL))
-        save_picture(window, folder / "stats.png")
-    finally:
-        window.Destroy()
+    return whole.height - shown.height
 
 
-def _draw_preview(folder: Path) -> None:
-    window = _demo_window(_demo_form())
+def _fit_the_largest_tab(window: EditorWindow) -> None:
+    size = window.GetSize()
+    hidden = max(_hidden_height(window, tab) for tab in TAB_PICTURES)
+    window.SetSize(wx.Size(size.width, size.height + hidden))
+    if any(_hidden_height(window, tab) > 0 for tab in TAB_PICTURES):
+        raise PictureError("a tab does not fit into its picture")
+
+
+def _draw_preview(window: EditorWindow, folder: Path) -> None:
     dialog = PreviewDialog(window, change_list(_changed_form()))
-    try:
-        dialog.SetPosition(OFF_SCREEN)
-        dialog.ShowWithoutActivating()
-        save_picture(dialog, folder / "preview.png")
-    finally:
-        dialog.Destroy()
-        window.Destroy()
+    dialog.SetMaxSize(LARGER_THAN_THE_SCREEN)
+    dialog.SetSize(window.GetSize())
+    dialog.SetPosition(OFF_SCREEN)
+    dialog.ShowWithoutActivating()
+    save_picture(dialog, folder / "preview.png")
+    dialog.Destroy()
+
+
+def _draw(folder: Path) -> None:
+    window = _demo_window(_demo_form())
+    _fit_the_largest_tab(window)
+    for tab, name in TAB_PICTURES.items():
+        window.editing.notebook.ChangeSelection(tab)
+        save_picture(window, folder / name)
+
+    _draw_preview(window, folder)
+    window.Destroy()
 
 
 @click.command(help="Draw the pictures of the editor.")
@@ -117,17 +130,7 @@ def cli(folder: Path) -> None:
     use_sharp_text()
     app = wx.App()
     app.SetAppearance(wx.App.Appearance.Dark)
-    draw: tuple[
-        Callable[
-            [
-                Path,
-            ],
-            None,
-        ],
-        ...,
-    ] = (_draw_editor, _draw_preview)
     try:
-        for picture in draw:
-            picture(folder)
+        _draw(folder)
     except EditorError as error:
         raise click.ClickException(str(error)) from error
