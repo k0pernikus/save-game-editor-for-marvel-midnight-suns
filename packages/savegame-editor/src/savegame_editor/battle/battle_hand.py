@@ -1,6 +1,8 @@
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
+from savegame_editor.battle.battle_values import WantedValues
+from savegame_editor.battle.hero_combos import HeroCombo, combo_text
 from savegame_editor.battle.special_cards import SpecialCard
 from savegame_editor.containers.kits import ObjectId
 
@@ -14,8 +16,8 @@ class BattleCard:
     title: str
     owner: str
     effect: str = ""
-    heroism_cost: int = 0
-    heroism_gain: int = 0
+    heroism_cost: str = ""
+    heroism_gain: str = ""
 
     @property
     def is_new(self) -> bool:
@@ -49,6 +51,9 @@ class WantedHand:
     placed: tuple[PlacedCard, ...]
     added: tuple[AddedCard, ...] = ()
     offered: tuple[SpecialCard, ...] = ()
+    values: WantedValues = field(default_factory=WantedValues)
+    recorded_combos: tuple[HeroCombo, ...] = ()
+    combos: tuple[HeroCombo, ...] = ()
 
     def cards_in(self, pile: Pile) -> tuple[BattleCard, ...]:
         return tuple(placed.card for placed in self.placed if placed.pile == pile)
@@ -78,8 +83,16 @@ class WantedHand:
         )
 
     @property
+    def changed_combos(self) -> tuple[HeroCombo, ...]:
+        return tuple(
+            combo for combo in self.combos if combo not in self.recorded_combos
+        )
+
+    @property
     def change_count(self) -> int:
-        return len(self.moved_cards) + len(self.added)
+        cards = len(self.moved_cards) + len(self.added) + len(self.changed_combos)
+
+        return cards + len(self.values.changes)
 
     @property
     def changed_piles(self) -> frozenset[Pile]:
@@ -122,6 +135,30 @@ def with_special_card(wanted: WantedHand, special: SpecialCard) -> WantedHand:
     )
 
 
+def _with_owner(
+    placed: tuple[PlacedCard, ...], card: ObjectId, owner: str
+) -> tuple[PlacedCard, ...]:
+    return tuple(
+        replace(entry, card=replace(entry.card, owner=owner))
+        if entry.card.object_id == card
+        else entry
+        for entry in placed
+    )
+
+
+def with_combo(wanted: WantedHand, changed: HeroCombo) -> WantedHand:
+    owner = combo_text(changed, wanted.values.current)
+
+    return replace(
+        wanted,
+        recorded=_with_owner(wanted.recorded, changed.card, owner),
+        placed=_with_owner(wanted.placed, changed.card, owner),
+        combos=tuple(
+            changed if combo.card == changed.card else combo for combo in wanted.combos
+        ),
+    )
+
+
 def _without_new(wanted: WantedHand, card: BattleCard) -> WantedHand:
     return replace(
         wanted,
@@ -143,7 +180,7 @@ def with_card_in(wanted: WantedHand, card: BattleCard, target: Pile) -> WantedHa
 
     others = [placed for placed in wanted.placed if placed.card != card]
     moved = replace(wanted, placed=(*others, PlacedCard(card=card, pile=target)))
-    if moved.change_count == 0:
+    if not moved.moved_cards and not moved.added:
         return replace(wanted, placed=wanted.recorded)
 
     return moved

@@ -11,7 +11,7 @@ EFFECT = "Effect"
 NARROWEST_EFFECT = 200
 WIDTHS = {
     "Card": 175,
-    "Hero": 110,
+    "Hero": 185,
     EFFECT: NARROWEST_EFFECT,
     "Heroism cost": 90,
     "Heroism gain": 90,
@@ -181,8 +181,8 @@ class CardTable(wx.ListCtrl):
                     card.title,
                     card.owner,
                     card.effect,
-                    str(card.heroism_cost),
-                    str(card.heroism_gain),
+                    card.heroism_cost,
+                    card.heroism_gain,
                 ]
             )
 

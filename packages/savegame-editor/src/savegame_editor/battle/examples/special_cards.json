@@ -21,7 +21,7 @@
     "Ability_HR_ComboBase": {
       "title": "Hero Combo",
       "owner": "Two heroes",
-      "effect": "",
+      "effect": "Exhaust.",
       "path": ""
     },
     "Ability_MissionCard_Anticipation": {

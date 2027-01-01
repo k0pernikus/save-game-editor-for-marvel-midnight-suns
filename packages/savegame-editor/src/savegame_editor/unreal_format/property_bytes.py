@@ -13,21 +13,34 @@ from savegame_editor.unreal_format.property_tags import GUID_SIZE
 WITHOUT_GUID = b"\x00"
 
 
-def _tag(name: str, kind: str, size: int, parameters: bytes) -> bytes:
+def _tag(name: str, kind: str, size: int, parameters: bytes, place: int = 0) -> bytes:
     return b"".join(
         [
             name_bytes(name),
             name_bytes(kind),
             int32_bytes(size),
-            int32_bytes(0),
+            int32_bytes(place),
             parameters,
             WITHOUT_GUID,
         ]
     )
 
 
+def bool_property(name: str, *, value: bool) -> bytes:
+    return _tag(
+        name,
+        "BoolProperty",
+        0,
+        bytes(
+            [
+                value,
+            ]
+        ),
+    )
+
+
 def flag_property(name: str) -> bytes:
-    return _tag(name, "BoolProperty", 0, b"\x01")
+    return bool_property(name, value=True)
 
 
 def number_property(name: str, number: int) -> bytes:
@@ -64,10 +77,10 @@ def objects_property(name: str, paths: Sequence[str]) -> bytes:
     return _tag(name, "ArrayProperty", len(value), name_bytes("ObjectProperty")) + value
 
 
-def struct_property(name: str, struct: str, value: bytes) -> bytes:
+def struct_property(name: str, struct: str, value: bytes, place: int = 0) -> bytes:
     parameters = name_bytes(struct) + bytes(GUID_SIZE)
 
-    return _tag(name, "StructProperty", len(value), parameters) + value
+    return _tag(name, "StructProperty", len(value), parameters, place) + value
 
 
 def structs_property(name: str, struct: str, values: Sequence[bytes]) -> bytes:

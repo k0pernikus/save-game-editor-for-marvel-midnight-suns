@@ -19,6 +19,7 @@ AMOUNT = "&Amount"
 ONLY_MISSING = "Only &missing"
 UPGRADED_EFFECTS = "Upgraded e&ffects"
 ONLY_LOCKED = "Only &locked"
+HEROISM = "&Heroism"
 ADD_SPECIAL = "&Add special card"
 TAKE = "&To your hand"
 DISCARD = "D&iscard"
@@ -89,6 +90,7 @@ ON_THE_CARD_PAGE = (
     UPGRADED_EFFECTS,
 )
 ON_THE_BATTLE_PAGE = (
+    HEROISM,
     ADD_SPECIAL,
     TAKE,
     DISCARD,

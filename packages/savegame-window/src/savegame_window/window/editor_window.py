@@ -410,8 +410,8 @@ class EditorWindow(wx.Frame):
             self.editing.clothes.show(self.form)
             self._show_progress()
 
-    def _change_hand(self, wanted: WantedHand) -> None:
-        self._take_step(with_hand(self.form, wanted))
+    def _change_hand(self, wanted: WantedHand, field: EditedField) -> None:
+        self._take_step(with_hand(self.form, wanted), field)
         with focus_kept(self.editing.start):
             self.editing.battle.show(self.form)
             self._show_progress()

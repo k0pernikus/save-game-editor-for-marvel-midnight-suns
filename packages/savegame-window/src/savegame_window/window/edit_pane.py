@@ -15,6 +15,7 @@ from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
     AMOUNT,
     HEROES_LIST,
+    HEROISM,
     PREVIEW,
     REDO,
     RESEARCH_LEVEL,
@@ -27,6 +28,7 @@ from savegame_window.editing.labels import (
 )
 from savegame_window.editing.pages import BATTLE_HAND, PAGES, change_counts
 from savegame_window.editing.progress import Progress
+from savegame_window.editing.undo_history import EditedField
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.battle_page import BattlePage
 from savegame_window.window.card_page import CardPage
@@ -111,6 +113,7 @@ class EditActions:
     change_hand: Callable[
         [
             WantedHand,
+            EditedField,
         ],
         None,
     ]
@@ -257,6 +260,9 @@ class EditPane(wx.Panel):
         self.fields = (
             Field(HEROES_LIST, self.heroes.heroes, self.heroes.heroes.start),
             Field(STATS, self.heroes.stats, self.heroes.stats.start),
+            Field(
+                HEROISM, self.battle.fight.heroism, self.battle.fight.heroism.SetFocus
+            ),
             Field(AMOUNT, self.cards.amount, self.cards.amount.SetFocus),
             Field(ROOMS_LIST, self.other_rooms.places, self.other_rooms.places.start),
             Field(RESEARCH_LEVEL, self.forge.level, self.forge.level.SetFocus),

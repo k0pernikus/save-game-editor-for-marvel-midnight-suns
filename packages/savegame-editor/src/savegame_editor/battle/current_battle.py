@@ -7,8 +7,14 @@ from savegame_editor.battle.battle_hand import (
     BattleHand,
     Pile,
     PlacedCard,
+    WantedHand,
     opened_hand,
+    with_combo,
 )
+from savegame_editor.battle.battle_values import opened_values
+from savegame_editor.battle.combo_edits import ABILITY_CLASS
+from savegame_editor.battle.fighters import GROUP_CLASS, battle_values, fighters
+from savegame_editor.battle.hero_combos import COMBO, HeroCombo
 from savegame_editor.battle.special_cards import (
     SpecialCard,
     addable_cards,
@@ -24,9 +30,6 @@ from savegame_editor.inventory.object_table import InventoryError
 from savegame_editor.unreal_format.byte_reader import Reader
 
 DECK_CLASS = "/Script/CodaGame.GameState_Deck"
-GROUP_CLASS = "/Script/CodaGame.GameState_CodaInitiativeGroup"
-ABILITY_CLASS = "/Script/CodaGame.GameState_CodaAbility"
-UNIT_CLASS = "/Script/CodaGame.GameState_CodaUnit"
 BATTLE_CLASS = "/Script/CodaGame.GameState_BattleData"
 PILE_FIELDS: Mapping[Pile, str] = {
     "Hand": "Hand",
@@ -61,8 +64,8 @@ def _hero_card(number: ObjectId, owned: OwnedCard) -> BattleCard:
         title=owned.card.title,
         owner=HERO_LABELS[owned.card.hero],
         effect=owned.effect_text,
-        heroism_cost=owned.heroism_cost,
-        heroism_gain=owned.heroism_gain,
+        heroism_cost=str(owned.heroism_cost),
+        heroism_gain=str(owned.heroism_gain),
     )
 
 
@@ -89,16 +92,36 @@ def _asset_name(fields: LatestFields) -> str:
     return cut_last(Reader(fields.values["MyTemplate"], 0).object_path(), ".").after
 
 
-def fighters(history: bytes, deck: ObjectId) -> Mapping[str, ObjectId]:
-    units = _live(history, UNIT_CLASS)
+def _combo(number: ObjectId, fields: LatestFields) -> HeroCombo:
+    (first,) = _numbers(fields, "OwnerID")
+    (second,) = _numbers(fields, "CasterID")
 
-    return {
-        _asset_name(units[member]): member
-        for group in _live(history, GROUP_CLASS).values()
-        if deck in _numbers(group, "AbilityDeckID")
-        for member in _numbers(group, "GroupMemberIDs")
-        if member in units
-    }
+    return HeroCombo(card=number, first=first, second=second)
+
+
+def _combos(history: bytes, hand: WantedHand) -> tuple[HeroCombo, ...]:
+    abilities = latest_fields(history, ABILITY_CLASS)
+
+    return tuple(
+        _combo(placed.card.object_id, abilities[placed.card.object_id])
+        for placed in hand.placed
+        if _asset_name(abilities[placed.card.object_id]) == COMBO
+    )
+
+
+def _with_the_fight(history: bytes, hand: WantedHand) -> WantedHand:
+    combos = _combos(history, hand)
+    opened = replace(
+        hand,
+        offered=addable_cards(fighters(history, hand.deck)),
+        values=opened_values(battle_values(history, hand.deck)),
+        recorded_combos=combos,
+        combos=combos,
+    )
+    for combo in combos:
+        opened = with_combo(opened, combo)
+
+    return opened
 
 
 def current_battle(history: bytes) -> BattleHand:
@@ -117,7 +140,7 @@ def current_battle(history: bytes) -> BattleHand:
             ),
         )
 
-        return replace(hand, offered=addable_cards(fighters(history, number)))
+        return _with_the_fight(history, hand)
 
     return NO_BATTLE
 

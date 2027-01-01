@@ -2,6 +2,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
+from savegame_editor.battle.hero_combos import COMBO_TITLE, combo_text
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.card_stock import card_stocks
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
@@ -226,6 +227,19 @@ def _hand_changes(wanted: BattleHand) -> Iterator[Change]:
     for added in wanted.added:
         yield Change(
             what=f"Battle, {added.special.title}", before="not there", after="hand"
+        )
+
+    for value in wanted.values.changes:
+        yield Change(
+            what=f"Battle, {value.what}", before=value.before, after=value.after
+        )
+
+    before = {combo.card: combo for combo in wanted.recorded_combos}
+    for combo in wanted.changed_combos:
+        yield Change(
+            what=f"Battle, {COMBO_TITLE}",
+            before=combo_text(before[combo.card], wanted.values.current),
+            after=combo_text(combo, wanted.values.current),
         )
 
     for moved in wanted.moved_cards:

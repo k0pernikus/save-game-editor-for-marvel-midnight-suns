@@ -5,13 +5,13 @@ from savegame_editor.battle.battle_hand import (
     BattleHand,
     WantedHand,
 )
+from savegame_editor.battle.combo_edits import ABILITY_CLASS, id_field, with_combos
 from savegame_editor.battle.current_battle import (
-    ABILITY_CLASS,
     DECK_CLASS,
     PILE_FIELDS,
     battle_of,
-    fighters,
 )
+from savegame_editor.battle.fighters import fighters, with_values
 from savegame_editor.battle.special_cards import SpecialCard
 from savegame_editor.containers.added_objects import (
     NewObject,
@@ -30,7 +30,6 @@ from savegame_editor.unreal_format.property_bytes import (
     flag_property,
     name_property,
     object_property,
-    struct_property,
     structs_property,
 )
 
@@ -44,20 +43,16 @@ def _ids_bytes(field: str, numbers: Sequence[ObjectId]) -> bytes:
     )
 
 
-def _id_field(name: str, number: ObjectId) -> bytes:
-    return struct_property(name, "StateObjectID", id_property(number))
-
-
 def _new_ability(
     special: SpecialCard, object_id: ObjectId, owner: ObjectId
 ) -> NewObject:
     data = b"".join(
         [
-            _id_field("OwnerID", owner),
-            _id_field("CasterID", owner),
+            id_field("OwnerID", owner),
+            id_field("CasterID", owner),
             object_property("MyTemplate", special.path),
             name_property("TemplateName_DEBUG", cut_last(special.path, ".").after),
-            _id_field("ObjectID", object_id),
+            id_field("ObjectID", object_id),
             flag_property("bReadOnly"),
             flag_property("bInPlay"),
             END_OF_STRUCT,
@@ -115,6 +110,15 @@ def with_hand(history: bytes, wanted: BattleHand) -> bytes:
     if wanted is NO_BATTLE or wanted.change_count == 0:
         return history
 
+    valued = with_values(history, wanted.values, wanted.deck)
+    combined = with_combos(valued, wanted.changed_combos)
+    if not wanted.changed_piles:
+        return combined
+
+    return _with_cards(combined, wanted)
+
+
+def _with_cards(history: bytes, wanted: WantedHand) -> bytes:
     if not wanted.added:
         return _with_piles(history, wanted, {})
 

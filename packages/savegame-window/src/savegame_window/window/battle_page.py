@@ -1,5 +1,5 @@
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import wx
 
@@ -10,11 +10,20 @@ from savegame_editor.battle.battle_hand import (
     Pile,
     WantedHand,
     with_card_in,
+    with_combo,
     with_special_card,
+)
+from savegame_editor.battle.battle_values import WantedValues
+from savegame_editor.battle.hero_combos import (
+    HeroCombo,
+    combo_text,
+    possible_combos,
 )
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import ADD_SPECIAL, DISCARD, PUT_BACK, TAKE
+from savegame_window.editing.undo_history import A_STEP_OF_ITS_OWN, EditedField
 from savegame_window.window.card_table import CardTable, TableActions
+from savegame_window.window.fight_panel import FightPanel
 from savegame_window.window.headings import section_heading
 
 GAP = 8
@@ -56,6 +65,7 @@ class BattlePage(wx.Panel):
         when_changed: Callable[
             [
                 WantedHand,
+                EditedField,
             ],
             None,
         ],
@@ -65,6 +75,7 @@ class BattlePage(wx.Panel):
         self.hand: BattleHand = NO_BATTLE
         self.used: Pile = "Hand"
         self.dragged: Pile = "Hand"
+        self.fight = FightPanel(self, self._change_values)
         self.special = wx.Choice(self)
         self.special.SetName("Special card")
         self.add = wx.Button(self, label=ADD_SPECIAL)
@@ -81,6 +92,10 @@ class BattlePage(wx.Panel):
             "Draw pile": self._button(PUT_BACK, "Draw pile", "Ctrl+Down"),
             "Discards": self._button(DISCARD, "Discards", "Del"),
         }
+        self.combo = wx.Choice(self)
+        self.combo.SetName("Heroes of the combo")
+        self.combo.Bind(wx.EVT_CHOICE, lambda _: self._change_combo())
+        self.combos: tuple[HeroCombo, ...] = ()
         self.effect = wx.StaticText(self, style=wx.ST_NO_AUTORESIZE)
         self.buttons = [
             self.add,
@@ -115,6 +130,7 @@ class BattlePage(wx.Panel):
         top.Add(self.special, 1, middle | wx.RIGHT, gap)
         top.Add(self.add, 0, middle)
         layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.fight, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         layout.Add(top, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         for pile, section in self.sections.items():
             layout.Add(section.title, 0, wx.EXPAND | wx.LEFT, gap)
@@ -131,6 +147,7 @@ class BattlePage(wx.Panel):
             below.Add(button, 0, middle | wx.RIGHT, gap)
 
         self.effect.SetMinSize(self.FromDIP(wx.Size(-1, LINES_HEIGHT)))
+        below.Add(self.combo, 0, middle | wx.RIGHT, gap)
         below.Add(self.effect, 1, middle)
         layout.Add(below, 0, wx.EXPAND | wx.LEFT, gap)
         self.SetSizer(layout)
@@ -154,12 +171,45 @@ class BattlePage(wx.Panel):
             hand = with_card_in(hand, card, target)
 
         if hand != self.hand:
-            self.when_changed(hand)
+            self.when_changed(hand, A_STEP_OF_ITS_OWN)
 
     def _add_special(self) -> None:
         if self.hand is not NO_BATTLE:
             picked = self.hand.offered[self.special.GetSelection()]
-            self.when_changed(with_special_card(self.hand, picked))
+            self.when_changed(with_special_card(self.hand, picked), A_STEP_OF_ITS_OWN)
+
+    def _change_values(self, values: WantedValues, field: str) -> None:
+        if self.hand is not NO_BATTLE:
+            self.when_changed(replace(self.hand, values=values), field)
+
+    def _change_combo(self) -> None:
+        if self.hand is not NO_BATTLE:
+            picked = self.combos[self.combo.GetSelection()]
+            self.when_changed(with_combo(self.hand, picked), A_STEP_OF_ITS_OWN)
+
+    def _combos_of(self, picked: Sequence[BattleCard]) -> tuple[HeroCombo, ...]:
+        if self.hand is NO_BATTLE or len(picked) != 1:
+            return ()
+
+        return tuple(
+            possible
+            for combo in self.hand.recorded_combos
+            if combo.card == picked[0].object_id
+            for possible in possible_combos(combo, self.hand.values.current)
+        )
+
+    def _show_combo(self, picked: Sequence[BattleCard]) -> None:
+        self.combos = self._combos_of(picked)
+        self.combo.Show(bool(self.combos))
+        self.combo.Enable(len(self.combos) > 1)
+        if self.hand is NO_BATTLE or not self.combos:
+            return
+
+        fight = self.hand.values.current
+        self.combo.Set([combo_text(combo, fight) for combo in self.combos])
+        for number, combo in enumerate(self.combos):
+            if combo in self.hand.combos:
+                self.combo.SetSelection(number)
 
     def _pick_none_outside(self, pile: Pile) -> None:
         for other, section in self.sections.items():
@@ -177,10 +227,12 @@ class BattlePage(wx.Panel):
         picked = self.sections[self.used].table.picked
         has_room = self.hand is not NO_BATTLE and self.hand.has_room
         self.effect.SetLabelText(_effect_of(picked))
+        self._show_combo(picked)
         for pile, button in self.senders.items():
             button.Enable(self._can_send(self.used, pile))
 
         self.add.Enable(has_room)
+        self.Layout()
 
     def start(self) -> None:
         self.sections["Hand"].table.start()
@@ -202,6 +254,7 @@ class BattlePage(wx.Panel):
 
             return
 
+        self.fight.show(hand.values)
         self._show_offered(hand)
         for pile, section in self.sections.items():
             section.title.SetLabel(_title(hand, pile))
