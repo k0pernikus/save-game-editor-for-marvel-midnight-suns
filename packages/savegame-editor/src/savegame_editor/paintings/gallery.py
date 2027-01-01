@@ -114,19 +114,14 @@ def without_painting(gallery: WantedGallery, name: ResourceName) -> WantedGaller
     if name not in gallery.added:
         return gallery
 
-    return replace(
-        gallery,
-        added=gallery.added
-        - {
-            name,
-        },
-        frames=tuple(
-            replace(frame, picture=EMPTY)
-            if frame.picture is not EMPTY and frame.picture.name == name
-            else frame
-            for frame in gallery.frames
-        ),
-    )
+    emptied = {
+        frame.object_id: EMPTY
+        for frame in gallery.frames
+        if frame.picture is not EMPTY and frame.picture.name == name
+    }
+    kept = frozenset(other for other in gallery.added if other != name)
+
+    return _with_pictures(replace(gallery, added=kept), emptied)
 
 
 def with_every_painting(gallery: WantedGallery) -> WantedGallery:
