@@ -229,9 +229,8 @@ def owned_wardrobe(history: bytes) -> WantedWardrobe:
         piece.path: piece for piece in read_clothes() if _is_offered(piece, body, owned)
     }
     looks = _looks(history, hero_outfits(history), offered)
-    known = {piece.hero for piece in offered.values() if piece.path in owned}
-    heroes = known.union(looks)
-    pieces = tuple(piece for piece in offered.values() if piece.hero in heroes)
+    recruited = roster_ids(history)
+    pieces = tuple(piece for piece in offered.values() if piece.hero in recruited)
 
     unlocked = [piece for piece in pieces if piece.path in owned]
     ready = ready_to_wear(unlocked, paid_pieces(history), looks)

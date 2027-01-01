@@ -1,7 +1,7 @@
 from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 
-from savegame_editor.containers.kits import PLAYER, HeroName
+from savegame_editor.containers.kits import PLAYER
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.wardrobe.clothes import Kind, Piece, Source, Task
@@ -187,13 +187,6 @@ def _group(
     return ClothesGroup(title=title, parts=tuple(part for part in filled if part.rows))
 
 
-def _hero_title(wanted: WantedWardrobe, hero: HeroName) -> str:
-    if hero in wanted.looks:
-        return HERO_LABELS[hero]
-
-    return f"{HERO_LABELS[hero]} (not recruited yet)"
-
-
 def _hero_groups(overview: Overview) -> Iterable[ClothesGroup]:
     for hero in HERO_LABELS:
         shown = [
@@ -203,7 +196,7 @@ def _hero_groups(overview: Overview) -> Iterable[ClothesGroup]:
         ]
         yield _group(
             overview,
-            _hero_title(overview.wanted, hero),
+            HERO_LABELS[hero],
             [piece for piece in shown if piece.kind not in APPEARANCE],
             (*CLOTHES.values(), *PROPS.values(), PROP_COLORS),
         )
