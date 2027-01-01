@@ -28,9 +28,13 @@ class Frame:
     object_id: ObjectId
     room: RoomTitle
     label: str
-    is_upright: bool
+    aspect: float
     picture: Picture
     comes_with: ComesWith = ALWAYS_THERE
+
+    @property
+    def is_upright(self) -> bool:
+        return self.aspect < 1
 
 
 @dataclass(frozen=True, slots=True)

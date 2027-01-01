@@ -16,7 +16,6 @@ from savegame_editor.paintings.hung_frames import (
     NOTHING,
     PICTURE_FIELD,
     SCALE_FIELD,
-    UPRIGHT_SCALE,
 )
 from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.room_upgrades.built_upgrades import upgrade_places
@@ -26,6 +25,8 @@ from savegame_editor.unreal_format.property_bytes import (
     object_property,
 )
 
+UNSCALED = 1.0
+
 
 def _path(picture: Picture) -> AssetPath:
     if picture is EMPTY:
@@ -34,14 +35,19 @@ def _path(picture: Picture) -> AssetPath:
     return picture.resource.asset
 
 
-def _hung_fields(frame: Frame) -> Mapping[str, bytes]:
-    fields = {
-        PICTURE_FIELD: object_property(PICTURE_FIELD, _path(frame.picture)),
-    }
-    if frame.is_upright and frame.picture is not EMPTY:
-        fields[SCALE_FIELD] = float_property(SCALE_FIELD, UPRIGHT_SCALE)
+def _scale(frame: Frame) -> float:
+    picture = frame.picture
+    if picture is EMPTY or picture.is_upright != frame.is_upright:
+        return UNSCALED
 
-    return fields
+    return frame.aspect / picture.aspect
+
+
+def _hung_fields(frame: Frame) -> Mapping[str, bytes]:
+    return {
+        PICTURE_FIELD: object_property(PICTURE_FIELD, _path(frame.picture)),
+        SCALE_FIELD: float_property(SCALE_FIELD, _scale(frame)),
+    }
 
 
 def _created_frames(history: bytes) -> Mapping[ObjectId, ObjectId]:

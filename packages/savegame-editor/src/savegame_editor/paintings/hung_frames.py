@@ -1,7 +1,6 @@
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from struct import pack
 
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_versions import latest_fields
@@ -28,7 +27,9 @@ from savegame_editor.unreal_format.byte_reader import ActorPath, Reader
 
 PICTURE_FIELD = "PlacedItem"
 SCALE_FIELD = "Scale"
-UPRIGHT_SCALE = 0.85
+UPRIGHT = 0.622
+SMALL = 0.704
+WIDE = 1.392
 ROOMS: Mapping[str, RoomTitle] = {
     "Strategy_HuntersRoom": "Hunter's Quarters",
     "Strategy_CommonRoom": "Common Room",
@@ -37,8 +38,19 @@ ROOMS: Mapping[str, RoomTitle] = {
     "Strategy_CaretakersRoom": "Caretaker's Room",
     "Strategy_Barracks": "Barracks",
 }
-FRAME_ACTOR = "BP_Frame_"
+SMALL_FRAME_ACTOR = "BP_PhotoFrame_"
+FRAME_ACTORS = (
+    "BP_Frame_",
+    SMALL_FRAME_ACTOR,
+)
+PORTRAIT = "_Portrait_"
+WIDE_DESPITE_ITS_NAME = "BP_Frame_Portrait_08_2"
 NOTHING = AssetPath("None")
+SHAPES: Mapping[float, str] = {
+    UPRIGHT: "upright",
+    SMALL: "small and upright",
+    WIDE: "wide",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,7 +63,7 @@ class FramePlace:
 class FoundFrame:
     object_id: ObjectId
     room: RoomTitle
-    is_upright: bool
+    aspect: float
     picture: Picture
     comes_with: ComesWith = ALWAYS_THERE
 
@@ -59,7 +71,7 @@ class FoundFrame:
 def _frame_places(path: ActorPath) -> Iterable[FramePlace]:
     level = cut_last(path.level, ".").after
     actor = cut_last(path.actor, ".").after
-    if level in ROOMS and actor.startswith(FRAME_ACTOR):
+    if level in ROOMS and actor.startswith(FRAME_ACTORS):
         yield FramePlace(room=ROOMS[level], actor=actor)
 
 
@@ -70,11 +82,14 @@ def _picture(fields: Mapping[str, bytes]) -> AssetPath:
     return AssetPath(Reader(fields[PICTURE_FIELD], 0).object_path())
 
 
-def _is_upright(fields: Mapping[str, bytes], actor: str) -> bool:
-    if SCALE_FIELD in fields:
-        return fields[SCALE_FIELD] == pack("<f", UPRIGHT_SCALE)
+def _aspect(place: FramePlace) -> float:
+    if place.actor.startswith(SMALL_FRAME_ACTOR):
+        return SMALL
 
-    return "_Portrait_" in actor
+    if PORTRAIT in place.actor and place.actor != WIDE_DESPITE_ITS_NAME:
+        return UPRIGHT
+
+    return WIDE
 
 
 def _found_frames(history: bytes) -> Iterable[FoundFrame]:
@@ -90,7 +105,7 @@ def _found_frames(history: bytes) -> Iterable[FoundFrame]:
                 yield FoundFrame(
                     object_id=object_id,
                     room=place.room,
-                    is_upright=_is_upright(fields.values, place.actor),
+                    aspect=_aspect(place),
                     picture=pictures[picture],
                 )
 
@@ -102,7 +117,7 @@ def _frames_to_come(history: bytes) -> Iterable[FoundFrame]:
                 yield FoundFrame(
                     object_id=spot.object_id,
                     room=place.room,
-                    is_upright=_is_upright({}, place.actor),
+                    aspect=_aspect(place),
                     picture=EMPTY,
                     comes_with=spot.supported[0],
                 )
@@ -112,12 +127,11 @@ def _labeled(found: Iterable[FoundFrame]) -> Iterable[Frame]:
     counts: Counter[RoomTitle] = Counter()
     for frame in found:
         counts[frame.room] += 1
-        shape = "upright" if frame.is_upright else "wide"
         yield Frame(
             object_id=frame.object_id,
             room=frame.room,
-            label=f"Frame {counts[frame.room]}, {shape}",
-            is_upright=frame.is_upright,
+            label=f"Frame {counts[frame.room]}, {SHAPES[frame.aspect]}",
+            aspect=frame.aspect,
             picture=frame.picture,
             comes_with=frame.comes_with,
         )

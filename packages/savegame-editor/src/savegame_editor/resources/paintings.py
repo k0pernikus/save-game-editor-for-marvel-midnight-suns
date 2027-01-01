@@ -20,6 +20,8 @@ RARITIES: Mapping[str, SectionTitle] = {
     "Legendary": "Legendary",
 }
 MOST_COPIES = 99
+SHORT_SIDE = 1024
+LONG_SIDE = 1400
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +31,13 @@ class Painting:
     year: str
     rarity: SectionTitle
     is_upright: bool
+
+    @property
+    def aspect(self) -> float:
+        if self.is_upright:
+            return SHORT_SIDE / LONG_SIDE
+
+        return LONG_SIDE / SHORT_SIDE
 
     @property
     def name(self) -> ResourceName:

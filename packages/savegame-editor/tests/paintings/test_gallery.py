@@ -49,7 +49,7 @@ def _gallery(*pictures: Picture, stored: dict[str, int]) -> WantedGallery:
                 object_id=ObjectId(number),
                 room="Library",
                 label=f"Frame {number}",
-                is_upright=number % 2 == 0,
+                aspect=0.622 if number % 2 == 0 else 1.392,
                 picture=picture,
             )
             for number, picture in enumerate(pictures)
@@ -143,7 +143,7 @@ def test_a_shuffle_leaves_out_what_hangs_elsewhere(seed: int) -> None:
         object_id=ObjectId(9),
         room="War Room",
         label="Frame 1",
-        is_upright=True,
+        aspect=0.622,
         picture=FERRYMAN,
     )
     gallery = opened_gallery(
@@ -243,7 +243,7 @@ def test_a_frame_of_an_upgrade_is_used_only_while_it_is_built() -> None:
         object_id=ObjectId(1),
         room="Hunter's Quarters",
         label="Frame 1",
-        is_upright=True,
+        aspect=0.622,
         picture=EMPTY,
         comes_with=WALL_FRAMES,
     )
