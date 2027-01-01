@@ -390,3 +390,19 @@ def test_every_suit_offers_the_color_it_starts_with() -> None:
             missing.append(suit.path)
 
     assert missing == []
+
+
+@pytest.mark.unit
+def test_an_unlocked_suit_comes_with_its_weapons() -> None:
+    suit = _piece("TacticalOutfit_HR_HNTR_MidnightSun")
+    wanted = with_pieces(
+        _wardrobe(),
+        [
+            suit,
+        ],
+    )
+
+    weapons = {weapon.path for weapon in suit.weapons}
+    assert weapons
+    assert weapons <= wanted.received
+    assert weapons.isdisjoint(wanted.gained)

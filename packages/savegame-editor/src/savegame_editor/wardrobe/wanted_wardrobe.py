@@ -57,7 +57,30 @@ class WantedWardrobe:
 
     @property
     def gained_pieces(self) -> tuple[Piece, ...]:
-        return tuple(piece for piece in self.pieces if piece.path in self.gained)
+        gained = self.gained
+
+        return tuple(piece for piece in self.pieces if piece.path in gained)
+
+    @property
+    def received(self) -> frozenset[AssetPath]:
+        new = [
+            piece
+            for piece in self.gained_pieces
+            if piece.path not in self.unpaid and piece.kind != "Collar"
+        ]
+        weapons = {weapon.path for piece in new for weapon in piece.weapons}
+
+        return frozenset(weapons).union(piece.path for piece in new)
+
+    @property
+    def new_collars(self) -> tuple[AssetPath, ...]:
+        return tuple(
+            piece.path for piece in self.gained_pieces if piece.kind == "Collar"
+        )
+
+    @property
+    def heroes(self) -> frozenset[HeroName]:
+        return frozenset(piece.hero for piece in self.pieces)
 
     @property
     def changed_garments(self) -> tuple[ChangedGarment, ...]:
@@ -95,19 +118,20 @@ def pieces_of(wanted: WantedWardrobe, hero: HeroName) -> tuple[Piece, ...]:
     return tuple(piece for piece in wanted.pieces if piece.hero == hero)
 
 
-def needs_a_dlc(wanted: WantedWardrobe, piece: Piece) -> bool:
+def waiting_for_a_dlc(wanted: WantedWardrobe) -> frozenset[AssetPath]:
     in_the_save = wanted.owned | wanted.unpaid
-    missing = {
-        other.path
-        for other in wanted.pieces
-        if other.source == "DLC" and other.path not in in_the_save
+    missing = frozenset(
+        piece.path
+        for piece in wanted.pieces
+        if piece.source == "DLC" and piece.path not in in_the_save
+    )
+    only_for_missing = {
+        piece.path
+        for piece in wanted.pieces
+        if piece.suits and missing.issuperset(piece.suits)
     }
-    if piece.path in wanted.owned:
-        return False
 
-    fits_only_missing = bool(piece.suits) and missing.issuperset(piece.suits)
-
-    return piece.path in missing or fits_only_missing
+    return missing.union(only_for_missing) - wanted.owned
 
 
 def _with_added(wanted: WantedWardrobe, paths: Collection[AssetPath]) -> WantedWardrobe:
@@ -122,9 +146,9 @@ def _with_added(wanted: WantedWardrobe, paths: Collection[AssetPath]) -> WantedW
 
 
 def with_pieces(wanted: WantedWardrobe, pieces: Collection[Piece]) -> WantedWardrobe:
-    return _with_added(
-        wanted, [piece.path for piece in pieces if not needs_a_dlc(wanted, piece)]
-    )
+    paths = {piece.path for piece in pieces}
+
+    return _with_added(wanted, paths - waiting_for_a_dlc(wanted))
 
 
 def without_pieces(wanted: WantedWardrobe, pieces: Collection[Piece]) -> WantedWardrobe:
@@ -161,17 +185,14 @@ def _is_in(piece: Piece, group: Group) -> bool:
 def pieces_to_unlock(
     wanted: WantedWardrobe, heroes: Collection[HeroName], group: Group
 ) -> tuple[Piece, ...]:
+    out_of_reach = wanted.unlocked | waiting_for_a_dlc(wanted)
     locked = [
         piece
         for piece in wanted.pieces
-        if piece.hero in heroes and piece.path not in wanted.unlocked
+        if piece.hero in heroes and piece.path not in out_of_reach
     ]
 
-    return tuple(
-        piece
-        for piece in locked
-        if _is_in(piece, group) and not needs_a_dlc(wanted, piece)
-    )
+    return tuple(piece for piece in locked if _is_in(piece, group))
 
 
 def with_unlocked(
@@ -193,10 +214,11 @@ def wearable(
 ) -> tuple[Piece, ...]:
     look = wanted.looks[hero]
     suit = look.worn["Suit"]
+    waiting = waiting_for_a_dlc(wanted)
     offered = [
         piece
         for piece in pieces_of(wanted, hero)
-        if piece.kind == GARMENTS[garment] and not needs_a_dlc(wanted, piece)
+        if piece.kind == GARMENTS[garment] and piece.path not in waiting
     ]
     bare = [piece for piece in offered if piece.is_bare_head]
     real = [piece for piece in offered if not piece.is_nothing]

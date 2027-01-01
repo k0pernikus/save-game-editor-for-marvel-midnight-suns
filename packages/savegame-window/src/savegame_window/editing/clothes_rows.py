@@ -1,12 +1,14 @@
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
 
+from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.containers.roster import HERO_LABELS
+from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.wardrobe.clothes import Kind, Piece, Task
 from savegame_editor.wardrobe.wanted_wardrobe import (
     WantedWardrobe,
-    needs_a_dlc,
     pieces_of,
+    waiting_for_a_dlc,
 )
 
 WITH_A_DLC = "Comes with a DLC"
@@ -18,13 +20,37 @@ CHALLENGES: dict[Task, str] = {
     "Research": "Research",
     "Collection": "Collections",
 }
-PARTS: dict[Kind, str] = {
+BASE_APPEARANCE = f"{HERO_LABELS[PLAYER]}, Base Appearance"
+CLOTHES: dict[Kind, str] = {
     "Suit": "Suits",
     "Color": "Suit colors",
     "Casual": "Casual",
     "Swimwear": "Swimwear",
-    "Headgear": "Headgear",
-    "Headgear color": "Headgear colors",
+}
+PROPS: dict[str, str] = {
+    "_WholeHead": "Whole head props",
+    "_WholeFace": "Whole face props",
+    "_Head": "Head props",
+    "_UpperFace": "Upper face props",
+    "_LowerFace": "Lower face props",
+}
+PROP_COLORS = "Prop colors"
+APPEARANCE: dict[Kind, str] = {
+    "Face": "Faces",
+    "Skin": "Skin",
+    "Eyes": "Eyes",
+    "Eyebrows": "Eyebrows",
+    "Hair": "Hair",
+    "Hair color": "Hair colors",
+    "Facial hair": "Facial hair",
+    "Eyeliner": "Eyeliner",
+    "Eyeliner color": "Eyeliner colors",
+    "Eyeshadow": "Eyeshadow",
+    "Eyeshadow color": "Eyeshadow colors",
+    "Lipstick": "Lipstick",
+    "Lipstick color": "Lipstick colors",
+    "Face sigil": "Face sigils",
+    "Face sigil color": "Face sigil colors",
 }
 
 
@@ -55,17 +81,36 @@ class ClothesGroup:
         return sum(row.is_ticked for row in self.every_row)
 
 
-def _source(wanted: WantedWardrobe, piece: Piece) -> str:
-    if piece.path in wanted.owned:
+@dataclass(frozen=True, slots=True)
+class Overview:
+    wanted: WantedWardrobe
+    unlocked: frozenset[AssetPath]
+    waiting: frozenset[AssetPath]
+    suits: Mapping[AssetPath, str]
+
+
+def _overview(wanted: WantedWardrobe) -> Overview:
+    return Overview(
+        wanted=wanted,
+        unlocked=wanted.unlocked,
+        waiting=waiting_for_a_dlc(wanted),
+        suits={
+            piece.path: piece.title for piece in wanted.pieces if piece.kind == "Suit"
+        },
+    )
+
+
+def _source(overview: Overview, piece: Piece) -> str:
+    if piece.path in overview.wanted.owned:
         return "Yours"
 
     if piece.how:
         return piece.how
 
-    if needs_a_dlc(wanted, piece):
+    if piece.path in overview.waiting:
         return WITH_A_DLC
 
-    if piece.path in wanted.unpaid:
+    if piece.path in overview.wanted.unpaid:
         return UNPAID
 
     return piece.source
@@ -81,54 +126,93 @@ def offered_title(wanted: WantedWardrobe, piece: Piece) -> str:
     return f"{piece.title} (gets unlocked)"
 
 
-def _row(wanted: WantedWardrobe, piece: Piece, title: str) -> ClothesRow:
-    suits = [suit.title for suit in wanted.pieces if suit.path in piece.suits]
+def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
+    suits = [overview.suits[suit] for suit in piece.suits if suit in overview.suits]
 
     return ClothesRow(
         piece=piece,
         title=title,
         worn_with=" / ".join(suits),
-        source=_source(wanted, piece),
-        is_ticked=piece.path in wanted.unlocked,
-        is_locked=piece.path in wanted.owned or needs_a_dlc(wanted, piece),
+        source=_source(overview, piece),
+        is_ticked=piece.path in overview.unlocked,
+        is_locked=piece.path in overview.wanted.owned or piece.path in overview.waiting,
     )
 
 
-def _challenge_groups(wanted: WantedWardrobe) -> Iterable[ClothesGroup]:
+def _challenge_groups(overview: Overview) -> Iterable[ClothesGroup]:
     for task, title in CHALLENGES.items():
         rows = tuple(
-            _row(wanted, piece, f"{HERO_LABELS[piece.hero]}, {piece.title}")
+            _row(overview, piece, f"{HERO_LABELS[piece.hero]}, {piece.title}")
             for hero in HERO_LABELS
-            for piece in pieces_of(wanted, hero)
+            for piece in pieces_of(overview.wanted, hero)
             if piece.task == task
         )
         if rows:
             yield ClothesGroup(title=title, rows=rows)
 
 
-def _hero_groups(wanted: WantedWardrobe) -> Iterable[ClothesGroup]:
-    for hero, label in HERO_LABELS.items():
+def _part_title(piece: Piece) -> str:
+    match piece.kind:
+        case "Headgear":
+            return next(
+                title for end, title in PROPS.items() if piece.slot.endswith(end)
+            )
+        case "Headgear color":
+            return PROP_COLORS
+        case kind:
+            return (CLOTHES | APPEARANCE)[kind]
+
+
+def _group(
+    overview: Overview, title: str, pieces: Collection[Piece], parts: Iterable[str]
+) -> ClothesGroup:
+    filled = [
+        ClothesGroup(
+            title=part,
+            rows=tuple(
+                _row(overview, piece, piece.title)
+                for piece in pieces
+                if _part_title(piece) == part
+            ),
+        )
+        for part in parts
+    ]
+
+    return ClothesGroup(title=title, parts=tuple(part for part in filled if part.rows))
+
+
+def _hero_title(wanted: WantedWardrobe, hero: HeroName) -> str:
+    if hero in wanted.looks:
+        return HERO_LABELS[hero]
+
+    return f"{HERO_LABELS[hero]} (not in your team yet)"
+
+
+def _hero_groups(overview: Overview) -> Iterable[ClothesGroup]:
+    for hero in HERO_LABELS:
         shown = [
             piece
-            for piece in pieces_of(wanted, hero)
+            for piece in pieces_of(overview.wanted, hero)
             if piece.task not in CHALLENGES and not piece.is_nothing
         ]
-        parts = [
-            ClothesGroup(
-                title=title,
-                rows=tuple(
-                    _row(wanted, piece, piece.title)
-                    for piece in shown
-                    if piece.kind == kind
-                ),
-            )
-            for kind, title in PARTS.items()
-        ]
-        if shown:
-            yield ClothesGroup(
-                title=label, parts=tuple(part for part in parts if part.rows)
-            )
+        yield _group(
+            overview,
+            _hero_title(overview.wanted, hero),
+            [piece for piece in shown if piece.kind not in APPEARANCE],
+            (*CLOTHES.values(), *PROPS.values(), PROP_COLORS),
+        )
+        yield _group(
+            overview,
+            BASE_APPEARANCE,
+            [piece for piece in shown if piece.kind in APPEARANCE],
+            APPEARANCE.values(),
+        )
 
 
 def clothes_groups(wanted: WantedWardrobe) -> tuple[ClothesGroup, ...]:
-    return (*_challenge_groups(wanted), *_hero_groups(wanted))
+    overview = _overview(wanted)
+
+    return (
+        *_challenge_groups(overview),
+        *(group for group in _hero_groups(overview) if group.parts),
+    )

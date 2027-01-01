@@ -32,7 +32,9 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 
 Further down you choose what the hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Picking something you do not have yet unlocks it.
 
-Under **Clothes** you unlock clothes, so you neither have to find them nor pay gloss for each one. Suits with a challenge come first, sorted by kind, then the clothes of each hero. Tick single pieces or whole groups, or pick what you want below the list and press **Unlock**. **Everything but challenges** leaves the suits with a challenge for you to earn.
+Under **Clothes** you unlock clothes for every hero, also for those who have not joined yet, so you neither have to find them nor pay gloss for each one. Suits with a challenge come first, sorted by kind, then the clothes of each hero. Tick single pieces or whole groups, or pick what you want below the list and press **Unlock**. **Everything but challenges** leaves what comes from a challenge or quest for you to earn.
+
+The Hunter also has **Base Appearance**: faces, skin, eyes, hair, beards, makeup and face sigils. The collars are among the quests. They have effects in combat, and you can wear them once the story gives you the first one.
 
 Suits of a DLC only work if your save has them.
 

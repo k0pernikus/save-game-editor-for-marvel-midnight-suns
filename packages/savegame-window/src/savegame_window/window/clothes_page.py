@@ -25,8 +25,8 @@ GROUPS: dict[str, Group] = {
     "Only colors": "Colors",
 }
 ABOUT_THE_GROUPS: dict[Group, str] = {
-    "No challenges": "Suits with a challenge stay to be earned.",
-    "Everything": "Suits with a challenge are included.",
+    "No challenges": "What a challenge or quest gives you stays to be earned.",
+    "Everything": "Rewards of challenges and quests are included.",
     "Findable": "Clothes from caches and chests.",
     "Earned": "Clothes from challenges, research, friendship and the story.",
     "Colors": "Colors of all suits, but no suits.",
@@ -71,7 +71,7 @@ class ClothesPage(wx.Panel):
 
     def _unlock(self) -> None:
         self.when_changed(
-            with_unlocked(self.wanted, self.wanted.looks.keys(), self._picked_group())
+            with_unlocked(self.wanted, self.wanted.heroes, self._picked_group())
         )
 
     def _tick(self, pieces: list[Piece], is_ticked: bool) -> None:
@@ -89,7 +89,7 @@ class ClothesPage(wx.Panel):
 
     def _show_what_is_left(self) -> None:
         group = self._picked_group()
-        left = len(pieces_to_unlock(self.wanted, self.wanted.looks.keys(), group))
+        left = len(pieces_to_unlock(self.wanted, self.wanted.heroes, group))
         self.unlock.Enable(left > 0)
         count = f"{left} left." if left else "All done."
         self.about.SetLabel(f"{count} {ABOUT_THE_GROUPS[group]}")

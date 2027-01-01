@@ -9,7 +9,30 @@ from savegame_editor.containers.kits import HeroName
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.object_table import InventoryError
 
-type Kind = Literal["Suit", "Color", "Casual", "Swimwear", "Headgear", "Headgear color"]
+type Kind = Literal[
+    "Suit",
+    "Color",
+    "Casual",
+    "Swimwear",
+    "Headgear",
+    "Headgear color",
+    "Collar",
+    "Face",
+    "Skin",
+    "Eyes",
+    "Eyebrows",
+    "Hair",
+    "Hair color",
+    "Facial hair",
+    "Eyeliner",
+    "Eyeliner color",
+    "Eyeshadow",
+    "Eyeshadow color",
+    "Lipstick",
+    "Lipstick color",
+    "Face sigil",
+    "Face sigil color",
+]
 type Source = Literal["Findable", "Earned", "DLC", "Story"]
 type Task = Literal[
     "", "2K account", "Research", "Balance", "Quest", "Collection", "Legendary"
@@ -30,6 +53,22 @@ KINDS: Mapping[str, Kind] = {
     "Swimwear": "Swimwear",
     "Headgear": "Headgear",
     "Headgear color": "Headgear color",
+    "Collar": "Collar",
+    "Face": "Face",
+    "Skin": "Skin",
+    "Eyes": "Eyes",
+    "Eyebrows": "Eyebrows",
+    "Hair": "Hair",
+    "Hair color": "Hair color",
+    "Facial hair": "Facial hair",
+    "Eyeliner": "Eyeliner",
+    "Eyeliner color": "Eyeliner color",
+    "Eyeshadow": "Eyeshadow",
+    "Eyeshadow color": "Eyeshadow color",
+    "Lipstick": "Lipstick",
+    "Lipstick color": "Lipstick color",
+    "Face sigil": "Face sigil",
+    "Face sigil color": "Face sigil color",
 }
 SOURCES: Mapping[str, Source] = {
     "Findable": "Findable",
@@ -66,7 +105,7 @@ class Piece:
 
     @property
     def is_nothing(self) -> bool:
-        return self.path.endswith("_None")
+        return self.kind == "Headgear" and self.path.endswith("_None")
 
     @property
     def is_bare_head(self) -> bool:

@@ -17,6 +17,7 @@ from savegame_editor.paintings.gallery import EMPTY, Picture, WantedGallery
 from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.resources.resource import SectionTitle
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_editor.wardrobe.clothes import Piece
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.balance_text import balance_text
 from savegame_window.editing.form import Form, Row, changes
@@ -163,10 +164,18 @@ def _upgrade_changes(wanted: WantedUpgrades) -> Iterator[Change]:
         )
 
 
+def _piece_text(piece: Piece) -> str:
+    kind = piece.kind.lower()
+    if kind in piece.title.lower():
+        return piece.title
+
+    return f"{kind} {piece.title}"
+
+
 def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
     for piece in wanted.gained_pieces:
         yield Change(
-            what=f"{HERO_LABELS[piece.hero]}, {piece.kind.lower()} {piece.title}",
+            what=f"{HERO_LABELS[piece.hero]}, {_piece_text(piece)}",
             before="costs gloss" if piece.path in wanted.unpaid else "locked",
             after="yours",
         )
