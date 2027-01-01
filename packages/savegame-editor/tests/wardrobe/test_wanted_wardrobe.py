@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import replace
 
 import pytest
@@ -408,3 +409,19 @@ def test_an_unlocked_suit_comes_with_its_weapons() -> None:
     assert weapons
     assert weapons <= wanted.received
     assert weapons.isdisjoint(wanted.gained)
+
+
+@pytest.mark.unit
+def test_no_hero_is_offered_the_same_outfit_twice() -> None:
+    outfits = Counter(
+        (piece.hero, piece.kind, piece.title)
+        for piece in read_clothes()
+        if piece.kind
+        in {
+            "Suit",
+            "Casual",
+        }
+        and piece.source != "Story"
+    )
+
+    assert [outfit for outfit, count in outfits.items() if count > 1] == []

@@ -16004,22 +16004,6 @@
     {
       "hero": "Character_HR_VENM",
       "kind": "Casual",
-      "title": "Sharp",
-      "path": "/Game/DLC_Venom/Templates/Items/AbbeyOutfits/Venom/AbbeyOutfit_HR_VENM_Set5.AbbeyOutfit_HR_VENM_Set5",
-      "slot": "/Game/Coda/Templates/Items/AbbeyOutfits/AbbeyOutfitCategory_HR_Set.AbbeyOutfitCategory_HR_Set",
-      "source": "Earned",
-      "body": "",
-      "suits": [],
-      "weapons": [],
-      "helmets": [],
-      "colors": [],
-      "costs_gloss": true,
-      "how": "",
-      "task": ""
-    },
-    {
-      "hero": "Character_HR_VENM",
-      "kind": "Casual",
       "title": "Pump Cover",
       "path": "/Game/DLC_Venom/Templates/Items/AbbeyOutfits/Venom/AbbeyOutfit_HR_VENM_Set6.AbbeyOutfit_HR_VENM_Set6",
       "slot": "/Game/Coda/Templates/Items/AbbeyOutfits/AbbeyOutfitCategory_HR_Set.AbbeyOutfitCategory_HR_Set",
