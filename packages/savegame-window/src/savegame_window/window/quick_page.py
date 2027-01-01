@@ -121,7 +121,9 @@ class QuickPage(wx.Panel):
             row.button.Enable(bool(left))
 
         alone = len(ON_THEIR_OWN.actions)
-        self.do_all.Enable(any(row.button.IsEnabled() for row in self.rows[:-alone]))
+        self.do_all.Enable(
+            any(row.button.IsThisEnabled() for row in self.rows[:-alone])
+        )
         self.list.FitInside()
         self.Layout()
 
