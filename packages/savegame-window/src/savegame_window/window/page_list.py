@@ -124,13 +124,14 @@ class PageList(wx.TreeCtrl):
         self._show_texts()
 
     def set_usable(self, page: str, reason: str, *, is_usable: bool) -> None:
-        self.reasons = (
-            {}
-            if is_usable
-            else {
+        others = {known: why for known, why in self.reasons.items() if known != page}
+        self.reasons = others
+        if not is_usable:
+            self.reasons = {
+                **others,
                 page: reason,
             }
-        )
+
         color = wx.SYS_COLOUR_WINDOWTEXT if is_usable else wx.SYS_COLOUR_GRAYTEXT
         self.SetItemTextColour(
             self.items[PAGES.index(page)], wx.SystemSettings.GetColour(color)

@@ -23,6 +23,13 @@ LINES_HEIGHT = 32
 OTHER_PILES: tuple[Pile, ...] = ("Draw pile", "Discards")
 
 
+def _effect_of(picked: Sequence[BattleCard]) -> str:
+    if len(picked) != 1:
+        return ""
+
+    return picked[0].effect
+
+
 class BattlePage(wx.Panel):
     def __init__(
         self,
@@ -125,8 +132,7 @@ class BattlePage(wx.Panel):
             (self.held, self.held_effect),
             (self.others, self.other_effect),
         ):
-            texts = [card.effect for card in table.picked]
-            label.SetLabelText(texts[0] if len(texts) == 1 else "")
+            label.SetLabelText(_effect_of(table.picked))
 
         has_held = bool(self.held.picked)
         self.discard.Enable(has_held)

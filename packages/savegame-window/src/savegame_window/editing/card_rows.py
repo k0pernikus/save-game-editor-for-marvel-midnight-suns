@@ -18,6 +18,23 @@ class CardFilter:
     shows_upgraded: bool = False
 
 
+def _amount_text(stock: CardStock) -> str:
+    if stock.amount != stock.recorded:
+        return f"{stock.amount} (was {stock.recorded})"
+
+    if not stock.is_found:
+        return ""
+
+    return str(stock.amount)
+
+
+def _in_deck_text(stock: CardStock) -> str:
+    if stock.in_deck == 0:
+        return ""
+
+    return str(stock.in_deck)
+
+
 @dataclass(frozen=True, slots=True)
 class CardRow:
     hero: HeroName
@@ -32,15 +49,12 @@ class CardRow:
     def texts(self) -> tuple[str, ...]:
         stock = self.stock
         kind = "Legendary" if stock.card.is_legendary else stock.card.kind
-        amount = str(stock.amount) if stock.is_found else ""
-        if stock.amount != stock.recorded:
-            amount = f"{stock.amount} (was {stock.recorded})"
 
         return (
             marked_title(stock.card),
             kind,
-            amount,
-            str(stock.in_deck) if stock.in_deck else "",
+            _amount_text(stock),
+            _in_deck_text(stock),
             self.effect.text,
             str(self.effect.heroism_cost),
             str(self.effect.heroism_gain),
