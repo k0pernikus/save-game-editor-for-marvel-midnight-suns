@@ -1,5 +1,5 @@
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import replace
 
 from savegame_editor.battle.battle_hand import (
     NO_BATTLE,
@@ -9,7 +9,11 @@ from savegame_editor.battle.battle_hand import (
     PlacedCard,
     opened_hand,
 )
-from savegame_editor.battle.special_cards import SpecialCard, read_special_cards
+from savegame_editor.battle.special_cards import (
+    SpecialCard,
+    addable_cards,
+    read_special_cards,
+)
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import LatestFields, latest_fields
@@ -22,6 +26,7 @@ from savegame_editor.unreal_format.byte_reader import Reader
 DECK_CLASS = "/Script/CodaGame.GameState_Deck"
 GROUP_CLASS = "/Script/CodaGame.GameState_CodaInitiativeGroup"
 ABILITY_CLASS = "/Script/CodaGame.GameState_CodaAbility"
+UNIT_CLASS = "/Script/CodaGame.GameState_CodaUnit"
 BATTLE_CLASS = "/Script/CodaGame.GameState_BattleData"
 PILE_FIELDS: Mapping[Pile, str] = {
     "Hand": "Hand",
@@ -68,7 +73,7 @@ def _card(
         if source in owned:
             return _hero_card(number, owned[source])
 
-    ability = cut_last(Reader(fields.values["MyTemplate"], 0).object_path(), ".").after
+    ability = _asset_name(fields)
     unknown = SpecialCard(title=cut_last(ability, "_").after, owner="", effect="")
     special = read_special_cards().get(ability, unknown)
 
@@ -80,13 +85,29 @@ def _card(
     )
 
 
+def _asset_name(fields: LatestFields) -> str:
+    return cut_last(Reader(fields.values["MyTemplate"], 0).object_path(), ".").after
+
+
+def fighters(history: bytes, deck: ObjectId) -> Mapping[str, ObjectId]:
+    units = _live(history, UNIT_CLASS)
+
+    return {
+        _asset_name(units[member]): member
+        for group in _live(history, GROUP_CLASS).values()
+        if deck in _numbers(group, "AbilityDeckID")
+        for member in _numbers(group, "GroupMemberIDs")
+        if member in units
+    }
+
+
 def current_battle(history: bytes) -> BattleHand:
     for number in _decks_in_use(history):
         deck = latest_fields(history, DECK_CLASS)[number]
         abilities = latest_fields(history, ABILITY_CLASS)
         owned = owned_cards(history)
 
-        return opened_hand(
+        hand = opened_hand(
             deck=number,
             most_in_hand=Reader(deck.values["MaxHandSize"], 0).int32(),
             placed=tuple(
@@ -96,23 +117,19 @@ def current_battle(history: bytes) -> BattleHand:
             ),
         )
 
+        return replace(hand, offered=addable_cards(fighters(history, number)))
+
     return NO_BATTLE
 
 
-@dataclass(frozen=True, slots=True)
-class BattleOwners:
-    battle: ObjectId
-    heroes: tuple[ObjectId, ...]
-
-
-def battle_owners(history: bytes, deck: ObjectId) -> BattleOwners:
+def battle_of(history: bytes, deck: ObjectId) -> ObjectId:
     groups = {
-        number: _numbers(group, "GroupMemberIDs")
+        number
         for number, group in _live(history, GROUP_CLASS).items()
         if deck in _numbers(group, "AbilityDeckID")
     }
     for battle, fields in _live(history, BATTLE_CLASS).items():
-        for number in groups.keys() & _numbers(fields, "InitiativeOrder"):
-            return BattleOwners(battle=battle, heroes=groups[number])
+        if not groups.isdisjoint(_numbers(fields, "InitiativeOrder")):
+            return battle
 
     raise InventoryError("the battle of this save is incomplete")

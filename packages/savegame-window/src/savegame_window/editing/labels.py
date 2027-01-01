@@ -11,6 +11,8 @@ SHUFFLE = "Shuff&le contents"
 OFFER_UNFOUND = "Also &offer cards not found yet"
 UPGRADE_DECK = "Upgrade th&is deck"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
+HEROES_LIST = "&Heroes"
+ROOMS_LIST = "Roo&ms"
 STATS = "S&tats"
 UNLOCK = "Unloc&k"
 AMOUNT = "&Amount"
@@ -18,9 +20,9 @@ ONLY_MISSING = "Only &missing"
 UPGRADED_EFFECTS = "Upgraded e&ffects"
 ONLY_LOCKED = "Only &locked"
 ADD_SPECIAL = "&Add special card"
-TAKE = "&Take into your hand"
+TAKE = "&To your hand"
 DISCARD = "D&iscard"
-PUT_BACK = "Back to the draw &pile"
+PUT_BACK = "To the draw &pile"
 TICK_ALL = "&Tick all paintings"
 RESEARCH_LEVEL = "Research &level"
 BUILD_ALL = "Build all availa&ble"
@@ -57,6 +59,7 @@ ON_THE_PAINTINGS_TAB = (
     SHUFFLE_EVERY_ROOM,
 )
 ON_THE_OTHER_ROOMS_PAGE = (
+    ROOMS_LIST,
     FILL_FRAMES,
     SHUFFLE_FRAMES,
 )
@@ -73,6 +76,7 @@ ON_THE_HEROES_TAB = (
     OFFER_UNFOUND,
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
+    HEROES_LIST,
     STATS,
 )
 ON_THE_CLOTHES_TAB = (

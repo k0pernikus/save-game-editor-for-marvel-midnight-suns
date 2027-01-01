@@ -2,7 +2,6 @@ from collections.abc import Mapping, Sequence
 
 from savegame_editor.battle.battle_hand import (
     NO_BATTLE,
-    AddedCard,
     BattleHand,
     WantedHand,
 )
@@ -10,9 +9,10 @@ from savegame_editor.battle.current_battle import (
     ABILITY_CLASS,
     DECK_CLASS,
     PILE_FIELDS,
-    BattleOwners,
-    battle_owners,
+    battle_of,
+    fighters,
 )
+from savegame_editor.battle.special_cards import SpecialCard
 from savegame_editor.containers.added_objects import (
     NewObject,
     added_object_edits,
@@ -49,10 +49,8 @@ def _id_field(name: str, number: ObjectId) -> bytes:
 
 
 def _new_ability(
-    card: AddedCard, object_id: ObjectId, owners: BattleOwners
+    special: SpecialCard, object_id: ObjectId, owner: ObjectId
 ) -> NewObject:
-    special = card.special
-    owner = owners.battle if special.belongs_to_the_mission else owners.heroes[0]
     data = b"".join(
         [
             _id_field("OwnerID", owner),
@@ -74,6 +72,13 @@ def _new_ability(
     )
 
     return NewObject(item=item, object_id=object_id, data=data)
+
+
+def _owner(history: bytes, wanted: WantedHand, special: SpecialCard) -> ObjectId:
+    if special.belongs_to_the_mission:
+        return battle_of(history, wanted.deck)
+
+    return fighters(history, wanted.deck)[special.fighter]
 
 
 def _with_piles(
@@ -114,12 +119,18 @@ def with_hand(history: bytes, wanted: BattleHand) -> bytes:
         return _with_piles(history, wanted, {})
 
     place = placement(history)
-    owners = battle_owners(history, wanted.deck)
     numbers = {
         card.object_id: ObjectId(place.next_id.number + number)
         for number, card in enumerate(wanted.added)
     }
-    new = [_new_ability(card, numbers[card.object_id], owners) for card in wanted.added]
+    new = [
+        _new_ability(
+            card.special,
+            numbers[card.object_id],
+            _owner(history, wanted, card.special),
+        )
+        for card in wanted.added
+    ]
 
     return _with_piles(
         applied(history, added_object_edits(history, place, new)), wanted, numbers

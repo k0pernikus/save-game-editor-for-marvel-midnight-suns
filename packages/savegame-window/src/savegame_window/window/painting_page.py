@@ -25,11 +25,13 @@ from savegame_window.editing.form import Form
 from savegame_window.editing.labels import (
     FILL_EVERY_ROOM,
     FILL_FRAMES,
+    ROOMS_LIST,
     SHUFFLE_EVERY_ROOM,
     SHUFFLE_FRAMES,
     TICK_ALL,
 )
 from savegame_window.editing.painting_rows import painting_rows
+from savegame_window.window.focus import start_within
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.side_list import SideList
 from savegame_window.window.tick_list import TickList
@@ -167,8 +169,7 @@ class AllPaintingsPage(GalleryPage):
         self.when_changed(change(self.gallery, ResourceName(key)))
 
     def start(self) -> None:
-        if not self.paintings.start():
-            self.list.SetFocus()
+        start_within(self)
 
     def show(self, form: Form) -> None:
         self.gallery = form.gallery
@@ -192,7 +193,7 @@ class OtherRoomsPage(GalleryPage):
         labels = FrameLabels(fill=FILL_FRAMES, shuffle=SHUFFLE_FRAMES)
         super().__init__(parent, labels, when_changed)
         self.shown = 0
-        self.places = SideList(self, "Rooms", self.go_to)
+        self.places = SideList(self, ROOMS_LIST, self.go_to)
         self.places.MoveBeforeInTabOrder(self.list)
         self.frames = FrameList(
             self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
@@ -216,7 +217,7 @@ class OtherRoomsPage(GalleryPage):
         self.list.Scroll(0, 0)
 
     def start(self) -> None:
-        self.places.SetFocus()
+        self.places.start()
 
     def _show(self) -> None:
         self.places.show(list(OTHER_ROOMS), self.shown)

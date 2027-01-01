@@ -1,5 +1,5 @@
 import json
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from functools import cache
 from importlib.resources import files
@@ -8,6 +8,9 @@ from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.object_table import InventoryError
 
 MISSION = "Mission card"
+FIGHTERS: Mapping[str, str] = {
+    "Charlie": "Character_HR_CHRL",
+}
 WITHOUT_PATH = AssetPath("")
 
 
@@ -21,6 +24,13 @@ class SpecialCard:
     @property
     def can_be_added(self) -> bool:
         return bool(self.path)
+
+    @property
+    def fighter(self) -> str:
+        return FIGHTERS[self.owner]
+
+    def is_offered_to(self, fighters: Collection[str]) -> bool:
+        return self.belongs_to_the_mission or self.fighter in fighters
 
     @property
     def belongs_to_the_mission(self) -> bool:
@@ -52,7 +62,8 @@ def read_special_cards() -> Mapping[str, SpecialCard]:
             raise InventoryError("the list of special cards is damaged")
 
 
-def addable_cards() -> tuple[SpecialCard, ...]:
-    cards = [card for card in read_special_cards().values() if card.can_be_added]
+def addable_cards(fighters: Collection[str]) -> tuple[SpecialCard, ...]:
+    known = [card for card in read_special_cards().values() if card.can_be_added]
+    cards = [card for card in known if card.is_offered_to(fighters)]
 
     return tuple(sorted(cards, key=lambda card: (card.owner != MISSION, card.title)))

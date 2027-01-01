@@ -100,7 +100,7 @@ def test_a_card_from_the_hand_can_be_discarded() -> None:
 
 @pytest.mark.unit
 def test_special_cards_are_added_to_the_hand_and_can_be_taken_out_again() -> None:
-    rush, *_ = addable_cards()
+    rush, *_ = addable_cards([])
 
     once = with_special_card(_hand(), rush)
     twice = with_special_card(once, rush)
@@ -116,4 +116,32 @@ def test_special_cards_are_added_to_the_hand_and_can_be_taken_out_again() -> Non
 def test_a_full_hand_takes_no_special_card() -> None:
     full = _hand(most_in_hand=2)
 
-    assert with_special_card(full, addable_cards()[0]) == full
+    assert with_special_card(full, addable_cards([])[0]) == full
+
+
+@pytest.mark.unit
+def test_charlies_cards_are_only_offered_when_charlie_fights() -> None:
+    without = {
+        card.owner
+        for card in addable_cards(
+            [
+                "Character_HR_BLAD",
+            ]
+        )
+    }
+    together = {
+        card.owner
+        for card in addable_cards(
+            [
+                "Character_HR_CHRL",
+            ]
+        )
+    }
+
+    assert without == {
+        "Mission card",
+    }
+    assert together == {
+        "Mission card",
+        "Charlie",
+    }

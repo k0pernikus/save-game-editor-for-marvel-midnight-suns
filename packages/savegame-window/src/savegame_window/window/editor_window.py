@@ -40,7 +40,6 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.labels import (
     OPENED_SAVE,
-    STATS,
     letter,
 )
 from savegame_window.editing.open_save import (
@@ -198,7 +197,7 @@ class EditorWindow(wx.Frame):
             for number, digit in enumerate(DIGITS)
         ]
         buttons = [
-            with_alt(pressed, self._in_editor(editing.press_button, pressed))
+            with_alt(pressed, self._in_editor(editing.use_letter, pressed))
             for pressed in editing.button_letters()
         ]
 
@@ -207,15 +206,14 @@ class EditorWindow(wx.Frame):
             *buttons,
             with_ctrl(wx.WXK_TAB, self._in_editor(editing.move_page, 1)),
             with_ctrl_shift(wx.WXK_TAB, self._in_editor(editing.move_page, -1)),
-            with_ctrl(wx.WXK_PAGEDOWN, self._in_editor(editing.move_page, 1)),
-            with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_page, -1)),
+            with_ctrl(wx.WXK_PAGEDOWN, self._in_editor(editing.move_beside, 1)),
+            with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_beside, -1)),
             with_key(wx.WXK_F6, lambda: self._go_to_area(1)),
             with_shift(wx.WXK_F6, lambda: self._go_to_area(-1)),
             with_ctrl(ord("F"), self._in_editor(editing.find)),
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
             with_ctrl(ord("Y"), self._redo),
-            with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
             with_alt(letter(OPENED_SAVE), self._go_to_saves),
         ]
 

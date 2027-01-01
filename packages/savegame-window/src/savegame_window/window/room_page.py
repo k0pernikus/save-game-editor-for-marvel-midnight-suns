@@ -39,6 +39,7 @@ from savegame_window.editing.labels import (
 )
 from savegame_window.editing.painting_rows import research_rows, upgrade_rows
 from savegame_window.window.amount_field import AmountField, FieldLimits
+from savegame_window.window.focus import start_within
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.headings import section_heading
 from savegame_window.window.painting_page import (
@@ -112,8 +113,7 @@ class RoomPage(wx.Panel):
         self.when_changed(change(self.upgrades, AssetPath(key)))
 
     def start(self) -> None:
-        if not self.ticks.start():
-            self.list.SetFocus()
+        start_within(self)
 
     def show(self, form: Form) -> None:
         self.upgrades = form.upgrades

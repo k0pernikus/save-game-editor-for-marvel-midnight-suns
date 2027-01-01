@@ -3,6 +3,10 @@ import wx
 HEADING_SCALE = 1.25
 
 
+def plain_text(label: str) -> str:
+    return label.replace("&", "")
+
+
 def section_heading(parent: wx.Window, text: str) -> wx.StaticText:
     label = wx.StaticText(parent, label=text)
     font = label.GetFont()

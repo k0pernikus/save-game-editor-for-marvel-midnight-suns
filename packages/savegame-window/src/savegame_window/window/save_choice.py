@@ -29,10 +29,13 @@ def _name(save: ListedSave) -> str:
             return f"{save.path.stem} (can't be read)"
 
 
-def _label(save: ListedSave) -> str:
-    written_at = save.written_at.astimezone()
+def _date(save: ListedSave) -> str:
+    return f"{save.written_at.astimezone():%Y-%m-%d %H:%M}"
 
-    return f"{_name(save)}   {written_at:%Y-%m-%d %H:%M}"
+
+SPACE = " "
+HAIR_SPACE = "\u200a"
+COLUMN_GAP = 24
 
 
 class SaveChoice(wx.ComboBox):
@@ -79,9 +82,25 @@ class SaveChoice(wx.ComboBox):
         if self.is_dropped:
             event.Skip()
 
+    def _width(self, text: str) -> int:
+        width, _ = self.GetTextExtent(text)
+
+        return width
+
+    def _padded(self, name: str, width: int) -> str:
+        missing = width - self._width(name)
+        spaces, rest = divmod(missing, self._width(SPACE))
+        hairs = round(rest / max(self._width(HAIR_SPACE), 1))
+
+        return f"{name}{SPACE * spaces}{HAIR_SPACE * hairs}"
+
     def show(self, saves: list[ListedSave]) -> None:
         self.saves = saves
-        self.Set([_label(save) for save in saves])
+        widest = max((self._width(_name(save)) for save in saves), default=0)
+        column = widest + self.FromDIP(COLUMN_GAP)
+        self.Set(
+            [f"{self._padded(_name(save), column)}{_date(save)}" for save in saves]
+        )
 
     def select(self, path: Path) -> None:
         for index, save in enumerate(self.saves):

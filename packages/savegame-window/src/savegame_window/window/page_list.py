@@ -13,6 +13,7 @@ LOOK = (
     | wx.TR_NO_LINES
     | wx.TR_FULL_ROW_HIGHLIGHT
     | wx.TR_SINGLE
+    | wx.BORDER_NONE
 )
 
 

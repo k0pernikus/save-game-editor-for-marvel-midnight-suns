@@ -126,6 +126,8 @@ class HeroPage(wx.Panel):
         self.offer.Bind(
             wx.EVT_CHECKBOX, lambda event: actions.offer_unfound(event.IsChecked())
         )
+        self.offer.MoveBeforeInTabOrder(self.upgrade_deck)
+        self.upgrade_every_deck.MoveAfterInTabOrder(self.upgrade_deck)
         self._lay_out()
 
     def _lay_out(self) -> None:
@@ -163,7 +165,7 @@ class HeroPage(wx.Panel):
         hero.Add(about, 0, wx.TOP, gap)
         self.content.SetSizer(hero)
         columns = wx.BoxSizer(wx.HORIZONTAL)
-        columns.Add(self.heroes, 0, wx.EXPAND | wx.RIGHT, 2 * gap)
+        columns.Add(self.heroes, 0, wx.EXPAND | wx.RIGHT, gap)
         columns.Add(self.content, 1, wx.EXPAND)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.empty, 0, wx.ALL, gap)
@@ -206,11 +208,7 @@ class HeroPage(wx.Panel):
         self.show(self.form)
 
     def start(self) -> None:
-        self.heroes.SetFocus()
-
-    def go_to_stats(self) -> None:
-        if self.heroes.IsShown() and self.stats.IsShown():
-            self.stats.start()
+        self.heroes.start()
 
     def show(self, form: Form) -> None:
         self.form = form

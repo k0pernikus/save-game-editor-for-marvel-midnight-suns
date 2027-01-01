@@ -4,6 +4,7 @@ import wx
 
 from savegame_editor.containers.kits import HeroName
 from savegame_editor.containers.roster import HERO_LABELS
+from savegame_window.editing.labels import HEROES_LIST
 from savegame_window.window.side_list import SideList
 
 ABOUT_THE_LIST = "Type a name to jump to a hero."
@@ -21,10 +22,10 @@ class HeroList(SideList):
         ],
     ) -> None:
         super().__init__(
-            parent, "Heroes", lambda number: when_picked(self.heroes[number])
+            parent, HEROES_LIST, lambda number: when_picked(self.heroes[number])
         )
         self.heroes: list[HeroName] = []
-        self.SetToolTip(ABOUT_THE_LIST)
+        self.list.SetToolTip(ABOUT_THE_LIST)
 
     def show_heroes(self, available: Collection[HeroName], hero: HeroName) -> None:
         self.heroes = [known for known in HERO_LABELS if known in available]

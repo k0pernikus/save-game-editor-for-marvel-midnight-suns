@@ -48,13 +48,20 @@ class WantedHand:
     recorded: tuple[PlacedCard, ...]
     placed: tuple[PlacedCard, ...]
     added: tuple[AddedCard, ...] = ()
+    offered: tuple[SpecialCard, ...] = ()
 
     def cards_in(self, pile: Pile) -> tuple[BattleCard, ...]:
         return tuple(placed.card for placed in self.placed if placed.pile == pile)
 
+    def has_room_for(self, count: int, pile: Pile) -> bool:
+        if pile != "Hand":
+            return True
+
+        return len(self.cards_in("Hand")) + count <= self.most_in_hand
+
     @property
     def has_room(self) -> bool:
-        return len(self.cards_in("Hand")) < self.most_in_hand
+        return self.has_room_for(1, "Hand")
 
     @property
     def moved_cards(self) -> tuple[MovedCard, ...]:

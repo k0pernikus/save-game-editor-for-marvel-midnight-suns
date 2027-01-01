@@ -36,9 +36,15 @@ def with_alt(letter: str, action: Callable[[], None]) -> Shortcut:
 
 def arrow_step(event: wx.KeyEvent) -> int | NO_ARROW:
     match event.GetModifiers(), event.GetKeyCode():
-        case (wx.MOD_NONE, wx.WXK_RIGHT | wx.WXK_DOWN):
+        case (
+            wx.MOD_NONE,
+            wx.WXK_RIGHT | wx.WXK_DOWN | wx.WXK_NUMPAD_RIGHT | wx.WXK_NUMPAD_DOWN,
+        ):
             return 1
-        case (wx.MOD_NONE, wx.WXK_LEFT | wx.WXK_UP):
+        case (
+            wx.MOD_NONE,
+            wx.WXK_LEFT | wx.WXK_UP | wx.WXK_NUMPAD_LEFT | wx.WXK_NUMPAD_UP,
+        ):
             return -1
         case _:
             return NO_ARROW

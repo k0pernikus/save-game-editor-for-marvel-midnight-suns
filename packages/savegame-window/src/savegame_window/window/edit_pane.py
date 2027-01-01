@@ -13,9 +13,14 @@ from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
+    AMOUNT,
+    HEROES_LIST,
     PREVIEW,
     REDO,
+    RESEARCH_LEVEL,
+    ROOMS_LIST,
     SAVE,
+    STATS,
     UNDO,
     UNDO_ALL,
     letter,
@@ -43,6 +48,13 @@ from savegame_window.window.shortcuts import Pressable, click
 
 GAP = 8
 PICK_A_SAVE = "Pick a save at the top to see what is in it."
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    label: str
+    window: wx.Window
+    start: Callable[[], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,6 +171,7 @@ class EditPane(wx.Panel):
         self.prompt = wx.StaticText(self, label=PICK_A_SAVE)
         self.editor = wx.Panel(self)
         self.list = PageList(self.editor, self.show_page)
+        self.list.Bind(wx.EVT_TREE_ITEM_ACTIVATED, lambda _: self.start())
         self.title = heading(self.editor, PAGES[0])
         self.book = wx.Simplebook(self.editor)
         amounts = [
@@ -179,6 +192,7 @@ class EditPane(wx.Panel):
         self.cards = CardPage(self.book, actions.change_decks)
         self.clothes = ClothesPage(self.book, actions.change_wardrobe)
         self.battle = BattlePage(self.book, actions.change_hand)
+        self.forge = ForgePage(self.book, actions.change_upgrades)
         rooms = self._add_rooms(actions)
         self.other_rooms = OtherRoomsPage(self.book, actions.change_gallery)
         self.paintings = AllPaintingsPage(self.book, actions.change_gallery)
@@ -240,6 +254,13 @@ class EditPane(wx.Panel):
             self.cards.upgraded,
             self.quick.rewards,
         ]
+        self.fields = (
+            Field(HEROES_LIST, self.heroes.heroes, self.heroes.heroes.start),
+            Field(STATS, self.heroes.stats, self.heroes.stats.start),
+            Field(AMOUNT, self.cards.amount, self.cards.amount.SetFocus),
+            Field(ROOMS_LIST, self.other_rooms.places, self.other_rooms.places.start),
+            Field(RESEARCH_LEVEL, self.forge.level, self.forge.level.SetFocus),
+        )
         self.bottom_buttons = (
             self.preview,
             self.undo,
@@ -267,7 +288,7 @@ class EditPane(wx.Panel):
                 actions.change_gallery,
                 PIECES,
             ),
-            ForgePage(self.book, actions.change_upgrades),
+            self.forge,
             PaintedRoomPage(
                 self.book, "War Room", actions.change_upgrades, actions.change_gallery
             ),
@@ -321,11 +342,14 @@ class EditPane(wx.Panel):
         if not self.list.is_usable(number):
             return
 
+        is_on_the_list = self.list.HasFocus()
         if self.book.GetSelection() != number:
             self.book.ChangeSelection(number)
 
         self.title.SetLabelText(PAGES[number])
         self.list.select(number)
+        if is_on_the_list:
+            self.list.SetFocus()
 
     def go_to_page(self, number: int) -> None:
         self.show_page(number)
@@ -350,9 +374,14 @@ class EditPane(wx.Panel):
                 page.find()
 
     def button_letters(self) -> set[str]:
-        return {letter(button.GetLabel()) for button in self.buttons}
+        labels = [
+            *(button.GetLabel() for button in self.buttons),
+            *(field.label for field in self.fields),
+        ]
 
-    def press_button(self, pressed: str) -> None:
+        return {letter(label) for label in labels}
+
+    def use_letter(self, pressed: str) -> None:
         for button in self.buttons:
             is_meant = letter(button.GetLabel()) == pressed
             if is_meant and can_be_used(button):
@@ -360,12 +389,16 @@ class EditPane(wx.Panel):
 
                 return
 
-    def _is_on_heroes(self) -> bool:
-        return self.book.GetCurrentPage() == self.heroes
+        for field in self.fields:
+            if letter(field.label) == pressed and can_be_used(field.window):
+                field.start()
 
-    def go_to_stats(self) -> None:
-        if self._is_on_heroes():
-            self.heroes.go_to_stats()
+                return
+
+    def move_beside(self, step: int) -> None:
+        for beside in (self.heroes.heroes, self.other_rooms.places):
+            if can_be_used(beside):
+                beside.move(step)
 
     def show_prompt(self, text: str) -> None:
         self.prompt.SetLabel(text)

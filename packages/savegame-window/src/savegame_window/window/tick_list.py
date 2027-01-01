@@ -100,15 +100,6 @@ class TickList(wx.Panel):
         self._show_details()
         self.Layout()
 
-    def start(self) -> bool:
-        for controls in self.controls.values():
-            if controls.box.IsEnabled():
-                controls.box.SetFocus()
-
-                return True
-
-        return False
-
     def show(self, rows: tuple[TickRow, ...]) -> None:
         known = [row.key for row in self.rows]
         self.rows = rows
