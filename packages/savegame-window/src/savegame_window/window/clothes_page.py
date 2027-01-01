@@ -27,12 +27,6 @@ GROUPS: dict[str, Group] = {
     "Only items you can earn": "Earned",
     "Only colors": "Colors",
 }
-ABOUT_THE_GROUPS: dict[Group, str] = {
-    "No challenges": "Challenge and quest rewards stay locked.",
-    "Everything": "This includes challenge and quest rewards.",
-    "Earned": "Everything that chests do not contain, rewards included.",
-    "Colors": "Colors only, no suits.",
-}
 
 
 class ClothesPage(wx.Panel):
@@ -64,7 +58,6 @@ class ClothesPage(wx.Panel):
         self.group.Bind(wx.EVT_CHOICE, lambda _: self._show_what_is_left())
         self.unlock = wx.Button(self, label=UNLOCK)
         self.unlock.Bind(wx.EVT_BUTTON, lambda _: self._unlock())
-        self.about = wx.StaticText(self)
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL
         top = wx.BoxSizer(wx.HORIZONTAL)
@@ -73,7 +66,6 @@ class ClothesPage(wx.Panel):
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.group, 0, middle | wx.RIGHT, gap)
         bottom.Add(self.unlock, 0, middle | wx.RIGHT, 2 * gap)
-        bottom.Add(self.about, 1, middle)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(top, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, gap)
         layout.Add(self.nothing, 0, wx.LEFT | wx.TOP, gap)
@@ -111,9 +103,6 @@ class ClothesPage(wx.Panel):
         left = len(pieces_to_unlock(self.wanted, self.wanted.heroes, group))
         self.unlock.Enable(left > 0)
         self.unlock.SetLabel(f"{UNLOCK} {left} items" if left else UNLOCK)
-        self.about.SetLabel(
-            ABOUT_THE_GROUPS[group] if left else "Nothing left to unlock."
-        )
         self.Layout()
 
     def _show_clothes(self) -> None:

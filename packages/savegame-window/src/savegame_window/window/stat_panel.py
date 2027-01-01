@@ -38,9 +38,6 @@ SLIDER_WIDTH = 220
 WIDEST_BONUS = 480
 BALANCE_PAGE = 20
 MOST_POINTS = 99
-ABOUT_THE_POINTS = (
-    "With enough points, the hero levels up in the game and brings the rewards."
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,7 +166,6 @@ class StatPanel(wx.Panel):
         self.friend_label = wx.StaticText(self.box, label="Friendship")
         self.friend_level = wx.StaticText(self.box)
         self.points = self._new_field("Points", MOST_POINTS, self._edit_points)
-        self.points.SetToolTip(ABOUT_THE_POINTS)
         self.points_needed = wx.StaticText(self.box)
         row = wx.BoxSizer(wx.HORIZONTAL)
         row.Add(self.friend_level, 0, middle | wx.RIGHT, 2 * gap)

@@ -8,11 +8,10 @@ from savegame_window.editing.form import Form
 from savegame_window.editing.labels import ALSO_REWARDS, DO_ALL
 from savegame_window.editing.quick_actions import (
     ACTION_GROUPS,
-    ON_THEIR_OWN,
     Options,
     QuickAction,
     what_is_left,
-    with_all_actions,
+    with_actions,
 )
 from savegame_window.window.headings import section_heading
 
@@ -26,6 +25,7 @@ NOTHING_LEFT = "nothing left to do"
 @dataclass(frozen=True, slots=True)
 class ActionRow:
     action: QuickAction
+    box: wx.CheckBox
     about: wx.StaticText
     button: wx.Button
 
@@ -55,7 +55,7 @@ class QuickPage(wx.Panel):
         self.grid.AddGrowableCol(1)
         self.rows = [
             row
-            for group in (*ACTION_GROUPS, ON_THEIR_OWN)
+            for group in ACTION_GROUPS
             for row in self._add_group(group.title, group.actions)
         ]
         self.list.SetSizer(self.grid)
@@ -87,17 +87,15 @@ class QuickPage(wx.Panel):
         middle = wx.ALIGN_CENTER_VERTICAL
         row = ActionRow(
             action=action,
+            box=wx.CheckBox(self.list, label=action.title),
             about=wx.StaticText(self.list),
             button=wx.Button(self.list, label=action.verb),
         )
+        row.box.SetValue(action.is_ticked_at_first)
+        row.box.Bind(wx.EVT_CHECKBOX, lambda _: self._enable_do_all())
         row.button.SetToolTip(action.title)
         row.button.Bind(wx.EVT_BUTTON, lambda _: self._do(action))
-        self.grid.Add(
-            wx.StaticText(self.list, label=action.title),
-            0,
-            middle | wx.LEFT,
-            self.FromDIP(GAP),
-        )
+        self.grid.Add(row.box, 0, middle | wx.LEFT, self.FromDIP(GAP))
         self.grid.Add(row.about, 0, middle)
         self.grid.Add(row.button, 0, middle | wx.RIGHT, self.FromDIP(GAP))
 
@@ -110,7 +108,13 @@ class QuickPage(wx.Panel):
         self.when_changed(action.apply(self.form, self._options()))
 
     def _do_all(self) -> None:
-        self.when_changed(with_all_actions(self.form, self._options()))
+        ticked = [row.action for row in self.rows if row.box.GetValue()]
+        self.when_changed(with_actions(self.form, ticked, self._options()))
+
+    def _enable_do_all(self) -> None:
+        self.do_all.Enable(
+            any(row.box.GetValue() and row.button.IsThisEnabled() for row in self.rows)
+        )
 
     def _show_what_is_left(self) -> None:
         for row in self.rows:
@@ -120,10 +124,7 @@ class QuickPage(wx.Panel):
             row.about.SetLabel(left or NOTHING_LEFT)
             row.button.Enable(bool(left))
 
-        alone = len(ON_THEIR_OWN.actions)
-        self.do_all.Enable(
-            any(row.button.IsThisEnabled() for row in self.rows[:-alone])
-        )
+        self._enable_do_all()
         self.list.FitInside()
         self.Layout()
 

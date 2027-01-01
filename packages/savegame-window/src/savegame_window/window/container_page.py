@@ -13,9 +13,6 @@ from savegame_window.window.amount_page import GAP, AmountPage
 from savegame_window.window.headings import section_heading
 
 NAME_GAP = 6
-ABOUT_THE_CONTENT = (
-    "The content will be randomly generated for your roster and unlocked regions."
-)
 
 
 class ContainerPage(AmountPage):
@@ -40,15 +37,12 @@ class ContainerPage(AmountPage):
         super().__init__(parent, CONTAINERS.title, when_edited, when_enabled)
         self.shuffle = wx.Button(self, label=SHUFFLE)
         self.shuffle.Bind(wx.EVT_BUTTON, lambda _: when_shuffled())
-        self.note = wx.StaticText(self, label="You get new contents when you save.")
+        self.note = wx.StaticText(self, label="Contents shuffled")
         gap = self.FromDIP(GAP)
         footer = wx.BoxSizer(wx.HORIZONTAL)
         footer.Add(self.shuffle, 0, wx.ALIGN_CENTER_VERTICAL)
         footer.Add(self.note, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, gap)
         layout = self.GetSizer()
-        layout.Add(
-            wx.StaticText(self, label=ABOUT_THE_CONTENT), 0, wx.LEFT | wx.RIGHT, gap
-        )
         layout.Add(footer, 0, wx.ALL, gap)
         self._add_progress(layout)
 

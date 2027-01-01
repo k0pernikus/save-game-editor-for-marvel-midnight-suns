@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import wx
 
 from savegame_editor.battle.battle_hand import BattleCard, Pile
+from savegame_window.window.hand_cursors import closed_hand, open_hand
 
 DRAGGED_CARDS = "savegame-editor-battle-cards"
 EFFECT = "Effect"
@@ -44,6 +45,7 @@ class TableActions:
         bool,
     ]
     drag: Callable[[], None]
+    is_dragged: Callable[[], bool]
     can_take: Callable[[], bool]
     take: Callable[[], None]
 
@@ -54,7 +56,9 @@ class CardDrop(wx.DropTarget):
         self.actions = actions
 
     def _answer(self) -> wx.DragResult:
-        return wx.DragMove if self.actions.can_take() else wx.DragNone
+        is_welcome = self.actions.can_take() or self.actions.is_dragged()
+
+        return wx.DragMove if is_welcome else wx.DragNone
 
     def OnEnter(self, x: int, y: int, defResult: wx.DragResult | int) -> wx.DragResult:
         return self.OnDragOver(x, y, defResult)
@@ -79,6 +83,8 @@ class CardTable(wx.ListCtrl):
         self.pile: Pile = pile
         self.actions = actions
         self.cards: tuple[BattleCard, ...] = ()
+        self.open_hand = open_hand(self)
+        self.closed_hand = closed_hand(self)
         self.SetName(pile)
         for title, width in WIDTHS.items():
             self.AppendColumn(title, width=self.FromDIP(width))
@@ -107,8 +113,7 @@ class CardTable(wx.ListCtrl):
     def _show_what_moves(self, event: wx.MouseEvent) -> None:
         event.Skip()
         row, *_ = self.HitTest(event.GetPosition())
-        is_on_a_card = row != wx.NOT_FOUND
-        self.SetCursor(wx.Cursor(wx.CURSOR_SIZING if is_on_a_card else wx.CURSOR_ARROW))
+        self.SetCursor(wx.NullCursor if row == wx.NOT_FOUND else self.open_hand)
 
     def _drag(self) -> None:
         self.actions.drag()
@@ -116,6 +121,7 @@ class CardTable(wx.ListCtrl):
         cards.SetData(self.pile.encode())
         source = wx.DropSource(self)
         source.SetData(cards)
+        source.SetCursor(wx.DragMove, self.closed_hand)
         source.DoDragDrop(wx.Drag_DefaultMove)
 
     def _open_menu(self) -> None:

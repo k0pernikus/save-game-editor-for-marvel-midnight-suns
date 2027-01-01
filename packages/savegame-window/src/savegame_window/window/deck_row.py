@@ -6,7 +6,6 @@ import wx
 
 from savegame_editor.decks.card_catalogue import Card
 from savegame_editor.decks.deck_rules import FITS
-from savegame_editor.decks.owned_decks import NEW_CARD
 from savegame_editor.decks.wanted_deck import (
     WantedDeck,
     modification_choices,
@@ -21,7 +20,6 @@ ARROW_SIZE = 16
 MODIFICATION_WIDTH = 190
 FILLS_SLOWLY = sys.platform == "win32"
 WITHOUT_BONUS_TEXT = "The stronger version of this card."
-EARLY_LEGENDARY = "The game normally gives you this card in the hero's own challenge."
 
 
 def _shown(text: str) -> str:
@@ -97,9 +95,8 @@ class DeckRow:
 
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
-        is_early = held.object_id is NEW_CARD and held.card.is_legendary
         self.card.SetLabel(_shown(marked_title(held.card)))
-        self.card.SetToolTip(EARLY_LEGENDARY if is_early else "Pick another card.")
+        self.card.SetToolTip("Pick another card.")
         self.kind.SetLabel(held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)
         self.upgraded.SetToolTip(held.card.bonus or WITHOUT_BONUS_TEXT)

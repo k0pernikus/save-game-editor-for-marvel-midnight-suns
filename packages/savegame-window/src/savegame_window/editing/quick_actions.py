@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from random import Random
 
@@ -61,6 +61,7 @@ class QuickAction:
     unit: str
     apply: Apply
     note: str = ""
+    is_ticked_at_first: bool = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -228,13 +229,27 @@ ACTION_GROUPS = (
                 verb="Fill",
                 unit="hero",
                 apply=_with_friendship,
-                note="the next level and its scene still come in the game",
             ),
             QuickAction(
                 title="Unlock clothes",
                 verb="Unlock",
                 unit="item",
                 apply=_with_clothes,
+            ),
+            QuickAction(
+                title="Raise all heroes to the highest level",
+                verb="Raise",
+                unit="hero",
+                apply=_with_highest_level,
+                is_ticked_at_first=False,
+            ),
+            QuickAction(
+                title="Grant all cards",
+                verb="Grant",
+                unit="card",
+                apply=_with_all_cards,
+                note="no Legendary ones",
+                is_ticked_at_first=False,
             ),
         ),
     ),
@@ -268,31 +283,12 @@ ACTION_GROUPS = (
         ),
     ),
 )
-ON_THEIR_OWN = ActionGroup(
-    title='Not part of "Do all of this"',
-    actions=(
-        QuickAction(
-            title="Raise all heroes to the highest level",
-            verb="Raise",
-            unit="hero",
-            apply=_with_highest_level,
-            note="makes the game much easier",
-        ),
-        QuickAction(
-            title="Grant all cards",
-            verb="Grant",
-            unit="card",
-            apply=_with_all_cards,
-            note="no Legendary ones, makes the game very easy",
-        ),
-    ),
-)
+ACTIONS = tuple(action for group in ACTION_GROUPS for action in group.actions)
 
 
-def with_all_actions(form: Form, options: Options) -> Form:
-    for group in ACTION_GROUPS:
-        for action in group.actions:
-            form = action.apply(form, options)
+def with_actions(form: Form, actions: Iterable[QuickAction], options: Options) -> Form:
+    for action in actions:
+        form = action.apply(form, options)
 
     return form
 

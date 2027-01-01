@@ -94,6 +94,7 @@ class BattlePage(wx.Panel):
             send=lambda target: self._send(pile, target),
             can_send=lambda target: self._can_send(pile, target),
             drag=lambda: self._start_dragging(pile),
+            is_dragged=lambda: self.dragged == pile,
             can_take=lambda: self._can_send(self.dragged, pile),
             take=lambda: self._send(self.dragged, pile),
         )

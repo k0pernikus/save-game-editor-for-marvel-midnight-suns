@@ -41,9 +41,6 @@ EFFECT = HEADINGS.index("Effect")
 NARROWEST_EFFECT = 160
 ROW_GAP = 6
 SIDE_BY_SIDE = 820
-ABOUT_THE_SPARES = (
-    "A card you replace goes to your collection. Spare copies there are used first."
-)
 DECK = "Deck"
 NO_FULL_DECK = "No hero in this save has a full deck yet."
 
@@ -159,10 +156,8 @@ class HeroPage(wx.Panel):
 
         self.list.SetSizer(padding)
         self.list.Bind(wx.EVT_SIZE, self._fit_to_the_width)
-        about = wx.StaticText(self.content, label=ABOUT_THE_SPARES)
         hero = wx.BoxSizer(wx.VERTICAL)
         hero.Add(self.list, 1, wx.EXPAND)
-        hero.Add(about, 0, wx.TOP, gap)
         self.content.SetSizer(hero)
         columns = wx.BoxSizer(wx.HORIZONTAL)
         columns.Add(self.heroes, 0, wx.EXPAND | wx.RIGHT, gap)

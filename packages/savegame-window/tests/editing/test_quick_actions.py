@@ -18,12 +18,11 @@ from savegame_editor.resources.gifts import PLENTY_OF_GIFTS
 from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import Form, changes, opened_form
 from savegame_window.editing.quick_actions import (
-    ACTION_GROUPS,
-    ON_THEIR_OWN,
+    ACTIONS,
     Options,
     QuickAction,
     what_is_left,
-    with_all_actions,
+    with_actions,
 )
 
 BLADE = HeroName("Character_HR_BLAD")
@@ -42,12 +41,7 @@ def _options() -> Options:
 
 
 def _action(title: str) -> QuickAction:
-    return next(
-        action
-        for group in (*ACTION_GROUPS, ON_THEIR_OWN)
-        for action in group.actions
-        if action.title == title
-    )
+    return next(action for action in ACTIONS if action.title == title)
 
 
 def _opened(recorded: Mapping[ResourceName, int]) -> Form:
@@ -109,10 +103,11 @@ def test_friendship_is_filled_up_without_raising_its_level(
 
 
 @pytest.mark.unit
-def test_doing_everything_leaves_the_levels_alone() -> None:
+def test_what_is_ticked_at_first_leaves_the_levels_alone() -> None:
     opened = _with_friend(level=1, points=3)
+    ticked = [action for action in ACTIONS if action.is_ticked_at_first]
 
-    form = with_all_actions(opened, _options())
+    form = with_actions(opened, ticked, _options())
 
     assert form.stats[0].current.level == opened.stats[0].current.level
     assert changes(form).amounts[GIFT] == PLENTY_OF_GIFTS
@@ -124,5 +119,5 @@ def test_an_action_says_what_it_would_do_until_it_is_done() -> None:
     form = _with_friend(level=1, points=3)
     done = action.apply(form, _options())
 
-    assert what_is_left(action, form, includes_rewards=False).startswith("1 hero,")
+    assert what_is_left(action, form, includes_rewards=False) == "1 hero"
     assert what_is_left(action, done, includes_rewards=False) == ""

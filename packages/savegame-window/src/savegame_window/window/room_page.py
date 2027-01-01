@@ -57,8 +57,8 @@ HIGHEST_LEVEL = 15
 NOT_YET = "This save has no upgrades for this room yet."
 type PaintedRoom = Literal["Hunter's Quarters", "War Room"]
 NO_FRAMES: Mapping[PaintedRoom, str] = {
-    "Hunter's Quarters": "Tick wall frames above to hang paintings here.",
-    "War Room": "This save has no frames here yet.",
+    "Hunter's Quarters": "No frames",
+    "War Room": "No frames",
 }
 PIECES: tuple[ColoredPiece, ...] = ("Bed", "Curtains")
 
