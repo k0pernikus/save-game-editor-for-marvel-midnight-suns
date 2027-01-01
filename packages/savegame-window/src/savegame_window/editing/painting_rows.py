@@ -96,6 +96,14 @@ def picture_title(picture: Picture) -> str:
     return picture.title
 
 
+def shape_of(painting: Painting) -> str:
+    return "upright" if painting.is_upright else "wide"
+
+
+def _is_misfit(picture: Picture, frame: Frame) -> bool:
+    return picture is not EMPTY and picture.is_upright != frame.is_upright
+
+
 def picture_choices(gallery: WantedGallery, frame: Frame) -> tuple[PictureChoice, ...]:
     stock = in_stock(gallery)
     choices = [
@@ -108,6 +116,9 @@ def picture_choices(gallery: WantedGallery, frame: Frame) -> tuple[PictureChoice
         if hangs_elsewhere and rooms:
             label = f"{label} (now in: {rooms[0]})"
 
+        if painting.is_upright != frame.is_upright:
+            label = f"{label} (black bars, {shape_of(painting)})"
+
         choices.append(PictureChoice(picture=painting, label=label))
 
-    return tuple(choices)
+    return tuple(sorted(choices, key=lambda choice: _is_misfit(choice.picture, frame)))

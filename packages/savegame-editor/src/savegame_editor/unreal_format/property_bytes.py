@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from struct import pack
 
 from savegame_editor.unreal_format.byte_reader import (
     INT32_SIZE,
@@ -31,6 +32,12 @@ def flag_property(name: str) -> bytes:
 
 def number_property(name: str, number: int) -> bytes:
     return _tag(name, "IntProperty", INT32_SIZE, b"") + int32_bytes(number)
+
+
+def float_property(name: str, number: float) -> bytes:
+    value = pack("<f", number)
+
+    return _tag(name, "FloatProperty", len(value), b"") + value
 
 
 def object_property(name: str, path: str) -> bytes:

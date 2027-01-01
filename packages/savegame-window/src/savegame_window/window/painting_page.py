@@ -10,8 +10,8 @@ from savegame_editor.paintings.gallery import (
     Picture,
     RoomTitle,
     WantedGallery,
+    fillable_frames,
     hung,
-    owned_paintings,
     with_empty_frames_filled,
     with_every_painting,
     with_frames_shuffled,
@@ -44,7 +44,10 @@ EVERY_ROOM: tuple[RoomTitle, ...] = (
     "Hunter's Quarters",
 )
 ABOUT_THE_INVENTORY = "Here, the buttons for frames work on all rooms at once."
-ABOUT_THE_FRAMES = "Paintings only repeat if there are more frames than paintings."
+ABOUT_THE_FRAMES = (
+    "Random paintings always fit the shape of the frame, and only repeat if you have "
+    "too few of that shape."
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,11 +76,9 @@ def frame_buttons(
 def enable_frame_buttons(
     buttons: FrameButtons, gallery: WantedGallery, rooms: tuple[RoomTitle, ...]
 ) -> None:
-    frames = [frame for frame in gallery.usable_frames if frame.room in rooms]
-    has_paintings = bool(owned_paintings(gallery))
-    has_empty = any(frame.picture is EMPTY for frame in frames)
-    buttons.fill.Enable(has_paintings and has_empty)
-    buttons.shuffle.Enable(has_paintings and bool(frames))
+    frames = fillable_frames(gallery, rooms)
+    buttons.fill.Enable(any(frame.picture is EMPTY for frame in frames))
+    buttons.shuffle.Enable(bool(frames))
 
 
 class PaintingPage(wx.Panel):

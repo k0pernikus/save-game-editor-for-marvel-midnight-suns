@@ -1,6 +1,7 @@
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from struct import pack
 
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_versions import latest_fields
@@ -27,7 +28,7 @@ from savegame_editor.unreal_format.byte_reader import ActorPath, Reader
 
 PICTURE_FIELD = "PlacedItem"
 SCALE_FIELD = "Scale"
-UPRIGHT_SCALE = bytes.fromhex("33b3593f")
+UPRIGHT_SCALE = 0.85
 ROOMS: Mapping[str, RoomTitle] = {
     "Strategy_HuntersRoom": "Hunter's Quarters",
     "Strategy_CommonRoom": "Common Room",
@@ -71,7 +72,7 @@ def _picture(fields: Mapping[str, bytes]) -> AssetPath:
 
 def _is_upright(fields: Mapping[str, bytes], actor: str) -> bool:
     if SCALE_FIELD in fields:
-        return fields[SCALE_FIELD] == UPRIGHT_SCALE
+        return fields[SCALE_FIELD] == pack("<f", UPRIGHT_SCALE)
 
     return "_Portrait_" in actor
 

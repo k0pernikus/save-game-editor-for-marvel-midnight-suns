@@ -2,6 +2,7 @@ from random import Random
 
 import pytest
 from gallery_assertions import (
+    assert_no_black_bars,
     assert_nothing_is_lost,
     assert_repeats_evenly,
     owned_copies,
@@ -37,6 +38,7 @@ def _painting(title: str) -> Painting:
 FERRYMAN = _painting("The Ferryman")
 WEEDERS = _painting("The Weeders")
 SLEEP = _painting("Sleep")
+MERCY = _painting("Mercy's Dream")
 
 
 def _gallery(*pictures: Picture, stored: dict[str, int]) -> WantedGallery:
@@ -130,7 +132,7 @@ def test_paintings_repeat_only_when_all_are_used(seed: int) -> None:
 @pytest.mark.parametrize("seed", range(20))
 def test_a_shuffle_leaves_out_what_hangs_elsewhere(seed: int) -> None:
     before = _gallery(
-        SLEEP,
+        MERCY,
         EMPTY,
         stored={
             "The Weeders": 1,
@@ -154,9 +156,49 @@ def test_a_shuffle_leaves_out_what_hangs_elsewhere(seed: int) -> None:
     shuffled = with_frames_shuffled(gallery, ROOMS, Random(seed))
 
     assert sorted(titles(shuffled)) == [
-        "Sleep",
+        "Mercy's Dream",
         "The Ferryman",
         "The Weeders",
+    ]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("seed", range(20))
+def test_a_frame_never_gets_a_painting_of_the_other_shape(seed: int) -> None:
+    before = _gallery(
+        *[
+            EMPTY,
+        ]
+        * 9,
+        stored={
+            "Sleep": 1,
+            "The Ferryman": 1,
+            "Mercy's Dream": 1,
+            "Lachrymae": 1,
+        },
+    )
+
+    shuffled = with_frames_shuffled(before, ROOMS, Random(seed))
+
+    assert_no_black_bars(shuffled)
+    assert "empty" not in titles(shuffled)
+
+
+@pytest.mark.unit
+def test_a_frame_stays_empty_when_no_owned_painting_fits() -> None:
+    before = _gallery(
+        EMPTY,
+        EMPTY,
+        stored={
+            "Sleep": 1,
+        },
+    )
+
+    filled = with_empty_frames_filled(before, ROOMS, Random(1))
+
+    assert titles(filled) == [
+        "empty",
+        "Sleep",
     ]
 
 

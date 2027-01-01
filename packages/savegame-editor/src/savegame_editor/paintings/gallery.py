@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from random import Random
 from typing import Literal
@@ -188,39 +188,58 @@ def hung(gallery: WantedGallery, target: ObjectId, picture: Picture) -> WantedGa
 def _dealt(
     frames: list[Frame],
     fresh: list[Painting],
-    owned: tuple[Painting, ...],
+    owned: list[Painting],
     random: Random,
 ) -> Mapping[ObjectId, Picture]:
+    if not owned:
+        return {frame.object_id: EMPTY for frame in frames}
+
     dealt: dict[ObjectId, Picture] = {}
     left = random.sample(fresh, len(fresh))
     for frame in random.sample(frames, len(frames)):
         if not left:
             left = random.sample(owned, len(owned))
 
-        fitting = [
-            painting for painting in left if painting.is_upright == frame.is_upright
-        ]
-        picked = next(iter(fitting), left[0])
-        left.remove(picked)
-        dealt[frame.object_id] = picked
+        dealt[frame.object_id] = left.pop()
 
     return dealt
+
+
+def _of_shape(paintings: Iterable[Painting], *, is_upright: bool) -> list[Painting]:
+    return [painting for painting in paintings if painting.is_upright == is_upright]
 
 
 def _filled(
     gallery: WantedGallery, targets: list[Frame], random: Random
 ) -> WantedGallery:
     owned = owned_paintings(gallery)
-    if not owned:
-        return gallery
-
     chosen = {frame.object_id for frame in targets}
     staying = _hanging(
         [frame for frame in gallery.frames if frame.object_id not in chosen]
     )
     fresh = [painting for painting in owned if painting.name not in staying]
+    dealt: dict[ObjectId, Picture] = {}
+    for is_upright in (True, False):
+        dealt |= _dealt(
+            [frame for frame in targets if frame.is_upright == is_upright],
+            _of_shape(fresh, is_upright=is_upright),
+            _of_shape(owned, is_upright=is_upright),
+            random,
+        )
 
-    return _with_pictures(gallery, _dealt(targets, fresh, owned, random))
+    return _with_pictures(gallery, dealt)
+
+
+def fillable_frames(
+    gallery: WantedGallery, rooms: Collection[RoomTitle]
+) -> tuple[Frame, ...]:
+    shapes = {painting.is_upright for painting in owned_paintings(gallery)}
+
+    return tuple(
+        frame
+        for frame in gallery.usable_frames
+        if frame.room in rooms and frame.is_upright in shapes
+    )
 
 
 def with_empty_frames_filled(

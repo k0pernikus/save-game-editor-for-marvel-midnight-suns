@@ -7,15 +7,24 @@ from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.paintings.gallery import (
     EMPTY,
+    Frame,
     Picture,
     WantedGallery,
     changed_stock,
 )
-from savegame_editor.paintings.hung_frames import NOTHING, PICTURE_FIELD
+from savegame_editor.paintings.hung_frames import (
+    NOTHING,
+    PICTURE_FIELD,
+    SCALE_FIELD,
+    UPRIGHT_SCALE,
+)
 from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.room_upgrades.built_upgrades import upgrade_places
 from savegame_editor.room_upgrades.new_frames import FRAME_CLASS
-from savegame_editor.unreal_format.property_bytes import object_property
+from savegame_editor.unreal_format.property_bytes import (
+    float_property,
+    object_property,
+)
 
 
 def _path(picture: Picture) -> AssetPath:
@@ -23,6 +32,16 @@ def _path(picture: Picture) -> AssetPath:
         return NOTHING
 
     return picture.resource.asset
+
+
+def _hung_fields(frame: Frame) -> Mapping[str, bytes]:
+    fields = {
+        PICTURE_FIELD: object_property(PICTURE_FIELD, _path(frame.picture)),
+    }
+    if frame.is_upright and frame.picture is not EMPTY:
+        fields[SCALE_FIELD] = float_property(SCALE_FIELD, UPRIGHT_SCALE)
+
+    return fields
 
 
 def _created_frames(history: bytes) -> Mapping[ObjectId, ObjectId]:
@@ -50,11 +69,7 @@ def with_gallery(history: bytes, wanted: WantedGallery) -> bytes:
     created = _created_frames(stocked)
     edits: list[Edit] = []
     for frame in wanted.changed_frames:
-        picture = object_property(PICTURE_FIELD, _path(frame.picture))
-        fields = {
-            PICTURE_FIELD: picture,
-        }
         number = created.get(frame.object_id, frame.object_id)
-        edits += field_edits(stocked, versions[number], fields)
+        edits += field_edits(stocked, versions[number], _hung_fields(frame))
 
     return applied(stocked, edits)

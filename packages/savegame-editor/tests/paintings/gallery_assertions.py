@@ -24,5 +24,23 @@ def assert_nothing_is_lost(before: WantedGallery, after: WantedGallery) -> None:
 
 
 def assert_repeats_evenly(gallery: WantedGallery) -> None:
-    uses = Counter(titles(gallery)).values()
-    assert max(uses) - min(uses) <= 1
+    uneven = []
+    for is_upright in (True, False):
+        uses = Counter(
+            frame.picture.title
+            for frame in gallery.usable_frames
+            if frame.picture is not EMPTY and frame.is_upright == is_upright
+        ).values()
+        if max(uses) - min(uses) > 1:
+            uneven.append(is_upright)
+
+    assert uneven == []
+
+
+def assert_no_black_bars(gallery: WantedGallery) -> None:
+    misfits = [
+        frame.picture.title
+        for frame in gallery.usable_frames
+        if frame.picture is not EMPTY and frame.picture.is_upright != frame.is_upright
+    ]
+    assert misfits == []
