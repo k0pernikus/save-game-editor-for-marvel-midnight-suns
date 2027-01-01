@@ -47,16 +47,19 @@ def test_challenge_suits_come_first_grouped_by_type() -> None:
     assert suits == {
         "Legendary challenges": [
             "The Hunter, Midnight Sun",
+            "The Hunter, Midnight Sun Hood",
             "Blade, Midnight Sun",
         ],
         "Balance": [
             "The Hunter, Dark",
             "The Hunter, Light",
+            "The Hunter, Dark Helm",
         ],
         "Quests": [
             "The Hunter, Demonchylde",
             "The Hunter, Faithbreaker",
             "The Hunter, Super",
+            "The Hunter, Faithbreaker Helm",
             "The Hunter, Balanced Collar",
             "The Hunter, Ivory Collar",
             "The Hunter, Obsidian Collar",
@@ -71,6 +74,7 @@ def test_challenge_suits_come_first_grouped_by_type() -> None:
         "Collections": [
             "The Hunter, Ancestral",
             "The Hunter, Salem",
+            "The Hunter, Ancestral Helm",
         ],
     }
 

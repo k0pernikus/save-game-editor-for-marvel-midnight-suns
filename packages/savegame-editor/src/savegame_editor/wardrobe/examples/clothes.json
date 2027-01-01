@@ -9088,8 +9088,8 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "",
-      "task": ""
+      "how": "Complete all Mystery regions on the Abbey grounds",
+      "task": "Collection"
     },
     {
       "hero": "Character_HR_HNTR",
@@ -9104,8 +9104,8 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "",
-      "task": ""
+      "how": "Reach 150 Dark balance",
+      "task": "Balance"
     },
     {
       "hero": "Character_HR_HNTR",
@@ -9120,8 +9120,8 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "",
-      "task": ""
+      "how": "Quest reward",
+      "task": "Quest"
     },
     {
       "hero": "Character_HR_HNTR",
@@ -9200,8 +9200,8 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "",
-      "task": ""
+      "how": "Complete the Hunter's Midnight Sun Challenge at the Armory",
+      "task": "Legendary"
     },
     {
       "hero": "Character_HR_HNTR",

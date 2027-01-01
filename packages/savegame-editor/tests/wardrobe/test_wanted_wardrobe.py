@@ -116,6 +116,16 @@ def test_only_suits_with_a_task_stay_to_be_earned() -> None:
 
 
 @pytest.mark.unit
+def test_the_helmet_of_a_challenge_suit_stays_locked_with_it() -> None:
+    wanted = with_unlocked(_wardrobe(), HEROES, "No challenges")
+
+    rewards = [piece for piece in wanted.pieces if piece.task and piece.helmets]
+    helmets = {helmet for suit in rewards for helmet in suit.helmets}
+    assert helmets
+    assert helmets.isdisjoint(wanted.unlocked)
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "group",
     [
