@@ -362,3 +362,31 @@ def test_the_missing_helmet_of_a_suit_worn_from_the_start_is_no_change() -> None
     )
 
     assert opened.change_count == 0
+
+
+@pytest.mark.unit
+def test_every_suit_offers_the_color_it_starts_with() -> None:
+    suits = [piece for piece in read_clothes() if piece.kind == "Suit"]
+    pieces = {piece.path: piece for piece in read_clothes()}
+    missing = []
+    for suit in suits:
+        color = pieces[suit.colors[0]]
+        looks = {
+            suit.hero: Look(
+                hero=suit.hero,
+                worn={
+                    "Suit": suit,
+                    "Suit color": color,
+                },
+            ),
+        }
+        wanted = WantedWardrobe(
+            pieces=(suit, color),
+            owned=frozenset(pieces),
+            recorded=looks,
+            looks=looks,
+        )
+        if color not in wearable(wanted, suit.hero, "Suit color"):
+            missing.append(suit.path)
+
+    assert missing == []

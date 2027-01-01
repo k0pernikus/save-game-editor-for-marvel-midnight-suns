@@ -182,10 +182,17 @@ def with_unlocked(
     return _with_added(wanted, [piece.path for piece in pieces])
 
 
+def _goes_with(piece: Piece, suit: Piece) -> bool:
+    fits = not piece.suits or suit.path in piece.suits
+
+    return fits or piece.path in suit.colors
+
+
 def wearable(
     wanted: WantedWardrobe, hero: HeroName, garment: Garment
 ) -> tuple[Piece, ...]:
-    suit = wanted.looks[hero].worn["Suit"].path
+    look = wanted.looks[hero]
+    suit = look.worn["Suit"]
     offered = [
         piece
         for piece in pieces_of(wanted, hero)
@@ -196,7 +203,7 @@ def wearable(
 
     return (
         *bare,
-        *(piece for piece in real if not piece.suits or suit in piece.suits),
+        *(piece for piece in real if _goes_with(piece, suit)),
     )
 
 
