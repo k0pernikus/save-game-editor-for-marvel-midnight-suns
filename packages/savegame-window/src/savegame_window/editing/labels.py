@@ -1,6 +1,7 @@
 OPENED_SAVE = "Opene&d save"
 CHOOSE_FOLDER = "Choose fol&der..."
-PLENTY = "Give &me plenty of each"
+DO_ALL = "Do &all of this"
+ALSO_REWARDS = "Also unlock c&hallenge and quest rewards"
 PREVIEW = "Pre&view"
 UNDO = "&Undo"
 REDO = "&Redo"
@@ -16,7 +17,7 @@ TAKE = "&Take into your hand"
 DISCARD = "D&iscard"
 PUT_BACK = "Back to the draw &pile"
 TICK_ALL = "&Tick all paintings"
-BUILD_ALL = "Unloc&k all upgrades"
+BUILD_ALL = "Build all availa&ble"
 FILL_FRAMES = "Fill &empty frames"
 SHUFFLE_FRAMES = "Shuff&le all frames"
 
@@ -27,12 +28,15 @@ def enable_label(what: str) -> str:
 
 ALWAYS_SHOWN = (
     OPENED_SAVE,
-    PLENTY,
     PREVIEW,
     UNDO,
     REDO,
     UNDO_ALL,
     SAVE,
+)
+ON_THE_QUICK_PAGE = (
+    DO_ALL,
+    ALSO_REWARDS,
 )
 ON_THE_COMBAT_ITEMS_TAB = (enable_label("combat items"),)
 ON_THE_CONTAINERS_TAB = (

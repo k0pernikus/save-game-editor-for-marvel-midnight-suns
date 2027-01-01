@@ -44,8 +44,17 @@ def arrow_step(event: wx.KeyEvent) -> int | NO_ARROW:
             return NO_ARROW
 
 
-def click(button: wx.Button) -> None:
-    button.Command(wx.CommandEvent(wx.wxEVT_BUTTON, button.GetId()))
+type Pressable = wx.Button | wx.CheckBox
+
+
+def click(control: Pressable) -> None:
+    match control:
+        case wx.CheckBox():
+            event = wx.CommandEvent(wx.wxEVT_CHECKBOX, control.GetId())
+            event.SetInt(not control.GetValue())
+            control.Command(event)
+        case _:
+            control.Command(wx.CommandEvent(wx.wxEVT_BUTTON, control.GetId()))
 
 
 def use_shortcuts(window: wx.Window, shortcuts: Sequence[Shortcut]) -> None:

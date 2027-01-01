@@ -6,7 +6,7 @@ from savegame_editor.resources.resource import ResourceName
 from savegame_editor.room_upgrades.upgrade_catalogue import read_upgrades
 from savegame_editor.room_upgrades.wanted_upgrades import (
     WantedUpgrades,
-    with_every_upgrade_of,
+    with_available_upgrades_of,
 )
 from savegame_window.editing.form import (
     Form,
@@ -20,11 +20,14 @@ from savegame_window.editing.pages import PAGES, change_counts
 
 def _changed_form() -> Form:
     opened = opened_form({}, {}, [], [])
-    upgrades = WantedUpgrades(available=read_upgrades().upgrades)
+    every = read_upgrades().upgrades
+    upgrades = WantedUpgrades(
+        available=every, researched=frozenset(upgrade.path for upgrade in every)
+    )
     form = with_value(opened, ResourceName("credits"), 5)
     shuffled = with_shuffled_contents(with_value(form, ResourceName("artifact"), 2))
 
-    return replace(shuffled, upgrades=with_every_upgrade_of(upgrades, "Forge"))
+    return replace(shuffled, upgrades=with_available_upgrades_of(upgrades, "Forge"))
 
 
 @pytest.mark.unit

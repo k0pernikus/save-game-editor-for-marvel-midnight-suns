@@ -108,18 +108,6 @@ def with_unfound_enabled(form: Form, category: CategoryTitle) -> Form:
     )
 
 
-def with_plenty(form: Form) -> Form:
-    return replace(
-        form,
-        rows=tuple(
-            replace(row, value=max(row.value, row.resource.plenty))
-            if row.enabled
-            else row
-            for row in form.rows
-        ),
-    )
-
-
 def with_deck(form: Form, wanted: WantedDeck) -> Form:
     return replace(
         form,

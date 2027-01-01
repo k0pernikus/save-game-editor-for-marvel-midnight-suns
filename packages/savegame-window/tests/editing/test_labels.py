@@ -11,6 +11,7 @@ from savegame_window.editing.labels import (
     ON_THE_CONTAINERS_TAB,
     ON_THE_HEROES_TAB,
     ON_THE_PAINTINGS_TAB,
+    ON_THE_QUICK_PAGE,
     ON_THE_ROOM_TABS,
     enable_label,
     letter,
@@ -35,6 +36,7 @@ def assert_every_letter_is_used_once(labels: tuple[str, ...]) -> None:
         (*ALWAYS_SHOWN, *ON_THE_BATTLE_PAGE),
         (*ALWAYS_SHOWN, *ON_THE_PAINTINGS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_ROOM_TABS),
+        (*ALWAYS_SHOWN, *ON_THE_QUICK_PAGE),
         (*ALWAYS_SHOWN[1:], CHOOSE_FOLDER),
     ],
 )

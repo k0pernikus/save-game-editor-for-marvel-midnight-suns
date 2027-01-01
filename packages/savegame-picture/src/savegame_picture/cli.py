@@ -34,16 +34,16 @@ from savegame_window.window.preview_dialog import PreviewDialog
 
 OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
-FIRST_TAB = 0
-HEROES_TAB = 5
-CLOTHES_TAB = 6
-PAINTINGS_TAB = 8
-OWN_ROOM_TAB = 9
+FIRST_TAB = 2
+HEROES_TAB = 7
+CLOTHES_TAB = 8
+PAINTINGS_TAB = 9
+OWN_ROOM_TAB = 10
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
-    3: "combat-items.png",
-    4: "containers.png",
+    5: "combat-items.png",
+    6: "containers.png",
     HEROES_TAB: "heroes.png",
 }
 LARGER_THAN_THE_SCREEN = wx.Size(4000, 4000)

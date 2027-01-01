@@ -2,7 +2,7 @@ from collections.abc import Callable, Mapping
 
 import wx
 
-from savegame_window.editing.pages import PAGE_GROUPS, PAGES
+from savegame_window.editing.pages import PAGE_GROUPS, PAGES, PageGroup
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step
 
 LIST_WIDTH = 210
@@ -37,15 +37,23 @@ class PageList(wx.TreeCtrl):
         self.SetIndent(self.FromDIP(INDENT))
         root = self.AddRoot("")
         for group in PAGE_GROUPS:
-            heading = self.AppendItem(root, group.title)
-            self.SetItemBold(heading)
+            above = self._heading(root, group)
             for page in group.pages:
-                self.items.append(self.AppendItem(heading, page))
+                self.items.append(self.AppendItem(above, page))
 
         self.ExpandAll()
         self.Bind(wx.EVT_TREE_SEL_CHANGED, self._report)
         self.Bind(wx.EVT_TREE_ITEM_COLLAPSING, lambda event: event.Veto())
         self.Bind(wx.EVT_KEY_DOWN, self._skip_headings)
+
+    def _heading(self, root: wx.TreeItemId, group: PageGroup) -> wx.TreeItemId:
+        if not group.title:
+            return root
+
+        heading = self.AppendItem(root, group.title)
+        self.SetItemBold(heading)
+
+        return heading
 
     @property
     def page(self) -> int:

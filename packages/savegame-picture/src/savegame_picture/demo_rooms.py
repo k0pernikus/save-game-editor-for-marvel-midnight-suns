@@ -73,6 +73,11 @@ DEMO_UPGRADES = WantedUpgrades(
         for upgrade in read_upgrades().upgrades
         if upgrade.title not in TO_BE_BUILT
     ),
+    researched=frozenset(
+        upgrade.path
+        for upgrade in read_upgrades().upgrades
+        if upgrade.title != "Laboratory"
+    ),
     recorded_colors=_COLORS,
     colors=_COLORS,
 )

@@ -9,12 +9,15 @@ from savegame_editor.room_upgrades.upgrade_catalogue import (
     UpgradeRoom,
 )
 
+OWN_ROOM: UpgradeRoom = "Hunter's Quarters"
+
 
 @dataclass(frozen=True, slots=True)
 class WantedUpgrades:
     available: tuple[Upgrade, ...] = ()
     built: frozenset[AssetPath] = frozenset()
     added: frozenset[AssetPath] = frozenset()
+    researched: frozenset[AssetPath] = frozenset()
     recorded_colors: Mapping[ColoredPiece, RoomColor] = field(default_factory=dict)
     colors: Mapping[ColoredPiece, RoomColor] = field(default_factory=dict)
 
@@ -73,8 +76,25 @@ def without_upgrade(wanted: WantedUpgrades, path: AssetPath) -> WantedUpgrades:
     return replace(wanted, added=wanted.added - dropped)
 
 
-def with_every_upgrade_of(wanted: WantedUpgrades, room: UpgradeRoom) -> WantedUpgrades:
-    paths = {upgrade.path for upgrade in upgrades_of(wanted, room)}
+def is_available(wanted: WantedUpgrades, upgrade: Upgrade) -> bool:
+    return upgrade.room == OWN_ROOM or upgrade.path in wanted.researched | wanted.built
+
+
+def missing_research(wanted: WantedUpgrades) -> int:
+    return sum(not is_available(wanted, upgrade) for upgrade in wanted.available)
+
+
+def with_available_upgrades_of(
+    wanted: WantedUpgrades, room: UpgradeRoom
+) -> WantedUpgrades:
+    within_reach = {
+        upgrade.path for upgrade in wanted.available if is_available(wanted, upgrade)
+    }
+    paths = {
+        upgrade.path
+        for upgrade in upgrades_of(wanted, room)
+        if within_reach.issuperset(_with_what_it_needs(wanted, upgrade.path))
+    }
 
     return replace(wanted, added=(wanted.added | paths) - wanted.built)
 

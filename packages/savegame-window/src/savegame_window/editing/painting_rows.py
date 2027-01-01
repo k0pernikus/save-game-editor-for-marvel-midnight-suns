@@ -11,9 +11,10 @@ from savegame_editor.paintings.gallery import (
     owned_paintings,
 )
 from savegame_editor.resources.paintings import Painting, read_paintings
-from savegame_editor.room_upgrades.upgrade_catalogue import UpgradeRoom
+from savegame_editor.room_upgrades.upgrade_catalogue import Upgrade, UpgradeRoom
 from savegame_editor.room_upgrades.wanted_upgrades import (
     WantedUpgrades,
+    is_available,
     is_ticked,
     upgrades_of,
 )
@@ -75,13 +76,20 @@ def painting_rows(gallery: WantedGallery) -> tuple[TickRow, ...]:
     )
 
 
+def _about_the_upgrade(wanted: WantedUpgrades, upgrade: Upgrade) -> str:
+    if is_available(wanted, upgrade):
+        return upgrade.effect
+
+    return f"{upgrade.effect} (not researched yet)"
+
+
 def upgrade_rows(wanted: WantedUpgrades, room: UpgradeRoom) -> tuple[TickRow, ...]:
     return tuple(
         TickRow(
             key=upgrade.path,
             group=upgrade.group,
             label=upgrade.title,
-            detail=upgrade.effect,
+            detail=_about_the_upgrade(wanted, upgrade),
             is_ticked=is_ticked(wanted, upgrade),
             is_locked=upgrade.path in wanted.built,
         )

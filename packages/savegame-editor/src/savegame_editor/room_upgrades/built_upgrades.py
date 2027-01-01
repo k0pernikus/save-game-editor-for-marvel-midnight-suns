@@ -105,6 +105,11 @@ def owned_upgrades(history: bytes) -> WantedUpgrades:
             for upgrade in available
             if upgrade.path in amounts and amounts[upgrade.path].value > 0
         ),
+        researched=frozenset(
+            upgrade.path
+            for upgrade in available
+            if upgrade.unlock in amounts and amounts[upgrade.unlock].value > 0
+        ),
         recorded_colors=colors,
         colors=colors,
     )

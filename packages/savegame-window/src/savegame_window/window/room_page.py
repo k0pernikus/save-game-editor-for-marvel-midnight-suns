@@ -21,8 +21,8 @@ from savegame_editor.room_upgrades.upgrade_catalogue import (
 )
 from savegame_editor.room_upgrades.wanted_upgrades import (
     WantedUpgrades,
+    with_available_upgrades_of,
     with_color,
-    with_every_upgrade_of,
     with_upgrade,
     without_upgrade,
 )
@@ -70,7 +70,7 @@ class RoomPage(wx.Panel):
         self.build_all = wx.Button(self, label=BUILD_ALL)
         self.build_all.Bind(
             wx.EVT_BUTTON,
-            lambda _: when_changed(with_every_upgrade_of(self.upgrades, room)),
+            lambda _: when_changed(with_available_upgrades_of(self.upgrades, room)),
         )
         self.buttons = [
             self.build_all,
@@ -101,7 +101,8 @@ class RoomPage(wx.Panel):
         self.empty.Show(not rows)
         self.ticks.Show(bool(rows))
         self.ticks.show(rows)
-        self.build_all.Enable(not all(row.is_ticked for row in rows))
+        wanted = with_available_upgrades_of(form.upgrades, self.room)
+        self.build_all.Enable(wanted != form.upgrades)
         self.list.FitInside()
         self.Layout()
 

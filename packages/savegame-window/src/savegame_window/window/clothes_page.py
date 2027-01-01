@@ -106,10 +106,6 @@ class ClothesPage(wx.Panel):
         self.search.SetFocus()
         self.search.SelectAll()
 
-    def switch_only_locked(self) -> None:
-        self.only_locked.SetValue(not self.only_locked.GetValue())
-        self._show_clothes()
-
     def _show_what_is_left(self) -> None:
         group = self._picked_group()
         left = len(pieces_to_unlock(self.wanted, self.wanted.heroes, group))

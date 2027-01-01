@@ -7,6 +7,8 @@ import wx
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.paintings.gallery import (
     EMPTY,
+    EVERY_ROOM,
+    SHARED_ROOMS,
     Picture,
     RoomTitle,
     WantedGallery,
@@ -29,17 +31,6 @@ from savegame_window.window.tick_list import TickList
 GAP = 8
 SCROLL_STEP = 16
 INVENTORY = "All paintings"
-SHARED_ROOMS: tuple[RoomTitle, ...] = (
-    "Common Room",
-    "War Room",
-    "Library",
-    "Caretaker's Room",
-    "Barracks",
-)
-EVERY_ROOM: tuple[RoomTitle, ...] = (
-    *SHARED_ROOMS,
-    "Hunter's Quarters",
-)
 ABOUT_THE_INVENTORY = (
     "Tick the paintings you want. The buttons for frames work on all rooms at once."
 )

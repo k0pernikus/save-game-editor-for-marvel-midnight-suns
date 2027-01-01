@@ -14,7 +14,6 @@ from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
-    PLENTY,
     PREVIEW,
     REDO,
     SAVE,
@@ -33,8 +32,9 @@ from savegame_window.window.headings import heading
 from savegame_window.window.hero_page import HeroActions, HeroPage
 from savegame_window.window.page_list import PageList
 from savegame_window.window.painting_page import PaintingPage
+from savegame_window.window.quick_page import QuickPage
 from savegame_window.window.room_page import HuntersQuartersPage, RoomPage
-from savegame_window.window.shortcuts import click
+from savegame_window.window.shortcuts import Pressable, click
 
 GAP = 8
 OTHER_ROOMS: tuple[UpgradeRoom, ...] = ("Forge", "War Room", "Yard")
@@ -94,7 +94,12 @@ class EditActions:
     ]
     offer_unfound_cards: Callable[[], None]
     upgrade_every_deck: Callable[[], None]
-    plenty: Callable[[], None]
+    change_form: Callable[
+        [
+            Form,
+        ],
+        None,
+    ]
     shuffle: Callable[[], None]
     preview: Callable[[], None]
     undo: Callable[[], None]
@@ -140,7 +145,6 @@ class EditPane(wx.Panel):
         self.editor = wx.Panel(self)
         self.list = PageList(self.editor, self.show_page)
         self.title = heading(self.editor, PAGES[0])
-        self.plenty = _button(self.editor, PLENTY, actions.plenty)
         self.book = wx.Simplebook(self.editor)
         amounts = [
             self._add_page(category.title, actions)
@@ -164,11 +168,13 @@ class EditPane(wx.Panel):
             *amounts,
             self.containers,
         ]
+        self.quick = QuickPage(self.book, actions.change_form)
         self.pages = [
+            self.quick,
+            self.battle,
             *self.amount_pages,
             self.heroes,
             self.clothes,
-            self.battle,
             self.paintings,
             *rooms,
         ]
@@ -186,8 +192,7 @@ class EditPane(wx.Panel):
         self.undo_all.SetToolTip("Take back everything that is not saved.")
         self.save = _button(self.bottom, SAVE, actions.save)
         self.save.SetToolTip("Write a new save and keep the original (Ctrl+S).")
-        self.buttons = [
-            self.plenty,
+        self.buttons: list[Pressable] = [
             self.preview,
             self.undo,
             self.redo,
@@ -196,13 +201,15 @@ class EditPane(wx.Panel):
             *[page.enable for page in (*amounts, self.containers, self.heroes)],
             *[
                 button
-                for page in (self.battle, self.paintings, *rooms)
+                for page in (self.quick, self.battle, self.paintings, *rooms)
                 for button in page.buttons
             ],
             self.containers.shuffle,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
             self.clothes.unlock,
+            self.clothes.only_locked,
+            self.quick.rewards,
         ]
         self.bottom_buttons = (
             self.preview,
@@ -238,9 +245,6 @@ class EditPane(wx.Panel):
     def _lay_out(self) -> None:
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL
-        top = wx.BoxSizer(wx.HORIZONTAL)
-        top.Add(self.title, 1, middle)
-        top.Add(self.plenty, 0, middle | wx.LEFT, gap)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.message, 1, middle)
         for button in self.bottom_buttons:
@@ -248,7 +252,7 @@ class EditPane(wx.Panel):
 
         self.bottom.SetSizer(bottom)
         page = wx.BoxSizer(wx.VERTICAL)
-        page.Add(top, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
+        page.Add(self.title, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         page.Add(self.book, 1, wx.EXPAND)
         middle_row = wx.BoxSizer(wx.HORIZONTAL)
         middle_row.Add(self.list, 0, wx.EXPAND | wx.RIGHT, gap)
@@ -362,7 +366,6 @@ class EditPane(wx.Panel):
             part.Enable(not is_busy)
 
         self.list.show_counts(change_counts(form))
-        self.plenty.Enable(not is_busy)
         self.undo.Enable(steps.can_undo and not is_busy)
         self.redo.Enable(steps.can_redo and not is_busy)
         for button in (self.preview, self.undo_all, self.save):

@@ -1,4 +1,5 @@
 from dataclasses import dataclass, replace
+from random import Random
 
 from savegame_editor.decks.card_catalogue import Card, Modification
 from savegame_editor.decks.owned_decks import (
@@ -116,6 +117,18 @@ def with_every_upgrade(wanted: WantedDeck) -> WantedDeck:
     cards = tuple(replace(held, is_upgraded=True) for held in wanted.cards)
 
     return replace(wanted, cards=cards, is_rest_upgraded=True)
+
+
+def with_random_modifications(wanted: WantedDeck, random: Random) -> WantedDeck:
+    return replace(
+        wanted,
+        cards=tuple(
+            held
+            if held.is_modified or not held.card.modifications
+            else replace(held, modification=random.choice(held.card.modifications))
+            for held in wanted.cards
+        ),
+    )
 
 
 def modification_choices(wanted: WantedDeck, place: int) -> tuple[Modification, ...]:

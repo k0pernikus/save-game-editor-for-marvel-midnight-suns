@@ -7,10 +7,12 @@ from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_window.editing.form import Form, changes
 
+QUICK_ACTIONS = "Quick actions"
 HEROES = "Decks and stats"
 CLOTHES = "Clothes"
 BATTLE_HAND = "Battle hand"
 PAINTINGS = "Paintings"
+WITHOUT_TITLE = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,8 +22,9 @@ class PageGroup:
 
 
 PAGE_GROUPS = (
+    PageGroup(title=WITHOUT_TITLE, pages=(QUICK_ACTIONS, BATTLE_HAND)),
     PageGroup(title="Items", pages=tuple(category.title for category in CATEGORIES)),
-    PageGroup(title="Heroes", pages=(HEROES, CLOTHES, BATTLE_HAND)),
+    PageGroup(title="Heroes", pages=(HEROES, CLOTHES)),
     PageGroup(title="Abbey", pages=(PAINTINGS, *ROOMS)),
 )
 PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
@@ -54,6 +57,7 @@ def change_counts(form: Form) -> Mapping[str, int]:
     worn = len(wanted.wardrobe.changed_garments)
 
     return {
+        QUICK_ACTIONS: 0,
         **amounts,
         HEROES: cards + stats + worn,
         CLOTHES: len(wanted.wardrobe.gained),

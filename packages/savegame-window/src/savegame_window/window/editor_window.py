@@ -30,7 +30,6 @@ from savegame_window.editing.form import (
     with_deck,
     with_every_deck_upgraded,
     with_hand,
-    with_plenty,
     with_rooms,
     with_shuffled_contents,
     with_stats,
@@ -147,7 +146,7 @@ class EditorWindow(wx.Frame):
                 change_hand=self._change_hand,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
-                plenty=self._plenty,
+                change_form=self._change_form,
                 shuffle=self._shuffle,
                 preview=self._preview,
                 undo=self._undo,
@@ -418,9 +417,6 @@ class EditorWindow(wx.Frame):
 
     def _upgrade_every_deck(self) -> None:
         self._show_decks(with_every_deck_upgraded(self.form))
-
-    def _plenty(self) -> None:
-        self._change_form(with_plenty(self.form))
 
     def _shuffle(self) -> None:
         self._change_form(with_shuffled_contents(self.form))

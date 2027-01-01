@@ -7,12 +7,11 @@ from form_assertions import (
     assert_enabled_reagents,
 )
 
-from savegame_editor.resources.catalogue import GIFTS, REAGENTS
+from savegame_editor.resources.catalogue import REAGENTS
 from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import (
     Form,
     opened_form,
-    with_plenty,
     with_shuffled_contents,
     with_unfound_enabled,
     with_value,
@@ -60,24 +59,6 @@ def test_enabling_unfound_reagents_makes_all_of_them_editable() -> None:
 
 
 @pytest.mark.unit
-def test_plenty_neither_lowers_an_amount_nor_fills_an_unfound_one() -> None:
-    form = _opened(
-        {
-            CREDITS: 90_000,
-            WOLFSBANE: 6,
-        }
-        | {gift.name: gift.plenty for gift in GIFTS.resources}
-    )
-
-    assert_changes(
-        with_plenty(form),
-        {
-            WOLFSBANE: 99,
-        },
-    )
-
-
-@pytest.mark.unit
 def test_a_shuffle_is_not_lost_by_a_later_edit() -> None:
     form = _opened(
         {
@@ -86,21 +67,3 @@ def test_a_shuffle_is_not_lost_by_a_later_edit() -> None:
     )
 
     assert_contents_are_shuffled(with_value(with_shuffled_contents(form), ARTIFACT, 3))
-
-
-@pytest.mark.unit
-def test_plenty_gives_no_combat_item_the_save_does_not_know() -> None:
-    known = ResourceName("healing-salve")
-    form = _opened(
-        {
-            known: 0,
-        }
-        | {gift.name: gift.plenty for gift in GIFTS.resources}
-    )
-
-    assert_changes(
-        with_plenty(form),
-        {
-            known: 5,
-        },
-    )

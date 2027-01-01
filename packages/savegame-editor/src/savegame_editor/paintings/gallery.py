@@ -17,6 +17,17 @@ type RoomTitle = Literal[
     "Caretaker's Room",
     "Barracks",
 ]
+SHARED_ROOMS: tuple[RoomTitle, ...] = (
+    "Common Room",
+    "War Room",
+    "Library",
+    "Caretaker's Room",
+    "Barracks",
+)
+EVERY_ROOM: tuple[RoomTitle, ...] = (
+    *SHARED_ROOMS,
+    "Hunter's Quarters",
+)
 EMPTY = sentinel("EMPTY")
 ALWAYS_THERE = sentinel("ALWAYS_THERE")
 type Picture = Painting | EMPTY

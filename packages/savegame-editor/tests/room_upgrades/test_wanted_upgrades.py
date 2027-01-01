@@ -1,10 +1,12 @@
+from dataclasses import replace
+
 import pytest
 
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.room_upgrades.upgrade_catalogue import read_upgrades
 from savegame_editor.room_upgrades.wanted_upgrades import (
     WantedUpgrades,
-    with_every_upgrade_of,
+    with_available_upgrades_of,
     with_upgrade,
     without_upgrade,
 )
@@ -55,9 +57,29 @@ def test_a_built_upgrade_cannot_be_taken_back() -> None:
 
 
 @pytest.mark.unit
-def test_unlocking_a_room_leaves_the_other_rooms_alone() -> None:
-    wanted = with_every_upgrade_of(_wanted("Whisper Web"), "War Room")
+def test_only_researched_upgrades_of_the_room_are_built_in_bulk() -> None:
+    wanted = replace(
+        _wanted("Item Bench"),
+        researched=frozenset(
+            _path(title) for title in ("Armory", "Item Bench III", "Crucible")
+        ),
+    )
+
+    assert_added(
+        with_available_upgrades_of(wanted, "Forge"),
+        {
+            "Armory",
+        },
+    )
+
+
+@pytest.mark.unit
+def test_the_own_room_needs_no_research() -> None:
+    wanted = with_available_upgrades_of(_wanted(), "Hunter's Quarters")
 
     assert {upgrade.room for upgrade in wanted.added_upgrades} == {
-        "War Room",
+        "Hunter's Quarters",
     }
+    assert len(wanted.added_upgrades) == len(
+        [upgrade for upgrade in UPGRADES if upgrade.room == "Hunter's Quarters"]
+    )
