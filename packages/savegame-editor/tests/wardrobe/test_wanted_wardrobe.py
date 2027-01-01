@@ -11,10 +11,10 @@ from savegame_editor.wardrobe.wanted_wardrobe import (
     WantedWardrobe,
     ready_to_wear,
     wearable,
-    with_piece,
+    with_pieces,
     with_unlocked,
     with_worn,
-    without_piece,
+    without_pieces,
 )
 
 BLADE = HeroName("Character_HR_BLAD")
@@ -150,7 +150,15 @@ def test_everything_leaves_out_a_dlc_the_save_does_not_have() -> None:
 def test_a_suit_of_a_missing_dlc_cannot_be_ticked() -> None:
     before = _wardrobe()
 
-    assert with_piece(before, _piece("TacticalOutfit_HR_BLAD_1602")) == before
+    assert (
+        with_pieces(
+            before,
+            [
+                _piece("TacticalOutfit_HR_BLAD_1602"),
+            ],
+        )
+        == before
+    )
 
 
 @pytest.mark.unit
@@ -228,9 +236,27 @@ def test_going_back_to_the_old_suit_is_no_change() -> None:
 @pytest.mark.unit
 def test_an_unticked_suit_is_taken_off() -> None:
     suit = _piece("TacticalOutfit_HR_BLAD_MidnightSun")
-    dressed = with_worn(with_piece(_wardrobe(), suit), BLADE, "Suit", suit)
+    dressed = with_worn(
+        with_pieces(
+            _wardrobe(),
+            [
+                suit,
+            ],
+        ),
+        BLADE,
+        "Suit",
+        suit,
+    )
 
-    assert without_piece(dressed, suit).change_count == 0
+    assert (
+        without_pieces(
+            dressed,
+            [
+                suit,
+            ],
+        ).change_count
+        == 0
+    )
 
 
 @pytest.mark.unit
@@ -307,3 +333,32 @@ def test_a_dlc_suit_that_only_costs_gloss_is_unlocked_with_its_colors() -> None:
 
     assert suit in wanted.gained_pieces
     assert _piece("HeroSkinPalette_HR_BLAD_1602_01") in wanted.gained_pieces
+
+
+@pytest.mark.unit
+def test_the_missing_helmet_of_a_suit_worn_from_the_start_is_no_change() -> None:
+    start = _wardrobe()
+    dark = _piece("TacticalOutfit_HR_HNTR_Dark")
+    look = Look(
+        hero=PLAYER,
+        worn={
+            **start.looks[PLAYER].worn,
+            "Suit": dark,
+        },
+    )
+    looks = {
+        **start.looks,
+        PLAYER: look,
+    }
+
+    opened = replace(
+        start,
+        owned=start.owned
+        | {
+            dark.path,
+        },
+        recorded=looks,
+        looks=looks,
+    )
+
+    assert opened.change_count == 0

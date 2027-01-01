@@ -22,16 +22,13 @@ from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import FILL_FRAMES, SHUFFLE_FRAMES, TICK_ALL
 from savegame_window.editing.painting_rows import painting_rows
-from savegame_window.editing.tab_rows import next_enabled
-from savegame_window.window.focus import focus_kept
 from savegame_window.window.frame_list import FrameActions, FrameList
-from savegame_window.window.shortcuts import NO_ARROW, arrow_step
-from savegame_window.window.tab_bar import TabBar
+from savegame_window.window.side_list import SideList
 from savegame_window.window.tick_list import TickList
 
 GAP = 8
 SCROLL_STEP = 16
-INVENTORY = "Inventory"
+INVENTORY = "All paintings"
 SHARED_ROOMS: tuple[RoomTitle, ...] = (
     "Common Room",
     "War Room",
@@ -43,7 +40,9 @@ EVERY_ROOM: tuple[RoomTitle, ...] = (
     *SHARED_ROOMS,
     "Hunter's Quarters",
 )
-ABOUT_THE_INVENTORY = "Here, the buttons for frames work on all rooms at once."
+ABOUT_THE_INVENTORY = (
+    "Tick the paintings you want. The buttons for frames work on all rooms at once."
+)
 ABOUT_THE_FRAMES = (
     "Random paintings always fit the shape of the frame, and only repeat if you have "
     "too few of that shape."
@@ -96,8 +95,7 @@ class PaintingPage(wx.Panel):
         self.when_changed = when_changed
         self.gallery = WantedGallery()
         self.shown = 0
-        self.places = TabBar(self, self.go_to)
-        self.places.Bind(wx.EVT_CHAR_HOOK, self._pick_by_arrow)
+        self.places = SideList(self, "Rooms", self.go_to)
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
         self.paintings = TickList(self.list, self._tick)
@@ -120,18 +118,20 @@ class PaintingPage(wx.Panel):
     def _lay_out(self) -> None:
         gap = self.FromDIP(GAP)
         content = wx.BoxSizer(wx.VERTICAL)
-        content.Add(self.paintings, 0, wx.EXPAND | wx.ALL, gap)
-        content.Add(self.frames, 0, wx.EXPAND | wx.ALL, gap)
+        content.Add(self.paintings, 0, wx.EXPAND)
+        content.Add(self.frames, 0, wx.EXPAND)
         self.list.SetSizer(content)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         for button in self.buttons:
             bottom.Add(button, 0, wx.RIGHT, gap)
 
-        layout = wx.BoxSizer(wx.VERTICAL)
+        right = wx.BoxSizer(wx.VERTICAL)
+        right.Add(self.list, 1, wx.EXPAND)
+        right.Add(self.about, 0, wx.TOP | wx.BOTTOM, gap)
+        right.Add(bottom)
+        layout = wx.BoxSizer(wx.HORIZONTAL)
         layout.Add(self.places, 0, wx.EXPAND | wx.ALL, gap)
-        layout.Add(self.list, 1, wx.EXPAND)
-        layout.Add(self.about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
-        layout.Add(bottom, 0, wx.ALL, gap)
+        layout.Add(right, 1, wx.EXPAND | wx.ALL, gap)
         self.SetSizer(layout)
 
     def _rooms(self) -> tuple[RoomTitle, ...]:
@@ -159,19 +159,8 @@ class PaintingPage(wx.Panel):
 
     def go_to(self, number: int) -> None:
         self.shown = number
-        with focus_kept(self.places.SetFocus):
-            self.places.SetFocus()
-            self._show()
-            self.list.Scroll(0, 0)
-
-    def _pick_by_arrow(self, event: wx.KeyEvent) -> None:
-        step = arrow_step(event)
-        if step is NO_ARROW:
-            event.Skip()
-
-            return
-
-        self.go_to(next_enabled(self.places.enabled, self.shown, step))
+        self._show()
+        self.list.Scroll(0, 0)
 
     def start(self) -> None:
         self.places.SetFocus()
@@ -181,7 +170,7 @@ class PaintingPage(wx.Panel):
             INVENTORY,
             *SHARED_ROOMS,
         ]
-        self.places.show(titles, self.shown, (True,) * len(titles))
+        self.places.show(titles, self.shown)
         is_inventory = self.shown == 0
         self.paintings.Show(is_inventory)
         self.frames.Show(not is_inventory)

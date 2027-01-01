@@ -26,12 +26,6 @@ def with_alt(letter: str, action: Callable[[], None]) -> Shortcut:
     return Shortcut(modifiers=wx.ACCEL_ALT, key=ord(letter), action=action)
 
 
-def with_alt_shift(letter: str, action: Callable[[], None]) -> Shortcut:
-    return Shortcut(
-        modifiers=wx.ACCEL_ALT | wx.ACCEL_SHIFT, key=ord(letter), action=action
-    )
-
-
 def arrow_step(event: wx.KeyEvent) -> int | NO_ARROW:
     match event.GetModifiers(), event.GetKeyCode():
         case (wx.MOD_NONE, wx.WXK_RIGHT | wx.WXK_DOWN):

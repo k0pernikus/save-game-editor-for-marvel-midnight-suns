@@ -45,9 +45,9 @@ class WantedWardrobe:
 
     @property
     def gained(self) -> frozenset[AssetPath]:
-        worn = [piece for look in self.looks.values() for piece in look.worn.values()]
-        helmets = [helmet for piece in worn for helmet in piece.helmets]
-        needed = {piece.path for piece in worn}.union(helmets)
+        picked = [change.after for change in self.changed_garments]
+        helmets = [helmet for piece in picked for helmet in piece.helmets]
+        needed = {piece.path for piece in picked}.union(helmets)
 
         return (self.added | needed) - self.owned
 
@@ -121,26 +121,23 @@ def _with_added(wanted: WantedWardrobe, paths: Collection[AssetPath]) -> WantedW
     return replace(wanted, added=(wanted.added | set(paths) | helmets) - wanted.owned)
 
 
-def with_piece(wanted: WantedWardrobe, piece: Piece) -> WantedWardrobe:
-    if needs_a_dlc(wanted, piece):
-        return wanted
-
+def with_pieces(wanted: WantedWardrobe, pieces: Collection[Piece]) -> WantedWardrobe:
     return _with_added(
-        wanted,
-        [
-            piece.path,
-        ],
+        wanted, [piece.path for piece in pieces if not needs_a_dlc(wanted, piece)]
     )
 
 
-def without_piece(wanted: WantedWardrobe, piece: Piece) -> WantedWardrobe:
-    dropped = frozenset((piece.path, *piece.helmets))
+def without_pieces(wanted: WantedWardrobe, pieces: Collection[Piece]) -> WantedWardrobe:
+    helmets = {helmet for piece in pieces for helmet in piece.helmets}
+    dropped = helmets.union(piece.path for piece in pieces) - wanted.owned
 
     return replace(
         wanted,
         added=wanted.added - dropped,
         looks={
-            hero: wanted.recorded[hero] if piece in look.worn.values() else look
+            hero: wanted.recorded[hero]
+            if any(piece.path in dropped for piece in look.worn.values())
+            else look
             for hero, look in wanted.looks.items()
         },
     )

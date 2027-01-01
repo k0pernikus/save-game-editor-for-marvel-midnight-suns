@@ -7,7 +7,11 @@ from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import latest_fields, object_versions
 from savegame_editor.containers.purchases import paid_pieces
-from savegame_editor.containers.roster import PLAYER_CLASS, roster_ids
+from savegame_editor.containers.roster import (
+    HERO_LABELS,
+    PLAYER_CLASS,
+    roster_ids,
+)
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.amounts import current_amounts
 from savegame_editor.inventory.asset_path import AssetPath
@@ -104,7 +108,7 @@ def hero_outfits(history: bytes) -> tuple[HeroOutfit, ...]:
             object_id=ids_in(value)[0].number,
         )
         for hero, number in roster_ids(history).items()
-        if number in outfits
+        if hero in HERO_LABELS and number in outfits
         for key, value in outfits[number].entries.items()
         if _short(path_in(key)) in OUTFIT_NAMES
     )

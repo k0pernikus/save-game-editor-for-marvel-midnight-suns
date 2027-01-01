@@ -13,6 +13,7 @@ from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
+    CLOTHES,
     HEROES,
     PAINTINGS,
     PLENTY,
@@ -25,6 +26,7 @@ from savegame_window.editing.labels import (
 )
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
+from savegame_window.window.clothes_page import ClothesPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
@@ -132,17 +134,14 @@ class EditPane(wx.Panel):
             ),
         )
         self.notebook.AddPage(self.heroes, tab_title(HEROES))
+        self.clothes = ClothesPage(self.notebook, actions.change_wardrobe)
+        self.notebook.AddPage(self.clothes, tab_title(CLOTHES))
         rooms = self._add_rooms(actions)
-        page_colour = self.notebook.GetThemeBackgroundColour()
-        if page_colour.IsOk():
-            self.heroes.heroes.SetBackgroundColour(page_colour)
-            self.heroes.views.SetBackgroundColour(page_colour)
-            self.paintings.places.SetBackgroundColour(page_colour)
-
         self.pages = [
             *amounts,
             self.containers,
             self.heroes,
+            self.clothes,
             self.paintings,
             *rooms,
         ]
@@ -165,7 +164,7 @@ class EditPane(wx.Panel):
             self.containers.shuffle,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
-            *self.heroes.wardrobe.buttons.values(),
+            self.clothes.unlock,
         ]
         font = self.save.GetFont()
         self.save.SetFont(font.Bold())
@@ -276,15 +275,6 @@ class EditPane(wx.Panel):
     def _is_on_heroes(self) -> bool:
         return self.notebook.GetCurrentPage() == self.heroes
 
-    def go_to_hero(self, pressed: str) -> None:
-        if not self.heroes.has_hero(pressed):
-            return
-
-        if not self._is_on_heroes():
-            self.go_to_tab(self.pages.index(self.heroes))
-
-        self.heroes.pick_letter(pressed)
-
     def move_hero(self, step: int) -> None:
         if self._is_on_heroes():
             self.heroes.move(step)
@@ -292,10 +282,6 @@ class EditPane(wx.Panel):
     def go_to_stats(self) -> None:
         if self._is_on_heroes():
             self.heroes.go_to_stats()
-
-    def go_to_clothes(self) -> None:
-        if self._is_on_heroes():
-            self.heroes.go_to_clothes()
 
     def show_prompt(self, text: str) -> None:
         self.prompt.SetLabel(text)

@@ -1,49 +1,72 @@
-from itertools import groupby
-
 import pytest
 
-from savegame_editor.containers.kits import PLAYER
+from savegame_editor.containers.kits import PLAYER, HeroName
+from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.wardrobe.clothes import read_clothes
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
-from savegame_window.editing.clothes_rows import ClothesRow, clothes_rows
+from savegame_window.editing.clothes_rows import ClothesGroup, clothes_groups
+
+BLADE = HeroName("Character_HR_BLAD")
 
 
-def _suits() -> list[ClothesRow]:
-    pieces = tuple(piece for piece in read_clothes() if piece.source != "Story")
-    rows = clothes_rows(WantedWardrobe(pieces=pieces), PLAYER)
+def _groups() -> dict[str, ClothesGroup]:
+    pieces = tuple(
+        piece
+        for piece in read_clothes()
+        if piece.hero
+        in {
+            PLAYER,
+            BLADE,
+        }
+        and piece.source != "Story"
+    )
 
-    return [row for row in rows if row.piece.kind == "Suit"]
+    return {
+        group.title: group for group in clothes_groups(WantedWardrobe(pieces=pieces))
+    }
 
 
 @pytest.mark.unit
-def test_suits_of_one_kind_of_challenge_stand_together() -> None:
-    groups = {
-        kind: [row.piece.title for row in rows]
-        for kind, rows in groupby(_suits(), key=lambda row: row.kind)
+def test_challenge_suits_come_first_grouped_by_type() -> None:
+    suits = {
+        title: [row.title for row in group.rows]
+        for title, group in _groups().items()
+        if title not in HERO_LABELS.values()
     }
 
-    assert groups == {
-        "Suit": [
-            "Hunter",
+    assert suits == {
+        "Legendary challenges": [
+            "The Hunter, Midnight Sun",
+            "Blade, Midnight Sun",
         ],
-        "Suit, Research": [
-            "Borderline",
-            "High Tech",
+        "Balance": [
+            "The Hunter, Dark",
+            "The Hunter, Light",
         ],
-        "Suit, Balance": [
-            "Dark",
-            "Light",
+        "Quests": [
+            "The Hunter, Demonchylde",
+            "The Hunter, Faithbreaker",
+            "The Hunter, Super",
         ],
-        "Suit, Quest": [
-            "Demonchylde",
-            "Faithbreaker",
-            "Super",
+        "Research": [
+            "The Hunter, Borderline",
+            "The Hunter, High Tech",
         ],
-        "Suit, Collection": [
-            "Ancestral",
-            "Salem",
-        ],
-        "Suit, Legendary": [
-            "Midnight Sun",
+        "Collections": [
+            "The Hunter, Ancestral",
+            "The Hunter, Salem",
         ],
     }
+
+
+@pytest.mark.unit
+def test_every_piece_is_listed_once() -> None:
+    listed = [row.piece.path for group in _groups().values() for row in group.every_row]
+
+    assert len(listed) == len(set(listed))
+    assert [part.title for part in _groups()["Blade"].parts] == [
+        "Suits",
+        "Suit colors",
+        "Casual",
+        "Swimwear",
+    ]

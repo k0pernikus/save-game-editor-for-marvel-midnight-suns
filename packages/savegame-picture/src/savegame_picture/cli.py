@@ -26,6 +26,7 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.progress import Progress
+from savegame_window.window.clothes_page import ClothesPage
 from savegame_window.window.editor_window import TITLE, EditorWindow
 from savegame_window.window.preview_dialog import PreviewDialog
 
@@ -33,8 +34,9 @@ OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
 FIRST_TAB = 0
 HEROES_TAB = 5
-PAINTINGS_TAB = 6
-OWN_ROOM_TAB = 7
+CLOTHES_TAB = 6
+PAINTINGS_TAB = 7
+OWN_ROOM_TAB = 8
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
@@ -97,8 +99,11 @@ def _demo_window(form: Form) -> EditorWindow:
 
 def _tab_list(window: EditorWindow, tab: int) -> wx.ScrolledWindow:
     window.editing.notebook.ChangeSelection(tab)
-
-    return window.editing.pages[tab].list
+    match window.editing.pages[tab]:
+        case ClothesPage():
+            raise PictureError("the clothes scroll on their own")
+        case page:
+            return page.list
 
 
 def _missing_height(window: EditorWindow, tab: int) -> int:
@@ -148,13 +153,11 @@ def _draw_preview(window: EditorWindow, folder: Path) -> None:
 
 
 def _draw_clothes(window: EditorWindow, folder: Path) -> None:
-    heroes = window.editing.heroes
-    window.editing.go_to_tab(HEROES_TAB)
-    heroes.move(SECOND)
-    window.editing.go_to_clothes()
+    window.editing.go_to_tab(CLOTHES_TAB)
+    for title in ("Legendary challenges", "Balance"):
+        window.editing.clothes.tree.open_group(title)
+
     save_picture(window, folder / "clothes.png")
-    heroes.move(-SECOND)
-    window.editing.go_to_stats()
 
 
 def _draw_rooms(window: EditorWindow, folder: Path) -> None:

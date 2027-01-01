@@ -1,7 +1,3 @@
-from collections.abc import Mapping
-
-from savegame_editor.wardrobe.wanted_wardrobe import Group
-
 FOUND_SAVES = "Foun&d saves"
 CHOOSE_FOLDER = "Choose fol&der..."
 PLENTY = "Give &me plenty of each"
@@ -9,20 +5,13 @@ PREVIEW = "Pre&view"
 UNDO = "&Undo"
 UNDO_ALL = "U&ndo all"
 SAVE = "&Save as new save"
-SHUFFLE = "Shuffle c&ontents"
+SHUFFLE = "Shuff&le contents"
 UPGRADE_DECK = "Upgrade a&ll"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
-CARDS_AND_STATS = "Cards and stats"
-CLOTHES = "Cl&othes"
-UNLOCK_CLOTHES: Mapping[Group, str] = {
-    "No challenges": "All &but challenges",
-    "Everything": "Unloc&k all",
-    "Findable": "Findab&le ones",
-    "Earned": "&Earned ones",
-    "Colors": "&Just colors",
-}
+UNLOCK = "Unloc&k"
 HEROES = "Heroes"
+CLOTHES = "Clothes"
 CONTAINERS = "Containers"
 PAINTINGS = "Paintings"
 TICK_ALL = "&Tick all paintings"
@@ -36,30 +25,12 @@ TAB_TITLES = (
     "Combat &items",
     "&Containers",
     "&Heroes",
+    "Cl&othes",
     "&Paintings",
     "Hunter's &Quarters",
     "&Forge",
     "&War Room",
     "&Yard",
-)
-HERO_TITLES = (
-    "The &Hunter",
-    "&Blade",
-    "Captain &America",
-    "&Captain Marvel",
-    "&Deadpool",
-    "D&octor Strange",
-    "&Ghost Rider",
-    "Hul&k",
-    "&Iron Man",
-    "&Magik",
-    "Mo&rbius",
-    "&Nico Minoru",
-    "Scar&let Witch",
-    "&Spider-Man",
-    "S&torm",
-    "&Venom",
-    "&Wolverine",
 )
 
 
@@ -96,13 +67,8 @@ ON_THE_HEROES_TAB = (
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
     STATS,
-    CLOTHES,
 )
-AMONG_THE_CLOTHES = (
-    *UNLOCK_CLOTHES.values(),
-    STATS,
-    CLOTHES,
-)
+ON_THE_CLOTHES_TAB = (UNLOCK,)
 
 
 def without_letter(label: str) -> str:
@@ -115,7 +81,7 @@ def letter(label: str) -> str:
     return label[marked].upper()
 
 
-_TITLES = {without_letter(title): title for title in (*TAB_TITLES, *HERO_TITLES)}
+_TITLES = {without_letter(title): title for title in TAB_TITLES}
 
 
 def tab_title(name: str) -> str:

@@ -36,9 +36,7 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.labels import (
-    CLOTHES,
     FOUND_SAVES,
-    HERO_TITLES,
     STATS,
     TAB_TITLES,
     letter,
@@ -70,21 +68,20 @@ from savegame_window.window.shortcuts import (
     Shortcut,
     use_shortcuts,
     with_alt,
-    with_alt_shift,
     with_ctrl,
     with_ctrl_shift,
 )
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
-WINDOW_WIDTH = 1190
+WINDOW_WIDTH = 1260
 WINDOW_HEIGHT = 740
-SMALLEST_WIDTH = 1170
+SMALLEST_WIDTH = 1240
 SMALLEST_HEIGHT = 420
 RESIZING_ENDS_AFTER = 250
 ORIGINAL_IS_SAFE = "Your original save stays as it is."
 SAVED = "Saved. Load this save from the game's menu."
-DIGITS = "1234567890-"
+DIGITS = "1234567890"
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
 NO_COPY_YET = sentinel("NO_COPY_YET")
 
@@ -170,22 +167,13 @@ class EditorWindow(wx.Frame):
     def _shortcuts(self) -> list[Shortcut]:
         editing = self.editing
         tabs = [
-            shortcut
+            with_alt(letter(title), self._in_editor(editing.go_to_tab, number))
             for number, title in enumerate(TAB_TITLES)
-            for shortcut in (
-                with_ctrl(
-                    ord(DIGITS[number]), self._in_editor(editing.go_to_tab, number)
-                ),
-                with_alt(letter(title), self._in_editor(editing.go_to_tab, number)),
-            )
         ]
-        heroes = [
-            with_alt_shift(
-                letter(title), self._in_editor(editing.go_to_hero, letter(title))
-            )
-            for title in HERO_TITLES
+        digits = [
+            with_ctrl(ord(digit), self._in_editor(editing.go_to_tab, number))
+            for number, digit in enumerate(DIGITS)
         ]
-
         buttons = [
             with_alt(pressed, self._in_editor(editing.press_button, pressed))
             for pressed in editing.button_letters()
@@ -193,7 +181,7 @@ class EditorWindow(wx.Frame):
 
         return [
             *tabs,
-            *heroes,
+            *digits,
             *buttons,
             with_ctrl(wx.WXK_TAB, self._in_editor(editing.move_tab, 1)),
             with_ctrl_shift(wx.WXK_TAB, self._in_editor(editing.move_tab, -1)),
@@ -202,7 +190,6 @@ class EditorWindow(wx.Frame):
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
             with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
-            with_alt(letter(CLOTHES), self._in_editor(editing.go_to_clothes)),
             with_alt(letter(FOUND_SAVES), self._go_to_saves),
         ]
 
@@ -375,7 +362,11 @@ class EditorWindow(wx.Frame):
         self._change_form(with_rooms(self.form, self.form.gallery, wanted))
 
     def _change_wardrobe(self, wanted: WantedWardrobe) -> None:
-        self._show_decks(with_clothes(self.form, wanted))
+        self._take_step(with_clothes(self.form, wanted))
+        with focus_kept(self.editing.start):
+            self.editing.heroes.show(self.form)
+            self.editing.clothes.show(self.form)
+            self._show_progress()
 
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))

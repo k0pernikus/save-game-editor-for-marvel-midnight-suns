@@ -30,17 +30,13 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 
 ![The deck and the stats of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
 
-**Clothes** on the same tab shows what a hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Pick something else, or unlock more, for one hero or for all:
+Further down you choose what the hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Picking something you do not have yet unlocks it.
 
-- **All but challenges** unlocks everything except suits with a task, such as the Midnight Sun challenges. You neither have to find nor buy anything.
-- **Unlock all** includes those suits.
-- **Findable ones** are clothes you can get from caches and chests.
-- **Earned ones** are rewards for challenges, research, friendship and the story.
-- **Just colors** unlocks the colors of all suits, but no suits.
+Under **Clothes** you unlock clothes, so you neither have to find them nor pay gloss for each one. Suits with a challenge come first, sorted by kind, then the clothes of each hero. Tick single pieces or whole groups, or pick what you want below the list and press **Unlock**. **Everything but challenges** leaves the suits with a challenge for you to earn.
 
-Suits of a DLC only work if your save has them. Clothes you have but still need to buy say **Yours, but costs gloss**. Tick them or press a button, and they cost nothing.
+Suits of a DLC only work if your save has them.
 
-![The clothes of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
+![The clothes in the editor](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
 
 Under **Paintings** you tick paintings you want to own and hang them in the rooms of the Abbey. **Fill empty frames** and **Shuffle all frames** pick paintings that fit the shape of the frame, for one room or for all of them.
 
@@ -57,8 +53,8 @@ Under **Paintings** you tick paintings you want to own and hang them in the room
 | <kbd>Alt</kbd> + underlined letter | Presses that button or opens that tab. Windows shows the lines once you press <kbd>Alt</kbd>. |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> | Next tab, or straight to one |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero, in the same field |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, then a hero's letter | Opens that hero. <kbd>Alt</kbd>+<kbd>Shift</kbd> + letter does it from anywhere. |
-| <kbd>Alt</kbd>+<kbd>O</kbd>, <kbd>Alt</kbd>+<kbd>T</kbd> | Shows the clothes or the stats of the hero |
+| <kbd>Alt</kbd>+<kbd>H</kbd>, then the start of a name | Opens that hero |
+| <kbd>Alt</kbd>+<kbd>T</kbd> | Jumps to the stats of the hero |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Saves as a new save, takes back the last step |
 
 ## Linux and Steam Deck
