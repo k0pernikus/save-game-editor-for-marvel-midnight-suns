@@ -34,6 +34,14 @@ class UnreadableSave:
 type ListedSave = CampaignSave | UnreadableSave
 
 
+def is_readable(save: ListedSave) -> bool:
+    match save:
+        case CampaignSave():
+            return True
+        case UnreadableSave():
+            return False
+
+
 def is_campaign_save(beginning: bytes) -> bool:
     return beginning[:MAGIC_SIZE] == CAMPAIGN_MAGIC
 

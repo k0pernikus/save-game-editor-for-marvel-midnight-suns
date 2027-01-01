@@ -46,4 +46,5 @@ def main() -> None:
         f"{TITLE} ({running_version()})",
     )
     window.Show()
+    window.open_newest()
     app.MainLoop()

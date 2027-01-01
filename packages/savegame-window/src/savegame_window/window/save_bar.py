@@ -4,16 +4,15 @@ from pathlib import Path
 import wx
 
 from savegame_editor.save_folder.campaign_saves import ListedSave
-from savegame_window.editing.labels import CHOOSE_FOLDER, FOUND_SAVES
-from savegame_window.window.headings import heading
-from savegame_window.window.save_list import SaveList
+from savegame_window.editing.labels import CHOOSE_FOLDER, OPENED_SAVE
+from savegame_window.window.save_choice import SaveChoice
 
 GAP = 8
-LIST_WIDTH = 380
+CHOICE_WIDTH = 420
 NO_SAVES = "No saves found. Choose the folder they are in."
 
 
-class SavePane(wx.Panel):
+class SaveBar(wx.Panel):
     def __init__(
         self,
         parent: wx.Window,
@@ -28,44 +27,51 @@ class SavePane(wx.Panel):
         super().__init__(parent)
         self.when_choosing = when_choosing
         gap = self.FromDIP(GAP)
-        self.list = SaveList(self, when_picked)
+        self.label = wx.StaticText(self, label=OPENED_SAVE)
+        self.choice = SaveChoice(self, when_picked)
+        self.choice.SetMinSize(self.FromDIP(wx.Size(CHOICE_WIDTH, -1)))
         self.problem = wx.StaticText(self, label=NO_SAVES)
-        self.reason = wx.StaticText(self, style=wx.ST_ELLIPSIZE_MIDDLE)
         self.choose = wx.Button(self, label=CHOOSE_FOLDER)
         self.choose.Bind(wx.EVT_BUTTON, lambda _: when_choosing())
-        layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(heading(self, FOUND_SAVES), 0, wx.BOTTOM, gap)
-        layout.Add(self.list, 1, wx.EXPAND)
-        layout.Add(self.problem, 0, wx.BOTTOM, gap)
-        layout.Add(self.reason, 0, wx.EXPAND | wx.BOTTOM, gap)
-        layout.Add(self.choose)
+        self.reason = wx.StaticText(self, style=wx.ST_ELLIPSIZE_MIDDLE)
+        layout = wx.BoxSizer(wx.HORIZONTAL)
+        middle = wx.ALIGN_CENTER_VERTICAL
+        for control in (self.label, self.choice, self.problem, self.choose):
+            layout.Add(control, 0, middle | wx.RIGHT, gap)
+
+        layout.Add(self.reason, 1, middle)
         self.SetSizer(layout)
-        self.SetMinSize(self.FromDIP(wx.Size(LIST_WIDTH, -1)))
 
     def _show_problem(self, *, is_wrong: bool) -> None:
-        self.list.Show(not is_wrong)
-        self.problem.Show(is_wrong)
-        self.reason.Show(is_wrong)
-        self.choose.Show(is_wrong)
+        for control in (self.label, self.choice):
+            control.Show(not is_wrong)
+
+        for control in (self.problem, self.choose, self.reason):
+            control.Show(is_wrong)
+
         self.Layout()
+
+    @property
+    def saves(self) -> list[ListedSave]:
+        return self.choice.saves
 
     def show(self, saves: list[ListedSave]) -> None:
         self._show_problem(is_wrong=False)
-        if saves != self.list.saves:
-            self.list.show(saves)
+        if saves != self.saves:
+            self.choice.show(saves)
 
     def show_none(self, reason: str) -> None:
-        self.list.show([])
+        self.choice.show([])
         self.reason.SetLabel(reason)
         self.reason.SetToolTip(reason)
         self._show_problem(is_wrong=True)
 
     def select(self, path: Path) -> None:
-        self.list.select(path)
+        self.choice.select(path)
 
     def start(self) -> None:
-        if self.list.IsShown():
-            self.list.SetFocus()
+        if self.choice.IsShown():
+            self.choice.SetFocus()
 
             return
 

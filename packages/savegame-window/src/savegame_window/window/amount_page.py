@@ -14,16 +14,21 @@ FIELD_WIDTH = 130
 SCROLL_STEP = 16
 COLUMNS = 3
 NOT_FOUND = "not found yet"
+CHANGED = wx.SYS_COLOUR_HOTLIGHT
 
 
 def _note(row: Row) -> str:
     if not row.enabled:
         return NOT_FOUND
 
-    if row.carried > 0:
-        return f"+{row.carried} equipped"
+    parts = []
+    if row.is_changed:
+        parts.append(f"was {row.recorded}")
 
-    return ""
+    if row.carried > 0:
+        parts.append(f"+{row.carried} equipped")
+
+    return ", ".join(parts)
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,7 +65,7 @@ class AmountPage(wx.Panel):
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
         self.grid = wx.FlexGridSizer(COLUMNS, self.FromDIP(GAP), self.FromDIP(2 * GAP))
-        self.grid.AddGrowableCol(0)
+        self.grid.AddGrowableCol(COLUMNS - 1)
         padding = wx.BoxSizer(wx.VERTICAL)
         padding.Add(self.grid, 1, wx.EXPAND | wx.ALL, self.FromDIP(GAP))
         self.list.SetSizer(padding)
@@ -101,7 +106,7 @@ class AmountPage(wx.Panel):
         controls.field.SetMinSize(wx.Size(width, -1))
         controls.field.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.grid.Add(
-            controls.label, 1, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, self.FromDIP(GAP)
+            controls.label, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, self.FromDIP(GAP)
         )
         self.grid.Add(controls.field, 0)
         self.grid.Add(controls.note, 0, wx.ALIGN_CENTER_VERTICAL)
@@ -121,6 +126,18 @@ class AmountPage(wx.Panel):
         first = next(iter(usable), self.enable)
         first.SetFocus()
 
+    def _show_note(self, row: Row) -> None:
+        note = self.controls[row.resource.name].note
+        text = _note(row)
+        if note.GetLabel() != text:
+            note.SetLabel(text)
+            color = CHANGED if row.is_changed else wx.SYS_COLOUR_WINDOWTEXT
+            note.SetForegroundColour(wx.SystemSettings.GetColour(color))
+
+    def show_notes(self, form: Form) -> None:
+        for row in form.rows_of(self.category):
+            self._show_note(row)
+
     def show(self, form: Form) -> None:
         rows = form.rows_of(self.category)
         for row in rows:
@@ -130,10 +147,10 @@ class AmountPage(wx.Panel):
             controls = self.controls[row.resource.name]
             controls.label.Enable(row.enabled)
             controls.field.Enable(row.enabled)
-            controls.note.SetLabel(_note(row))
             if controls.field.amount != row.value:
                 controls.field.SetValue(row.value)
 
+        self.show_notes(form)
         self.enable.Show(not all(row.enabled for row in rows))
         self.list.Show(bool(rows))
         self.list.FitInside()

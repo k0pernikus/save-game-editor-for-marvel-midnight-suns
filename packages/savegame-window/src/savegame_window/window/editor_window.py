@@ -15,6 +15,7 @@ from savegame_editor.save_folder.campaign_saves import (
     CampaignSave,
     ListedSave,
     UnreadableSave,
+    is_readable,
     list_campaign_saves,
 )
 from savegame_editor.save_folder.game_folder import saves_below
@@ -36,9 +37,8 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.labels import (
-    FOUND_SAVES,
+    OPENED_SAVE,
     STATS,
-    TAB_TITLES,
     letter,
 )
 from savegame_window.editing.open_save import (
@@ -54,6 +54,7 @@ from savegame_window.editing.undo_history import (
     undone,
     with_step,
 )
+from savegame_window.window.areas import Area, go_to_area
 from savegame_window.window.background_work import run_in_background
 from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
 from savegame_window.window.focus import (
@@ -63,23 +64,24 @@ from savegame_window.window.focus import (
     return_focus,
 )
 from savegame_window.window.preview_dialog import PreviewDialog
-from savegame_window.window.save_pane import SavePane
+from savegame_window.window.save_bar import SaveBar
 from savegame_window.window.shortcuts import (
     Shortcut,
     use_shortcuts,
     with_alt,
     with_ctrl,
     with_ctrl_shift,
+    with_key,
+    with_shift,
 )
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
 WINDOW_WIDTH = 1260
-WINDOW_HEIGHT = 740
-SMALLEST_WIDTH = 1240
-SMALLEST_HEIGHT = 420
+WINDOW_HEIGHT = 780
+SMALLEST_WIDTH = 1040
+SMALLEST_HEIGHT = 480
 RESIZING_ENDS_AFTER = 250
-SAVED = "Saved. Load this save from the game's menu."
 DIGITS = "1234567890"
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
 NO_COPY_YET = sentinel("NO_COPY_YET")
@@ -126,7 +128,7 @@ class EditorWindow(wx.Frame):
         self.is_busy = False
         self.focused: wx.Window | NO_FOCUS = NO_FOCUS
         panel = wx.Panel(self)
-        self.saves = SavePane(panel, self._pick, self._choose_folder)
+        self.saves = SaveBar(panel, self._pick, self._choose_folder)
         self.editing = EditPane(
             panel,
             EditActions(
@@ -148,10 +150,28 @@ class EditorWindow(wx.Frame):
             ),
         )
         gap = self.FromDIP(GAP)
-        columns = wx.BoxSizer(wx.HORIZONTAL)
-        columns.Add(self.saves, 0, wx.EXPAND | wx.ALL, gap)
-        columns.Add(self.editing, 1, wx.EXPAND | wx.TOP | wx.BOTTOM | wx.RIGHT, gap)
-        panel.SetSizer(columns)
+        rows = wx.BoxSizer(wx.VERTICAL)
+        rows.Add(self.saves, 0, wx.EXPAND | wx.ALL, gap)
+        rows.Add(self.editing, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
+        panel.SetSizer(rows)
+        self.areas = (
+            Area(window=self.saves, start=self.saves.start, is_usable=lambda: True),
+            Area(
+                window=self.editing.list,
+                start=self.editing.list.SetFocus,
+                is_usable=lambda: True,
+            ),
+            Area(
+                window=self.editing.book,
+                start=self.editing.start,
+                is_usable=lambda: True,
+            ),
+            Area(
+                window=self.editing.bottom,
+                start=self.editing.start_buttons,
+                is_usable=self.editing.has_button_to_press,
+            ),
+        )
         self.SetClientSize(self.FromDIP(wx.Size(WINDOW_WIDTH, WINDOW_HEIGHT)))
         self.SetMinSize(self.FromDIP(wx.Size(SMALLEST_WIDTH, SMALLEST_HEIGHT)))
         self.Bind(wx.EVT_CLOSE, self._close)
@@ -165,12 +185,8 @@ class EditorWindow(wx.Frame):
 
     def _shortcuts(self) -> list[Shortcut]:
         editing = self.editing
-        tabs = [
-            with_alt(letter(title), self._in_editor(editing.go_to_tab, number))
-            for number, title in enumerate(TAB_TITLES)
-        ]
         digits = [
-            with_ctrl(ord(digit), self._in_editor(editing.go_to_tab, number))
+            with_ctrl(ord(digit), self._in_editor(editing.go_to_page, number))
             for number, digit in enumerate(DIGITS)
         ]
         buttons = [
@@ -179,17 +195,18 @@ class EditorWindow(wx.Frame):
         ]
 
         return [
-            *tabs,
             *digits,
             *buttons,
-            with_ctrl(wx.WXK_TAB, self._in_editor(editing.move_tab, 1)),
-            with_ctrl_shift(wx.WXK_TAB, self._in_editor(editing.move_tab, -1)),
-            with_ctrl(wx.WXK_PAGEDOWN, self._in_editor(editing.move_hero, 1)),
-            with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_hero, -1)),
+            with_ctrl(wx.WXK_TAB, self._in_editor(editing.move_page, 1)),
+            with_ctrl_shift(wx.WXK_TAB, self._in_editor(editing.move_page, -1)),
+            with_ctrl(wx.WXK_PAGEDOWN, self._in_editor(editing.move_page, 1)),
+            with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_page, -1)),
+            with_key(wx.WXK_F6, lambda: self._go_to_area(1)),
+            with_shift(wx.WXK_F6, lambda: self._go_to_area(-1)),
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
             with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
-            with_alt(letter(FOUND_SAVES), self._go_to_saves),
+            with_alt(letter(OPENED_SAVE), self._go_to_saves),
         ]
 
     def _in_editor[**Given](
@@ -207,6 +224,10 @@ class EditorWindow(wx.Frame):
     def _go_to_saves(self) -> None:
         if not self.is_busy:
             self.saves.use_letter()
+
+    def _go_to_area(self, step: int) -> None:
+        if not self.is_busy:
+            go_to_area(self.areas, step)
 
     def _redraw_after_resizing(self, event: wx.SizeEvent) -> None:
         event.Skip()
@@ -235,7 +256,7 @@ class EditorWindow(wx.Frame):
     def _notice(self) -> str:
         opened = self.opened
         if opened is not NO_SAVE_OPEN and opened.source.path == self.last_copy:
-            return SAVED
+            return f'Saved as "{opened.source.title}". You can load it in the game.'
 
         return ""
 
@@ -283,6 +304,11 @@ class EditorWindow(wx.Frame):
 
         self._refresh_list()
 
+    def open_newest(self) -> None:
+        readable = [save for save in self.saves.saves if is_readable(save)]
+        for newest in readable[:1]:
+            self._pick(newest)
+
     def _may_drop_changes(self) -> bool:
         if changes(self.form).count == 0:
             return True
@@ -327,11 +353,13 @@ class EditorWindow(wx.Frame):
         self.opened = opened
         self.form = _form_of(opened)
         self.history = UndoHistory()
-        self.editing.show_save(opened.source.title, self.form, opened.progress)
+        self.editing.show_save(self.form, opened.progress)
+        self._select_opened()
         self._finish()
 
     def _edit(self, name: ResourceName, value: int) -> None:
         self._take_step(with_value(self.form, name, value), name)
+        self.editing.show_notes(self.form)
         self._show_progress()
 
     def _enable(self, category: CategoryTitle) -> None:

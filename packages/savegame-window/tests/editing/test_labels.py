@@ -2,24 +2,17 @@ from collections import Counter
 
 import pytest
 
-from savegame_editor.resources.catalogue import CATEGORIES
-from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_window.editing.labels import (
     ALWAYS_SHOWN,
     CHOOSE_FOLDER,
-    CLOTHES,
-    HEROES,
     ON_THE_CLOTHES_TAB,
     ON_THE_COMBAT_ITEMS_TAB,
     ON_THE_CONTAINERS_TAB,
     ON_THE_HEROES_TAB,
     ON_THE_PAINTINGS_TAB,
     ON_THE_ROOM_TABS,
-    PAINTINGS,
-    TAB_TITLES,
     enable_label,
     letter,
-    without_letter,
 )
 
 
@@ -45,16 +38,3 @@ def assert_every_letter_is_used_once(labels: tuple[str, ...]) -> None:
 )
 def test_an_alt_letter_has_one_meaning_at_a_time(labels: tuple[str, ...]) -> None:
     assert_every_letter_is_used_once(labels)
-
-
-@pytest.mark.unit
-def test_every_tab_has_a_letter() -> None:
-    named = [without_letter(title) for title in TAB_TITLES]
-    categories = [category.title for category in CATEGORIES]
-    assert named == [
-        *categories,
-        HEROES,
-        CLOTHES,
-        PAINTINGS,
-        *ROOMS,
-    ]

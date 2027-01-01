@@ -84,10 +84,10 @@ def _demo_window(form: Form) -> EditorWindow:
     window = EditorWindow(Path("no-saves-are-read"), TITLE)
     window.SetMaxSize(LARGER_THAN_THE_SCREEN)
     window.Bind(wx.EVT_ACTIVATE, _keep_the_list)
-    window.saves.list.when_picked = _leave_closed
+    window.saves.choice.when_picked = _leave_closed
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
-    window.editing.show_save(OPENED.title, form, PROGRESS)
+    window.editing.show_save(form, PROGRESS)
     window.editing.show_progress(form, "", is_busy=False, can_undo=False)
     window.SetPosition(OFF_SCREEN)
     window.ShowWithoutActivating()
@@ -96,7 +96,7 @@ def _demo_window(form: Form) -> EditorWindow:
 
 
 def _tab_list(window: EditorWindow, tab: int) -> wx.ScrolledWindow:
-    window.editing.notebook.ChangeSelection(tab)
+    window.editing.show_page(tab)
     match window.editing.pages[tab]:
         case ClothesPage():
             raise PictureError("the clothes scroll on their own")
@@ -151,7 +151,7 @@ def _draw_preview(window: EditorWindow, folder: Path) -> None:
 
 
 def _draw_clothes(window: EditorWindow, folder: Path) -> None:
-    window.editing.go_to_tab(CLOTHES_TAB)
+    window.editing.show_page(CLOTHES_TAB)
     for title in ("Legendary challenges", "Balance"):
         window.editing.clothes.tree.open_group(title)
 
@@ -159,7 +159,7 @@ def _draw_clothes(window: EditorWindow, folder: Path) -> None:
 
 
 def _draw_rooms(window: EditorWindow, folder: Path) -> None:
-    window.editing.go_to_tab(PAINTINGS_TAB)
+    window.editing.show_page(PAINTINGS_TAB)
     window.editing.paintings.go_to(SECOND)
     for tab, name in {
         PAINTINGS_TAB: "paintings.png",

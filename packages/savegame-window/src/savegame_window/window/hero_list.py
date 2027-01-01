@@ -6,10 +6,7 @@ from savegame_editor.containers.kits import HeroName
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_window.window.side_list import SideList
 
-ABOUT_THE_LIST = (
-    "Type a name to jump to a hero. Ctrl+Page Down and Ctrl+Page Up show the next"
-    " and the previous hero."
-)
+ABOUT_THE_LIST = "Type a name to jump to a hero."
 
 
 class HeroList(SideList):
@@ -34,6 +31,3 @@ class HeroList(SideList):
         self.show(
             [HERO_LABELS[known] for known in self.heroes], self.heroes.index(hero)
         )
-
-    def after(self, hero: HeroName, step: int) -> HeroName:
-        return self.heroes[(self.heroes.index(hero) + step) % len(self.heroes)]

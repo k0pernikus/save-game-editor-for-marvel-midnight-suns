@@ -1,0 +1,60 @@
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
+from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_window.editing.form import Form, changes
+
+HEROES = "Decks and stats"
+CLOTHES = "Clothes"
+PAINTINGS = "Paintings"
+
+
+@dataclass(frozen=True, slots=True)
+class PageGroup:
+    title: str
+    pages: tuple[str, ...]
+
+
+PAGE_GROUPS = (
+    PageGroup(title="Items", pages=tuple(category.title for category in CATEGORIES)),
+    PageGroup(title="Heroes", pages=(HEROES, CLOTHES)),
+    PageGroup(title="Abbey", pages=(PAINTINGS, *ROOMS)),
+)
+PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
+
+
+def _changes_in_rooms(upgrades: WantedUpgrades) -> Mapping[str, int]:
+    built = [upgrade.room for upgrade in upgrades.added_upgrades]
+    colored = ["Hunter's Quarters" for _ in upgrades.changed_colors]
+
+    return {
+        room: [
+            *built,
+            *colored,
+        ].count(room)
+        for room in ROOMS
+    }
+
+
+def change_counts(form: Form) -> Mapping[str, int]:
+    wanted = changes(form)
+    amounts = {
+        category.title: sum(row.is_changed for row in form.rows_of(category.title))
+        for category in CATEGORIES
+    }
+    if wanted.contents == "shuffled":
+        amounts[CONTAINERS.title] += 1
+
+    cards = sum(deck.change_count for deck in wanted.decks)
+    stats = sum(hero.change_count for hero in wanted.stats)
+    worn = len(wanted.wardrobe.changed_garments)
+
+    return {
+        **amounts,
+        HEROES: cards + stats + worn,
+        CLOTHES: len(wanted.wardrobe.gained),
+        PAINTINGS: wanted.gallery.change_count,
+        **_changes_in_rooms(wanted.upgrades),
+    }

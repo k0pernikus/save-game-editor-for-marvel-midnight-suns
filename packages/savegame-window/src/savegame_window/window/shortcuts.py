@@ -14,6 +14,14 @@ class Shortcut:
     action: Callable[[], None]
 
 
+def with_key(key: int, action: Callable[[], None]) -> Shortcut:
+    return Shortcut(modifiers=wx.ACCEL_NORMAL, key=key, action=action)
+
+
+def with_shift(key: int, action: Callable[[], None]) -> Shortcut:
+    return Shortcut(modifiers=wx.ACCEL_SHIFT, key=key, action=action)
+
+
 def with_ctrl(key: int, action: Callable[[], None]) -> Shortcut:
     return Shortcut(modifiers=wx.ACCEL_CTRL, key=key, action=action)
 

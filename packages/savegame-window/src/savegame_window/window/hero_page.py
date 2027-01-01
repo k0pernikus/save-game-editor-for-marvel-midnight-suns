@@ -208,10 +208,6 @@ class HeroPage(wx.Panel):
         self.hero = hero
         self.show(self.form)
 
-    def move(self, step: int) -> None:
-        if self.form.decks:
-            self._pick(self.heroes.after(self.hero, step))
-
     def start(self) -> None:
         self.heroes.SetFocus()
 
