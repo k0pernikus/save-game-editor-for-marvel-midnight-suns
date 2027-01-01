@@ -80,7 +80,7 @@ def painting_rows(gallery: WantedGallery) -> tuple[TickRow, ...]:
 
 
 def _about_the_upgrade(wanted: WantedUpgrades, upgrade: Upgrade) -> str:
-    if is_available(wanted, upgrade):
+    if is_available(wanted, upgrade) or is_ticked(wanted, upgrade):
         return upgrade.effect
 
     needed = [
