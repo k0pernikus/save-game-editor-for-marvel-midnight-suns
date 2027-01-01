@@ -41,10 +41,10 @@ LINES_HEIGHT = 32
 HEIGHTS: Mapping[Pile, int] = {
     "Hand": 4,
     "Draw pile": 5,
-    "Discards": 3,
+    "Played / Discarded": 3,
     "Exhausted": 3,
 }
-SIDE_BY_SIDE: tuple[Pile, ...] = ("Discards", "Exhausted")
+SIDE_BY_SIDE: tuple[Pile, ...] = ("Played / Discarded", "Exhausted")
 
 
 @dataclass(frozen=True, slots=True)
@@ -107,7 +107,7 @@ class BattlePage(wx.Panel):
         self.senders: Mapping[Pile, wx.Button] = {
             "Hand": self._button(TAKE, "Hand", "Ctrl+Up"),
             "Draw pile": self._button(PUT_BACK, "Draw pile", "Ctrl+Down"),
-            "Discards": self._button(DISCARD, "Discards", "Del"),
+            "Played / Discarded": self._button(DISCARD, "Played / Discarded", "Del"),
             "Exhausted": self._button(EXHAUST, "Exhausted", "Shift+Del"),
         }
         self.combo = wx.Choice(self)
@@ -162,7 +162,7 @@ class BattlePage(wx.Panel):
             row = last if pile in SIDE_BY_SIDE else layout
             row.Add(part, HEIGHTS[pile], sides, gap)
 
-        layout.Add(last, HEIGHTS["Discards"], wx.EXPAND)
+        layout.Add(last, HEIGHTS["Played / Discarded"], wx.EXPAND)
         below = wx.BoxSizer(wx.HORIZONTAL)
         for button in self.senders.values():
             below.Add(button, 0, middle | wx.RIGHT, gap)

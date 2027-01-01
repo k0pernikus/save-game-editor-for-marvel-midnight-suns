@@ -38,7 +38,7 @@ BATTLE_CLASS = "/Script/CodaGame.GameState_BattleData"
 PILE_FIELDS: Mapping[Pile, str] = {
     "Hand": "Hand",
     "Draw pile": "Pile",
-    "Discards": "Discards",
+    "Played / Discarded": "Discards",
 }
 
 

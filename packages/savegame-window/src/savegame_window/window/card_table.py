@@ -30,7 +30,7 @@ SEND_KEYS: Mapping[int, Pile] = {
 SEND_LABELS: Mapping[Pile, str] = {
     "Hand": "To your &hand\tCtrl+Up",
     "Draw pile": "To the draw &pile\tCtrl+Down",
-    "Discards": "&Discard\tDel",
+    "Played / Discarded": "To played / &discarded\tDel",
     "Exhausted": "E&xhaust\tShift+Del",
 }
 
@@ -117,7 +117,7 @@ class CardTable(wx.ListCtrl):
             case (wx.MOD_CONTROL, key) if key in SEND_KEYS:
                 self.actions.send(SEND_KEYS[key])
             case (wx.MOD_NONE, wx.WXK_DELETE | wx.WXK_NUMPAD_DELETE):
-                self.actions.send("Discards")
+                self.actions.send("Played / Discarded")
             case (wx.MOD_SHIFT, wx.WXK_DELETE | wx.WXK_NUMPAD_DELETE):
                 self.actions.send("Exhausted")
             case (wx.MOD_CONTROL, key) if key == ord("A"):

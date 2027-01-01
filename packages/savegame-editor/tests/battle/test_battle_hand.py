@@ -35,7 +35,7 @@ def assert_piles(wanted: WantedHand, **expected: list[int]) -> None:
     fields: dict[str, Pile] = {
         "hand": "Hand",
         "draw": "Draw pile",
-        "discards": "Discards",
+        "discards": "Played / Discarded",
     }
     actual = {
         name: [int(card.object_id) for card in wanted.cards_in(pile)]
@@ -80,7 +80,7 @@ def test_a_full_hand_takes_no_card() -> None:
 
 @pytest.mark.unit
 def test_a_card_from_the_hand_can_be_discarded() -> None:
-    wanted = with_card_in(_hand(), _card(1), "Discards")
+    wanted = with_card_in(_hand(), _card(1), "Played / Discarded")
 
     assert_piles(
         wanted,
@@ -109,7 +109,7 @@ def test_special_cards_are_added_to_the_hand_and_can_be_taken_out_again() -> Non
     assert twice.changed_piles == {
         "Hand",
     }
-    assert with_card_in(twice, twice.cards_in("Hand")[-1], "Discards") == once
+    assert with_card_in(twice, twice.cards_in("Hand")[-1], "Played / Discarded") == once
 
 
 @pytest.mark.unit
