@@ -21,6 +21,7 @@ TAKE = "&Take into your hand"
 DISCARD = "D&iscard"
 PUT_BACK = "Back to the draw &pile"
 TICK_ALL = "&Tick all paintings"
+RESEARCH_LEVEL = "Research &level"
 BUILD_ALL = "Build all availa&ble"
 FILL_FRAMES = "Fill &empty frames"
 SHUFFLE_FRAMES = "Shuff&le all frames"
@@ -56,6 +57,10 @@ ON_THE_ROOM_TABS = (
     BUILD_ALL,
     FILL_FRAMES,
     SHUFFLE_FRAMES,
+)
+ON_THE_FORGE_PAGE = (
+    BUILD_ALL,
+    RESEARCH_LEVEL,
 )
 ON_THE_HEROES_TAB = (
     OFFER_UNFOUND,

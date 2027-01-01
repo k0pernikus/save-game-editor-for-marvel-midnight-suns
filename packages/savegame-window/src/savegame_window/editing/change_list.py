@@ -170,6 +170,23 @@ def _upgrade_changes(wanted: WantedUpgrades) -> Iterator[Change]:
             what=f"{upgrade.room}, {upgrade.title}", before="not built", after="built"
         )
 
+    for upgrade in wanted.removed_upgrades:
+        yield Change(
+            what=f"{upgrade.room}, {upgrade.title}", before="built", after="not built"
+        )
+
+    for research in wanted.finished_research:
+        yield Change(
+            what=f"Research, {research.title}", before="open", after="finished"
+        )
+
+    if wanted.is_level_changed:
+        yield Change(
+            what="Research level",
+            before=str(wanted.recorded_level),
+            after=str(wanted.level),
+        )
+
     for color in wanted.changed_colors:
         yield Change(
             what=f"{color.piece} color",

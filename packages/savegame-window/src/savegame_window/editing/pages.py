@@ -32,13 +32,21 @@ PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
 
 
 def _changes_in_rooms(upgrades: WantedUpgrades) -> Mapping[str, int]:
-    built = [upgrade.room for upgrade in upgrades.added_upgrades]
+    changed = (*upgrades.added_upgrades, *upgrades.removed_upgrades)
+    built = [upgrade.room for upgrade in changed]
+    research = len(upgrades.finished_research) + upgrades.is_level_changed
     colored = ["Hunter's Quarters" for _ in upgrades.changed_colors]
 
     return {
         room: [
             *built,
             *colored,
+            *(
+                [
+                    "Forge",
+                ]
+                * research
+            ),
         ].count(room)
         for room in ROOMS
     }

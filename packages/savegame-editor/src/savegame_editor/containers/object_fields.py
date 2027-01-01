@@ -30,6 +30,22 @@ def _spans(version: ObjectVersion) -> Mapping[str, Span]:
     return spans
 
 
+def removal_edits(
+    history: bytes, versions: Collection[ObjectVersion], name: str
+) -> list[Edit]:
+    edits: list[Edit] = []
+    for version in versions:
+        spans = _spans(version)
+        if name in spans:
+            size = spans[name].end - spans[name].start
+            edits += [
+                grown_object(history, version.item, -size),
+                Edit(offset=spans[name].start, replaced=size, data=b""),
+            ]
+
+    return edits
+
+
 def field_edits(
     history: bytes, version: ObjectVersion, wanted: Mapping[str, bytes]
 ) -> list[Edit]:

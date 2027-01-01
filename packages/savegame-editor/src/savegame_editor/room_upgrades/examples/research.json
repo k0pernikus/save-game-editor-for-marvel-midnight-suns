@@ -1,0 +1,328 @@
+{
+  "research": [
+    {
+      "name": "Recipe_Project_Research_HR_BLAD_01",
+      "title": "The Way of the Fang",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TrainingDummies_T1.Unlock_RoomUpgrade_Yard_TrainingDummies_T1",
+      "gives": "Training Dummies: Shove"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_BLAD_02",
+      "title": "Blood Born",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_VampiricEssence.Unlock_CombatItem_VampiricEssence",
+      "gives": "Vampiric Essence"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_BLAD_03",
+      "title": "Blood, Sweat, and Tears",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_Crucible.Unlock_RoomUpgrade_Yard_Crucible",
+      "gives": "Crucible"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTA_01",
+      "title": "War Games",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_TALON.Unlock_RoomUpgrade_WarRoom_TALON",
+      "gives": "T.A.L.O.N."
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTA_02",
+      "title": "Tactics Debrief",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_DebriefStation.Unlock_RoomUpgrade_WarRoom_DebriefStation",
+      "gives": "Debrief Station"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTA_03",
+      "title": "Silent Partner",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_SHIELDExchange.Unlock_RoomUpgrade_WarRoom_SHIELDExchange",
+      "gives": "S.H.I.E.L.D. Exchange"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTM_01",
+      "title": "SITREP",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Foundry_T1.Unlock_RoomUpgrade_Forge_Foundry_T1",
+      "gives": "Foundry"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTM_02",
+      "title": "Alien Alloys",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_KreeProcessor.Unlock_RoomUpgrade_WarRoom_KreeProcessor",
+      "gives": "Kree Processor"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_CPTM_03",
+      "title": "Truth Serum",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_STRIKE.Unlock_RoomUpgrade_WarRoom_STRIKE",
+      "gives": "S.T.R.I.K.E. Terminal"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DDPL_01",
+      "title": "A Balanced Diet",
+      "unlock": "/Game/DLC_Deadpool/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_FoodTruck_T1.Unlock_RoomUpgrade_Yard_FoodTruck_T1",
+      "gives": "Food Truck"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DDPL_02",
+      "title": "The Good Stuff",
+      "unlock": "/Game/DLC_Deadpool/Templates/Items/Resources/Unlocks/Unlock_CombatItem_EffortMaximizer.Unlock_CombatItem_EffortMaximizer",
+      "gives": "Effort Maximizer"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DDPL_03",
+      "title": "Only the Essentials",
+      "unlock": "/Game/DLC_Deadpool/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_FoodTruck_T2.Unlock_RoomUpgrade_Yard_FoodTruck_T2",
+      "gives": "Food Truck II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DRST_01",
+      "title": "Supernatural Fabrication",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T1.Unlock_RoomUpgrade_Forge_ItemBench_T1",
+      "gives": "Item Bench"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DRST_02",
+      "title": "Book of the Vishanti",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_BookOfTheVishanti.Unlock_RoomUpgrade_Forge_BookOfTheVishanti",
+      "gives": "Book of the Vishanti"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_DRST_03",
+      "title": "Cosmic Inspiration",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_CauldronOfTheCosmos.Unlock_RoomUpgrade_Forge_CauldronOfTheCosmos",
+      "gives": "Cauldron of the Cosmos"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_GHSR_01",
+      "title": "Forged in Hellfire",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Armory.Unlock_RoomUpgrade_Forge_Armory",
+      "gives": "Armory"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_GHSR_02",
+      "title": "Hell's Comin' With Me",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_LegendaryBlade.Unlock_RoomUpgrade_Yard_LegendaryBlade",
+      "gives": "Legendary Blade"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_GHSR_03",
+      "title": "Devil's Deal",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_ObsidianAthame.Unlock_CombatItem_ObsidianAthame",
+      "gives": "Obsidian Athame"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_HULK_01",
+      "title": "Change of Plans",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_FORCE.Unlock_RoomUpgrade_WarRoom_FORCE",
+      "gives": "F.O.R.C.E."
+    },
+    {
+      "name": "Recipe_Project_Research_HR_HULK_02",
+      "title": "Energy Drink",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_OverdriveSerum.Unlock_CombatItem_OverdriveSerum",
+      "gives": "Overdrive Serum"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_IRNM_01",
+      "title": "High Tech Suit",
+      "unlock": "",
+      "gives": "a suit for the Hunter"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_IRNM_02",
+      "title": "Advanced Materials",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_RoboticArm.Unlock_RoomUpgrade_Forge_RoboticArm",
+      "gives": "Articulated Arm"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_IRNM_03",
+      "title": "Fault Tolerance",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Anvil.Unlock_RoomUpgrade_Forge_Anvil",
+      "gives": "Empowered Anvil"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MAGK_01",
+      "title": "New Threat",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom.Unlock_RoomUpgrade_Yard_THREATRoom",
+      "gives": "T.H.R.E.A.T. Room"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MAGK_02",
+      "title": "If Looks Could Kill",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_EvilEyeTotem.Unlock_CombatItem_EvilEyeTotem",
+      "gives": "Evil Eye Totem"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MAGK_03",
+      "title": "Before They Know What Hit 'Em",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WARDEN.Unlock_RoomUpgrade_WarRoom_WARDEN",
+      "gives": "W.A.R.D.E.N."
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MRBS_01",
+      "title": "Bleeding Edge",
+      "unlock": "/DLC_Morbius/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Laboratory_T1.Unlock_RoomUpgrade_Forge_Laboratory_T1",
+      "gives": "Laboratory"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MRBS_02",
+      "title": "Marked For Death",
+      "unlock": "/DLC_Morbius/Templates/Items/Resources/Unlocks/Unlock_CombatItem_DreadMark.Unlock_CombatItem_DreadMark",
+      "gives": "Dread Mark"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_MRBS_03",
+      "title": "Better, Faster, Stronger",
+      "unlock": "/DLC_Morbius/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Laboratory_T2.Unlock_RoomUpgrade_Forge_Laboratory_T2",
+      "gives": "Laboratory II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_NICO_01",
+      "title": "Mystical Healing",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_CombatTherapy.Unlock_RoomUpgrade_Yard_CombatTherapy",
+      "gives": "Combat Therapy"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_NICO_02",
+      "title": "Arise",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_PhoenixFlame.Unlock_CombatItem_PhoenixFlame",
+      "gives": "Phoenix Flame"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_NICO_03",
+      "title": "Borderline Suit",
+      "unlock": "",
+      "gives": "a suit for the Hunter"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SPDR_01",
+      "title": "The Old One-Two",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TeamworkTactics_T1.Unlock_RoomUpgrade_Yard_TeamworkTactics_T1",
+      "gives": "Teamwork Tactics"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SPDR_02",
+      "title": "The Best of Us",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_NanotechWeave.Unlock_CombatItem_NanotechWeave",
+      "gives": "Nanotech Weave"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SPDR_03",
+      "title": "Science Fair",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T2.Unlock_RoomUpgrade_Forge_ItemBench_T2",
+      "gives": "Item Bench II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SRLW_01",
+      "title": "On Your Feet",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TrainingDummies_T2.Unlock_RoomUpgrade_Yard_TrainingDummies_T2",
+      "gives": "Training Dummies: Cure"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SRLW_02",
+      "title": "Supreme Focus",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_ChannelingHex.Unlock_CombatItem_ChannelingHex",
+      "gives": "Channeling Hex"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_SRLW_03",
+      "title": "Mystical Symbiosis",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T3.Unlock_RoomUpgrade_Forge_ItemBench_T3",
+      "gives": "Item Bench III"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_STRM_01",
+      "title": "Rising Threat",
+      "unlock": "/DLC_Storm/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom_T2.Unlock_RoomUpgrade_Yard_THREATRoom_T2",
+      "gives": "Enhanced T.H.R.E.A.T. Room"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_STRM_02",
+      "title": "Full Force",
+      "unlock": "/DLC_Storm/Templates/Items/Resources/Unlocks/Unlock_CombatItem_RuneOfForce.Unlock_CombatItem_RuneOfForce",
+      "gives": "Rune of Force"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_STRM_03",
+      "title": "Danger Close",
+      "unlock": "/DLC_Storm/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom_T3.Unlock_RoomUpgrade_Yard_THREATRoom_T3",
+      "gives": "Enhanced T.H.R.E.A.T. Room II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_VENM_01",
+      "title": "Whisper Web",
+      "unlock": "/Game/DLC_Venom/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WhisperWeb_T1.Unlock_RoomUpgrade_WarRoom_WhisperWeb_T1",
+      "gives": "Whisper Web"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_VENM_02",
+      "title": "Symbiote Bomb",
+      "unlock": "/Game/DLC_Venom/Templates/Items/Resources/Unlocks/Unlock_CombatItem_SymbioteBomb.Unlock_CombatItem_SymbioteBomb",
+      "gives": "Symbiote Bomb"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_VENM_03",
+      "title": "Dark Shadows",
+      "unlock": "/Game/DLC_Venom/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WhisperWeb_T2.Unlock_RoomUpgrade_WarRoom_WhisperWeb_T2",
+      "gives": "Whisper Web II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_WLVR_01",
+      "title": "The Old Three-Four",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TeamworkTactics_T2.Unlock_RoomUpgrade_Yard_TeamworkTactics_T2",
+      "gives": "Teamwork Tactics II"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_WLVR_02",
+      "title": "One Man Army",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_CombatItem_UtilityBelt.Unlock_CombatItem_UtilityBelt",
+      "gives": "Utility Belt"
+    },
+    {
+      "name": "Recipe_Project_Research_HR_WLVR_03",
+      "title": "Ultimate Fighting Machine",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Foundry_T2.Unlock_RoomUpgrade_Forge_Foundry_T2",
+      "gives": "Foundry II"
+    },
+    {
+      "name": "Recipe_Project_Research_EquipmentSlot_Item2",
+      "title": "Combat Item Slot II",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_EquipmentSlot_Item2.Unlock_EquipmentSlot_Item2",
+      "gives": "a second combat item slot"
+    },
+    {
+      "name": "Recipe_Project_Research_EquipmentSlot_Item3",
+      "title": "Combat Item Slot III",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_EquipmentSlot_Item3.Unlock_EquipmentSlot_Item3",
+      "gives": "a third combat item slot"
+    },
+    {
+      "name": "Recipe_Project_Research_GP_HNTR_01",
+      "title": "Faithbreaker Suit",
+      "unlock": "",
+      "gives": ""
+    },
+    {
+      "name": "Recipe_Project_Research_GP_HNTR_02",
+      "title": "Gamma Accelerator",
+      "unlock": "",
+      "gives": ""
+    },
+    {
+      "name": "Recipe_Project_Research_GP_MAGK_01",
+      "title": "Demonchylde",
+      "unlock": "",
+      "gives": ""
+    },
+    {
+      "name": "Recipe_Project_Research_GP_SPDR_02",
+      "title": "Symbiote Sampler",
+      "unlock": "",
+      "gives": ""
+    },
+    {
+      "name": "Recipe_Project_Research_GP_SRLW_01",
+      "title": "The Godkiller",
+      "unlock": "",
+      "gives": ""
+    }
+  ]
+}

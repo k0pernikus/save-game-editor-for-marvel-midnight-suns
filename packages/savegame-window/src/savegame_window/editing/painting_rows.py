@@ -11,10 +11,13 @@ from savegame_editor.paintings.gallery import (
     owned_paintings,
 )
 from savegame_editor.resources.paintings import Painting, read_paintings
+from savegame_editor.room_upgrades.research_catalogue import Project, read_research
 from savegame_editor.room_upgrades.upgrade_catalogue import Upgrade, UpgradeRoom
 from savegame_editor.room_upgrades.wanted_upgrades import (
+    OWN_ROOM,
     WantedUpgrades,
     is_available,
+    is_finished,
     is_ticked,
     upgrades_of,
 )
@@ -80,7 +83,15 @@ def _about_the_upgrade(wanted: WantedUpgrades, upgrade: Upgrade) -> str:
     if is_available(wanted, upgrade):
         return upgrade.effect
 
-    return f"{upgrade.effect} (not researched yet)"
+    needed = [
+        research.title
+        for research in read_research()
+        if research.unlock == upgrade.unlock
+    ]
+    if not needed:
+        return f"{upgrade.effect} (not unlocked yet)"
+
+    return f"{upgrade.effect} (needs the research {needed[0]})"
 
 
 def upgrade_rows(wanted: WantedUpgrades, room: UpgradeRoom) -> tuple[TickRow, ...]:
@@ -91,9 +102,33 @@ def upgrade_rows(wanted: WantedUpgrades, room: UpgradeRoom) -> tuple[TickRow, ..
             label=upgrade.title,
             detail=_about_the_upgrade(wanted, upgrade),
             is_ticked=is_ticked(wanted, upgrade),
-            is_locked=upgrade.path in wanted.built,
+            is_locked=room == OWN_ROOM and upgrade.path in wanted.built,
         )
         for upgrade in upgrades_of(wanted, room)
+    )
+
+
+def _about_the_project(project: Project) -> str:
+    if project.state == "running":
+        return "In progress"
+
+    if not project.research.gives:
+        return "Part of a quest"
+
+    return f"Unlocks {project.research.gives}"
+
+
+def research_rows(wanted: WantedUpgrades) -> tuple[TickRow, ...]:
+    return tuple(
+        TickRow(
+            key=project.research.name,
+            group="Research",
+            label=project.research.title,
+            detail=_about_the_project(project),
+            is_ticked=is_finished(wanted, project),
+            is_locked=not project.can_be_finished,
+        )
+        for project in wanted.projects
     )
 
 

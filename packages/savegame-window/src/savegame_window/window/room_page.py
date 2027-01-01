@@ -23,12 +23,16 @@ from savegame_editor.room_upgrades.wanted_upgrades import (
     WantedUpgrades,
     with_available_upgrades_of,
     with_color,
+    with_research,
+    with_research_level,
     with_upgrade,
+    without_research,
     without_upgrade,
 )
 from savegame_window.editing.form import Form
-from savegame_window.editing.labels import BUILD_ALL
-from savegame_window.editing.painting_rows import upgrade_rows
+from savegame_window.editing.labels import BUILD_ALL, RESEARCH_LEVEL
+from savegame_window.editing.painting_rows import research_rows, upgrade_rows
+from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.headings import section_heading
 from savegame_window.window.painting_page import enable_frame_buttons, frame_buttons
@@ -37,6 +41,8 @@ from savegame_window.window.tick_list import TickList
 GAP = 8
 SCROLL_STEP = 16
 COLUMNS = 3
+LEVEL_WIDTH = 70
+HIGHEST_LEVEL = 15
 NOT_YET = "This save has no upgrades for this room yet."
 BEDROOM: RoomTitle = "Hunter's Quarters"
 PIECES: tuple[ColoredPiece, ...] = ("Bed", "Curtains")
@@ -105,6 +111,58 @@ class RoomPage(wx.Panel):
         self.build_all.Enable(wanted != form.upgrades)
         self.list.FitInside()
         self.Layout()
+
+
+class ForgePage(RoomPage):
+    def __init__(
+        self,
+        parent: wx.Window,
+        when_changed: Callable[
+            [
+                WantedUpgrades,
+            ],
+            None,
+        ],
+    ) -> None:
+        super().__init__(parent, "Forge", when_changed)
+        gap = self.FromDIP(GAP)
+        label = wx.StaticText(self.list, label=RESEARCH_LEVEL)
+        self.level = AmountField(
+            self.list,
+            FieldLimits(label="Research level", highest=HIGHEST_LEVEL, step=1),
+            self._change_level,
+        )
+        self.level.SetMinSize(self.FromDIP(wx.Size(LEVEL_WIDTH, -1)))
+        self.research = TickList(self.list, self._tick_research, COLUMNS)
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(label, 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, gap)
+        row.Add(self.level, 0, wx.ALIGN_CENTER_VERTICAL)
+        self.content.Add(section_heading(self.list, "Research"), 0, wx.LEFT, gap)
+        self.content.Add(row, 0, wx.ALL, 2 * gap)
+        self.content.Add(self.research, 0, wx.EXPAND | wx.ALL, gap)
+
+    def _change_level(self) -> None:
+        if self.level.amount != self.upgrades.level:
+            self.when_changed(with_research_level(self.upgrades, self.level.amount))
+
+    def _tick_research(self, key: str, is_ticked: bool) -> None:
+        change = with_research if is_ticked else without_research
+        for project in self.upgrades.projects:
+            if project.research.name == key:
+                self.when_changed(change(self.upgrades, project.research))
+
+                return
+
+    def show(self, form: Form) -> None:
+        self.upgrades = form.upgrades
+        highest = max(HIGHEST_LEVEL, form.upgrades.recorded_level)
+        self.level.highest = highest
+        self.level.SetRange(0, highest)
+        if self.level.amount != form.upgrades.level:
+            self.level.SetValue(form.upgrades.level)
+
+        self.research.show(research_rows(form.upgrades))
+        super().show(form)
 
 
 class HuntersQuartersPage(RoomPage):

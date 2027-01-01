@@ -34,11 +34,15 @@ from savegame_window.window.hero_page import HeroActions, HeroPage
 from savegame_window.window.page_list import PageList
 from savegame_window.window.painting_page import PaintingPage
 from savegame_window.window.quick_page import QuickPage
-from savegame_window.window.room_page import HuntersQuartersPage, RoomPage
+from savegame_window.window.room_page import (
+    ForgePage,
+    HuntersQuartersPage,
+    RoomPage,
+)
 from savegame_window.window.shortcuts import Pressable, click
 
 GAP = 8
-OTHER_ROOMS: tuple[UpgradeRoom, ...] = ("Forge", "War Room", "Yard")
+OTHER_ROOMS: tuple[UpgradeRoom, ...] = ("War Room", "Yard")
 PICK_A_SAVE = "Pick a save at the top to see what is in it."
 
 
@@ -253,6 +257,7 @@ class EditPane(wx.Panel):
             HuntersQuartersPage(
                 self.book, actions.change_upgrades, actions.change_gallery
             ),
+            ForgePage(self.book, actions.change_upgrades),
             *(
                 RoomPage(self.book, room, actions.change_upgrades)
                 for room in OTHER_ROOMS

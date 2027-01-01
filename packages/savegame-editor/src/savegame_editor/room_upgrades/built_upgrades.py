@@ -5,7 +5,8 @@ from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import latest_fields
 from savegame_editor.inventory.amounts import current_amounts
-from savegame_editor.inventory.asset_path import AssetPath
+from savegame_editor.inventory.asset_path import AssetPath, asset_in
+from savegame_editor.room_upgrades.research_projects import known_projects
 from savegame_editor.room_upgrades.upgrade_catalogue import (
     ColoredPiece,
     RoomColor,
@@ -14,6 +15,9 @@ from savegame_editor.room_upgrades.upgrade_catalogue import (
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.unreal_format.byte_reader import ActorPath, Reader
 
+RESEARCH_LEVEL = asset_in(
+    "/Game/Coda/Templates/Items/Resources/RoomLevels", asset="Resource_RoomLevel_Forge"
+)
 PLACE_CLASS = "/Script/CodaGame.GameState_RoomUpgradeObject"
 SUPPORTED_FIELD = "SupportedUpgrades"
 SHOWN_FIELD = "VisualizedUpgrade"
@@ -98,6 +102,8 @@ def owned_upgrades(history: bytes) -> WantedUpgrades:
         for piece in piece_of(place)
     }
 
+    level = amounts[RESEARCH_LEVEL].value if RESEARCH_LEVEL in amounts else 0
+
     return WantedUpgrades(
         available=available,
         built=frozenset(
@@ -110,6 +116,9 @@ def owned_upgrades(history: bytes) -> WantedUpgrades:
             for upgrade in available
             if upgrade.unlock in amounts and amounts[upgrade.unlock].value > 0
         ),
+        projects=known_projects(history),
+        recorded_level=level,
+        level=level,
         recorded_colors=colors,
         colors=colors,
     )
