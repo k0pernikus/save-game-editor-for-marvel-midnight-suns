@@ -1,4 +1,5 @@
 from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import (
     NO_BATTLE,
@@ -15,11 +16,13 @@ from savegame_editor.containers.object_versions import LatestFields, latest_fiel
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import OwnedCard, owned_cards
 from savegame_editor.foundation.text_cut import cut_last
+from savegame_editor.inventory.object_table import InventoryError
 from savegame_editor.unreal_format.byte_reader import Reader
 
 DECK_CLASS = "/Script/CodaGame.GameState_Deck"
 GROUP_CLASS = "/Script/CodaGame.GameState_CodaInitiativeGroup"
 ABILITY_CLASS = "/Script/CodaGame.GameState_CodaAbility"
+BATTLE_CLASS = "/Script/CodaGame.GameState_BattleData"
 PILE_FIELDS: Mapping[Pile, str] = {
     "Hand": "Hand",
     "Draw pile": "Pile",
@@ -94,3 +97,22 @@ def current_battle(history: bytes) -> BattleHand:
         )
 
     return NO_BATTLE
+
+
+@dataclass(frozen=True, slots=True)
+class BattleOwners:
+    battle: ObjectId
+    heroes: tuple[ObjectId, ...]
+
+
+def battle_owners(history: bytes, deck: ObjectId) -> BattleOwners:
+    groups = {
+        number: _numbers(group, "GroupMemberIDs")
+        for number, group in _live(history, GROUP_CLASS).items()
+        if deck in _numbers(group, "AbilityDeckID")
+    }
+    for battle, fields in _live(history, BATTLE_CLASS).items():
+        for number in groups.keys() & _numbers(fields, "InitiativeOrder"):
+            return BattleOwners(battle=battle, heroes=groups[number])
+
+    raise InventoryError("the battle of this save is incomplete")

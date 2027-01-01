@@ -10,9 +10,11 @@ from savegame_editor.battle.battle_hand import (
     PlacedCard,
     WantedHand,
     with_card_in,
+    with_special_card,
 )
+from savegame_editor.battle.special_cards import addable_cards
 from savegame_window.editing.form import Form
-from savegame_window.editing.labels import DISCARD, PUT_BACK, TAKE
+from savegame_window.editing.labels import ADD_SPECIAL, DISCARD, PUT_BACK, TAKE
 from savegame_window.window.card_table import CardTable
 from savegame_window.window.headings import section_heading
 
@@ -40,6 +42,17 @@ class BattlePage(wx.Panel):
         self.others = CardTable(
             self, "Draw pile and discards", self._show_picked, shows_piles=True
         )
+        self.special = wx.Choice(
+            self,
+            choices=[
+                f"{card.title} ({card.owner}): {card.effect}"
+                for card in addable_cards()
+            ],
+        )
+        self.special.SetName("Special card")
+        self.special.SetSelection(0)
+        self.add = wx.Button(self, label=ADD_SPECIAL)
+        self.add.Bind(wx.EVT_BUTTON, lambda _: self._add_special())
         self.discard = self._button(DISCARD, self.held, "Discards")
         self.put_back = self._button(PUT_BACK, self.held, "Draw pile")
         self.take = self._button(TAKE, self.others, "Hand")
@@ -51,6 +64,7 @@ class BattlePage(wx.Panel):
             self.discard,
             self.put_back,
             self.take,
+            self.add,
         ]
         self._lay_out()
 
@@ -74,8 +88,12 @@ class BattlePage(wx.Panel):
         for effect in (self.held_effect, self.other_effect):
             effect.SetMinSize(wx.Size(-1, lines))
 
+        top = wx.BoxSizer(wx.HORIZONTAL)
+        top.Add(self.title, 1, wx.ALIGN_CENTER_VERTICAL)
+        top.Add(self.special, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, gap)
+        top.Add(self.add, 0, wx.ALIGN_CENTER_VERTICAL | wx.LEFT, gap)
         layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(self.title, 0, wx.EXPAND | wx.ALL, gap)
+        layout.Add(top, 0, wx.EXPAND | wx.ALL, gap)
         layout.Add(self.held, 1, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         layout.Add(below_the_hand, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         layout.Add(
@@ -97,6 +115,11 @@ class BattlePage(wx.Panel):
         if hand != self.hand:
             self.when_changed(hand)
 
+    def _add_special(self) -> None:
+        if self.hand is not NO_BATTLE:
+            picked = addable_cards()[self.special.GetSelection()]
+            self.when_changed(with_special_card(self.hand, picked))
+
     def _show_picked(self) -> None:
         for table, label in (
             (self.held, self.held_effect),
@@ -110,6 +133,7 @@ class BattlePage(wx.Panel):
         self.put_back.Enable(has_held)
         has_room = self.hand is not NO_BATTLE and self.hand.has_room
         self.take.Enable(has_room and bool(self.others.picked))
+        self.add.Enable(has_room)
 
     def start(self) -> None:
         self.held.start()

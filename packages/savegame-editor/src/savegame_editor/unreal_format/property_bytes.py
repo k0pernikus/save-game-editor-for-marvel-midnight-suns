@@ -40,6 +40,12 @@ def float_property(name: str, number: float) -> bytes:
     return _tag(name, "FloatProperty", len(value), b"") + value
 
 
+def name_property(name: str, text: str) -> bytes:
+    stored = name_bytes(text)
+
+    return _tag(name, "NameProperty", len(stored), b"") + stored
+
+
 def enum_property(name: str, enum: str, value: str) -> bytes:
     stored = name_bytes(f"{enum}::{value}")
 

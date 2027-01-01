@@ -7,7 +7,9 @@ from savegame_editor.battle.battle_hand import (
     WantedHand,
     opened_hand,
     with_card_in,
+    with_special_card,
 )
+from savegame_editor.battle.special_cards import addable_cards
 from savegame_editor.containers.kits import ObjectId
 
 
@@ -94,3 +96,24 @@ def test_a_card_from_the_hand_can_be_discarded() -> None:
             1,
         ],
     )
+
+
+@pytest.mark.unit
+def test_special_cards_are_added_to_the_hand_and_can_be_taken_out_again() -> None:
+    rush, *_ = addable_cards()
+
+    once = with_special_card(_hand(), rush)
+    twice = with_special_card(once, rush)
+
+    assert twice.change_count == len(twice.added)
+    assert twice.changed_piles == {
+        "Hand",
+    }
+    assert with_card_in(twice, twice.cards_in("Hand")[-1], "Discards") == once
+
+
+@pytest.mark.unit
+def test_a_full_hand_takes_no_special_card() -> None:
+    full = _hand(most_in_hand=2)
+
+    assert with_special_card(full, addable_cards()[0]) == full

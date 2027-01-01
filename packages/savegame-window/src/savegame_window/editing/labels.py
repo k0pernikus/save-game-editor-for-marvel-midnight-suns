@@ -17,6 +17,7 @@ AMOUNT = "&Amount"
 ONLY_MISSING = "Only &missing"
 UPGRADED_EFFECTS = "Upgraded e&ffects"
 ONLY_LOCKED = "Only &locked"
+ADD_SPECIAL = "&Add special card"
 TAKE = "&Take into your hand"
 DISCARD = "D&iscard"
 PUT_BACK = "Back to the draw &pile"
@@ -78,6 +79,7 @@ ON_THE_CARD_PAGE = (
     UPGRADED_EFFECTS,
 )
 ON_THE_BATTLE_PAGE = (
+    ADD_SPECIAL,
     TAKE,
     DISCARD,
     PUT_BACK,

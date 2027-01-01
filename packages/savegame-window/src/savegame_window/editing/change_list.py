@@ -223,6 +223,11 @@ def _hand_changes(wanted: BattleHand) -> Iterator[Change]:
     if wanted is NO_BATTLE:
         return
 
+    for added in wanted.added:
+        yield Change(
+            what=f"Battle, {added.special.title}", before="not there", after="hand"
+        )
+
     for moved in wanted.moved_cards:
         yield Change(
             what=f"Battle, {moved.card.title}",
