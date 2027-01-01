@@ -45,21 +45,28 @@ def _errors_for_the_command_line() -> Generator[None]:
 
 def _print_amounts(history: bytes) -> None:
     amounts = current_amounts(history)
-    width = max(20, *(len(r.name) for r in RESOURCES if r.asset in amounts))
-    for resource in RESOURCES:
-        if resource.asset in amounts:
-            amount = amounts[resource.asset].value
-            click.echo(f"{resource.name:{width}}{amount:>12}")
-
     items = item_amounts(history)
-    for item in COMBAT_ITEMS.resources:
-        if item.asset in items.found:
-            click.echo(f"{item.name:26}{items.stored.get(item.asset, 0):>6}")
-
     totals = container_totals(history)
-    for container in CONTAINERS.resources:
-        if container.asset in totals:
-            click.echo(f"{container.name:20}{totals[container.asset]:>12}")
+    shown = {
+        **{
+            resource.name: amounts[resource.asset].value
+            for resource in RESOURCES
+            if resource.asset in amounts
+        },
+        **{
+            item.name: items.stored.get(item.asset, 0)
+            for item in COMBAT_ITEMS.resources
+            if item.asset in items.found
+        },
+        **{
+            container.name: totals[container.asset]
+            for container in CONTAINERS.resources
+            if container.asset in totals
+        },
+    }
+    width = max(len(name) for name in shown)
+    for name, amount in shown.items():
+        click.echo(f"{name:{width}}{amount:>8}")
 
 
 def _print_checksums(content: bytes) -> None:
