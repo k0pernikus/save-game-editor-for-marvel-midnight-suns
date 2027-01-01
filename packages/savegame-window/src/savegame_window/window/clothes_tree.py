@@ -149,7 +149,7 @@ class ClothesTree(dataview.TreeListCtrl):
         for known in self.groups:
             group = self.inside[known.path]
             self.SetItemText(
-                known.item, 2, f"{group.ticked} of {len(group.every_row)} yours"
+                known.item, 2, f"{group.ticked} of {len(group.every_row)} unlocked"
             )
             self._tick(known.item, _state(group))
 

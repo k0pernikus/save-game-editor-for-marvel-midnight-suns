@@ -4,15 +4,21 @@ from dataclasses import dataclass
 from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.inventory.asset_path import AssetPath
-from savegame_editor.wardrobe.clothes import Kind, Piece, Task
+from savegame_editor.wardrobe.clothes import Kind, Piece, Source, Task
 from savegame_editor.wardrobe.wanted_wardrobe import (
     WantedWardrobe,
     pieces_of,
     waiting_for_a_dlc,
 )
 
-WITH_A_DLC = "Comes with a DLC"
-UNPAID = "Yours, but costs gloss"
+WITH_A_DLC = "Needs a DLC"
+UNPAID = "Unlocked, but still costs gloss"
+SOURCES: dict[Source, str] = {
+    "Findable": "You can find it",
+    "Earned": "You can earn it",
+    "DLC": WITH_A_DLC,
+    "Story": "Part of the story",
+}
 CHALLENGES: dict[Task, str] = {
     "Legendary": "Legendary challenges",
     "Balance": "Balance",
@@ -102,7 +108,7 @@ def _overview(wanted: WantedWardrobe) -> Overview:
 
 def _source(overview: Overview, piece: Piece) -> str:
     if piece.path in overview.wanted.owned:
-        return "Yours"
+        return "Unlocked"
 
     if piece.how:
         return piece.how
@@ -113,7 +119,7 @@ def _source(overview: Overview, piece: Piece) -> str:
     if piece.path in overview.wanted.unpaid:
         return UNPAID
 
-    return piece.source
+    return SOURCES[piece.source]
 
 
 def offered_title(wanted: WantedWardrobe, piece: Piece) -> str:
@@ -123,7 +129,7 @@ def offered_title(wanted: WantedWardrobe, piece: Piece) -> str:
     if piece.how:
         return f"{piece.title} (not earned yet)"
 
-    return f"{piece.title} (gets unlocked)"
+    return f"{piece.title} (will be unlocked)"
 
 
 def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
@@ -185,7 +191,7 @@ def _hero_title(wanted: WantedWardrobe, hero: HeroName) -> str:
     if hero in wanted.looks:
         return HERO_LABELS[hero]
 
-    return f"{HERO_LABELS[hero]} (not in your team yet)"
+    return f"{HERO_LABELS[hero]} (not recruited yet)"
 
 
 def _hero_groups(overview: Overview) -> Iterable[ClothesGroup]:

@@ -5085,7 +5085,7 @@
         "/Game/Coda/Templates/Items/Resources/Palettes/Hunter/HeroSkin/HeroSkinPalette_HR_HNTR_Default.HeroSkinPalette_HR_HNTR_Default"
       ],
       "costs_gloss": false,
-      "how": "Quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -5109,7 +5109,7 @@
         "/Game/Coda/Templates/Items/Resources/Palettes/Hunter/HeroSkin/HeroSkinPalette_HR_HNTR_Default.HeroSkinPalette_HR_HNTR_Default"
       ],
       "costs_gloss": false,
-      "how": "Quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -5140,7 +5140,7 @@
         "/Game/Coda/Templates/Items/Resources/Palettes/Hunter/HeroSkin/HeroSkinPalette_HR_HNTR_Default.HeroSkinPalette_HR_HNTR_Default"
       ],
       "costs_gloss": false,
-      "how": "Quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19891,7 +19891,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19907,7 +19907,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19923,7 +19923,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19939,7 +19939,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19955,7 +19955,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     },
     {
@@ -19971,7 +19971,7 @@
       "helmets": [],
       "colors": [],
       "costs_gloss": false,
-      "how": "Comes with a quest",
+      "how": "Quest reward",
       "task": "Quest"
     }
   ]

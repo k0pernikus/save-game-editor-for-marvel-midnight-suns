@@ -18,18 +18,18 @@ from savegame_window.window.clothes_tree import ClothesTree
 
 GAP = 8
 GROUPS: dict[str, Group] = {
-    "Everything but challenges": "No challenges",
+    "Everything except challenges and quests": "No challenges",
     "Everything": "Everything",
-    "Only what can be found": "Findable",
-    "Only what is earned": "Earned",
+    "Only items you can find": "Findable",
+    "Only items you can earn": "Earned",
     "Only colors": "Colors",
 }
 ABOUT_THE_GROUPS: dict[Group, str] = {
-    "No challenges": "What a challenge or quest gives you stays to be earned.",
-    "Everything": "Rewards of challenges and quests are included.",
-    "Findable": "Clothes from caches and chests.",
-    "Earned": "Clothes from challenges, research, friendship and the story.",
-    "Colors": "Colors of all suits, but no suits.",
+    "No challenges": "Challenge and quest rewards stay locked.",
+    "Everything": "This includes challenge and quest rewards.",
+    "Findable": "Items from caches and chests.",
+    "Earned": "Items from challenges, research, friendship and the story.",
+    "Colors": "Colors only, no suits.",
 }
 
 
@@ -91,7 +91,7 @@ class ClothesPage(wx.Panel):
         group = self._picked_group()
         left = len(pieces_to_unlock(self.wanted, self.wanted.heroes, group))
         self.unlock.Enable(left > 0)
-        count = f"{left} left." if left else "All done."
+        count = f"Unlocks {left} items." if left else "Nothing left to unlock."
         self.about.SetLabel(f"{count} {ABOUT_THE_GROUPS[group]}")
 
     def _show_clothes(self) -> None:
