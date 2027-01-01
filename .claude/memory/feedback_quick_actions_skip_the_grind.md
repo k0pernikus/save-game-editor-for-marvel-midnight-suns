@@ -14,3 +14,4 @@ Quick actions make the grind redundant while still allowing for normal story pro
 - Friendship: fill the points up to the next level at most, never raise the level. The scene plays in the game, and the passives that come with a level stay a reward.
 - Rewards of challenges and quests stay locked unless a checkbox, off by default, asks for them.
 - Upgrades of the Forge, War Room and Yard: only those whose `Unlock_RoomUpgrade_...` item is in the save. In unedited saves none was ever built without it.
+- Granting all cards is a quick action with a button of its own. The button that runs all actions leaves it out, because having every card makes the game very easy.
