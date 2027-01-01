@@ -4,6 +4,7 @@ from pathlib import Path
 
 import wx
 
+from savegame_editor.battle.battle_hand import WantedHand
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
@@ -28,6 +29,7 @@ from savegame_window.editing.form import (
     with_clothes,
     with_deck,
     with_every_deck_upgraded,
+    with_hand,
     with_plenty,
     with_rooms,
     with_shuffled_contents,
@@ -49,14 +51,16 @@ from savegame_window.editing.undo_history import (
     A_STEP_OF_ITS_OWN,
     EditedField,
     UndoHistory,
+    can_redo,
     can_undo,
     edited_stat,
+    redone,
     undone,
     with_step,
 )
 from savegame_window.window.areas import Area, go_to_area
 from savegame_window.window.background_work import run_in_background
-from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane
+from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane, Steps
 from savegame_window.window.focus import (
     NO_FOCUS,
     focus_kept,
@@ -74,6 +78,7 @@ from savegame_window.window.shortcuts import (
     with_key,
     with_shift,
 )
+from savegame_window.window.unsaved_dialog import ask_about_changes
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
@@ -114,7 +119,7 @@ def _form_of(opened: OpenSave) -> Form:
 
     rooms = with_rooms(form, opened.gallery, opened.upgrades)
 
-    return with_clothes(rooms, opened.wardrobe)
+    return with_hand(with_clothes(rooms, opened.wardrobe), opened.hand)
 
 
 class EditorWindow(wx.Frame):
@@ -139,14 +144,16 @@ class EditorWindow(wx.Frame):
                 change_gallery=self._change_gallery,
                 change_upgrades=self._change_upgrades,
                 change_wardrobe=self._change_wardrobe,
+                change_hand=self._change_hand,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
                 shuffle=self._shuffle,
                 preview=self._preview,
                 undo=self._undo,
+                redo=self._redo,
                 undo_all=self._undo_all,
-                save=self._save,
+                save=self._save_changes,
             ),
         )
         gap = self.FromDIP(GAP)
@@ -203,8 +210,10 @@ class EditorWindow(wx.Frame):
             with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_page, -1)),
             with_key(wx.WXK_F6, lambda: self._go_to_area(1)),
             with_shift(wx.WXK_F6, lambda: self._go_to_area(-1)),
+            with_ctrl(ord("F"), self._in_editor(editing.find)),
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
+            with_ctrl(ord("Y"), self._redo),
             with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
             with_alt(letter(OPENED_SAVE), self._go_to_saves),
         ]
@@ -266,7 +275,10 @@ class EditorWindow(wx.Frame):
             self.form,
             self._notice(),
             is_busy=self.is_busy,
-            can_undo=can_undo(self.history, self.form),
+            steps=Steps(
+                can_undo=can_undo(self.history, self.form),
+                can_redo=can_redo(self.history),
+            ),
         )
 
     def _start(self) -> None:
@@ -309,29 +321,29 @@ class EditorWindow(wx.Frame):
         for newest in readable[:1]:
             self._pick(newest)
 
-    def _may_drop_changes(self) -> bool:
-        if changes(self.form).count == 0:
-            return True
+    def _once_settled(self, then: Callable[[], None]) -> None:
+        count = changes(self.form).count
+        if count == 0:
+            then()
 
-        answer = wx.MessageBox(
-            "You have changes that are not saved. Drop them?",
-            TITLE,
-            wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
-            self,
-        )
+            return
 
-        return answer == wx.YES
+        match ask_about_changes(self, TITLE, count):
+            case "save":
+                self._save(then)
+            case "drop":
+                then()
+            case "stay":
+                self._select_opened()
 
     def _pick(self, picked: ListedSave) -> None:
         opened = self.opened
         if opened is not NO_SAVE_OPEN and opened.source.path == picked.path:
             return
 
-        if not self._may_drop_changes():
-            self._select_opened()
+        self._once_settled(lambda: self._open_picked(picked))
 
-            return
-
+    def _open_picked(self, picked: ListedSave) -> None:
         match picked:
             case UnreadableSave():
                 self._fail(f"{picked.path.name} can't be read: {picked.reason}")
@@ -395,6 +407,12 @@ class EditorWindow(wx.Frame):
             self.editing.clothes.show(self.form)
             self._show_progress()
 
+    def _change_hand(self, wanted: WantedHand) -> None:
+        self._take_step(with_hand(self.form, wanted))
+        with focus_kept(self.editing.start):
+            self.editing.battle.show(self.form)
+            self._show_progress()
+
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))
 
@@ -421,15 +439,30 @@ class EditorWindow(wx.Frame):
             self.history = earlier.history
             self._show_form(earlier.form)
 
+    def _redo(self) -> None:
+        if self.is_busy or not can_redo(self.history):
+            return
+
+        with focus_kept(self.editing.start):
+            self.editing.redo.SetFocus()
+            later = redone(self.history, self.form)
+            self.history = later.history
+            self._show_form(later.form)
+
     def _undo_all(self) -> None:
         if self.opened is not NO_SAVE_OPEN:
             self._change_form(_form_of(self.opened))
 
     def _save_changes(self) -> None:
         if changes(self.form).count > 0:
-            self._save()
+            self._save(self._open_copy)
 
-    def _save(self) -> None:
+    def _open_copy(self) -> None:
+        for save in self.saves.saves:
+            if save.path == self.last_copy:
+                self._pick(save)
+
+    def _save(self, when_saved: Callable[[], None]) -> None:
         opened = self.opened
         if opened is NO_SAVE_OPEN:
             return
@@ -438,11 +471,11 @@ class EditorWindow(wx.Frame):
         self._start()
         run_in_background(
             lambda: write_modified_copy(opened.save, opened.source.path, wanted),
-            self._show_written,
+            lambda copy: self._show_written(copy, when_saved),
             self._fail,
         )
 
-    def _show_written(self, copy: WrittenCopy) -> None:
+    def _show_written(self, copy: WrittenCopy, when_saved: Callable[[], None]) -> None:
         self.is_busy = False
         self.last_copy = copy.path
         self._undo_all()
@@ -450,12 +483,17 @@ class EditorWindow(wx.Frame):
         self._show_progress()
         return_focus(self.focused, self.saves.start)
         self._refresh_list()
-        self.saves.select(copy.path)
+        when_saved()
+
+    def _leave(self) -> None:
+        self.Destroy()
 
     def _close(self, event: wx.CloseEvent) -> None:
-        if self.is_busy or not self._may_drop_changes():
-            event.Veto()
+        if not event.CanVeto():
+            self.Destroy()
 
             return
 
-        self.Destroy()
+        event.Veto()
+        if not self.is_busy:
+            self._once_settled(self._leave)

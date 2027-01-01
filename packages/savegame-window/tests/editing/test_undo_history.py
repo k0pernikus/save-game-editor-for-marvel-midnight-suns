@@ -10,7 +10,9 @@ from savegame_window.editing.form import (
 from savegame_window.editing.undo_history import (
     A_STEP_OF_ITS_OWN,
     UndoHistory,
+    can_redo,
     can_undo,
+    redone,
     undone,
     with_step,
 )
@@ -75,3 +77,26 @@ def test_two_steps_of_their_own_are_undone_one_by_one() -> None:
     history = with_step(history, richer, A_STEP_OF_ITS_OWN)
 
     assert undone(history, shuffled).form == richer
+
+
+@pytest.mark.unit
+def test_redo_brings_back_what_undo_took() -> None:
+    opened = _opened()
+    richer = with_value(opened, CREDITS, 5)
+    history = with_step(UndoHistory(), opened, CREDITS)
+
+    back = undone(history, richer)
+    again = redone(back.history, back.form)
+
+    assert again.form == richer
+    assert undone(again.history, again.form).form == opened
+
+
+@pytest.mark.unit
+def test_a_new_change_ends_what_can_be_redone() -> None:
+    opened = _opened()
+    richer = with_value(opened, CREDITS, 5)
+    back = undone(with_step(UndoHistory(), opened, CREDITS), richer)
+
+    assert can_redo(back.history)
+    assert not can_redo(with_step(back.history, opened, INTEL))

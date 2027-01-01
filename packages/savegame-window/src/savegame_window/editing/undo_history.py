@@ -16,10 +16,11 @@ class Step:
 @dataclass(frozen=True, slots=True)
 class UndoHistory:
     steps: tuple[Step, ...] = ()
+    taken_back: tuple[Form, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
-class Undone:
+class Moved:
     form: Form
     history: UndoHistory
 
@@ -55,7 +56,7 @@ def edited_stat(before: WantedStats, after: WantedStats) -> EditedField:
 def with_step(history: UndoHistory, before: Form, field: EditedField) -> UndoHistory:
     is_same_field = bool(history.steps) and history.steps[-1].field == field
     if is_same_field and field is not A_STEP_OF_ITS_OWN:
-        return history
+        return replace(history, taken_back=())
 
     return UndoHistory(steps=(*history.steps, Step(before=before, field=field)))
 
@@ -64,15 +65,37 @@ def _as_shown(form: Form) -> Form:
     return replace(form, stats=changes(form).stats)
 
 
-def undone(history: UndoHistory, form: Form) -> Undone:
+def undone(history: UndoHistory, form: Form) -> Moved:
     steps = history.steps
     while steps and _as_shown(steps[-1].before) == _as_shown(form):
         steps = steps[:-1]
 
     if not steps:
-        return Undone(form=form, history=UndoHistory())
+        return Moved(form=form, history=UndoHistory())
 
-    return Undone(form=steps[-1].before, history=UndoHistory(steps=steps[:-1]))
+    return Moved(
+        form=steps[-1].before,
+        history=UndoHistory(steps=steps[:-1], taken_back=(*history.taken_back, form)),
+    )
+
+
+def redone(history: UndoHistory, form: Form) -> Moved:
+    if not history.taken_back:
+        return Moved(form=form, history=history)
+
+    *earlier, last = history.taken_back
+
+    return Moved(
+        form=last,
+        history=UndoHistory(
+            steps=(*history.steps, Step(before=form, field=A_STEP_OF_ITS_OWN)),
+            taken_back=tuple(earlier),
+        ),
+    )
+
+
+def can_redo(history: UndoHistory) -> bool:
+    return bool(history.taken_back)
 
 
 def can_undo(history: UndoHistory, form: Form) -> bool:

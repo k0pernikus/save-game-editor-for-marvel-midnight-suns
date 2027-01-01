@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from dataclasses import dataclass
 
+from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
 from savegame_editor.decks.wanted_deck import WantedDeck
@@ -188,6 +189,18 @@ def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
         )
 
 
+def _hand_changes(wanted: BattleHand) -> Iterator[Change]:
+    if wanted is NO_BATTLE:
+        return
+
+    for moved in wanted.moved_cards:
+        yield Change(
+            what=f"Battle, {moved.card.title}",
+            before=moved.before.lower(),
+            after=moved.after.lower(),
+        )
+
+
 def change_list(form: Form) -> tuple[Change, ...]:
     wanted = changes(form)
 
@@ -203,4 +216,5 @@ def change_list(form: Form) -> tuple[Change, ...]:
         *_wardrobe_changes(wanted.wardrobe),
         *_upgrade_changes(wanted.upgrades),
         *_gallery_changes(wanted.gallery),
+        *_hand_changes(wanted.hand),
     )

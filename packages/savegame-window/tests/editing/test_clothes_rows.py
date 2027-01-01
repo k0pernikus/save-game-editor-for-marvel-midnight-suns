@@ -6,8 +6,10 @@ from savegame_editor.wardrobe.clothes import read_clothes
 from savegame_editor.wardrobe.wanted_wardrobe import Look, WantedWardrobe
 from savegame_window.editing.clothes_rows import (
     BASE_APPEARANCE,
+    ClothesFilter,
     ClothesGroup,
     clothes_groups,
+    filtered_groups,
 )
 
 BLADE = HeroName("Character_HR_BLAD")
@@ -99,3 +101,24 @@ def test_whole_face_props_and_sigils_are_listed_in_full() -> None:
     looks = {part.title: len(part.rows) for part in groups[BASE_APPEARANCE].parts}
 
     assert (props["Whole face props"], looks["Face sigils"]) == (17, 23)
+
+
+@pytest.mark.unit
+def test_a_search_finds_clothes_by_hero_and_name_in_any_order() -> None:
+    found = filtered_groups(_groups().values(), ClothesFilter(text="1602 BLADE"))
+
+    assert [row.title for group in found for row in group.every_row] == [
+        "Blade 1602",
+        "All Business",
+        "Darkness Falls",
+        "Inquisitor",
+        "Ancient Order",
+    ]
+
+
+@pytest.mark.unit
+def test_groups_without_a_match_disappear() -> None:
+    groups = _groups().values()
+
+    assert filtered_groups(groups, ClothesFilter(text="no such suit")) == ()
+    assert filtered_groups(groups, ClothesFilter()) == tuple(groups)

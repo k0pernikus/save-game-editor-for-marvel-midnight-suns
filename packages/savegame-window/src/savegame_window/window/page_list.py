@@ -30,6 +30,8 @@ class PageList(wx.TreeCtrl):
         super().__init__(parent, style=LOOK)
         self.when_picked = when_picked
         self.items: list[wx.TreeItemId] = []
+        self.reasons: dict[str, str] = {}
+        self.counts: Mapping[str, int] = {}
         self.SetName("Pages")
         self.SetMinSize(self.FromDIP(wx.Size(LIST_WIDTH, -1)))
         self.SetIndent(self.FromDIP(INDENT))
@@ -49,15 +51,35 @@ class PageList(wx.TreeCtrl):
     def page(self) -> int:
         return self.items.index(self.GetSelection())
 
+    def is_usable(self, number: int) -> bool:
+        return PAGES[number] not in self.reasons
+
+    def next_page(self, number: int, step: int) -> int:
+        following = (number + step) % len(PAGES)
+        if self.is_usable(following):
+            return following
+
+        return self.next_page(following, step)
+
     def _report(self, event: wx.TreeEvent) -> None:
+        is_gone = not self
+        if is_gone:
+            return
+
         item = event.GetItem()
-        if item in self.items:
-            self.when_picked(self.items.index(item))
+        if item not in self.items:
+            first, _ = self.GetFirstChild(item)
+            wx.CallAfter(self.SelectItem, first)
 
             return
 
-        first, _ = self.GetFirstChild(item)
-        wx.CallAfter(self.SelectItem, first)
+        number = self.items.index(item)
+        if self.is_usable(number):
+            self.when_picked(number)
+
+            return
+
+        wx.CallAfter(self.SelectItem, event.GetOldItem() or self.items[0])
 
     def _skip_headings(self, event: wx.KeyEvent) -> None:
         step = arrow_step(event)
@@ -66,14 +88,43 @@ class PageList(wx.TreeCtrl):
 
             return
 
-        self.select(min(max(self.page + step, 0), len(self.items) - 1))
+        following = self.next_page(self.page, step)
+        if (following - self.page) * step > 0:
+            self.select(following)
 
     def select(self, number: int) -> None:
         if self.GetSelection() != self.items[number]:
             self.SelectItem(self.items[number])
 
-    def show_counts(self, counts: Mapping[str, int]) -> None:
+    def _text(self, page: str) -> str:
+        if page in self.reasons:
+            return f"{page} ({self.reasons[page]})"
+
+        if self.counts.get(page, 0):
+            return f"{page} ({self.counts[page]})"
+
+        return page
+
+    def _show_texts(self) -> None:
         for item, page in zip(self.items, PAGES, strict=True):
-            text = f"{page} ({counts[page]})" if counts[page] else page
+            text = self._text(page)
             if self.GetItemText(item) != text:
                 self.SetItemText(item, text)
+
+    def show_counts(self, counts: Mapping[str, int]) -> None:
+        self.counts = counts
+        self._show_texts()
+
+    def set_usable(self, page: str, reason: str, *, is_usable: bool) -> None:
+        self.reasons = (
+            {}
+            if is_usable
+            else {
+                page: reason,
+            }
+        )
+        color = wx.SYS_COLOUR_WINDOWTEXT if is_usable else wx.SYS_COLOUR_GRAYTEXT
+        self.SetItemTextColour(
+            self.items[PAGES.index(page)], wx.SystemSettings.GetColour(color)
+        )
+        self._show_texts()

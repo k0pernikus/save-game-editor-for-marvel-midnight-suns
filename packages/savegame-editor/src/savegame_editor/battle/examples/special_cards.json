@@ -1,0 +1,64 @@
+{
+  "cards": {
+    "Ability_HR_CHRL_Bite": {
+      "title": "Bite",
+      "owner": "Charlie",
+      "effect": "On KO, draw a card."
+    },
+    "Ability_HR_CHRL_Howl": {
+      "title": "Howl",
+      "owner": "Charlie",
+      "effect": "Apply Marked to each enemy in an area."
+    },
+    "Ability_HR_CHRL_Maul": {
+      "title": "Maul",
+      "owner": "Charlie",
+      "effect": "Apply Vulnerable."
+    },
+    "Ability_HR_ComboBase": {
+      "title": "Hero Combo",
+      "owner": "Two heroes",
+      "effect": ""
+    },
+    "Ability_MissionCard_Anticipation": {
+      "title": "Anticipation",
+      "owner": "Mission card",
+      "effect": "Give all heroes Block and Counter."
+    },
+    "Ability_MissionCard_Blessing": {
+      "title": "Blessing",
+      "owner": "Mission card",
+      "effect": "Apply Blessed to all heroes."
+    },
+    "Ability_MissionCard_CallToAction": {
+      "title": "Call To Action",
+      "owner": "Mission card",
+      "effect": "Gain Heroism."
+    },
+    "Ability_MissionCard_DefensivePosture": {
+      "title": "Defensive Posture",
+      "owner": "Mission card",
+      "effect": "Give all heroes Block."
+    },
+    "Ability_MissionCard_DelayReinforcements": {
+      "title": "Delay Reinforcements",
+      "owner": "Mission card",
+      "effect": "Delay the arrival of enemy reinforcements."
+    },
+    "Ability_MissionCard_FullForce": {
+      "title": "Full Force",
+      "owner": "Mission card",
+      "effect": "Environment attacks deal increased damage and cost 1 less Heroism."
+    },
+    "Ability_MissionCard_NewStrategy": {
+      "title": "A New Strategy",
+      "owner": "Mission card",
+      "effect": "Discard 4 random cards, then draw 4 cards."
+    },
+    "Ability_MissionCard_OffensiveRush": {
+      "title": "Offensive Rush",
+      "owner": "Mission card",
+      "effect": "Give all heroes more Offense."
+    }
+  }
+}

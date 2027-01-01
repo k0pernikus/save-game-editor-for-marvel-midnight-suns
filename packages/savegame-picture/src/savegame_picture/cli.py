@@ -26,7 +26,9 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.progress import Progress
+from savegame_window.window.battle_page import BattlePage
 from savegame_window.window.clothes_page import ClothesPage
+from savegame_window.window.edit_pane import Steps
 from savegame_window.window.editor_window import TITLE, EditorWindow
 from savegame_window.window.preview_dialog import PreviewDialog
 
@@ -35,8 +37,8 @@ PROGRESS = Progress(regions=("New York",))
 FIRST_TAB = 0
 HEROES_TAB = 5
 CLOTHES_TAB = 6
-PAINTINGS_TAB = 7
-OWN_ROOM_TAB = 8
+PAINTINGS_TAB = 8
+OWN_ROOM_TAB = 9
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
@@ -88,7 +90,7 @@ def _demo_window(form: Form) -> EditorWindow:
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
     window.editing.show_save(form, PROGRESS)
-    window.editing.show_progress(form, "", is_busy=False, can_undo=False)
+    window.editing.show_progress(form, "", is_busy=False, steps=Steps())
     window.SetPosition(OFF_SCREEN)
     window.ShowWithoutActivating()
 
@@ -98,8 +100,8 @@ def _demo_window(form: Form) -> EditorWindow:
 def _tab_list(window: EditorWindow, tab: int) -> wx.ScrolledWindow:
     window.editing.show_page(tab)
     match window.editing.pages[tab]:
-        case ClothesPage():
-            raise PictureError("the clothes scroll on their own")
+        case ClothesPage() | BattlePage():
+            raise PictureError("the lists of this page scroll on their own")
         case page:
             return page.list
 

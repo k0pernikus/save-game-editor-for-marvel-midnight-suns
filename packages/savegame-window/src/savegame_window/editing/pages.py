@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from savegame_editor.battle.battle_hand import NO_BATTLE
 from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
@@ -8,6 +9,7 @@ from savegame_window.editing.form import Form, changes
 
 HEROES = "Decks and stats"
 CLOTHES = "Clothes"
+BATTLE_HAND = "Battle hand"
 PAINTINGS = "Paintings"
 
 
@@ -19,7 +21,7 @@ class PageGroup:
 
 PAGE_GROUPS = (
     PageGroup(title="Items", pages=tuple(category.title for category in CATEGORIES)),
-    PageGroup(title="Heroes", pages=(HEROES, CLOTHES)),
+    PageGroup(title="Heroes", pages=(HEROES, CLOTHES, BATTLE_HAND)),
     PageGroup(title="Abbey", pages=(PAINTINGS, *ROOMS)),
 )
 PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
@@ -55,6 +57,7 @@ def change_counts(form: Form) -> Mapping[str, int]:
         **amounts,
         HEROES: cards + stats + worn,
         CLOTHES: len(wanted.wardrobe.gained),
+        BATTLE_HAND: 0 if wanted.hand is NO_BATTLE else wanted.hand.change_count,
         PAINTINGS: wanted.gallery.change_count,
         **_changes_in_rooms(wanted.upgrades),
     }

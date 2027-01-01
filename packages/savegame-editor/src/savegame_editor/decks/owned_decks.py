@@ -16,7 +16,12 @@ from savegame_editor.containers.object_versions import (
     latest_fields,
 )
 from savegame_editor.containers.roster import HERO_LABELS, roster_ids
-from savegame_editor.decks.card_catalogue import Card, Modification, read_cards
+from savegame_editor.decks.card_catalogue import (
+    Card,
+    CardEffect,
+    Modification,
+    read_cards,
+)
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.inventory_versions import inventory_versions
 from savegame_editor.unreal_format.byte_reader import Reader, int32_bytes, path_bytes
@@ -38,6 +43,32 @@ class OwnedCard:
     @property
     def is_modified(self) -> bool:
         return self.modification != NO_MODIFICATION
+
+    @property
+    def effect(self) -> CardEffect:
+        if self.is_upgraded:
+            return self.card.upgraded
+
+        return self.card.plain
+
+    @property
+    def heroism_cost(self) -> int:
+        change = self.modification.effect
+
+        return max(self.effect.heroism_cost + change.heroism_cost, 0)
+
+    @property
+    def heroism_gain(self) -> int:
+        change = self.modification.effect
+
+        return max(self.effect.heroism_gain + change.heroism_gain, 0)
+
+    @property
+    def effect_texts(self) -> tuple[str, ...]:
+        if not self.is_modified:
+            return (self.effect.text,)
+
+        return (self.effect.text, self.modification.effect.text)
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,9 +145,19 @@ def _owner(fields: LatestFields) -> ObjectId:
     return ids_in(fields.values.get("OwnerID", nobody))[0].number
 
 
+def owned_cards(history: bytes) -> Mapping[ObjectId, OwnedCard]:
+    gear = latest_fields(history, GEAR_CLASS)
+
+    return {
+        card.object_id: card
+        for card in _owned_cards(gear)
+        if card.object_id is not NEW_CARD
+    }
+
+
 def owned_decks(history: bytes) -> tuple[Deck, ...]:
     gear = latest_fields(history, GEAR_CLASS)
-    cards = {card.object_id: card for card in _owned_cards(gear)}
+    cards = owned_cards(history)
     collection = inventory_id(history)
     spares = [
         cards[number]

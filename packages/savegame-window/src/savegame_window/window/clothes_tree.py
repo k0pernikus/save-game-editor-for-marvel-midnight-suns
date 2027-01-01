@@ -53,7 +53,7 @@ class ClothesTree(dataview.TreeListCtrl):
         self.rows: list[RowItem] = []
         self.AppendColumn("Clothes", self.FromDIP(NAME_WIDTH))
         self.AppendColumn("For the suit", self.FromDIP(SUIT_WIDTH))
-        self.AppendColumn("How to get it", self.FromDIP(SOURCE_WIDTH))
+        self.AppendColumn("Status", self.FromDIP(SOURCE_WIDTH))
         self.Bind(dataview.EVT_TREELIST_ITEM_CHECKED, self._report)
         self.Bind(dataview.EVT_TREELIST_ITEM_ACTIVATED, self._toggle)
         self.shown: dict[str, ClothesRow] = {}
@@ -108,6 +108,7 @@ class ClothesTree(dataview.TreeListCtrl):
         self.DeleteAllItems()
         self.groups = []
         self.rows = []
+        self.inside = {}
         for group in groups:
             self._add(self.GetRootItem(), group, "")
 
@@ -121,6 +122,10 @@ class ClothesTree(dataview.TreeListCtrl):
         for known in self.groups:
             if known.path == f"/{title}":
                 self.Expand(known.item)
+
+    def open_every_group(self) -> None:
+        for known in self.groups:
+            self.Expand(known.item)
 
     def start(self) -> None:
         self.SetFocus()

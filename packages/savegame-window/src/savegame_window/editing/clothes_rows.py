@@ -1,5 +1,5 @@
 from collections.abc import Collection, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from savegame_editor.containers.kits import PLAYER
 from savegame_editor.containers.roster import HERO_LABELS
@@ -68,6 +68,13 @@ class ClothesRow:
     source: str
     is_ticked: bool
     is_locked: bool
+    is_owned: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class ClothesFilter:
+    text: str = ""
+    leaves_out_owned: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -142,6 +149,7 @@ def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
         source=_source(overview, piece),
         is_ticked=piece.path in overview.unlocked,
         is_locked=piece.path in overview.wanted.owned or piece.path in overview.waiting,
+        is_owned=piece.path in overview.wanted.owned,
     )
 
 
@@ -215,3 +223,32 @@ def clothes_groups(wanted: WantedWardrobe) -> tuple[ClothesGroup, ...]:
         *_challenge_groups(overview),
         *(group for group in _hero_groups(overview) if group.parts),
     )
+
+
+def _is_wanted(row: ClothesRow, above: str, wanted: ClothesFilter) -> bool:
+    if wanted.leaves_out_owned and row.is_owned:
+        return False
+
+    found_in = f"{above} {row.title} {row.worn_with}".casefold()
+    words = wanted.text.casefold()
+
+    return all(word in found_in for word in words.split())
+
+
+def _filtered(group: ClothesGroup, above: str, wanted: ClothesFilter) -> ClothesGroup:
+    titles = f"{above} {group.title}"
+    parts = [_filtered(part, titles, wanted) for part in group.parts]
+
+    return replace(
+        group,
+        rows=tuple(row for row in group.rows if _is_wanted(row, titles, wanted)),
+        parts=tuple(part for part in parts if part.every_row),
+    )
+
+
+def filtered_groups(
+    groups: Iterable[ClothesGroup], wanted: ClothesFilter
+) -> tuple[ClothesGroup, ...]:
+    filtered = [_filtered(group, "", wanted) for group in groups]
+
+    return tuple(group for group in filtered if group.every_row)

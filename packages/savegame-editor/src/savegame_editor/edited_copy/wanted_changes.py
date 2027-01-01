@@ -2,6 +2,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Literal
 
+from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.paintings.gallery import WantedGallery
@@ -21,6 +22,7 @@ class WantedChanges:
     gallery: WantedGallery = field(default_factory=WantedGallery)
     upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
     wardrobe: WantedWardrobe = field(default_factory=WantedWardrobe)
+    hand: BattleHand = NO_BATTLE
 
     @property
     def count(self) -> int:
@@ -29,5 +31,6 @@ class WantedChanges:
         cards = sum(deck.change_count for deck in self.decks)
         rooms = self.gallery.change_count + self.upgrades.change_count
         heroes = cards + stats + self.wardrobe.change_count
+        moved = 0 if self.hand is NO_BATTLE else self.hand.change_count
 
-        return len(self.amounts) + shuffles + heroes + rooms
+        return len(self.amounts) + shuffles + heroes + rooms + moved

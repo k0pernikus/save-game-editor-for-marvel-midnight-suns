@@ -3,6 +3,7 @@ CHOOSE_FOLDER = "Choose fol&der..."
 PLENTY = "Give &me plenty of each"
 PREVIEW = "Pre&view"
 UNDO = "&Undo"
+REDO = "&Redo"
 UNDO_ALL = "U&ndo all"
 SAVE = "&Save as new save"
 SHUFFLE = "Shuff&le contents"
@@ -10,6 +11,10 @@ UPGRADE_DECK = "Upgrade a&ll"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
 UNLOCK = "Unloc&k"
+ONLY_LOCKED = "Only &locked"
+TAKE = "&Take into your hand"
+DISCARD = "D&iscard"
+PUT_BACK = "Back to the draw &pile"
 TICK_ALL = "&Tick all paintings"
 BUILD_ALL = "Unloc&k all upgrades"
 FILL_FRAMES = "Fill &empty frames"
@@ -25,6 +30,7 @@ ALWAYS_SHOWN = (
     PLENTY,
     PREVIEW,
     UNDO,
+    REDO,
     UNDO_ALL,
     SAVE,
 )
@@ -49,7 +55,15 @@ ON_THE_HEROES_TAB = (
     UPGRADE_EVERY_DECK,
     STATS,
 )
-ON_THE_CLOTHES_TAB = (UNLOCK,)
+ON_THE_CLOTHES_TAB = (
+    UNLOCK,
+    ONLY_LOCKED,
+)
+ON_THE_BATTLE_PAGE = (
+    TAKE,
+    DISCARD,
+    PUT_BACK,
+)
 
 
 def letter(label: str) -> str:

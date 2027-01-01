@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 import wx
 
+from savegame_editor.battle.battle_hand import NO_BATTLE, WantedHand
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.paintings.gallery import WantedGallery
@@ -15,14 +16,16 @@ from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
     PLENTY,
     PREVIEW,
+    REDO,
     SAVE,
     UNDO,
     UNDO_ALL,
     letter,
 )
-from savegame_window.editing.pages import PAGES, change_counts
+from savegame_window.editing.pages import BATTLE_HAND, PAGES, change_counts
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
+from savegame_window.window.battle_page import BattlePage
 from savegame_window.window.clothes_page import ClothesPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.focus import can_be_used
@@ -83,14 +86,27 @@ class EditActions:
         ],
         None,
     ]
+    change_hand: Callable[
+        [
+            WantedHand,
+        ],
+        None,
+    ]
     offer_unfound_cards: Callable[[], None]
     upgrade_every_deck: Callable[[], None]
     plenty: Callable[[], None]
     shuffle: Callable[[], None]
     preview: Callable[[], None]
     undo: Callable[[], None]
+    redo: Callable[[], None]
     undo_all: Callable[[], None]
     save: Callable[[], None]
+
+
+@dataclass(frozen=True, slots=True)
+class Steps:
+    can_undo: bool = False
+    can_redo: bool = False
 
 
 def _button(parent: wx.Window, label: str, action: Callable[[], None]) -> wx.Button:
@@ -142,6 +158,7 @@ class EditPane(wx.Panel):
             ),
         )
         self.clothes = ClothesPage(self.book, actions.change_wardrobe)
+        self.battle = BattlePage(self.book, actions.change_hand)
         rooms = self._add_rooms(actions)
         self.amount_pages = [
             *amounts,
@@ -151,6 +168,7 @@ class EditPane(wx.Panel):
             *self.amount_pages,
             self.heroes,
             self.clothes,
+            self.battle,
             self.paintings,
             *rooms,
         ]
@@ -162,6 +180,8 @@ class EditPane(wx.Panel):
         self.preview = _button(self.bottom, PREVIEW, actions.preview)
         self.undo = _button(self.bottom, UNDO, actions.undo)
         self.undo.SetToolTip("Take back the last step (Ctrl+Z).")
+        self.redo = _button(self.bottom, REDO, actions.redo)
+        self.redo.SetToolTip("Do again what you took back (Ctrl+Y).")
         self.undo_all = _button(self.bottom, UNDO_ALL, actions.undo_all)
         self.undo_all.SetToolTip("Take back everything that is not saved.")
         self.save = _button(self.bottom, SAVE, actions.save)
@@ -170,16 +190,27 @@ class EditPane(wx.Panel):
             self.plenty,
             self.preview,
             self.undo,
+            self.redo,
             self.undo_all,
             self.save,
             *[page.enable for page in (*amounts, self.containers, self.heroes)],
-            *[button for page in (self.paintings, *rooms) for button in page.buttons],
+            *[
+                button
+                for page in (self.battle, self.paintings, *rooms)
+                for button in page.buttons
+            ],
             self.containers.shuffle,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
             self.clothes.unlock,
         ]
-        self.bottom_buttons = (self.preview, self.undo, self.undo_all, self.save)
+        self.bottom_buttons = (
+            self.preview,
+            self.undo,
+            self.redo,
+            self.undo_all,
+            self.save,
+        )
         font = self.save.GetFont()
         self.save.SetFont(font.Bold())
         self._lay_out()
@@ -251,6 +282,9 @@ class EditPane(wx.Panel):
         page.start()
 
     def show_page(self, number: int) -> None:
+        if not self.list.is_usable(number):
+            return
+
         if self.book.GetSelection() != number:
             self.book.ChangeSelection(number)
 
@@ -263,7 +297,7 @@ class EditPane(wx.Panel):
 
     def move_page(self, step: int) -> None:
         is_on_the_list = self.list.HasFocus()
-        self.go_to_page((self.book.GetSelection() + step) % len(self.pages))
+        self.go_to_page(self.list.next_page(self.book.GetSelection(), step))
         if is_on_the_list:
             self.list.SetFocus()
 
@@ -273,6 +307,10 @@ class EditPane(wx.Panel):
     def start_buttons(self) -> None:
         usable = [button for button in self.bottom_buttons if can_be_used(button)]
         usable[-1].SetFocus()
+
+    def find(self) -> None:
+        if self.book.GetCurrentPage() == self.clothes:
+            self.clothes.find()
 
     def button_letters(self) -> set[str]:
         return {letter(button.GetLabel()) for button in self.buttons}
@@ -309,8 +347,13 @@ class EditPane(wx.Panel):
         for page in self.pages:
             page.show(form)
 
+        is_in_battle = form.hand is not NO_BATTLE
+        self.list.set_usable(BATTLE_HAND, "no battle", is_usable=is_in_battle)
+        if not is_in_battle and self.book.GetCurrentPage() == self.battle:
+            self.show_page(0)
+
     def show_progress(
-        self, form: Form, notice: str, *, is_busy: bool, can_undo: bool
+        self, form: Form, notice: str, *, is_busy: bool, steps: Steps
     ) -> None:
         count = changes(form).count
         has_changes = count > 0
@@ -320,7 +363,8 @@ class EditPane(wx.Panel):
 
         self.list.show_counts(change_counts(form))
         self.plenty.Enable(not is_busy)
-        self.undo.Enable(can_undo and not is_busy)
+        self.undo.Enable(steps.can_undo and not is_busy)
+        self.redo.Enable(steps.can_redo and not is_busy)
         for button in (self.preview, self.undo_all, self.save):
             button.Enable(has_changes and not is_busy)
 
