@@ -17,6 +17,7 @@ from savegame_editor.paintings.gallery import EMPTY, Picture, WantedGallery
 from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.resources.resource import SectionTitle
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.balance_text import balance_text
 from savegame_window.editing.form import Form, Row, changes
 
@@ -162,6 +163,22 @@ def _upgrade_changes(wanted: WantedUpgrades) -> Iterator[Change]:
         )
 
 
+def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
+    for piece in wanted.added_pieces:
+        yield Change(
+            what=f"{HERO_LABELS[piece.hero]}, {piece.kind.lower()} {piece.title}",
+            before="locked",
+            after="unlocked",
+        )
+
+    for change in wanted.changed_garments:
+        yield Change(
+            what=f"{HERO_LABELS[change.hero]}, wears as {change.garment.lower()}",
+            before=change.before.title,
+            after=change.after.title,
+        )
+
+
 def change_list(form: Form) -> tuple[Change, ...]:
     wanted = changes(form)
 
@@ -174,6 +191,7 @@ def change_list(form: Form) -> tuple[Change, ...]:
         *_content_changes(wanted.contents),
         *(change for deck in wanted.decks for change in _deck_changes(deck)),
         *(change for hero in wanted.stats for change in _stat_changes(hero)),
+        *_wardrobe_changes(wanted.wardrobe),
         *_upgrade_changes(wanted.upgrades),
         *_gallery_changes(wanted.gallery),
     )

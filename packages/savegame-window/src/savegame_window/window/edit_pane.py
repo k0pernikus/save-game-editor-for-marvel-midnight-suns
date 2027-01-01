@@ -10,6 +10,7 @@ from savegame_editor.resources.catalogue import AMOUNTS, COMBAT_ITEMS, CONTAINER
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_editor.room_upgrades.upgrade_catalogue import UpgradeRoom
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
     HEROES,
@@ -76,6 +77,12 @@ class EditActions:
         ],
         None,
     ]
+    change_wardrobe: Callable[
+        [
+            WantedWardrobe,
+        ],
+        None,
+    ]
     offer_unfound_cards: Callable[[], None]
     upgrade_every_deck: Callable[[], None]
     plenty: Callable[[], None]
@@ -119,6 +126,7 @@ class EditPane(wx.Panel):
             HeroActions(
                 change_deck=actions.change_deck,
                 change_stats=actions.change_stats,
+                change_wardrobe=actions.change_wardrobe,
                 offer_unfound=actions.offer_unfound_cards,
                 upgrade_every_deck=actions.upgrade_every_deck,
             ),
@@ -128,6 +136,7 @@ class EditPane(wx.Panel):
         page_colour = self.notebook.GetThemeBackgroundColour()
         if page_colour.IsOk():
             self.heroes.heroes.SetBackgroundColour(page_colour)
+            self.heroes.views.SetBackgroundColour(page_colour)
             self.paintings.places.SetBackgroundColour(page_colour)
 
         self.pages = [
@@ -156,6 +165,7 @@ class EditPane(wx.Panel):
             self.containers.shuffle,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
+            *self.heroes.wardrobe.buttons.values(),
         ]
         font = self.save.GetFont()
         self.save.SetFont(font.Bold())
@@ -282,6 +292,10 @@ class EditPane(wx.Panel):
     def go_to_stats(self) -> None:
         if self._is_on_heroes():
             self.heroes.go_to_stats()
+
+    def go_to_clothes(self) -> None:
+        if self._is_on_heroes():
+            self.heroes.go_to_clothes()
 
     def show_prompt(self, text: str) -> None:
         self.prompt.SetLabel(text)

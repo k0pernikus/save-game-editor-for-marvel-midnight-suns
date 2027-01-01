@@ -21,6 +21,7 @@ from savegame_editor.resources.resource import (
     SectionTitle,
 )
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,6 +48,7 @@ class Form:
     stats: tuple[WantedStats, ...] = ()
     gallery: WantedGallery = field(default_factory=WantedGallery)
     upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
+    wardrobe: WantedWardrobe = field(default_factory=WantedWardrobe)
 
     @property
     def can_shuffle(self) -> bool:
@@ -150,6 +152,10 @@ def with_rooms(form: Form, gallery: WantedGallery, upgrades: WantedUpgrades) -> 
     return replace(form, gallery=with_built_upgrades(gallery, built), upgrades=upgrades)
 
 
+def with_clothes(form: Form, wanted: WantedWardrobe) -> Form:
+    return replace(form, wardrobe=wanted)
+
+
 def with_shuffled_contents(form: Form) -> Form:
     return replace(form, contents="shuffled")
 
@@ -162,4 +168,5 @@ def changes(form: Form) -> WantedChanges:
         stats=tuple(hero for hero in form.stats if hero.change_count),
         gallery=form.gallery,
         upgrades=form.upgrades,
+        wardrobe=form.wardrobe,
     )

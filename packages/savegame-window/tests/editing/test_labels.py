@@ -7,6 +7,7 @@ from savegame_editor.resources.catalogue import CATEGORIES
 from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_window.editing.labels import (
     ALWAYS_SHOWN,
+    AMONG_THE_CLOTHES,
     CHOOSE_FOLDER,
     HERO_TITLES,
     HEROES,
@@ -37,6 +38,7 @@ def assert_every_letter_is_used_once(labels: tuple[str, ...]) -> None:
         (*ALWAYS_SHOWN, *ON_THE_COMBAT_ITEMS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_CONTAINERS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_HEROES_TAB),
+        (*ALWAYS_SHOWN, *AMONG_THE_CLOTHES),
         (*ALWAYS_SHOWN, *ON_THE_PAINTINGS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_ROOM_TABS),
         (*ALWAYS_SHOWN[1:], CHOOSE_FOLDER),

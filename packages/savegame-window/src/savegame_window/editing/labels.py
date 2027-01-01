@@ -1,3 +1,7 @@
+from collections.abc import Mapping
+
+from savegame_editor.wardrobe.wanted_wardrobe import Group
+
 FOUND_SAVES = "Foun&d saves"
 CHOOSE_FOLDER = "Choose fol&der..."
 PLENTY = "Give &me plenty of each"
@@ -9,6 +13,14 @@ SHUFFLE = "Shuffle c&ontents"
 UPGRADE_DECK = "Upgrade a&ll"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
+CARDS_AND_STATS = "Cards and stats"
+CLOTHES = "Cl&othes"
+UNLOCK_CLOTHES: Mapping[Group, str] = {
+    "Everything": "Unloc&k all",
+    "Findable": "Findab&le ones",
+    "Earned": "&Earned ones",
+    "Colors": "&Just colors",
+}
 HEROES = "Heroes"
 CONTAINERS = "Containers"
 PAINTINGS = "Paintings"
@@ -83,6 +95,12 @@ ON_THE_HEROES_TAB = (
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
     STATS,
+    CLOTHES,
+)
+AMONG_THE_CLOTHES = (
+    *UNLOCK_CLOTHES.values(),
+    STATS,
+    CLOTHES,
 )
 
 

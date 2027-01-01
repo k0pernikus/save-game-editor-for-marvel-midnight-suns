@@ -7,6 +7,7 @@ from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 
 ContainerContents = Literal["kept", "shuffled"]
 
@@ -19,13 +20,14 @@ class WantedChanges:
     stats: tuple[WantedStats, ...]
     gallery: WantedGallery = field(default_factory=WantedGallery)
     upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
+    wardrobe: WantedWardrobe = field(default_factory=WantedWardrobe)
 
     @property
     def count(self) -> int:
         shuffles = 1 if self.contents == "shuffled" else 0
         stats = sum(hero.change_count for hero in self.stats)
         cards = sum(deck.change_count for deck in self.decks)
-
         rooms = self.gallery.change_count + self.upgrades.change_count
+        heroes = cards + stats + self.wardrobe.change_count
 
-        return len(self.amounts) + shuffles + cards + stats + rooms
+        return len(self.amounts) + shuffles + heroes + rooms

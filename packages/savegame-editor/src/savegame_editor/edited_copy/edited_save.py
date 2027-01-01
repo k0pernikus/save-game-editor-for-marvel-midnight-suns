@@ -22,6 +22,7 @@ from savegame_editor.save_file.save_codec import (
 )
 from savegame_editor.save_file.save_layout import SaveFormatError
 from savegame_editor.save_file.save_title import SaveIdentity, identified
+from savegame_editor.wardrobe.wardrobe_edits import with_wardrobe
 
 
 def _with_containers(history: bytes, wanted: WantedChanges) -> bytes:
@@ -39,7 +40,8 @@ def edited_save(
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
     rooms = with_gallery(with_upgrades(amounts, wanted.upgrades), wanted.gallery)
-    decks = with_decks(rooms, wanted.decks, SystemRandom())
+    dressed = with_wardrobe(rooms, wanted.wardrobe)
+    decks = with_decks(dressed, wanted.decks, SystemRandom())
     items = with_item_totals(
         with_stats(decks, wanted.stats),
         asset_amounts(COMBAT_ITEMS.resources, wanted.amounts),

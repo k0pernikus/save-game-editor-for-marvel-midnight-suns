@@ -1,4 +1,3 @@
-import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -13,10 +12,10 @@ from savegame_editor.paintings.gallery import (
 )
 from savegame_window.editing.painting_rows import picture_choices, picture_title
 from savegame_window.window.capped_sizer import CappedSizer
+from savegame_window.window.lazy_choice import LazyChoice, Offer
 
 GAP = 8
 WIDEST_CHOICE = 420
-FILLS_SLOWLY = sys.platform == "win32"
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,52 +34,31 @@ class FrameRow:
     def __init__(self, parent: wx.Window, frame: Frame, actions: FrameActions) -> None:
         self.frame = frame
         self.actions = actions
-        self.is_filled = False
         self.label = wx.StaticText(parent)
-        self.picture = wx.ComboBox(parent, style=wx.CB_READONLY)
-        self.picture.Bind(wx.EVT_COMBOBOX, self._pick)
-        self.picture.Bind(wx.EVT_COMBOBOX_DROPDOWN, self._fill_when_used)
-        self.picture.Bind(wx.EVT_SET_FOCUS, self._fill_when_used)
+        self.picture = LazyChoice(parent, self._offer, self._pick)
+
+    def _offer(self) -> Offer:
+        choices = picture_choices(self.actions.gallery(), self.frame)
+        pictures = [choice.picture for choice in choices]
+
+        return Offer(
+            labels=[choice.label for choice in choices],
+            selected=pictures.index(self.frame.picture),
+        )
+
+    def _pick(self, number: int) -> None:
+        picked = picture_choices(self.actions.gallery(), self.frame)[number]
+        self.actions.hang(self.frame.object_id, picked.picture)
 
     def show(self, frame: Frame) -> None:
         self.frame = frame
         self.label.SetLabel(frame.label)
         self.picture.SetName(frame.label)
-        title = picture_title(frame.picture)
-        if self.is_filled or self.picture.GetStringSelection() != title:
-            self.picture.Set(
-                [
-                    title,
-                ]
-            )
-            self.picture.SetSelection(0)
-
-        self.is_filled = False
-        if not FILLS_SLOWLY or self.picture.HasFocus():
-            self._fill()
+        self.picture.show(picture_title(frame.picture))
 
     def set_shown(self, *, is_shown: bool) -> None:
         self.label.Show(is_shown)
         self.picture.Show(is_shown)
-
-    def _fill(self) -> None:
-        choices = picture_choices(self.actions.gallery(), self.frame)
-        pictures = [choice.picture for choice in choices]
-        self.picture.Freeze()
-        self.picture.Set([choice.label for choice in choices])
-        self.picture.SetSelection(pictures.index(self.frame.picture))
-        self.picture.Thaw()
-        self.is_filled = True
-
-    def _fill_when_used(self, event: wx.Event) -> None:
-        event.Skip()
-        if not self.is_filled:
-            self._fill()
-
-    def _pick(self, event: wx.CommandEvent) -> None:
-        choices = picture_choices(self.actions.gallery(), self.frame)
-        picked = choices[event.GetSelection()]
-        self.actions.hang(self.frame.object_id, picked.picture)
 
 
 class FrameList(wx.Panel):
@@ -93,10 +71,10 @@ class FrameList(wx.Panel):
         self.grid = wx.FlexGridSizer(2, gap, 2 * gap)
         self.grid.AddGrowableCol(1)
         self.SetSizer(self.grid)
+        self.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
 
     def _add_row(self, frame: Frame) -> None:
         row = FrameRow(self, frame, self.actions)
-        row.picture.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.rows.append(row)
         self.grid.Add(row.label, 0, wx.ALIGN_CENTER_VERTICAL)
         self.grid.Add(

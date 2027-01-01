@@ -16,6 +16,8 @@ from savegame_editor.room_upgrades.built_upgrades import owned_upgrades
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
+from savegame_editor.wardrobe.worn_clothes import owned_wardrobe
 from savegame_window.editing.progress import Progress
 
 
@@ -29,6 +31,7 @@ class OpenSave:
     stats: tuple[HeroStats, ...]
     gallery: WantedGallery
     upgrades: WantedUpgrades
+    wardrobe: WantedWardrobe
     progress: Progress
 
 
@@ -65,5 +68,6 @@ def open_save(source: CampaignSave) -> OpenSave:
         stats=owned_stats(save.history),
         gallery=owned_gallery(save.history),
         upgrades=owned_upgrades(save.history),
+        wardrobe=owned_wardrobe(save.history),
         progress=Progress(regions=region_labels(save.history)),
     )

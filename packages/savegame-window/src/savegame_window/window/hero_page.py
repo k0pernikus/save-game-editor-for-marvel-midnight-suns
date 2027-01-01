@@ -8,6 +8,7 @@ from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import CARDS_IN_A_DECK
 from savegame_editor.decks.wanted_deck import WantedDeck, with_every_upgrade
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.card_menu import (
     CardGroup,
     card_menu,
@@ -16,6 +17,8 @@ from savegame_window.editing.card_menu import (
 )
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import (
+    CARDS_AND_STATS,
+    CLOTHES,
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
     enable_label,
@@ -30,6 +33,7 @@ from savegame_window.window.headings import section_heading
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step
 from savegame_window.window.stat_panel import StatPanel
 from savegame_window.window.tab_bar import TabBar
+from savegame_window.window.wardrobe_panel import WardrobePanel
 
 GAP = 8
 SCROLL_STEP = 16
@@ -48,6 +52,10 @@ ABOUT_THE_TABS = (
 DECK = "Deck"
 NO_FULL_DECK = "No hero in this save has a full deck yet."
 ALL_HEROES = tuple(HERO_LABELS)
+VIEWS = [
+    CARDS_AND_STATS,
+    CLOTHES,
+]
 HERO_TAB_TITLES = [tab_title(label) for label in HERO_LABELS.values()]
 
 
@@ -62,6 +70,12 @@ class HeroActions:
     change_stats: Callable[
         [
             WantedStats,
+        ],
+        None,
+    ]
+    change_wardrobe: Callable[
+        [
+            WantedWardrobe,
         ],
         None,
     ]
@@ -82,6 +96,10 @@ class HeroPage(wx.Panel):
         self.heroes = TabBar(self, self._pick_hero)
         self.heroes.SetToolTip(ABOUT_THE_TABS)
         self.heroes.Bind(wx.EVT_CHAR_HOOK, self._pick_by_key)
+        self.views = TabBar(self, self._pick_view)
+        self.views.Bind(wx.EVT_CHAR_HOOK, self._pick_view_by_arrow)
+        self.view = 0
+        self.wardrobe = WardrobePanel(self, actions.change_wardrobe)
         self.content = wx.Panel(self)
         hero = self.content
         self.list = wx.ScrolledWindow(hero, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
@@ -162,12 +180,14 @@ class HeroPage(wx.Panel):
         hero = wx.BoxSizer(wx.VERTICAL)
         hero.Add(self.list, 1, wx.EXPAND)
         self.content.SetSizer(hero)
-        about = wx.StaticText(self, label=ABOUT_THE_SPARES)
+        self.about = wx.StaticText(self, label=ABOUT_THE_SPARES)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.empty, 0, wx.ALL, gap)
         layout.Add(self.heroes, 0, wx.EXPAND | wx.ALL, gap)
+        layout.Add(self.views, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
         layout.Add(self.content, 1, wx.EXPAND)
-        layout.Add(about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
+        layout.Add(self.wardrobe, 1, wx.EXPAND)
+        layout.Add(self.about, 0, wx.LEFT | wx.RIGHT | wx.TOP, gap)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         bottom.Add(self.upgrade_every_deck, 0, wx.RIGHT, gap)
         bottom.Add(self.enable)
@@ -210,6 +230,29 @@ class HeroPage(wx.Panel):
         with focus_kept(self.heroes.SetFocus):
             self.heroes.SetFocus()
             self.show(self.form)
+
+    def _pick_view(self, number: int) -> None:
+        self.view = number
+        with focus_kept(self.views.SetFocus):
+            self.views.SetFocus()
+            self.show(self.form)
+
+    def _pick_view_by_arrow(self, event: wx.KeyEvent) -> None:
+        step = arrow_step(event)
+        if step is NO_ARROW:
+            event.Skip()
+
+            return
+
+        self._pick_view(next_enabled(self.views.enabled, self.view, step))
+
+    def _show_view(self) -> None:
+        is_on_cards = self.view == 0
+        self.views.show(VIEWS, self.view, (True,) * len(VIEWS))
+        self.content.Show(is_on_cards)
+        self.about.Show(is_on_cards)
+        self.upgrade_every_deck.Show(is_on_cards)
+        self.wardrobe.Show(not is_on_cards)
 
     def _letters(self) -> list[str]:
         return [letter(title) for title in self.heroes.titles]
@@ -260,8 +303,19 @@ class HeroPage(wx.Panel):
         self.heroes.SetFocus()
 
     def go_to_stats(self) -> None:
+        if self.heroes.IsShown() and self.view != 0:
+            self._pick_view(0)
+
         if self.heroes.IsShown() and self.stats.IsShown():
             self.stats.start()
+
+    def go_to_clothes(self) -> None:
+        if not self.heroes.IsShown():
+            return
+
+        self._pick_view(1)
+        if self.hero in self.form.wardrobe.looks:
+            self.wardrobe.start()
 
     def show(self, form: Form) -> None:
         self.form = form
@@ -269,10 +323,17 @@ class HeroPage(wx.Panel):
         has_decks = bool(with_decks)
         self.empty.Show(not has_decks)
         self.heroes.Show(has_decks)
-        self.content.Show(has_decks)
-        self.upgrade_every_deck.Show(has_decks)
+        self.views.Show(has_decks)
         if not has_decks:
-            self.enable.Hide()
+            for part in (
+                self.content,
+                self.wardrobe,
+                self.about,
+                self.upgrade_every_deck,
+                self.enable,
+            ):
+                part.Hide()
+
             self.Layout()
 
             return
@@ -285,7 +346,18 @@ class HeroPage(wx.Panel):
             ALL_HEROES.index(self.hero),
             tuple(hero in with_decks for hero in ALL_HEROES),
         )
-        self._show_deck()
+        self._show_view()
+        if self.view == 0:
+            self._show_deck()
+        self._show_wardrobe(form)
+
+    def _show_wardrobe(self, form: Form) -> None:
+        if self.view == 0:
+            return
+
+        self.enable.Hide()
+        self.wardrobe.show(form.wardrobe, self.hero)
+        self.Layout()
 
     def _description_width(self) -> int:
         scrollbar = wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X, self)

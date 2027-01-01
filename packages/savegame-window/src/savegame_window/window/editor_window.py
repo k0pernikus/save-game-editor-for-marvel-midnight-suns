@@ -18,11 +18,13 @@ from savegame_editor.save_folder.campaign_saves import (
     list_campaign_saves,
 )
 from savegame_editor.save_folder.game_folder import saves_below
+from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.change_list import change_list
 from savegame_window.editing.form import (
     Form,
     changes,
     opened_form,
+    with_clothes,
     with_deck,
     with_every_deck_upgraded,
     with_plenty,
@@ -34,6 +36,7 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.labels import (
+    CLOTHES,
     FOUND_SAVES,
     HERO_TITLES,
     STATS,
@@ -111,7 +114,9 @@ def _find_saves(folder: Path) -> FoundSaves | NoSaves:
 def _form_of(opened: OpenSave) -> Form:
     form = opened_form(opened.recorded, opened.carried, opened.decks, opened.stats)
 
-    return with_rooms(form, opened.gallery, opened.upgrades)
+    rooms = with_rooms(form, opened.gallery, opened.upgrades)
+
+    return with_clothes(rooms, opened.wardrobe)
 
 
 class EditorWindow(wx.Frame):
@@ -135,6 +140,7 @@ class EditorWindow(wx.Frame):
                 change_stats=self._change_stats,
                 change_gallery=self._change_gallery,
                 change_upgrades=self._change_upgrades,
+                change_wardrobe=self._change_wardrobe,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
@@ -196,6 +202,7 @@ class EditorWindow(wx.Frame):
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
             with_alt(letter(STATS), self._in_editor(editing.go_to_stats)),
+            with_alt(letter(CLOTHES), self._in_editor(editing.go_to_clothes)),
             with_alt(letter(FOUND_SAVES), self._go_to_saves),
         ]
 
@@ -366,6 +373,9 @@ class EditorWindow(wx.Frame):
 
     def _change_upgrades(self, wanted: WantedUpgrades) -> None:
         self._change_form(with_rooms(self.form, self.form.gallery, wanted))
+
+    def _change_wardrobe(self, wanted: WantedWardrobe) -> None:
+        self._show_decks(with_clothes(self.form, wanted))
 
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))
