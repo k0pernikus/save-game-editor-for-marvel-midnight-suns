@@ -96,7 +96,7 @@ class PaintingPage(wx.Panel):
         self.when_changed = when_changed
         self.gallery = WantedGallery()
         self.shown = 0
-        self.places = TabBar(self, self._pick_place)
+        self.places = TabBar(self, self.go_to)
         self.places.Bind(wx.EVT_CHAR_HOOK, self._pick_by_arrow)
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
@@ -157,7 +157,7 @@ class PaintingPage(wx.Panel):
     def _hang(self, frame: ObjectId, picture: Picture) -> None:
         self.when_changed(hung(self.gallery, frame, picture))
 
-    def _pick_place(self, number: int) -> None:
+    def go_to(self, number: int) -> None:
         self.shown = number
         with focus_kept(self.places.SetFocus):
             self.places.SetFocus()
@@ -171,7 +171,7 @@ class PaintingPage(wx.Panel):
 
             return
 
-        self._pick_place(next_enabled(self.places.enabled, self.shown, step))
+        self.go_to(next_enabled(self.places.enabled, self.shown, step))
 
     def start(self) -> None:
         self.places.SetFocus()

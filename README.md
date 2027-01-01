@@ -1,6 +1,6 @@
 # Totally Legit Savegame Editor for Marvel's Midnight Suns
 
-Gives you more credits, essences, intel, reagents, gifts, combat items and other resources, and lets you change your heroes' decks and stats. Your original save is never changed. This is an unofficial fan project.
+Gives you more credits, essences, intel, reagents, gifts, combat items and other resources, and lets you change your heroes' decks, stats and clothes, and the rooms and paintings of the Abbey. Your original save is never changed. This is an unofficial fan project.
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
@@ -20,7 +20,7 @@ Under **Combat items** you change how many you own of each. Items you have equip
 
 ![The combat items in the editor](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/combat-items.png)
 
-Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade all cards** those of all heroes.
+Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade every deck** those of all heroes.
 
 Under each card you read what it does, with its upgrade and modification, and how much Heroism it costs and gives. The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
 
@@ -30,14 +30,34 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 
 ![The deck and the stats of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
 
+**Clothes** on the same tab shows what a hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Pick something else, or unlock more, for one hero or for all:
+
+- **Unlock all** takes everything below.
+- **Findable ones** are clothes you can get from caches and chests.
+- **Earned ones** are rewards for challenges, research, friendship and the story.
+- **Just colors** unlocks colors of suits you have, so you can still earn the other suits.
+
+Suits of a DLC only work if your save has them. Most clothes cost gloss after you unlock them; **Pay the gloss too** takes care of that.
+
+![The clothes of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
+
+Under **Paintings** you tick paintings you want to own and hang them in the rooms of the Abbey. **Fill empty frames** and **Shuffle all frames** pick paintings that fit the shape of the frame, for one room or for all of them.
+
+![The paintings of a room](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/paintings.png)
+
+**Hunter's Quarters**, **Forge**, **War Room** and **Yard** list the upgrades of these rooms. In the Hunter's Quarters you also choose the colors of the bed and the curtains, and the paintings on your walls and tables.
+
+![The Hunter's Quarters](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/hunters-quarters.png)
+
 ## Keyboard
 
 | Key | What it does |
 |:---|:---|
 | <kbd>Alt</kbd> + underlined letter | Presses that button or opens that tab. Windows shows the lines once you press <kbd>Alt</kbd>. |
-| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>6</kbd> | Next tab, or straight to one |
+| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> | Next tab, or straight to one |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero, in the same field |
 | <kbd>Alt</kbd>+<kbd>H</kbd>, then a hero's letter | Opens that hero. <kbd>Alt</kbd>+<kbd>Shift</kbd> + letter does it from anywhere. |
+| <kbd>Alt</kbd>+<kbd>O</kbd>, <kbd>Alt</kbd>+<kbd>T</kbd> | Shows the clothes or the stats of the hero |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Saves as a new save, takes back the last step |
 
 ## Linux and Steam Deck

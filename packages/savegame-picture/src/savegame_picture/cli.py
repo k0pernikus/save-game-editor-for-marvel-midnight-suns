@@ -9,7 +9,9 @@ from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.hero_stats.stat_rules import with_level
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_folder.campaign_saves import ListedSave
+from savegame_picture.demo_clothes import DEMO_WARDROBE
 from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS
+from savegame_picture.demo_rooms import DEMO_GALLERY, DEMO_UPGRADES
 from savegame_picture.demo_saves import CARRIED, DEMO_SAVES, OPENED, RECORDED
 from savegame_picture.window_picture import PictureError, save_overlay, save_picture
 from savegame_window.app import use_sharp_text
@@ -17,7 +19,9 @@ from savegame_window.editing.change_list import change_list
 from savegame_window.editing.form import (
     Form,
     opened_form,
+    with_clothes,
     with_deck,
+    with_rooms,
     with_stats,
     with_value,
 )
@@ -28,17 +32,24 @@ from savegame_window.window.preview_dialog import PreviewDialog
 OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
 FIRST_TAB = 0
+HEROES_TAB = 5
+PAINTINGS_TAB = 6
+OWN_ROOM_TAB = 7
+SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
     3: "combat-items.png",
     4: "containers.png",
-    5: "heroes.png",
+    HEROES_TAB: "heroes.png",
 }
 LARGER_THAN_THE_SCREEN = wx.Size(4000, 4000)
 
 
 def _demo_form() -> Form:
-    return opened_form(RECORDED, CARRIED, DEMO_DECKS, DEMO_STATS)
+    form = opened_form(RECORDED, CARRIED, DEMO_DECKS, DEMO_STATS)
+    rooms = with_rooms(form, DEMO_GALLERY, DEMO_UPGRADES)
+
+    return with_clothes(rooms, DEMO_WARDROBE)
 
 
 def _changed_form() -> Form:
@@ -136,8 +147,31 @@ def _draw_preview(window: EditorWindow, folder: Path) -> None:
     dialog.Destroy()
 
 
+def _draw_clothes(window: EditorWindow, folder: Path) -> None:
+    heroes = window.editing.heroes
+    window.editing.go_to_tab(HEROES_TAB)
+    heroes.move(SECOND)
+    window.editing.go_to_clothes()
+    save_picture(window, folder / "clothes.png")
+    heroes.move(-SECOND)
+    window.editing.go_to_stats()
+
+
+def _draw_rooms(window: EditorWindow, folder: Path) -> None:
+    window.editing.go_to_tab(PAINTINGS_TAB)
+    window.editing.paintings.go_to(SECOND)
+    for tab, name in {
+        PAINTINGS_TAB: "paintings.png",
+        OWN_ROOM_TAB: "hunters-quarters.png",
+    }.items():
+        _fit_to_the_tab(window, tab, name)
+        save_picture(window, folder / name)
+
+
 def _draw(folder: Path) -> None:
     window = _demo_window(_demo_form())
+    _draw_clothes(window, folder)
+    _draw_rooms(window, folder)
     for tab, name in TAB_PICTURES.items():
         _fit_to_the_tab(window, tab, name)
         save_picture(window, folder / name)

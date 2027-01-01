@@ -14,10 +14,13 @@ const more = [
   { file: "combat-items", shows: "The combat items, sorted by rarity" },
   { file: "containers", shows: "Gamma coils, intel caches and artifacts" },
   { file: "heroes", shows: "The deck and the stats of a hero" },
+  { file: "clothes", shows: "The clothes of a hero" },
+  { file: "paintings", shows: "The paintings in a room of the Abbey" },
+  { file: "hunters-quarters", shows: "The upgrades of the Hunter's Quarters" },
   { file: "preview", shows: "The preview of all changes" },
 ];
 const summary =
-  "Save editor for currencies (credits, gloss, intel), resources (essences, reagents), items (combat items, gamma coils, intel caches, artifacts), gifts, hero decks and stats.";
+  "Save editor for currencies (credits, gloss, intel), resources (essences, reagents), items (combat items, gamma coils, intel caches, artifacts), gifts, paintings, Abbey rooms, hero decks, stats and clothes.";
 const published = release.published.toLocaleDateString("en", {
   dateStyle: "long",
 });
@@ -97,6 +100,16 @@ const published = release.published.toLocaleDateString("en", {
           <li>
             Change their level, stats and friendship, and the balance of the
             Hunter.
+          </li>
+          <li>
+            Choose what they wear and unlock more clothes: everything, or just
+            what you can find, earn or recolor.
+          </li>
+          <li>
+            Upgrade the rooms of the Abbey and fill the frames with paintings.
+          </li>
+          <li>
+            Suits and upgrades of a DLC only work if you own it.
           </li>
           <li>
             Things you haven't found yet are greyed out. Enabling reagents early
