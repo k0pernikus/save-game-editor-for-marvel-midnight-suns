@@ -37,7 +37,7 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 - **Earned ones** are rewards for challenges, research, friendship and the story.
 - **Just colors** unlocks colors of suits you have, so you can still earn the other suits.
 
-Suits of a DLC only work if your save has them. Most clothes cost gloss after you unlock them; **Pay the gloss too** takes care of that.
+Suits of a DLC only work if your save has them. Unlocked clothes cost no gloss.
 
 ![The clothes of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
 

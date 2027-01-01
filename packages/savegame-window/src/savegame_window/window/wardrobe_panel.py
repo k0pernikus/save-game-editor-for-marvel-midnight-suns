@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from dataclasses import replace
 
 import wx
 
@@ -28,10 +27,6 @@ GAP = 8
 WIDEST_CHOICE = 420
 SCOPES = ("This hero", "Every hero")
 NO_CLOTHES = "This save has no clothes for this hero yet."
-PAY = "Pay the gloss too"
-ABOUT_THE_GLOSS = (
-    "Most clothes cost gloss once they are unlocked. Ticked, they are paid for."
-)
 ABOUT_THE_GROUPS: dict[Group, str] = {
     "Everything": "Everything except clothes of a DLC this save does not have.",
     "Findable": "What can be in caches and chests.",
@@ -73,9 +68,6 @@ class WardrobePanel(wx.Panel):
         self.buttons = {
             group: self._button(group, label) for group, label in UNLOCK_CLOTHES.items()
         }
-        self.pay = wx.CheckBox(self, label=PAY)
-        self.pay.SetToolTip(ABOUT_THE_GLOSS)
-        self.pay.Bind(wx.EVT_CHECKBOX, self._change_payment)
         self.list = ClothesList(self, self._tick)
         row = wx.BoxSizer(wx.HORIZONTAL)
         middle = wx.ALIGN_CENTER_VERTICAL
@@ -83,7 +75,6 @@ class WardrobePanel(wx.Panel):
         for button in self.buttons.values():
             row.Add(button, 0, middle | wx.RIGHT, gap)
 
-        row.Add(self.pay, 0, middle | wx.LEFT, gap)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.empty, 0, wx.ALL, gap)
         layout.Add(self.wears, 0, wx.LEFT | wx.TOP, gap)
@@ -144,9 +135,6 @@ class WardrobePanel(wx.Panel):
         change = with_piece if is_ticked else without_piece
         self.when_changed(change(self.wanted, piece))
 
-    def _change_payment(self, event: wx.CommandEvent) -> None:
-        self.when_changed(replace(self.wanted, pays_gloss=event.IsChecked()))
-
     def _enable_buttons(self) -> None:
         heroes = self._heroes()
         for group, button in self.buttons.items():
@@ -177,6 +165,5 @@ class WardrobePanel(wx.Panel):
             if is_worn:
                 choice.show(worn[garment].title)
 
-        self.pay.SetValue(self.wanted.pays_gloss)
         self.list.show(clothes_rows(self.wanted, self.hero))
         self._enable_buttons()

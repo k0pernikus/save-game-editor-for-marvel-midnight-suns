@@ -41,7 +41,6 @@ class WantedWardrobe:
     added: frozenset[AssetPath] = frozenset()
     recorded: Mapping[HeroName, Look] = field(default_factory=dict)
     looks: Mapping[HeroName, Look] = field(default_factory=dict)
-    pays_gloss: bool = True
 
     @property
     def unlocked(self) -> frozenset[AssetPath]:

@@ -212,13 +212,12 @@ def _dressed(history: bytes, wanted: WantedWardrobe) -> bytes:
 
 def _to_pay(history: bytes, wanted: WantedWardrobe) -> list[AssetPath]:
     worn = [change.after for change in wanted.changed_garments]
-    added = [piece for piece in wanted.added_pieces if wanted.pays_gloss]
     paid = set(paid_pieces(history))
 
     return [
         path
         for path in dict.fromkeys(
-            piece.path for piece in (*added, *worn) if piece.costs_gloss
+            piece.path for piece in (*wanted.added_pieces, *worn) if piece.costs_gloss
         )
         if path not in paid
     ]
