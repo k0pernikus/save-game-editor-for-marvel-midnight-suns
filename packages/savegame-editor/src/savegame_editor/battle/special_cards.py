@@ -20,6 +20,8 @@ class SpecialCard:
     owner: str
     effect: str
     path: AssetPath = WITHOUT_PATH
+    heroism_cost: str = ""
+    heroism_gain: str = ""
 
     @property
     def can_be_added(self) -> bool:
@@ -44,9 +46,16 @@ def _special_card(entry: object) -> SpecialCard:
             "owner": str(owner),
             "effect": str(effect),
             "path": str(path),
+            "heroism_cost": int(cost),
+            "heroism_gain": int(gain),
         }:
             return SpecialCard(
-                title=title, owner=owner, effect=effect, path=AssetPath(path)
+                title=title,
+                owner=owner,
+                effect=effect,
+                path=AssetPath(path),
+                heroism_cost=str(cost),
+                heroism_gain=str(gain),
             )
         case _:
             raise InventoryError("the list of special cards has a damaged entry")

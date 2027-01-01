@@ -89,6 +89,8 @@ def _card(
         title=special.title,
         owner=special.owner,
         effect=special.effect,
+        heroism_cost=special.heroism_cost,
+        heroism_gain=special.heroism_gain,
     )
 
 

@@ -4,73 +4,97 @@
       "title": "Bite",
       "owner": "Charlie",
       "effect": "On KO, draw a card.",
-      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Bite.Ability_HR_CHRL_Bite"
+      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Bite.Ability_HR_CHRL_Bite",
+      "heroism_cost": 0,
+      "heroism_gain": 1
     },
     "Ability_HR_CHRL_Howl": {
       "title": "Howl",
       "owner": "Charlie",
       "effect": "Apply Marked to each enemy in an area.",
-      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Howl.Ability_HR_CHRL_Howl"
+      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Howl.Ability_HR_CHRL_Howl",
+      "heroism_cost": 0,
+      "heroism_gain": 2
     },
     "Ability_HR_CHRL_Maul": {
       "title": "Maul",
       "owner": "Charlie",
       "effect": "Apply Vulnerable.",
-      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Maul.Ability_HR_CHRL_Maul"
+      "path": "/Game/Coda/Templates/Abilities/Heroes/Charlie/Ability_HR_CHRL_Maul.Ability_HR_CHRL_Maul",
+      "heroism_cost": 1,
+      "heroism_gain": 0
     },
     "Ability_HR_ComboBase": {
       "title": "Hero Combo",
       "owner": "Two heroes",
       "effect": "Exhaust.",
-      "path": ""
+      "path": "",
+      "heroism_cost": 4,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_Anticipation": {
       "title": "Anticipation",
       "owner": "Mission card",
       "effect": "Give all heroes Block and Counter.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_Anticipation.Ability_MissionCard_Anticipation"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_Anticipation.Ability_MissionCard_Anticipation",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_Blessing": {
       "title": "Blessing",
       "owner": "Mission card",
       "effect": "Apply Blessed to all heroes.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_Blessing.Ability_MissionCard_Blessing"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_Blessing.Ability_MissionCard_Blessing",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_CallToAction": {
       "title": "Call To Action",
       "owner": "Mission card",
       "effect": "Gain Heroism.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_CallToAction.Ability_MissionCard_CallToAction"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_CallToAction.Ability_MissionCard_CallToAction",
+      "heroism_cost": 0,
+      "heroism_gain": 6
     },
     "Ability_MissionCard_DefensivePosture": {
       "title": "Defensive Posture",
       "owner": "Mission card",
       "effect": "Give all heroes Block.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_DefensivePosture.Ability_MissionCard_DefensivePosture"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_DefensivePosture.Ability_MissionCard_DefensivePosture",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_DelayReinforcements": {
       "title": "Delay Reinforcements",
       "owner": "Mission card",
       "effect": "Delay the arrival of enemy reinforcements.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_DelayReinforcements.Ability_MissionCard_DelayReinforcements"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_DelayReinforcements.Ability_MissionCard_DelayReinforcements",
+      "heroism_cost": 2,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_FullForce": {
       "title": "Full Force",
       "owner": "Mission card",
       "effect": "Environment attacks deal increased damage and cost 1 less Heroism.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_FullForce.Ability_MissionCard_FullForce"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_FullForce.Ability_MissionCard_FullForce",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_NewStrategy": {
       "title": "A New Strategy",
       "owner": "Mission card",
       "effect": "Discard 4 random cards, then draw 4 cards.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_NewStrategy.Ability_MissionCard_NewStrategy"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_NewStrategy.Ability_MissionCard_NewStrategy",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     },
     "Ability_MissionCard_OffensiveRush": {
       "title": "Offensive Rush",
       "owner": "Mission card",
       "effect": "Give all heroes more Offense.",
-      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_OffensiveRush.Ability_MissionCard_OffensiveRush"
+      "path": "/Game/Coda/Templates/Abilities/Mission/MissionCards/Ability_MissionCard_OffensiveRush.Ability_MissionCard_OffensiveRush",
+      "heroism_cost": 0,
+      "heroism_gain": 0
     }
   }
 }

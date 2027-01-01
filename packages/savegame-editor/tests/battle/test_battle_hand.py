@@ -9,7 +9,7 @@ from savegame_editor.battle.battle_hand import (
     with_card_in,
     with_special_card,
 )
-from savegame_editor.battle.special_cards import addable_cards
+from savegame_editor.battle.special_cards import addable_cards, read_special_cards
 from savegame_editor.containers.kits import ObjectId
 
 
@@ -145,3 +145,10 @@ def test_charlies_cards_are_only_offered_when_charlie_fights() -> None:
         "Mission card",
         "Charlie",
     }
+
+
+@pytest.mark.integration
+def test_a_hero_combo_costs_four_heroism() -> None:
+    combo = read_special_cards()["Ability_HR_ComboBase"]
+
+    assert (combo.heroism_cost, combo.heroism_gain) == ("4", "0")

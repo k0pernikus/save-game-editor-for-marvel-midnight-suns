@@ -126,6 +126,8 @@ def with_special_card(wanted: WantedHand, special: SpecialCard) -> WantedHand:
         title=special.title,
         owner=special.owner,
         effect=special.effect,
+        heroism_cost=special.heroism_cost,
+        heroism_gain=special.heroism_gain,
     )
 
     return replace(
