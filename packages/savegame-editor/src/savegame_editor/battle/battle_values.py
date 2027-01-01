@@ -1,9 +1,16 @@
-from dataclasses import dataclass, replace
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
+from typing import Literal
 
 from savegame_editor.containers.kits import ObjectId
 
-NO_HEROISM = 0
-MOST_HEROISM = 10
+type Count = Literal["Heroism", "Card plays", "Moves", "Redraws"]
+MOST_OF: Mapping[Count, int] = {
+    "Heroism": 10,
+    "Card plays": 99,
+    "Moves": 99,
+    "Redraws": 99,
+}
 MOST_BLOCK = 999
 FULL_HEALTH = 100
 LEAST_HEALTH = 1
@@ -28,7 +35,7 @@ class Fighter:
 
 @dataclass(frozen=True, slots=True)
 class BattleValues:
-    heroism: int = 0
+    counts: Mapping[Count, int] = field(default_factory=dict)
     fighters: tuple[Fighter, ...] = ()
 
 
@@ -41,8 +48,8 @@ class ChangedValue:
 
 @dataclass(frozen=True, slots=True)
 class WantedValues:
-    recorded: BattleValues = BattleValues()
-    current: BattleValues = BattleValues()
+    recorded: BattleValues = field(default_factory=BattleValues)
+    current: BattleValues = field(default_factory=BattleValues)
 
     @property
     def changed_fighters(self) -> tuple[Fighter, ...]:
@@ -55,10 +62,9 @@ class WantedValues:
         before = {fighter.object_id: fighter for fighter in self.recorded.fighters}
         changed = [
             ChangedValue(
-                what="Heroism",
-                before=str(self.recorded.heroism),
-                after=str(self.current.heroism),
-            ),
+                what=count, before=str(self.recorded.counts[count]), after=str(amount)
+            )
+            for count, amount in self.current.counts.items()
         ]
         for now in self.current.fighters:
             old = before[now.object_id]
@@ -82,11 +88,13 @@ def opened_values(recorded: BattleValues) -> WantedValues:
     return WantedValues(recorded=recorded, current=recorded)
 
 
-def with_heroism(wanted: WantedValues, heroism: int) -> WantedValues:
-    return replace(
-        wanted,
-        current=replace(wanted.current, heroism=min(heroism, MOST_HEROISM)),
-    )
+def with_count(wanted: WantedValues, count: Count, amount: int) -> WantedValues:
+    counts = {
+        **wanted.current.counts,
+        count: min(amount, MOST_OF[count]),
+    }
+
+    return replace(wanted, current=replace(wanted.current, counts=counts))
 
 
 def _with_fighter(wanted: WantedValues, changed: Fighter) -> WantedValues:

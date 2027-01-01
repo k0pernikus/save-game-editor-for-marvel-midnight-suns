@@ -14,7 +14,11 @@ from savegame_editor.unreal_format.property_tags import properties
 RESOURCES_FIELD = "GroupResources"
 RESOURCE_STRUCT = "CodaGroupResource"
 AMOUNT_FIELD = "Amount"
+ENERGY = 0
 HEROISM = 1
+MOVES_FIELD = "NumGroupFreeActionsAvailable"
+REDRAWS_FIELD = "NumFreeDiscardsThisTurn"
+EXTRA_REDRAWS_FIELD = "NumBonusFreeDiscards"
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,11 +28,13 @@ class StoredResource:
     value: bytes
 
 
-def _stored_heroism(history: bytes, version: ObjectVersion) -> Iterator[StoredResource]:
+def _stored(
+    history: bytes, version: ObjectVersion, resource: int
+) -> Iterator[StoredResource]:
     start = version.item.data_offset
     for found in version.fields:
         place = Reader(history, found.size_offset + INT32_SIZE).int32()
-        if found.name == RESOURCES_FIELD and place == HEROISM:
+        if found.name == RESOURCES_FIELD and place == resource:
             yield StoredResource(
                 start=start,
                 end=found.end,
@@ -38,8 +44,8 @@ def _stored_heroism(history: bytes, version: ObjectVersion) -> Iterator[StoredRe
         start = found.end
 
 
-def heroism_in(history: bytes, version: ObjectVersion) -> Iterator[int]:
-    for stored in _stored_heroism(history, version):
+def amounts_in(history: bytes, version: ObjectVersion, resource: int) -> Iterator[int]:
+    for stored in _stored(history, version, resource):
         for field in properties(stored.value, 0, numbered=True):
             if field.name == AMOUNT_FIELD:
                 yield Reader(stored.value, field.value_offset).int32()
@@ -57,12 +63,14 @@ def _with_amount(value: bytes, amount: int) -> bytes:
     return fields + number_property(AMOUNT_FIELD, amount) + END_OF_STRUCT
 
 
-def heroism_edits(history: bytes, version: ObjectVersion, heroism: int) -> list[Edit]:
+def amount_edits(
+    history: bytes, version: ObjectVersion, resource: int, amount: int
+) -> list[Edit]:
     end = version.fields[-1].end
     new = StoredResource(start=end, end=end, value=END_OF_STRUCT)
-    stored = next(_stored_heroism(history, version), new)
+    stored = next(_stored(history, version, resource), new)
     data = struct_property(
-        RESOURCES_FIELD, RESOURCE_STRUCT, _with_amount(stored.value, heroism), HEROISM
+        RESOURCES_FIELD, RESOURCE_STRUCT, _with_amount(stored.value, amount), resource
     )
     size = stored.end - stored.start
 

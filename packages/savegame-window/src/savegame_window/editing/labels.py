@@ -23,6 +23,7 @@ HEROISM = "&Heroism"
 ADD_SPECIAL = "&Add special card"
 TAKE = "&To your hand"
 DISCARD = "D&iscard"
+EXHAUST = "E&xhaust"
 PUT_BACK = "To the draw &pile"
 TICK_ALL = "&Tick all paintings"
 RESEARCH_LEVEL = "Research &level"
@@ -94,6 +95,7 @@ ON_THE_BATTLE_PAGE = (
     ADD_SPECIAL,
     TAKE,
     DISCARD,
+    EXHAUST,
     PUT_BACK,
 )
 

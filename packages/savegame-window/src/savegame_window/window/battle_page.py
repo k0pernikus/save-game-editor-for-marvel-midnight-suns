@@ -19,10 +19,18 @@ from savegame_editor.battle.hero_combos import (
     combo_text,
     possible_combos,
 )
+from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_window.editing.form import Form
-from savegame_window.editing.labels import ADD_SPECIAL, DISCARD, PUT_BACK, TAKE
+from savegame_window.editing.labels import (
+    ADD_SPECIAL,
+    DISCARD,
+    EXHAUST,
+    PUT_BACK,
+    TAKE,
+)
 from savegame_window.editing.undo_history import A_STEP_OF_ITS_OWN, EditedField
 from savegame_window.window.card_table import CardTable, TableActions
+from savegame_window.window.equipment_panel import EquipmentPanel
 from savegame_window.window.fight_panel import FightPanel
 from savegame_window.window.headings import section_heading
 
@@ -34,7 +42,9 @@ HEIGHTS: Mapping[Pile, int] = {
     "Hand": 4,
     "Draw pile": 5,
     "Discards": 3,
+    "Exhausted": 3,
 }
+SIDE_BY_SIDE: tuple[Pile, ...] = ("Discards", "Exhausted")
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,6 +79,12 @@ class BattlePage(wx.Panel):
             ],
             None,
         ],
+        when_equipped: Callable[
+            [
+                WantedEquipment,
+            ],
+            None,
+        ],
     ) -> None:
         super().__init__(parent)
         self.when_changed = when_changed
@@ -76,6 +92,7 @@ class BattlePage(wx.Panel):
         self.used: Pile = "Hand"
         self.dragged: Pile = "Hand"
         self.fight = FightPanel(self, self._change_values)
+        self.equipment = EquipmentPanel(self, when_equipped, is_upright=True)
         self.special = wx.Choice(self)
         self.special.SetName("Special card")
         self.add = wx.Button(self, label=ADD_SPECIAL)
@@ -91,6 +108,7 @@ class BattlePage(wx.Panel):
             "Hand": self._button(TAKE, "Hand", "Ctrl+Up"),
             "Draw pile": self._button(PUT_BACK, "Draw pile", "Ctrl+Down"),
             "Discards": self._button(DISCARD, "Discards", "Del"),
+            "Exhausted": self._button(EXHAUST, "Exhausted", "Shift+Del"),
         }
         self.combo = wx.Choice(self)
         self.combo.SetName("Heroes of the combo")
@@ -114,7 +132,7 @@ class BattlePage(wx.Panel):
             take=lambda: self._send(self.dragged, pile),
         )
 
-        return CardTable(self, pile, actions)
+        return CardTable(self, pile, actions, is_narrow=pile in SIDE_BY_SIDE)
 
     def _button(self, label: str, target: Pile, key: str) -> wx.Button:
         button = wx.Button(self, label=label)
@@ -130,18 +148,21 @@ class BattlePage(wx.Panel):
         top.Add(self.special, 1, middle | wx.RIGHT, gap)
         top.Add(self.add, 0, middle)
         layout = wx.BoxSizer(wx.VERTICAL)
-        layout.Add(self.fight, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
+        fight = wx.BoxSizer(wx.HORIZONTAL)
+        fight.Add(self.fight, 1, wx.EXPAND | wx.RIGHT, gap)
+        fight.Add(self.equipment, 0, wx.EXPAND)
+        layout.Add(fight, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         layout.Add(top, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
+        last = wx.BoxSizer(wx.HORIZONTAL)
         for pile, section in self.sections.items():
-            layout.Add(section.title, 0, wx.EXPAND | wx.LEFT, gap)
-            layout.AddSpacer(gap // 2)
-            layout.Add(
-                section.table,
-                HEIGHTS[pile],
-                wx.EXPAND | wx.LEFT | wx.BOTTOM,
-                gap,
-            )
+            part = wx.BoxSizer(wx.VERTICAL)
+            part.Add(section.title, 0, wx.EXPAND | wx.BOTTOM, gap // 2)
+            part.Add(section.table, 1, wx.EXPAND)
+            sides = wx.EXPAND | wx.LEFT | wx.BOTTOM
+            row = last if pile in SIDE_BY_SIDE else layout
+            row.Add(part, HEIGHTS[pile], sides, gap)
 
+        layout.Add(last, HEIGHTS["Discards"], wx.EXPAND)
         below = wx.BoxSizer(wx.HORIZONTAL)
         for button in self.senders.values():
             below.Add(button, 0, middle | wx.RIGHT, gap)
@@ -255,6 +276,7 @@ class BattlePage(wx.Panel):
             return
 
         self.fight.show(hand.values)
+        self.equipment.show(form.equipment)
         self._show_offered(hand)
         for pile, section in self.sections.items():
             section.title.SetLabel(_title(hand, pile))

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import NO_BATTLE
 from savegame_editor.paintings.gallery import WantedGallery
-from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
+from savegame_editor.resources.catalogue import CATEGORIES, COMBAT_ITEMS, CONTAINERS
 from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_window.editing.form import Form, changes
@@ -73,6 +73,7 @@ def change_counts(form: Form) -> Mapping[str, int]:
     if wanted.contents == "shuffled":
         amounts[CONTAINERS.title] += 1
 
+    amounts[COMBAT_ITEMS.title] += len(wanted.equipment.changed)
     stock = sum(len(deck.changed_stock) for deck in wanted.decks)
     cards = sum(deck.change_count for deck in wanted.decks) - stock
     stats = sum(hero.change_count for hero in wanted.stats)

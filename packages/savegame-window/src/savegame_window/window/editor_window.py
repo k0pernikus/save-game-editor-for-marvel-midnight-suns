@@ -5,6 +5,7 @@ from pathlib import Path
 import wx
 
 from savegame_editor.battle.battle_hand import WantedHand
+from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
@@ -29,6 +30,7 @@ from savegame_window.editing.form import (
     with_clothes,
     with_deck,
     with_decks,
+    with_equipment,
     with_every_deck_upgraded,
     with_hand,
     with_rooms,
@@ -118,7 +120,9 @@ def _form_of(opened: OpenSave) -> Form:
 
     rooms = with_rooms(form, opened.gallery, opened.upgrades)
 
-    return with_hand(with_clothes(rooms, opened.wardrobe), opened.hand)
+    dressed = with_clothes(rooms, opened.wardrobe)
+
+    return with_equipment(with_hand(dressed, opened.hand), opened.equipment)
 
 
 class EditorWindow(wx.Frame):
@@ -144,6 +148,7 @@ class EditorWindow(wx.Frame):
                 change_gallery=self._change_gallery,
                 change_upgrades=self._change_upgrades,
                 change_wardrobe=self._change_wardrobe,
+                change_equipment=self._change_equipment,
                 change_hand=self._change_hand,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
@@ -409,6 +414,9 @@ class EditorWindow(wx.Frame):
             self.editing.heroes.show(self.form)
             self.editing.clothes.show(self.form)
             self._show_progress()
+
+    def _change_equipment(self, wanted: WantedEquipment) -> None:
+        self._change_form(with_equipment(self.form, wanted))
 
     def _change_hand(self, wanted: WantedHand, field: EditedField) -> None:
         self._take_step(with_hand(self.form, wanted), field)

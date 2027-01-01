@@ -4,10 +4,11 @@ from dataclasses import dataclass
 import wx
 
 from savegame_editor.battle.battle_hand import NO_BATTLE, WantedHand
+from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.paintings.gallery import WantedGallery
-from savegame_editor.resources.catalogue import AMOUNTS, COMBAT_ITEMS
+from savegame_editor.resources.catalogue import AMOUNTS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
@@ -33,6 +34,7 @@ from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.battle_page import BattlePage
 from savegame_window.window.card_page import CardPage
 from savegame_window.window.clothes_page import ClothesPage
+from savegame_window.window.combat_item_page import CombatItemPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
@@ -110,6 +112,12 @@ class EditActions:
         ],
         None,
     ]
+    change_equipment: Callable[
+        [
+            WantedEquipment,
+        ],
+        None,
+    ]
     change_hand: Callable[
         [
             WantedHand,
@@ -177,10 +185,10 @@ class EditPane(wx.Panel):
         self.list.Bind(wx.EVT_TREE_ITEM_ACTIVATED, lambda _: self.start())
         self.title = heading(self.editor, PAGES[0])
         self.book = wx.Simplebook(self.editor)
-        amounts = [
-            self._add_page(category.title, actions)
-            for category in (*AMOUNTS, COMBAT_ITEMS)
-        ]
+        amounts = [self._add_page(category.title, actions) for category in AMOUNTS]
+        self.items = CombatItemPage(
+            self.book, actions.edit, actions.enable, actions.change_equipment
+        )
         self.containers = self._add_containers(actions)
         self.heroes = HeroPage(
             self.book,
@@ -194,13 +202,16 @@ class EditPane(wx.Panel):
         )
         self.cards = CardPage(self.book, actions.change_decks)
         self.clothes = ClothesPage(self.book, actions.change_wardrobe)
-        self.battle = BattlePage(self.book, actions.change_hand)
+        self.battle = BattlePage(
+            self.book, actions.change_hand, actions.change_equipment
+        )
         self.forge = ForgePage(self.book, actions.change_upgrades)
         rooms = self._add_rooms(actions)
         self.other_rooms = OtherRoomsPage(self.book, actions.change_gallery)
         self.paintings = AllPaintingsPage(self.book, actions.change_gallery)
         self.amount_pages = [
             *amounts,
+            self.items,
             self.containers,
         ]
         self.quick = QuickPage(self.book, actions.change_form)
@@ -257,12 +268,11 @@ class EditPane(wx.Panel):
             self.cards.upgraded,
             self.quick.rewards,
         ]
+        heroism = self.battle.fight.counts["Heroism"].field
         self.fields = (
             Field(HEROES_LIST, self.heroes.heroes, self.heroes.heroes.start),
             Field(STATS, self.heroes.stats, self.heroes.stats.start),
-            Field(
-                HEROISM, self.battle.fight.heroism, self.battle.fight.heroism.SetFocus
-            ),
+            Field(HEROISM, heroism, heroism.SetFocus),
             Field(AMOUNT, self.cards.amount, self.cards.amount.SetFocus),
             Field(ROOMS_LIST, self.other_rooms.places, self.other_rooms.places.start),
             Field(RESEARCH_LEVEL, self.forge.level, self.forge.level.SetFocus),

@@ -16,6 +16,11 @@ WIDTHS = {
     "Heroism cost": 90,
     "Heroism gain": 90,
 }
+NARROW = {
+    "Card": 140,
+    "Hero": 120,
+    EFFECT: NARROWEST_EFFECT,
+}
 SEND_KEYS: Mapping[int, Pile] = {
     wx.WXK_UP: "Hand",
     wx.WXK_NUMPAD_UP: "Hand",
@@ -26,6 +31,7 @@ SEND_LABELS: Mapping[Pile, str] = {
     "Hand": "To your &hand\tCtrl+Up",
     "Draw pile": "To the draw &pile\tCtrl+Down",
     "Discards": "&Discard\tDel",
+    "Exhausted": "E&xhaust\tShift+Del",
 }
 
 
@@ -78,15 +84,23 @@ class CardDrop(wx.DropTarget):
 
 
 class CardTable(wx.ListCtrl):
-    def __init__(self, parent: wx.Window, pile: Pile, actions: TableActions) -> None:
+    def __init__(
+        self,
+        parent: wx.Window,
+        pile: Pile,
+        actions: TableActions,
+        *,
+        is_narrow: bool,
+    ) -> None:
         super().__init__(parent, style=wx.LC_REPORT)
+        self.widths = NARROW if is_narrow else WIDTHS
         self.pile: Pile = pile
         self.actions = actions
         self.cards: tuple[BattleCard, ...] = ()
         self.open_hand = open_hand(self)
         self.closed_hand = closed_hand(self)
         self.SetName(pile)
-        for title, width in WIDTHS.items():
+        for title, width in self.widths.items():
             self.AppendColumn(title, width=self.FromDIP(width))
 
         self.Bind(wx.EVT_SIZE, self._fit_effects)
@@ -104,6 +118,8 @@ class CardTable(wx.ListCtrl):
                 self.actions.send(SEND_KEYS[key])
             case (wx.MOD_NONE, wx.WXK_DELETE | wx.WXK_NUMPAD_DELETE):
                 self.actions.send("Discards")
+            case (wx.MOD_SHIFT, wx.WXK_DELETE | wx.WXK_NUMPAD_DELETE):
+                self.actions.send("Exhausted")
             case (wx.MOD_CONTROL, key) if key == ord("A"):
                 for number in range(len(self.cards)):
                     self.Select(number)
@@ -143,10 +159,10 @@ class CardTable(wx.ListCtrl):
 
     def _fit_effects(self, event: wx.SizeEvent) -> None:
         event.Skip()
-        others = sum(width for title, width in WIDTHS.items() if title != EFFECT)
+        others = sum(width for title, width in self.widths.items() if title != EFFECT)
         room = self.GetClientSize()
         width = max(room.width - self.FromDIP(others), self.FromDIP(NARROWEST_EFFECT))
-        self.SetColumnWidth(list(WIDTHS).index(EFFECT), width)
+        self.SetColumnWidth(list(self.widths).index(EFFECT), width)
 
     @property
     def picked(self) -> list[BattleCard]:
@@ -176,15 +192,14 @@ class CardTable(wx.ListCtrl):
         self.Freeze()
         self.DeleteAllItems()
         for card in cards:
-            self.Append(
-                [
-                    card.title,
-                    card.owner,
-                    card.effect,
-                    card.heroism_cost,
-                    card.heroism_gain,
-                ]
-            )
+            texts = [
+                card.title,
+                card.owner,
+                card.effect,
+                card.heroism_cost,
+                card.heroism_gain,
+            ]
+            self.Append(texts[: len(self.widths)])
 
         if cards and place != wx.NOT_FOUND:
             self.Focus(min(place, len(cards) - 1))

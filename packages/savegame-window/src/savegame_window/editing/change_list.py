@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
 from savegame_editor.battle.hero_combos import COMBO_TITLE, combo_text
+from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.card_stock import card_stocks
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
@@ -220,6 +221,16 @@ def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
         )
 
 
+def _equipment_changes(wanted: WantedEquipment) -> Iterator[Change]:
+    for number, (before, now) in enumerate(
+        zip(wanted.recorded, wanted.current, strict=True), start=1
+    ):
+        if before != now:
+            yield Change(
+                what=f"Equipped item {number}", before=before.label, after=now.label
+            )
+
+
 def _hand_changes(wanted: BattleHand) -> Iterator[Change]:
     if wanted is NO_BATTLE:
         return
@@ -267,4 +278,5 @@ def change_list(form: Form) -> tuple[Change, ...]:
         *_upgrade_changes(wanted.upgrades),
         *_gallery_changes(wanted.gallery),
         *_hand_changes(wanted.hand),
+        *_equipment_changes(wanted.equipment),
     )

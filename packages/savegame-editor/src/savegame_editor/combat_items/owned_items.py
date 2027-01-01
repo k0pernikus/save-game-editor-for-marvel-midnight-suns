@@ -85,6 +85,16 @@ def _carried_ids(slots: ChangedMap) -> Iterable[ObjectId]:
     ]
 
 
+def carried_gear(history: bytes) -> Mapping[ObjectId, AssetPath]:
+    kinds = _kinds(history)
+
+    return {
+        number: kinds[number]
+        for number in _carried_ids(_of_the_caretaker(history, EQUIPPED_FIELD))
+        if number in kinds
+    }
+
+
 def found_items(history: bytes) -> frozenset[AssetPath]:
     entries = _of_the_caretaker(history, FOUND_FIELD).entries
 

@@ -90,7 +90,9 @@ ITEMS = (
     _with_salvage("Blessed Blade", 1, "BlessedBlade", Salvage("Heroic", 10)),
     _with_salvage("Focusing Beacon", 1, "FocusingBeacon", Salvage("Skill", 10)),
     _item("Fury Totem", 1, "FuryTotem"),
-    _item("Greater Healing Salve", 1, "GreaterHealingSalve"),
+    _with_salvage(
+        "Greater Healing Salve", 1, "GreaterHealingSalve", Salvage("Attack", 13)
+    ),
     _item("Greater Strength Tonic", 1, "GreaterStrengthPotion"),
     _item("Ironoak Charm", 1, "IronoakCharm"),
     _with_salvage("Nanite Edge", 1, "NaniteEdge", Salvage("Attack", 10)),
@@ -104,7 +106,9 @@ ITEMS = (
     _with_salvage(
         "Greater Charm of Clarity", 2, "GreaterCharmOfClarity", Salvage("Skill", 10)
     ),
-    _item("Major Strength Tonic", 2, "MajorStrengthPotion"),
+    _with_salvage(
+        "Major Strength Tonic", 2, "MajorStrengthPotion", Salvage("Attack", 19)
+    ),
     _with_salvage("Neural Enhancer", 2, "NeuralEnhancer", Salvage("Heroic", 10)),
     _with_salvage("Obsidian Athame", 2, "ObsidianAthame", Salvage("Attack", 7)),
     _with_salvage(

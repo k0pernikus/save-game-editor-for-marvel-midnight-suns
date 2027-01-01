@@ -11,15 +11,21 @@ from savegame_editor.battle.battle_hand import (
 )
 from savegame_editor.battle.battle_values import (
     BattleValues,
+    Count,
     Fighter,
     WantedValues,
     opened_values,
     with_block,
+    with_count,
     with_health,
-    with_heroism,
 )
 from savegame_editor.battle.hero_combos import HeroCombo, possible_combos
 from savegame_editor.containers.kits import ObjectId
+
+COUNTS: dict[Count, int] = {
+    "Heroism": 4,
+    "Moves": 1,
+}
 
 
 def _fighter(number: int, name: str, health: float) -> Fighter:
@@ -35,7 +41,7 @@ COMBO = HeroCombo(card=ObjectId(9), first=ObjectId(1), second=ObjectId(2))
 
 
 def _values(*fighters: Fighter) -> WantedValues:
-    return opened_values(BattleValues(heroism=4, fighters=fighters))
+    return opened_values(BattleValues(counts=COUNTS, fighters=fighters))
 
 
 def _hand(values: WantedValues) -> WantedHand:
@@ -70,7 +76,8 @@ def test_a_knocked_out_hero_stays_as_they_are() -> None:
 
 @pytest.mark.unit
 def test_every_changed_value_is_listed() -> None:
-    wanted = with_heroism(with_block(_values(BLADE, MAGIK), MAGIK, 50), 10)
+    shielded = with_block(_values(BLADE, MAGIK), MAGIK, 50)
+    wanted = with_count(shielded, "Heroism", 99)
 
     assert [
         (change.what, change.before, change.after) for change in wanted.changes

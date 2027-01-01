@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 import wx
@@ -6,12 +6,13 @@ import wx
 from savegame_editor.battle.battle_values import (
     FULL_HEALTH,
     MOST_BLOCK,
-    MOST_HEROISM,
+    MOST_OF,
+    Count,
     Fighter,
     WantedValues,
     with_block,
+    with_count,
     with_health,
-    with_heroism,
 )
 from savegame_editor.containers.kits import ObjectId
 from savegame_window.editing.labels import HEROISM
@@ -20,12 +21,24 @@ from savegame_window.window.amount_field import AmountField, FieldLimits
 GAP = 8
 FIELD_WIDTH = 70
 BLOCK_STEP = 10
+LABELS: Mapping[Count, str] = {
+    "Heroism": HEROISM,
+    "Card plays": "Card plays",
+    "Moves": "Moves",
+    "Redraws": "Redraws",
+}
 
 
 @dataclass(frozen=True, slots=True)
 class FighterFields:
     health: AmountField
     block: AmountField
+
+
+@dataclass(frozen=True, slots=True)
+class CountField:
+    label: wx.StaticText
+    field: AmountField
 
 
 class FightPanel(wx.Panel):
@@ -46,12 +59,15 @@ class FightPanel(wx.Panel):
         self.fields: dict[ObjectId, FighterFields] = {}
         section = wx.StaticBoxSizer(wx.HORIZONTAL, self, "Heroes")
         self.box = section.GetStaticBox()
-        self.label = wx.StaticText(self.box, label=HEROISM)
-        self.heroism = self._field("Heroism", MOST_HEROISM, 1, self._edit_heroism)
+        self.counts = {count: self._add_count(count) for count in LABELS}
         self.grid = wx.FlexGridSizer(5, self.FromDIP(GAP) // 2, self.FromDIP(GAP))
         gap = self.FromDIP(GAP)
-        section.Add(self.label, 0, wx.ALL, gap)
-        section.Add(self.heroism, 0, wx.TOP | wx.BOTTOM | wx.RIGHT, gap // 2)
+        numbers = wx.FlexGridSizer(4, gap // 2, gap)
+        for entry in self.counts.values():
+            numbers.Add(entry.label, 0, wx.ALIGN_CENTER_VERTICAL)
+            numbers.Add(entry.field, 0, wx.ALIGN_CENTER_VERTICAL)
+
+        section.Add(numbers, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
         section.Add(self.grid, 1, wx.LEFT | wx.BOTTOM, 2 * gap)
         self.SetSizer(section)
 
@@ -72,11 +88,16 @@ class FightPanel(wx.Panel):
             if fighter.object_id == number
         )
 
-    def _edit_heroism(self) -> None:
-        if self.heroism.amount != self.values.current.heroism:
-            self.when_changed(
-                with_heroism(self.values, self.heroism.amount), "battle heroism"
-            )
+    def _add_count(self, count: Count) -> CountField:
+        return CountField(
+            label=wx.StaticText(self.box, label=LABELS[count]),
+            field=self._field(count, MOST_OF[count], 1, lambda: self._edit(count)),
+        )
+
+    def _edit(self, count: Count) -> None:
+        amount = self.counts[count].field.amount
+        if amount != self.values.current.counts[count]:
+            self.when_changed(with_count(self.values, count, amount), f"battle {count}")
 
     def _edit_health(self, number: ObjectId) -> None:
         fighter, field = self._fighter(number), self.fields[number].health
@@ -134,8 +155,9 @@ class FightPanel(wx.Panel):
             self._build(fighters)
 
         self.values = values
-        if self.heroism.amount != values.current.heroism:
-            self.heroism.SetValue(values.current.heroism)
+        for count, amount in values.current.counts.items():
+            if self.counts[count].field.amount != amount:
+                self.counts[count].field.SetValue(amount)
 
         for fighter in fighters:
             fields = self.fields[fighter.object_id]

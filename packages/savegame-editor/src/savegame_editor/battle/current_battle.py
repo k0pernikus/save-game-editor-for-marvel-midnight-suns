@@ -22,7 +22,11 @@ from savegame_editor.battle.special_cards import (
 )
 from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_ids import ids_in
-from savegame_editor.containers.object_versions import LatestFields, latest_fields
+from savegame_editor.containers.object_versions import (
+    LatestFields,
+    latest_fields,
+    object_versions,
+)
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import OwnedCard, owned_cards
 from savegame_editor.foundation.text_cut import cut_last
@@ -124,6 +128,37 @@ def _with_the_fight(history: bytes, hand: WantedHand) -> WantedHand:
     return opened
 
 
+def _exhausted(history: bytes, deck: ObjectId) -> tuple[ObjectId, ...]:
+    seen: dict[ObjectId, str] = {}
+    abilities = _live(history, ABILITY_CLASS)
+    for version in object_versions(history, (DECK_CLASS,)):
+        for found in version.fields:
+            if version.object_id == deck and found.name in PILE_FIELDS.values():
+                numbers = ids_in(history[found.value_offset : found.end])
+                seen |= dict.fromkeys((entry.number for entry in numbers), found.name)
+
+    fields = latest_fields(history, DECK_CLASS)[deck]
+    here = {
+        number for name in PILE_FIELDS.values() for number in _numbers(fields, name)
+    }
+
+    return tuple(
+        number for number in seen if number in abilities and number not in here
+    )
+
+
+def _piles(history: bytes, deck: ObjectId) -> Mapping[ObjectId, Pile]:
+    fields = latest_fields(history, DECK_CLASS)[deck]
+    stored: dict[ObjectId, Pile] = {
+        number: pile
+        for pile, name in PILE_FIELDS.items()
+        for number in _numbers(fields, name)
+    }
+    gone: dict[ObjectId, Pile] = dict.fromkeys(_exhausted(history, deck), "Exhausted")
+
+    return stored | gone
+
+
 def current_battle(history: bytes) -> BattleHand:
     for number in _decks_in_use(history):
         deck = latest_fields(history, DECK_CLASS)[number]
@@ -135,8 +170,7 @@ def current_battle(history: bytes) -> BattleHand:
             most_in_hand=Reader(deck.values["MaxHandSize"], 0).int32(),
             placed=tuple(
                 PlacedCard(card=_card(card, abilities[card], owned), pile=pile)
-                for pile, field in PILE_FIELDS.items()
-                for card in _numbers(deck, field)
+                for card, pile in _piles(history, number).items()
             ),
         )
 

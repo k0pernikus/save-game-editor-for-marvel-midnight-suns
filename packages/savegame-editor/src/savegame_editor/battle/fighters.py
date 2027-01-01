@@ -1,12 +1,20 @@
-from collections.abc import Iterator, Mapping
+from collections.abc import Mapping
 
 from savegame_editor.battle.battle_values import (
-    NO_HEROISM,
     BattleValues,
+    Count,
     Fighter,
     WantedValues,
 )
-from savegame_editor.battle.group_resources import heroism_edits, heroism_in
+from savegame_editor.battle.group_resources import (
+    ENERGY,
+    EXTRA_REDRAWS_FIELD,
+    HEROISM,
+    MOVES_FIELD,
+    REDRAWS_FIELD,
+    amount_edits,
+    amounts_in,
+)
 from savegame_editor.battle.unit_stats import (
     BLOCK,
     HEALTH,
@@ -22,6 +30,7 @@ from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
 from savegame_editor.containers.object_fields import field_edits, newest_versions
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import (
+    LatestFields,
     ObjectVersion,
     latest_fields,
     object_versions,
@@ -29,9 +38,14 @@ from savegame_editor.containers.object_versions import (
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.unreal_format.byte_reader import Reader
+from savegame_editor.unreal_format.property_bytes import number_property
 
 GROUP_CLASS = "/Script/CodaGame.GameState_CodaInitiativeGroup"
 UNIT_CLASS = "/Script/CodaGame.GameState_CodaUnit"
+RESOURCES: Mapping[Count, int] = {
+    "Heroism": HEROISM,
+    "Card plays": ENERGY,
+}
 
 
 def _ids(fields: Mapping[str, bytes], name: str) -> tuple[ObjectId, ...]:
@@ -95,17 +109,37 @@ def _fighter(history: bytes, template: str, unit: ObjectId) -> Fighter:
     )
 
 
-def _heroism(history: bytes, group: ObjectId) -> Iterator[int]:
+def _resource(history: bytes, group: ObjectId, resource: int) -> int:
+    latest = 0
     for version in object_versions(history, (GROUP_CLASS,)):
         if version.object_id == group:
-            yield from heroism_in(history, version)
+            latest = next(amounts_in(history, version, resource), latest)
+
+    return latest
+
+
+def _number(fields: LatestFields, name: str) -> int:
+    if name not in fields.values:
+        return 0
+
+    return Reader(fields.values[name], 0).int32()
+
+
+def _counts(history: bytes, group: ObjectId) -> Mapping[Count, int]:
+    fields = latest_fields(history, GROUP_CLASS)[group]
+    redraws = _number(fields, REDRAWS_FIELD) + _number(fields, EXTRA_REDRAWS_FIELD)
+
+    return {
+        "Heroism": _resource(history, group, HEROISM),
+        "Card plays": _resource(history, group, ENERGY),
+        "Moves": _number(fields, MOVES_FIELD),
+        "Redraws": redraws,
+    }
 
 
 def battle_values(history: bytes, deck: ObjectId) -> BattleValues:
-    amounts = (NO_HEROISM, *_heroism(history, group_of(history, deck)))
-
     return BattleValues(
-        heroism=amounts[-1],
+        counts=_counts(history, group_of(history, deck)),
         fighters=tuple(
             _fighter(history, template, unit)
             for template, unit in fighters(history, deck).items()
@@ -113,13 +147,52 @@ def battle_values(history: bytes, deck: ObjectId) -> BattleValues:
     )
 
 
-def _with_heroism(history: bytes, wanted: WantedValues, deck: ObjectId) -> bytes:
-    if wanted.current.heroism == wanted.recorded.heroism:
+def _redraw_fields(fields: LatestFields, redraws: int) -> Mapping[str, int]:
+    extra = min(_number(fields, EXTRA_REDRAWS_FIELD), redraws)
+
+    return {
+        REDRAWS_FIELD: redraws - extra,
+        EXTRA_REDRAWS_FIELD: extra,
+    }
+
+
+def _with_numbers(
+    history: bytes, group: ObjectId, changed: Mapping[Count, int]
+) -> bytes:
+    fields = latest_fields(history, GROUP_CLASS)[group]
+    numbers: dict[str, int] = {}
+    if "Moves" in changed:
+        numbers[MOVES_FIELD] = changed["Moves"]
+
+    if "Redraws" in changed:
+        numbers |= _redraw_fields(fields, changed["Redraws"])
+
+    wanted = {name: number_property(name, value) for name, value in numbers.items()}
+    version = newest_versions(history, (GROUP_CLASS,))[group]
+
+    return applied(history, field_edits(history, version, wanted))
+
+
+def _with_counts(history: bytes, wanted: WantedValues, deck: ObjectId) -> bytes:
+    before = wanted.recorded.counts
+    changed = {
+        count: amount
+        for count, amount in wanted.current.counts.items()
+        if before[count] != amount
+    }
+    if not changed:
         return history
 
-    version = newest_versions(history, (GROUP_CLASS,))[group_of(history, deck)]
+    group = group_of(history, deck)
+    edited = history
+    for count, resource in RESOURCES.items():
+        if count in changed:
+            version = newest_versions(edited, (GROUP_CLASS,))[group]
+            edited = applied(
+                edited, amount_edits(edited, version, resource, changed[count])
+            )
 
-    return applied(history, heroism_edits(history, version, wanted.current.heroism))
+    return _with_numbers(edited, group, changed)
 
 
 def _changed_entries(
@@ -136,7 +209,7 @@ def _changed_entries(
 
 
 def with_values(history: bytes, wanted: WantedValues, deck: ObjectId) -> bytes:
-    edited = _with_heroism(history, wanted, deck)
+    edited = _with_counts(history, wanted, deck)
     if not wanted.changed_fighters:
         return edited
 

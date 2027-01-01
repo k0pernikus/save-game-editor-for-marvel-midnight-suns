@@ -3,6 +3,7 @@ from pathlib import Path
 from random import SystemRandom
 
 from savegame_editor.battle.hand_edits import with_hand
+from savegame_editor.combat_items.equipment import with_equipment
 from savegame_editor.combat_items.item_edits import with_item_totals
 from savegame_editor.containers.container_totals import (
     with_container_totals,
@@ -47,7 +48,8 @@ def edited_save(
         with_stats(decks, wanted.stats),
         asset_amounts(COMBAT_ITEMS.resources, wanted.amounts),
     )
-    history = with_hand(_with_containers(items, wanted), wanted.hand)
+    equipped = with_equipment(items, wanted.equipment)
+    history = with_hand(_with_containers(equipped, wanted), wanted.hand)
 
     return identified(replace(original, history=history), identity)
 

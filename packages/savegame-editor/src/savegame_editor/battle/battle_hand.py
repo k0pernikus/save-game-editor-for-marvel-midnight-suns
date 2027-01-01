@@ -6,7 +6,7 @@ from savegame_editor.battle.hero_combos import HeroCombo, combo_text
 from savegame_editor.battle.special_cards import SpecialCard
 from savegame_editor.containers.kits import ObjectId
 
-type Pile = Literal["Hand", "Draw pile", "Discards"]
+type Pile = Literal["Hand", "Draw pile", "Discards", "Exhausted"]
 NO_BATTLE = sentinel("NO_BATTLE")
 
 

@@ -2,6 +2,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 
 from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
+from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_editor.decks.owned_decks import Deck
 from savegame_editor.decks.wanted_deck import (
     WantedDeck,
@@ -51,6 +52,7 @@ class Form:
     upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
     wardrobe: WantedWardrobe = field(default_factory=WantedWardrobe)
     hand: BattleHand = NO_BATTLE
+    equipment: WantedEquipment = field(default_factory=WantedEquipment)
 
     @property
     def can_shuffle(self) -> bool:
@@ -154,6 +156,19 @@ def with_hand(form: Form, wanted: BattleHand) -> Form:
     return replace(form, hand=wanted)
 
 
+def with_equipment(form: Form, wanted: WantedEquipment) -> Form:
+    equipped = [item.asset for item in wanted.current]
+
+    return replace(
+        form,
+        equipment=wanted,
+        rows=tuple(
+            replace(row, carried=equipped.count(row.resource.asset))
+            for row in form.rows
+        ),
+    )
+
+
 def with_shuffled_contents(form: Form) -> Form:
     return replace(form, contents="shuffled")
 
@@ -168,4 +183,5 @@ def changes(form: Form) -> WantedChanges:
         upgrades=form.upgrades,
         wardrobe=form.wardrobe,
         hand=form.hand,
+        equipment=form.equipment,
     )

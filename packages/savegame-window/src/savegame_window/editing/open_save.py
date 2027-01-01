@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import BattleHand
 from savegame_editor.battle.current_battle import current_battle
+from savegame_editor.combat_items.equipment import WantedEquipment, owned_equipment
 from savegame_editor.combat_items.owned_items import item_amounts
 from savegame_editor.containers.container_totals import container_totals
 from savegame_editor.containers.regions import region_labels
@@ -35,6 +36,7 @@ class OpenSave:
     upgrades: WantedUpgrades
     wardrobe: WantedWardrobe
     hand: BattleHand
+    equipment: WantedEquipment
     progress: Progress
 
 
@@ -73,5 +75,6 @@ def open_save(source: CampaignSave) -> OpenSave:
         upgrades=owned_upgrades(save.history),
         wardrobe=owned_wardrobe(save.history),
         hand=current_battle(save.history),
+        equipment=owned_equipment(save.history),
         progress=Progress(regions=region_labels(save.history)),
     )

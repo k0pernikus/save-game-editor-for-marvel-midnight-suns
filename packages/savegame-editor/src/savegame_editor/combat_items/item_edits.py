@@ -53,7 +53,7 @@ def _currency(essence: Essence) -> str:
     return asset_in(CURRENCIES, asset=f"Currency_Crafting_{essence}")
 
 
-def _rarity(rarity: Rarity) -> str:
+def rarity_path(rarity: Rarity) -> str:
     return asset_in(RARITIES, asset=f"Rarity{rarity}")
 
 
@@ -81,7 +81,7 @@ def item_like_the_example(item: CombatItem) -> KitObject:
     texts = {
         _currency(EXAMPLE.salvage.essence): _currency(item.salvage.essence),
         EXAMPLE.resource.asset: item.resource.asset,
-        _rarity(EXAMPLE.rarity): _rarity(item.rarity),
+        rarity_path(EXAMPLE.rarity): rarity_path(item.rarity),
     }
     for old, new in texts.items():
         data = data if old == new else with_text(data, old, new)
