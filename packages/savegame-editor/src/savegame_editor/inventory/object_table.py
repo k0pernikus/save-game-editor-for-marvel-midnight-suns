@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from functools import lru_cache
 
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.unreal_format.byte_reader import (
@@ -8,6 +9,7 @@ from savegame_editor.unreal_format.byte_reader import (
 
 OBJECT_COUNT_OFFSET = 8
 SKIPPED_ENTRY_FIELDS = 3
+REMEMBERED_TABLES = 2
 NO_PREVIOUS_VERSION = -1
 
 
@@ -47,11 +49,12 @@ def _read_object(reader: Reader, entry: ObjectEntry) -> GameObject:
     )
 
 
-def read_objects(history: bytes) -> list[GameObject]:
+@lru_cache(maxsize=REMEMBERED_TABLES)
+def read_objects(history: bytes) -> tuple[GameObject, ...]:
     reader = Reader(history, OBJECT_COUNT_OFFSET)
     count = reader.int32()
     entries = [_read_entry(reader) for _ in range(count)]
-    objects = [_read_object(reader, entry) for entry in entries]
+    objects = tuple(_read_object(reader, entry) for entry in entries)
     if reader.offset != len(history):
         raise InventoryError("the object table does not cover the whole history")
 

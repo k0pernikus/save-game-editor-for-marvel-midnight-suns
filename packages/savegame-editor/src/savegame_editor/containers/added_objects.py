@@ -99,7 +99,7 @@ def _frame_of(history: bytes, index: int) -> int:
 
 
 def _frame_states(
-    history: bytes, objects: list[GameObject], inventory: int
+    history: bytes, objects: tuple[GameObject, ...], inventory: int
 ) -> FrameStates:
     frame = _frame_of(history, inventory)
     results = find_property(
@@ -184,7 +184,7 @@ def placement(history: bytes) -> Placement:
     )
 
     return Placement(
-        objects=tuple(objects),
+        objects=objects,
         inventory=objects[inventory],
         inventory_id=object_id_of(history, objects[inventory].data_offset),
         frame_states=_frame_states(history, objects, inventory),
