@@ -9,7 +9,7 @@ from savegame_editor.wardrobe.clothes import Kind, Piece
 type Garment = Literal[
     "Suit", "Suit color", "Headgear", "Casual", "Casual headgear", "Swimwear"
 ]
-type Group = Literal["No challenges", "Everything", "Findable", "Earned", "Colors"]
+type Group = Literal["No challenges", "Everything", "Earned", "Colors"]
 GARMENTS: Mapping[Garment, Kind] = {
     "Suit": "Suit",
     "Suit color": "Color",
@@ -178,8 +178,8 @@ def _is_in(piece: Piece, group: Group) -> bool:
                 "Color",
                 "Headgear color",
             }
-        case _:
-            return piece.source == group
+        case "Earned":
+            return piece.source == "Earned"
 
 
 def pieces_to_unlock(

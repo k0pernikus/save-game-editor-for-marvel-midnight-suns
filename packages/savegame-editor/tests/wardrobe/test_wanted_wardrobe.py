@@ -6,7 +6,6 @@ from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.wardrobe.clothes import Piece, read_clothes
 from savegame_editor.wardrobe.wanted_wardrobe import (
     Garment,
-    Group,
     Look,
     WantedWardrobe,
     ready_to_wear,
@@ -126,18 +125,11 @@ def test_the_helmet_of_a_challenge_suit_stays_locked_with_it() -> None:
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize(
-    "group",
-    [
-        "Findable",
-        "Earned",
-    ],
-)
-def test_a_button_unlocks_only_its_own_kind(group: Group) -> None:
-    wanted = with_unlocked(_wardrobe(), HEROES, group)
+def test_items_from_chests_are_not_earned() -> None:
+    wanted = with_unlocked(_wardrobe(), HEROES, "Earned")
 
     assert {piece.source for piece in wanted.gained_pieces} == {
-        group,
+        "Earned",
     }
 
 

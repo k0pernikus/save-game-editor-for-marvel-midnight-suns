@@ -20,15 +20,13 @@ GAP = 8
 GROUPS: dict[str, Group] = {
     "Everything except challenges and quests": "No challenges",
     "Everything": "Everything",
-    "Only items you can find": "Findable",
     "Only items you can earn": "Earned",
     "Only colors": "Colors",
 }
 ABOUT_THE_GROUPS: dict[Group, str] = {
     "No challenges": "Challenge and quest rewards stay locked.",
     "Everything": "This includes challenge and quest rewards.",
-    "Findable": "Items from caches and chests.",
-    "Earned": "Items from challenges, research, friendship and the story.",
+    "Earned": "Everything that chests do not contain, rewards included.",
     "Colors": "Colors only, no suits.",
 }
 
