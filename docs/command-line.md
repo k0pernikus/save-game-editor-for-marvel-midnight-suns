@@ -46,6 +46,12 @@ Get every gift:
 savegame-editor copy LETS_TRY all-gifts=5
 ```
 
+Get every painting, one of each:
+
+```powershell
+savegame-editor copy LETS_TRY all-paintings=1
+```
+
 Get 5 of every combat item you have owned before:
 
 ```powershell
@@ -80,7 +86,9 @@ This may affect quests that ask you to find a reagent, such as everbloom.
 
 Combat items added this way do not come with their recipe. Leave out `dread-mark` (Morbius), `effort-maximizer` (Deadpool) and `symbiote-bomb` (Venom) if you do not own the DLC.
 
-Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm and Venom DLCs, so leave out `all-gifts` if you do not own them.
+Gifts and paintings can always be added. A painting on a wall counts as 0 until you take it down. Hanging paintings, rooms and clothes are only in the editor with a window.
+
+The DLC comics belong to the Deadpool, Morbius, Storm and Venom DLCs, so leave out `all-gifts` if you do not own them.
 
 ## Names
 
@@ -98,5 +106,6 @@ Gifts can always be added. The DLC comics belong to the Deadpool, Morbius, Storm
 | Rare combat items | `anti-material-charm`, `armor-piercing-charm`, `blessed-blade`, `focusing-beacon`, `fury-totem`, `greater-healing-salve`, `greater-strength-tonic`, `ironoak-charm`, `nanite-edge`, `rune-of-aggression`, `targeting-module`, `vampiric-essence` |
 | Epic combat items | `battlefield-scanner-mk-ii`, `dread-mark`, `greater-charm-of-clarity`, `major-strength-tonic`, `neural-enhancer`, `obsidian-athame`, `rune-of-invigoration`, `rune-of-vertigo`, `symbiote-bomb`, `utility-belt`, `vial-of-shadows` |
 | Legendary combat items | `blessed-relic`, `channeling-hex`, `creed-repellent`, `cursed-effigy`, `effort-maximizer`, `gamma-agitator`, `gamma-reversion-pulse`, `habanero-dart`, `overdrive-serum`, `phoenix-flame`, `reality-anchor`, `revitalizing-swarm`, `symbiote-muffler`, `zinger-protocol` |
+| Paintings | `allegory-of-the-transience-of-life`, `a-cottage-in-the-woods`, `the-curious-little-girl`, `the-damsel-and-orlando`, `the-death-of-harmonia`, `the-devil-and-tom-walker`, `the-dream-of-aeneas`, `evening-in-the-woods`, `the-farrier`, `the-flower-girl`, `a-forest-at-dawn-with-a-deer-hunt`, `girl-with-cherries`, `the-glorification-of-the-royal-hungarian-saints`, `hearts-ease`, `lachrymae`, `magician-and-dragon`, `moonlight-on-mount-lafayette`, `noah-the-eve-of-the-deluge`, `portrait-of-susanna-rose`, `retreat-from-the-storm`, `the-return-of-the-cattle`, `ruin-by-the-sea`, `schloss-milkel-in-moonlight`, `the-silver-tureen`, `still-life-with-a-skull-and-a-writing-quill`, `two-men-contemplating-the-moon`, `wanderer-in-the-storm`, `the-magic-circle`, `moonlight-wood-island-light`, `the-race-track`, `sleep`, `the-weeders`, `the-ferryman`, `mercys-dream`, `saint-anthony-tormented-by-demons`, `the-serenade`, `the-titans-goblet`, `demon-in-chains`, `vanitas-still-life` |
 | Containers | `gamma-coil`, `intel-cache`, `artifact`, each also as `rare-`, `epic-` and `legendary-` |
-| Groups | `all-reagents`, `all-gifts`, `all-combat-items` |
+| Groups | `all-reagents`, `all-gifts`, `all-paintings`, `all-combat-items` |
