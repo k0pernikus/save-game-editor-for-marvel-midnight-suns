@@ -1,0 +1,113 @@
+from collections import Counter
+from dataclasses import dataclass
+
+from savegame_editor.paintings.gallery import (
+    EMPTY,
+    Frame,
+    Picture,
+    WantedGallery,
+    in_stock,
+    owned_from_the_start,
+    owned_paintings,
+)
+from savegame_editor.resources.paintings import Painting, read_paintings
+from savegame_editor.room_upgrades.upgrade_catalogue import UpgradeRoom
+from savegame_editor.room_upgrades.wanted_upgrades import (
+    WantedUpgrades,
+    is_ticked,
+    upgrades_of,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class TickRow:
+    key: str
+    group: str
+    label: str
+    detail: str
+    is_ticked: bool
+    is_locked: bool
+
+
+@dataclass(frozen=True, slots=True)
+class PictureChoice:
+    picture: Picture
+    label: str
+
+
+def _rooms_of(gallery: WantedGallery, painting: Painting) -> list[str]:
+    rooms = Counter(frame.room for frame in gallery.frames if frame.picture == painting)
+
+    return [
+        f"{room} ({count} times)" if count > 1 else room
+        for room, count in rooms.items()
+    ]
+
+
+def _whereabouts(gallery: WantedGallery, painting: Painting) -> str:
+    parts = [
+        f"{painting.artist}, {painting.year}",
+    ]
+    stock = in_stock(gallery)[painting.name]
+    rooms = _rooms_of(gallery, painting)
+    if stock > 0:
+        parts.append(f"{stock} in your inventory")
+
+    if rooms:
+        parts.append(f"hangs in: {', '.join(rooms)}")
+
+    return "; ".join(parts)
+
+
+def painting_rows(gallery: WantedGallery) -> tuple[TickRow, ...]:
+    kept = owned_from_the_start(gallery)
+
+    return tuple(
+        TickRow(
+            key=painting.name,
+            group=painting.rarity,
+            label=painting.title,
+            detail=_whereabouts(gallery, painting),
+            is_ticked=painting.name in kept | gallery.added,
+            is_locked=painting.name in kept,
+        )
+        for painting in read_paintings()
+    )
+
+
+def upgrade_rows(wanted: WantedUpgrades, room: UpgradeRoom) -> tuple[TickRow, ...]:
+    return tuple(
+        TickRow(
+            key=upgrade.path,
+            group=upgrade.group,
+            label=upgrade.title,
+            detail=upgrade.effect,
+            is_ticked=is_ticked(wanted, upgrade),
+            is_locked=upgrade.path in wanted.built,
+        )
+        for upgrade in upgrades_of(wanted, room)
+    )
+
+
+def picture_title(picture: Picture) -> str:
+    if picture is EMPTY:
+        return "Empty"
+
+    return picture.title
+
+
+def picture_choices(gallery: WantedGallery, frame: Frame) -> tuple[PictureChoice, ...]:
+    stock = in_stock(gallery)
+    choices = [
+        PictureChoice(picture=EMPTY, label=picture_title(EMPTY)),
+    ]
+    for painting in owned_paintings(gallery):
+        label = painting.title
+        rooms = _rooms_of(gallery, painting)
+        hangs_elsewhere = painting != frame.picture and stock[painting.name] == 0
+        if hangs_elsewhere and rooms:
+            label = f"{label} (now in: {rooms[0]})"
+
+        choices.append(PictureChoice(picture=painting, label=label))
+
+    return tuple(choices)

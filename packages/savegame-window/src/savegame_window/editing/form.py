@@ -1,5 +1,5 @@
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from savegame_editor.decks.owned_decks import Deck
 from savegame_editor.decks.wanted_deck import (
@@ -12,6 +12,7 @@ from savegame_editor.edited_copy.wanted_changes import (
     WantedChanges,
 )
 from savegame_editor.hero_stats.stat_rules import HeroStats, WantedStats
+from savegame_editor.paintings.gallery import WantedGallery, with_built_upgrades
 from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.resources.resource import (
     CategoryTitle,
@@ -19,6 +20,7 @@ from savegame_editor.resources.resource import (
     ResourceName,
     SectionTitle,
 )
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +45,8 @@ class Form:
     decks: tuple[WantedDeck, ...] = ()
     is_unfound_card_offered: bool = False
     stats: tuple[WantedStats, ...] = ()
+    gallery: WantedGallery = field(default_factory=WantedGallery)
+    upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
 
     @property
     def can_shuffle(self) -> bool:
@@ -140,6 +144,12 @@ def with_unfound_cards_offered(form: Form) -> Form:
     return replace(form, is_unfound_card_offered=True)
 
 
+def with_rooms(form: Form, gallery: WantedGallery, upgrades: WantedUpgrades) -> Form:
+    built = upgrades.built | upgrades.added
+
+    return replace(form, gallery=with_built_upgrades(gallery, built), upgrades=upgrades)
+
+
 def with_shuffled_contents(form: Form) -> Form:
     return replace(form, contents="shuffled")
 
@@ -150,4 +160,6 @@ def changes(form: Form) -> WantedChanges:
         contents=form.contents,
         decks=tuple(deck for deck in form.decks if deck.change_count),
         stats=tuple(hero for hero in form.stats if hero.change_count),
+        gallery=form.gallery,
+        upgrades=form.upgrades,
     )

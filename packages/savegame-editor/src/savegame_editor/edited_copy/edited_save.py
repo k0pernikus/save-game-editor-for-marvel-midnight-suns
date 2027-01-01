@@ -11,8 +11,10 @@ from savegame_editor.decks.deck_edits import with_decks
 from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.hero_stats.stat_edits import with_stats
 from savegame_editor.inventory.amounts import with_amounts
+from savegame_editor.paintings.gallery_edits import with_gallery
 from savegame_editor.resources.assignments import asset_amounts
 from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS, RESOURCES
+from savegame_editor.room_upgrades.upgrade_edits import with_upgrades
 from savegame_editor.save_file.save_codec import (
     SaveFile,
     decode_save,
@@ -36,7 +38,8 @@ def edited_save(
     original: SaveFile, wanted: WantedChanges, identity: SaveIdentity
 ) -> SaveFile:
     amounts = with_amounts(original.history, asset_amounts(RESOURCES, wanted.amounts))
-    decks = with_decks(amounts, wanted.decks, SystemRandom())
+    rooms = with_gallery(with_upgrades(amounts, wanted.upgrades), wanted.gallery)
+    decks = with_decks(rooms, wanted.decks, SystemRandom())
     items = with_item_totals(
         with_stats(decks, wanted.stats),
         asset_amounts(COMBAT_ITEMS.resources, wanted.amounts),

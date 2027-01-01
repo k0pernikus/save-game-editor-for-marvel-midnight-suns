@@ -1,0 +1,193 @@
+from collections.abc import Callable
+from random import SystemRandom
+
+import wx
+
+from savegame_editor.containers.kits import ObjectId
+from savegame_editor.inventory.asset_path import AssetPath
+from savegame_editor.paintings.gallery import (
+    Picture,
+    RoomTitle,
+    WantedGallery,
+    hung,
+    with_empty_frames_filled,
+    with_frames_shuffled,
+)
+from savegame_editor.room_upgrades.upgrade_catalogue import (
+    ColoredPiece,
+    RoomColor,
+    UpgradeRoom,
+    read_upgrades,
+)
+from savegame_editor.room_upgrades.wanted_upgrades import (
+    WantedUpgrades,
+    with_color,
+    with_every_upgrade_of,
+    with_upgrade,
+    without_upgrade,
+)
+from savegame_window.editing.form import Form
+from savegame_window.editing.labels import BUILD_ALL
+from savegame_window.editing.painting_rows import upgrade_rows
+from savegame_window.window.frame_list import FrameActions, FrameList
+from savegame_window.window.headings import section_heading
+from savegame_window.window.painting_page import enable_frame_buttons, frame_buttons
+from savegame_window.window.tick_list import TickList
+
+GAP = 8
+SCROLL_STEP = 16
+COLUMNS = 3
+NOT_YET = "This save has no upgrades for this room yet."
+BEDROOM: RoomTitle = "Hunter's Quarters"
+PIECES: tuple[ColoredPiece, ...] = ("Bed", "Curtains")
+
+
+def _colors_of(piece: ColoredPiece) -> list[RoomColor]:
+    return [color for color in read_upgrades().colors if color.piece == piece]
+
+
+class RoomPage(wx.Panel):
+    def __init__(
+        self,
+        parent: wx.Window,
+        room: UpgradeRoom,
+        when_changed: Callable[
+            [
+                WantedUpgrades,
+            ],
+            None,
+        ],
+        columns: int = 1,
+    ) -> None:
+        super().__init__(parent)
+        self.room: UpgradeRoom = room
+        self.when_changed = when_changed
+        self.upgrades = WantedUpgrades()
+        self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
+        self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
+        self.empty = wx.StaticText(self.list, label=NOT_YET)
+        self.ticks = TickList(self.list, self._tick, columns)
+        self.build_all = wx.Button(self, label=BUILD_ALL)
+        self.build_all.Bind(
+            wx.EVT_BUTTON,
+            lambda _: when_changed(with_every_upgrade_of(self.upgrades, room)),
+        )
+        self.buttons = [
+            self.build_all,
+        ]
+        gap = self.FromDIP(GAP)
+        self.content = wx.BoxSizer(wx.VERTICAL)
+        self.content.Add(self.empty, 0, wx.ALL, gap)
+        self.content.Add(self.ticks, 0, wx.EXPAND | wx.ALL, gap)
+        self.list.SetSizer(self.content)
+        self.bottom = wx.BoxSizer(wx.HORIZONTAL)
+        self.bottom.Add(self.build_all, 0, wx.RIGHT, gap)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.list, 1, wx.EXPAND)
+        layout.Add(self.bottom, 0, wx.ALL, gap)
+        self.SetSizer(layout)
+
+    def _tick(self, key: str, is_ticked: bool) -> None:
+        change = with_upgrade if is_ticked else without_upgrade
+        self.when_changed(change(self.upgrades, AssetPath(key)))
+
+    def start(self) -> None:
+        if not self.ticks.start():
+            self.list.SetFocus()
+
+    def show(self, form: Form) -> None:
+        self.upgrades = form.upgrades
+        rows = upgrade_rows(form.upgrades, self.room)
+        self.empty.Show(not rows)
+        self.ticks.Show(bool(rows))
+        self.ticks.show(rows)
+        self.build_all.Enable(not all(row.is_ticked for row in rows))
+        self.list.FitInside()
+        self.Layout()
+
+
+class HuntersQuartersPage(RoomPage):
+    def __init__(
+        self,
+        parent: wx.Window,
+        when_changed: Callable[
+            [
+                WantedUpgrades,
+            ],
+            None,
+        ],
+        when_hung: Callable[
+            [
+                WantedGallery,
+            ],
+            None,
+        ],
+    ) -> None:
+        super().__init__(parent, "Hunter's Quarters", when_changed, COLUMNS)
+        self.when_hung = when_hung
+        self.gallery = WantedGallery()
+        gap = self.FromDIP(GAP)
+        self.colors = {piece: wx.Choice(self.list) for piece in PIECES}
+        colors = wx.FlexGridSizer(2, gap, 2 * gap)
+        for piece, choice in self.colors.items():
+            choice.Set([color.title for color in _colors_of(piece)])
+            choice.SetName(f"{piece} color")
+            choice.Bind(
+                wx.EVT_CHOICE, lambda event, piece=piece: self._pick_color(piece, event)
+            )
+            choice.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
+            colors.Add(
+                wx.StaticText(self.list, label=piece), 0, wx.ALIGN_CENTER_VERTICAL
+            )
+            colors.Add(choice)
+
+        self.frames = FrameList(
+            self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
+        )
+        self.no_frames = wx.StaticText(
+            self.list, label="Tick wall frames above to hang paintings here."
+        )
+        self.content.Add(section_heading(self.list, "Colors"), 0, wx.LEFT, gap)
+        self.content.Add(colors, 0, wx.ALL, 2 * gap)
+        self.content.Add(section_heading(self.list, "Paintings"), 0, wx.LEFT, gap)
+        self.content.Add(self.no_frames, 0, wx.ALL, 2 * gap)
+        self.content.Add(self.frames, 0, wx.EXPAND | wx.ALL, 2 * gap)
+        self.frame_buttons = frame_buttons(self, self._fill, self._shuffle)
+        for button in (self.frame_buttons.fill, self.frame_buttons.shuffle):
+            self.bottom.Add(button, 0, wx.RIGHT, gap)
+            self.buttons.append(button)
+
+    def _scroll_instead(self, event: wx.MouseEvent) -> None:
+        handler = self.list.GetEventHandler()
+        handler.ProcessEvent(event)
+
+    def _pick_color(self, piece: ColoredPiece, event: wx.CommandEvent) -> None:
+        picked = _colors_of(piece)[event.GetSelection()]
+        self.when_changed(with_color(self.upgrades, picked))
+
+    def _hang(self, frame: ObjectId, picture: Picture) -> None:
+        self.when_hung(hung(self.gallery, frame, picture))
+
+    def _fill(self) -> None:
+        self.when_hung(
+            with_empty_frames_filled(self.gallery, (BEDROOM,), SystemRandom())
+        )
+
+    def _shuffle(self) -> None:
+        self.when_hung(with_frames_shuffled(self.gallery, (BEDROOM,), SystemRandom()))
+
+    def show(self, form: Form) -> None:
+        self.gallery = form.gallery
+        for piece, choice in self.colors.items():
+            choice.Enable(piece in form.upgrades.colors)
+            if piece in form.upgrades.colors:
+                choice.SetSelection(
+                    _colors_of(piece).index(form.upgrades.colors[piece])
+                )
+
+        self.frames.show(BEDROOM)
+        has_frames = bool(self.frames.frames)
+        self.frames.Show(has_frames)
+        self.no_frames.Show(not has_frames)
+        enable_frame_buttons(self.frame_buttons, form.gallery, (BEDROOM,))
+        super().show(form)

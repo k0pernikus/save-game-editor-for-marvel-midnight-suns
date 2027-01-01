@@ -1,0 +1,694 @@
+{
+  "upgrades": [
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Bedside Table",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1.RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1.Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Bookshelf",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Bookshelf.RoomUpgrade_HuntersQuarters_Bookshelf",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Bookshelf.Unlock_RoomUpgrade_HuntersQuarters_Bookshelf",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Couch",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Couch.RoomUpgrade_HuntersQuarters_Couch",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Couch.Unlock_RoomUpgrade_HuntersQuarters_Couch",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Cozy Armchair",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ComputerTable.RoomUpgrade_HuntersQuarters_ComputerTable",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_ComputerTable.Unlock_RoomUpgrade_HuntersQuarters_ComputerTable",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Fine Armoire",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Closet.RoomUpgrade_HuntersQuarters_Closet",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Closet.Unlock_RoomUpgrade_HuntersQuarters_Closet",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Fine Bedside Table",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Right_T2.RoomUpgrade_HuntersQuarters_BedsideTable_Right_T2",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Right_T2.Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Right_T2",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1.RoomUpgrade_HuntersQuarters_BedsideTable_Right_T1"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Fine Nightstand",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Left.RoomUpgrade_HuntersQuarters_BedsideTable_Left",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Left.Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Left",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Mirror",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Dresser.RoomUpgrade_HuntersQuarters_Dresser",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Dresser.Unlock_RoomUpgrade_HuntersQuarters_Dresser",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Plush Dog Bed",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_DogBed.RoomUpgrade_HuntersQuarters_DogBed",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_DogBed.Unlock_RoomUpgrade_HuntersQuarters_DogBed",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Regal Bed",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Bed.RoomUpgrade_HuntersQuarters_Bed",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Bed.Unlock_RoomUpgrade_HuntersQuarters_Bed",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Furniture",
+      "title": "Writing Desk",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_TableAndChairs.RoomUpgrade_HuntersQuarters_TableAndChairs",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_TableAndChairs.Unlock_RoomUpgrade_HuntersQuarters_TableAndChairs",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Armor Stand 1",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ArmorStandA.RoomUpgrade_HuntersQuarters_ArmorStandA",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_ArmorStandA.Unlock_RoomUpgrade_HuntersQuarters_ArmorStandA",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Armor Stand 2",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ArmorStandB.RoomUpgrade_HuntersQuarters_ArmorStandB",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_ArmorStandB.Unlock_RoomUpgrade_HuntersQuarters_ArmorStandB",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Ornate Chandelier",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Chandelier.RoomUpgrade_HuntersQuarters_Chandelier",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Chandelier.Unlock_RoomUpgrade_HuntersQuarters_Chandelier",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Regal Fireplace",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Fireplace.RoomUpgrade_HuntersQuarters_Fireplace",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Fireplace.Unlock_RoomUpgrade_HuntersQuarters_Fireplace",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Rug 1",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_RugA.RoomUpgrade_HuntersQuarters_RugA",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_RugA.Unlock_RoomUpgrade_HuntersQuarters_RugA",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Rug 2",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_RugB.RoomUpgrade_HuntersQuarters_RugB",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_RugB.Unlock_RoomUpgrade_HuntersQuarters_RugB",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Velvet Curtains",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Curtains.RoomUpgrade_HuntersQuarters_Curtains",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Curtains.Unlock_RoomUpgrade_HuntersQuarters_Curtains",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Decoration",
+      "title": "Weapons Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WeaponFrame.RoomUpgrade_HuntersQuarters_WeaponFrame",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WeaponFrame.Unlock_RoomUpgrade_HuntersQuarters_WeaponFrame",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Bookshelf Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Bookshelf_Frame.RoomUpgrade_HuntersQuarters_Bookshelf_Frame",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Bookshelf_Frame.Unlock_RoomUpgrade_HuntersQuarters_Bookshelf_Frame",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Bookshelf.RoomUpgrade_HuntersQuarters_Bookshelf"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Coffee Table Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Couch_Frame.RoomUpgrade_HuntersQuarters_Couch_Frame",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_Couch_Frame.Unlock_RoomUpgrade_HuntersQuarters_Couch_Frame",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_Couch.RoomUpgrade_HuntersQuarters_Couch"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Endtable Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ComputerTable_FrameA.RoomUpgrade_HuntersQuarters_ComputerTable_FrameA",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_ComputerTable_FrameA.Unlock_RoomUpgrade_HuntersQuarters_ComputerTable_FrameA",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ComputerTable.RoomUpgrade_HuntersQuarters_ComputerTable"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Nightstand Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Left_Frame.RoomUpgrade_HuntersQuarters_BedsideTable_Left_Frame",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Left_Frame.Unlock_RoomUpgrade_HuntersQuarters_BedsideTable_Left_Frame",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_BedsideTable_Left.RoomUpgrade_HuntersQuarters_BedsideTable_Left"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Serving Table Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ComputerTable_FrameB.RoomUpgrade_HuntersQuarters_ComputerTable_FrameB",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_ComputerTable_FrameB.Unlock_RoomUpgrade_HuntersQuarters_ComputerTable_FrameB",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_ComputerTable.RoomUpgrade_HuntersQuarters_ComputerTable"
+      ]
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Wall Frames A",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WallFramesA.RoomUpgrade_HuntersQuarters_WallFramesA",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WallFramesA.Unlock_RoomUpgrade_HuntersQuarters_WallFramesA",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Wall Frames B",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WallFramesB.RoomUpgrade_HuntersQuarters_WallFramesB",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WallFramesB.Unlock_RoomUpgrade_HuntersQuarters_WallFramesB",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Wall Frames C",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WallFramesC.RoomUpgrade_HuntersQuarters_WallFramesC",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WallFramesC.Unlock_RoomUpgrade_HuntersQuarters_WallFramesC",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Wall Frames D",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WallFramesD.RoomUpgrade_HuntersQuarters_WallFramesD",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WallFramesD.Unlock_RoomUpgrade_HuntersQuarters_WallFramesD",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Wall Frames E",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_WallFramesE.RoomUpgrade_HuntersQuarters_WallFramesE",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_WallFramesE.Unlock_RoomUpgrade_HuntersQuarters_WallFramesE",
+      "needs": []
+    },
+    {
+      "room": "Hunter's Quarters",
+      "group": "Frames",
+      "title": "Writing Desk Frame",
+      "effect": "",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_TableAndChairs_FrameA.RoomUpgrade_HuntersQuarters_TableAndChairs_FrameA",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_HuntersQuarters_TableAndChairs_Frame.Unlock_RoomUpgrade_HuntersQuarters_TableAndChairs_Frame",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/HuntersQuarters/RoomUpgrade_HuntersQuarters_TableAndChairs.RoomUpgrade_HuntersQuarters_TableAndChairs"
+      ]
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Armory",
+      "effect": "Unlocks Midnight Sun Challenge missions. When completed, challenge missions can grant new suits, passives and/or Legendary abilities.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_Armory.RoomUpgrade_Forge_Armory",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Armory.Unlock_RoomUpgrade_Forge_Armory",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Articulated Arm",
+      "effect": "Salvaging hero abilities grants 33% more Essence.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_RoboticArm.RoomUpgrade_Forge_RoboticArm",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_RoboticArm.Unlock_RoomUpgrade_Forge_RoboticArm",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Book of the Vishanti",
+      "effect": "Craft hero abilities with Blueprints.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_BookOfTheVishanti.RoomUpgrade_Forge_BookOfTheVishanti",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_BookOfTheVishanti.Unlock_RoomUpgrade_Forge_BookOfTheVishanti",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Cauldron of the Cosmos",
+      "effect": "A Hunter Challenge rewarding a Legendary combat item will appear on general missions every few days.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_CauldronOfTheCosmos.RoomUpgrade_Forge_CauldronOfTheCosmos",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_CauldronOfTheCosmos.Unlock_RoomUpgrade_Forge_CauldronOfTheCosmos",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Empowered Anvil",
+      "effect": "Reroll 1 card whenever a Gamma Coil is analyzed.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_Anvil.RoomUpgrade_Forge_Anvil",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Anvil.Unlock_RoomUpgrade_Forge_Anvil",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Foundry",
+      "effect": "Upgrades Gamma Coil Analysis in the Forge: Reveals 4 abilities and allows 2 abilities to be selected.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_Foundry_T1.RoomUpgrade_Forge_Foundry_T1",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Foundry_T1.Unlock_RoomUpgrade_Forge_Foundry_T1",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Foundry II",
+      "effect": "Upgrades Gamma Coil Analysis in the Forge: Reveals 5 abilities.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_Foundry_T2.RoomUpgrade_Forge_Foundry_T2",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Foundry_T2.Unlock_RoomUpgrade_Forge_Foundry_T2",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_Foundry_T1.RoomUpgrade_Forge_Foundry_T1"
+      ]
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Item Bench",
+      "effect": "Craft powerful single-use combat items.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_ItemBench_T1.RoomUpgrade_Forge_ItemBench_T1",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T1.Unlock_RoomUpgrade_Forge_ItemBench_T1",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Item Bench II",
+      "effect": "Unlock additional items for crafting.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_ItemBench_T2.RoomUpgrade_Forge_ItemBench_T2",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T2.Unlock_RoomUpgrade_Forge_ItemBench_T2",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_ItemBench_T1.RoomUpgrade_Forge_ItemBench_T1"
+      ]
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Item Bench III",
+      "effect": "Unlock more powerful items for crafting.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_ItemBench_T3.RoomUpgrade_Forge_ItemBench_T3",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_ItemBench_T3.Unlock_RoomUpgrade_Forge_ItemBench_T3",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Forge/RoomUpgrade_Forge_ItemBench_T2.RoomUpgrade_Forge_ItemBench_T2"
+      ]
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Laboratory",
+      "effect": "Purchase secondary stat modifications for heroes.",
+      "path": "/DLC_Morbius/Templates/RoomUpgrades/RoomUpgrade_Forge_Laboratory_T1.RoomUpgrade_Forge_Laboratory_T1",
+      "unlock": "/DLC_Morbius/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Laboratory_T1.Unlock_RoomUpgrade_Forge_Laboratory_T1",
+      "needs": []
+    },
+    {
+      "room": "Forge",
+      "group": "Forge",
+      "title": "Laboratory II",
+      "effect": "Purchase advanced secondary stat modifications for heroes.",
+      "path": "/DLC_Morbius/Templates/RoomUpgrades/RoomUpgrade_Forge_Laboratory_T2.RoomUpgrade_Forge_Laboratory_T2",
+      "unlock": "/DLC_Morbius/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Forge_Laboratory_T2.Unlock_RoomUpgrade_Forge_Laboratory_T2",
+      "needs": [
+        "/DLC_Morbius/Templates/RoomUpgrades/RoomUpgrade_Forge_Laboratory_T1.RoomUpgrade_Forge_Laboratory_T1"
+      ]
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "Debrief Station",
+      "effect": "The first \"Mission Card\" recovered from an enemy in combat is Free.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_DebriefStation.RoomUpgrade_WarRoom_DebriefStation",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_DebriefStation.Unlock_RoomUpgrade_WarRoom_DebriefStation",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "F.O.R.C.E.",
+      "effect": "One general mission can be rerolled each day.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_FORCE.RoomUpgrade_WarRoom_FORCE",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_FORCE.Unlock_RoomUpgrade_WarRoom_FORCE",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "Kree Processor",
+      "effect": "Gain more Intel when decrypting Caches. Run 2 Hero Ops at a time.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_KreeProcessor.RoomUpgrade_WarRoom_KreeProcessor",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_KreeProcessor.Unlock_RoomUpgrade_WarRoom_KreeProcessor",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "S.H.I.E.L.D. Exchange",
+      "effect": "Buy and sell items and resources to S.H.I.E.L.D. for Credits.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_SHIELDExchange.RoomUpgrade_WarRoom_SHIELDExchange",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_SHIELDExchange.Unlock_RoomUpgrade_WarRoom_SHIELDExchange",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "S.T.R.I.K.E. Terminal",
+      "effect": "Hydra enemies have a chance to become available for Interrogation when KO'd in combat.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_STRIKE.RoomUpgrade_WarRoom_STRIKE",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_STRIKE.Unlock_RoomUpgrade_WarRoom_STRIKE",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "T.A.L.O.N.",
+      "effect": "Hero Challenges are available on every General Mission.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_TALON.RoomUpgrade_WarRoom_TALON",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_TALON.Unlock_RoomUpgrade_WarRoom_TALON",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "W.A.R.D.E.N.",
+      "effect": "Hero Ops will grant additional rewards if bonus requirements are met.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/WarRoom/RoomUpgrade_WarRoom_WARDEN.RoomUpgrade_WarRoom_WARDEN",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WARDEN.Unlock_RoomUpgrade_WarRoom_WARDEN",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "Whisper Web",
+      "effect": "Pay Intel to modify general missions.",
+      "path": "/Game/DLC_Venom/Templates/RoomUpgrades/RoomUpgrade_WarRoom_WhisperWeb_T1.RoomUpgrade_WarRoom_WhisperWeb_T1",
+      "unlock": "/Game/DLC_Venom/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WhisperWeb_T1.Unlock_RoomUpgrade_WarRoom_WhisperWeb_T1",
+      "needs": []
+    },
+    {
+      "room": "War Room",
+      "group": "War Room",
+      "title": "Whisper Web II",
+      "effect": "The \"Add Reward\" modifier may now appear on General Missions.",
+      "path": "/Game/DLC_Venom/Templates/RoomUpgrades/RoomUpgrade_WarRoom_WhisperWeb_T2.RoomUpgrade_WarRoom_WhisperWeb_T2",
+      "unlock": "/Game/DLC_Venom/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_WarRoom_WhisperWeb_T2.Unlock_RoomUpgrade_WarRoom_WhisperWeb_T2",
+      "needs": [
+        "/Game/DLC_Venom/Templates/RoomUpgrades/RoomUpgrade_WarRoom_WhisperWeb_T1.RoomUpgrade_WarRoom_WhisperWeb_T1"
+      ]
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Combat Therapy",
+      "effect": "Rapidly heal injuries. Daily Sparring grants secondary stats.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_CombatTherapy.RoomUpgrade_Yard_CombatTherapy",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_CombatTherapy.Unlock_RoomUpgrade_Yard_CombatTherapy",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Crucible",
+      "effect": "Add or reroll random \"Mods\" on upgraded hero abilities.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_Crucible.RoomUpgrade_Yard_Crucible",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_Crucible.Unlock_RoomUpgrade_Yard_Crucible",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Enhanced T.H.R.E.A.T. Room",
+      "effect": "Bring more heroes into the T.H.R.E.A.T. Room, select difficulty level, and face a wider variety of threats.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_THREATRoom_T2.RoomUpgrade_Yard_THREATRoom_T2",
+      "unlock": "/DLC_Storm/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom_T2.Unlock_RoomUpgrade_Yard_THREATRoom_T2",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_THREATRoom.RoomUpgrade_Yard_THREATRoom"
+      ]
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Enhanced T.H.R.E.A.T. Room II",
+      "effect": "Adjust mission level and choose which enemies you face in the T.H.R.E.A.T. Room, including villains.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_THREATRoom_T3.RoomUpgrade_Yard_THREATRoom_T3",
+      "unlock": "/DLC_Storm/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom_T3.Unlock_RoomUpgrade_Yard_THREATRoom_T3",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_THREATRoom_T2.RoomUpgrade_Yard_THREATRoom_T2"
+      ]
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Food Truck",
+      "effect": "Discard 1 card per encounter to gain 1 Move.",
+      "path": "/Game/DLC_Deadpool/Templates/RoomUpgrades/RoomUpgrade_Yard_FoodTruck_T1.RoomUpgrade_Yard_FoodTruck_T1",
+      "unlock": "/Game/DLC_Deadpool/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_FoodTruck_T1.Unlock_RoomUpgrade_Yard_FoodTruck_T1",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Food Truck II",
+      "effect": "Discard 1 card per encounter. Each Discard now grants 1 Move and 1 Shove.",
+      "path": "/Game/DLC_Deadpool/Templates/RoomUpgrades/RoomUpgrade_Yard_FoodTruck_T2.RoomUpgrade_Yard_FoodTruck_T2",
+      "unlock": "/Game/DLC_Deadpool/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_FoodTruck_T2.Unlock_RoomUpgrade_Yard_FoodTruck_T2",
+      "needs": [
+        "/Game/DLC_Deadpool/Templates/RoomUpgrades/RoomUpgrade_Yard_FoodTruck_T1.RoomUpgrade_Yard_FoodTruck_T1"
+      ]
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Grotto Pool",
+      "effect": "Stat rewards from Hangouts and Sparring are increased. Essence collectible amounts are doubled.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/CommonRoom/RoomUpgrade_CommonRoom_GrottoPool.RoomUpgrade_CommonRoom_GrottoPool",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_CommonRoom_GrottoPool.Unlock_RoomUpgrade_CommonRoom_GrottoPool",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Legendary Blade",
+      "effect": "Immediately gain multiple training levels.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_LegendaryBlade.RoomUpgrade_Yard_LegendaryBlade",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_LegendaryBlade.Unlock_RoomUpgrade_Yard_LegendaryBlade",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "T.H.R.E.A.T. Room",
+      "effect": "Launch endless combat missions from the Yard to earn XP and practice hero abilities against enemies in Limbo.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_THREATRoom.RoomUpgrade_Yard_THREATRoom",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_THREATRoom.Unlock_RoomUpgrade_Yard_THREATRoom",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Teamwork Tactics",
+      "effect": "Heroes deal extra damage to any enemies knocked into them.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_TeamworkTactics_T1.RoomUpgrade_Yard_TeamworkTactics_T1",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TeamworkTactics_T1.Unlock_RoomUpgrade_Yard_TeamworkTactics_T1",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Teamwork Tactics II",
+      "effect": "Heroes will deal bonus damage and draw one of their own cards when enemies are knocked into them.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_TeamworkTactics_T2.RoomUpgrade_Yard_TeamworkTactics_T2",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TeamworkTactics_T2.Unlock_RoomUpgrade_Yard_TeamworkTactics_T2",
+      "needs": [
+        "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_TeamworkTactics_T1.RoomUpgrade_Yard_TeamworkTactics_T1"
+      ]
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Training Dummies: Cure",
+      "effect": "Hero Moves can be used to \"Cure\" an ally in combat to remove their negative status effects.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_TrainingDummies_Cure.RoomUpgrade_Yard_TrainingDummies_Cure",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TrainingDummies_T2.Unlock_RoomUpgrade_Yard_TrainingDummies_T2",
+      "needs": []
+    },
+    {
+      "room": "Yard",
+      "group": "Yard",
+      "title": "Training Dummies: Shove",
+      "effect": "Hero Moves can be used to \"Shove\", or apply Knockback, to enemies on the battlefield.",
+      "path": "/Game/Coda/Templates/Strategy/RoomUpgrades/Yard/RoomUpgrade_Yard_TrainingDummies_Shove.RoomUpgrade_Yard_TrainingDummies_Shove",
+      "unlock": "/Game/Coda/Templates/Items/Resources/Unlocks/Unlock_RoomUpgrade_Yard_TrainingDummies_T1.Unlock_RoomUpgrade_Yard_TrainingDummies_T1",
+      "needs": []
+    }
+  ],
+  "colors": [
+    {
+      "piece": "Bed",
+      "title": "Default",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_Default.RoomPalette_HNTR_Bed_Default"
+    },
+    {
+      "piece": "Bed",
+      "title": "Black",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_02.RoomPalette_HNTR_Bed_02"
+    },
+    {
+      "piece": "Bed",
+      "title": "Blue",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_05.RoomPalette_HNTR_Bed_05"
+    },
+    {
+      "piece": "Bed",
+      "title": "Champagne",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_07.RoomPalette_HNTR_Bed_07"
+    },
+    {
+      "piece": "Bed",
+      "title": "Gold",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_01.RoomPalette_HNTR_Bed_01"
+    },
+    {
+      "piece": "Bed",
+      "title": "Green",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_04.RoomPalette_HNTR_Bed_04"
+    },
+    {
+      "piece": "Bed",
+      "title": "Purple",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_06.RoomPalette_HNTR_Bed_06"
+    },
+    {
+      "piece": "Bed",
+      "title": "Red",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Bed/RoomPalette_HNTR_Bed_03.RoomPalette_HNTR_Bed_03"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Default",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_Default.RoomPalette_HNTR_Curtains_Default"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Black",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_02.RoomPalette_HNTR_Curtains_02"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Blue",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_04.RoomPalette_HNTR_Curtains_04"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Champagne",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_07.RoomPalette_HNTR_Curtains_07"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Gold",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_01.RoomPalette_HNTR_Curtains_01"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Green",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_05.RoomPalette_HNTR_Curtains_05"
+    },
+    {
+      "piece": "Curtains",
+      "title": "Purple",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_06.RoomPalette_HNTR_Curtains_06"
+    },
+    {
+      "piece": "Curtains",
+      "title": "White",
+      "path": "/Game/Coda/Templates/Items/Resources/Palettes/Rooms/HNTR/Curtains/RoomPalette_HNTR_Curtains_03.RoomPalette_HNTR_Curtains_03"
+    }
+  ]
+}

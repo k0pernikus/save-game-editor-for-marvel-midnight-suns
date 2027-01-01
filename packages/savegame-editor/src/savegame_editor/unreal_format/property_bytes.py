@@ -5,6 +5,7 @@ from savegame_editor.unreal_format.byte_reader import (
     int32_bytes,
     name_bytes,
     path_bytes,
+    string_bytes,
 )
 from savegame_editor.unreal_format.property_tags import GUID_SIZE
 
@@ -48,6 +49,18 @@ def struct_property(name: str, struct: str, value: bytes) -> bytes:
     parameters = name_bytes(struct) + bytes(GUID_SIZE)
 
     return _tag(name, "StructProperty", len(value), parameters) + value
+
+
+def structs_property(name: str, struct: str, values: Sequence[bytes]) -> bytes:
+    value = int32_bytes(len(values)) + struct_property(name, struct, b"".join(values))
+
+    return _tag(name, "ArrayProperty", len(value), name_bytes("StructProperty")) + value
+
+
+def actor_property(name: str, level: str, actor: str) -> bytes:
+    value = name_bytes(level) + string_bytes(actor)
+
+    return _tag(name, "SoftObjectProperty", len(value), b"") + value
 
 
 def map_property(name: str, key_kind: str, value_kind: str, value: bytes) -> bytes:

@@ -57,6 +57,12 @@ def path_bytes(path: str) -> bytes:
     return int32_bytes(-1) + name_bytes(path) + int32_bytes(0)
 
 
+@dataclass(frozen=True, slots=True)
+class ActorPath:
+    level: str
+    actor: str
+
+
 class Reader:
     def __init__(self, data: bytes, offset: int) -> None:
         self.data = data
@@ -104,6 +110,11 @@ class Reader:
             return f"{text}_{number - 1}"
 
         return text
+
+    def actor_path(self) -> ActorPath:
+        level = self.name(numbered=True)
+
+        return ActorPath(level=level, actor=self.string())
 
     def object_path(self) -> str:
         index = self.int32()

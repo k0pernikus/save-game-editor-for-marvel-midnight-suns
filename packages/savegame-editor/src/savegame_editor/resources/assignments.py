@@ -10,6 +10,7 @@ from savegame_editor.resources.catalogue import (
     CONTAINERS,
     FINDABLE,
     GIFTS,
+    PAINTINGS,
     REAGENTS,
 )
 from savegame_editor.resources.resource import (
@@ -24,6 +25,7 @@ TARGETS: Mapping[str, Target] = {
     "all-gifts": GIFTS,
     "all-reagents": REAGENTS,
     "all-combat-items": COMBAT_ITEMS,
+    "all-paintings": PAINTINGS,
 } | {resource.name: resource for resource in (*FINDABLE, *CONTAINERS.resources)}
 
 
@@ -79,7 +81,7 @@ def editable_resources(
 ) -> frozenset[ResourceName]:
     return found | {
         resource.name
-        for category in CATEGORIES
+        for category in (*CATEGORIES, PAINTINGS)
         for resource in category.resources
         if add_unfound or not category.must_be_found
     }

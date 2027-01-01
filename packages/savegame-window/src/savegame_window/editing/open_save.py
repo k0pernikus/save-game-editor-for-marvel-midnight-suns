@@ -8,8 +8,12 @@ from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_rules import HeroStats
 from savegame_editor.inventory.amounts import current_amounts
+from savegame_editor.paintings.gallery import WantedGallery
+from savegame_editor.paintings.hung_frames import owned_gallery
 from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS, RESOURCES
 from savegame_editor.resources.resource import ResourceName
+from savegame_editor.room_upgrades.built_upgrades import owned_upgrades
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
 from savegame_window.editing.progress import Progress
@@ -23,6 +27,8 @@ class OpenSave:
     carried: Mapping[ResourceName, int]
     decks: tuple[Deck, ...]
     stats: tuple[HeroStats, ...]
+    gallery: WantedGallery
+    upgrades: WantedUpgrades
     progress: Progress
 
 
@@ -57,5 +63,7 @@ def open_save(source: CampaignSave) -> OpenSave:
         },
         decks=owned_decks(save.history),
         stats=owned_stats(save.history),
+        gallery=owned_gallery(save.history),
+        upgrades=owned_upgrades(save.history),
         progress=Progress(regions=region_labels(save.history)),
     )

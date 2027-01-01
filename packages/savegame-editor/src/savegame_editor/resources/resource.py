@@ -4,7 +4,7 @@ from typing import Literal, NewType
 from savegame_editor.inventory.asset_path import AssetPath
 
 type CategoryTitle = Literal[
-    "Resources", "Reagents", "Gifts", "Combat items", "Containers"
+    "Resources", "Reagents", "Gifts", "Combat items", "Containers", "Paintings"
 ]
 type SectionTitle = Literal[
     "Currencies",

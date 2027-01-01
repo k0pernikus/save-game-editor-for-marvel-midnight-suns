@@ -1,16 +1,21 @@
-FOUND_SAVES = "&Found saves"
-CHOOSE_FOLDER = "Choose &folder..."
+FOUND_SAVES = "Foun&d saves"
+CHOOSE_FOLDER = "Choose fol&der..."
 PLENTY = "Give &me plenty of each"
-PREVIEW = "&Preview"
+PREVIEW = "Pre&view"
 UNDO = "&Undo"
 UNDO_ALL = "U&ndo all"
 SAVE = "&Save as new save"
 SHUFFLE = "Shuffle c&ontents"
 UPGRADE_DECK = "Upgrade a&ll"
-UPGRADE_EVERY_DECK = "Upgra&de all cards"
+UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
 HEROES = "Heroes"
 CONTAINERS = "Containers"
+PAINTINGS = "Paintings"
+TICK_ALL = "&Tick all paintings"
+BUILD_ALL = "Unloc&k all upgrades"
+FILL_FRAMES = "Fill &empty frames"
+SHUFFLE_FRAMES = "Shuff&le all frames"
 TAB_TITLES = (
     "&Resources",
     "Re&agents",
@@ -18,6 +23,11 @@ TAB_TITLES = (
     "Combat &items",
     "&Containers",
     "&Heroes",
+    "&Paintings",
+    "Hunter's &Quarters",
+    "&Forge",
+    "&War Room",
+    "&Yard",
 )
 HERO_TITLES = (
     "The &Hunter",
@@ -57,6 +67,16 @@ ON_THE_COMBAT_ITEMS_TAB = (enable_label("combat items"),)
 ON_THE_CONTAINERS_TAB = (
     enable_label("containers"),
     SHUFFLE,
+)
+ON_THE_PAINTINGS_TAB = (
+    TICK_ALL,
+    FILL_FRAMES,
+    SHUFFLE_FRAMES,
+)
+ON_THE_ROOM_TABS = (
+    BUILD_ALL,
+    FILL_FRAMES,
+    SHUFFLE_FRAMES,
 )
 ON_THE_HEROES_TAB = (
     enable_label("cards"),

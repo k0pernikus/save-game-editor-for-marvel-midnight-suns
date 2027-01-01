@@ -125,7 +125,7 @@ class TabBar(wx.Control):
 
         canvas.DrawRoundedRectangle(tab, self.FromDIP(ROUNDING))
         canvas.SetTextForeground(text)
-        canvas.DrawLabel(without_letter(title), tab, wx.ALIGN_CENTER, title.index("&"))
+        canvas.DrawLabel(without_letter(title), tab, wx.ALIGN_CENTER, title.find("&"))
         if number == self.selected and self.HasFocus():
             renderer = wx.RendererNative.Get()
             inside = wx.Rect(*tab.Get())

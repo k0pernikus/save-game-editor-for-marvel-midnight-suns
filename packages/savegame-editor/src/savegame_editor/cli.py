@@ -45,10 +45,11 @@ def _errors_for_the_command_line() -> Generator[None]:
 
 def _print_amounts(history: bytes) -> None:
     amounts = current_amounts(history)
+    width = max(20, *(len(r.name) for r in RESOURCES if r.asset in amounts))
     for resource in RESOURCES:
         if resource.asset in amounts:
             amount = amounts[resource.asset].value
-            click.echo(f"{resource.name:20}{amount:>12}")
+            click.echo(f"{resource.name:{width}}{amount:>12}")
 
     items = item_amounts(history)
     for item in COMBAT_ITEMS.resources:

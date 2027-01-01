@@ -13,7 +13,10 @@ from savegame_editor.hero_stats.stat_rules import (
     WantedStats,
     shown_value,
 )
+from savegame_editor.paintings.gallery import EMPTY, Picture, WantedGallery
+from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.resources.resource import SectionTitle
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_window.editing.balance_text import balance_text
 from savegame_window.editing.form import Form, Row, changes
 
@@ -122,6 +125,43 @@ def _stat_changes(wanted: WantedStats) -> Iterator[Change]:
             )
 
 
+def _picture_text(picture: Picture) -> str:
+    if picture is EMPTY:
+        return "empty"
+
+    return picture.title
+
+
+def _gallery_changes(wanted: WantedGallery) -> Iterator[Change]:
+    for painting in read_paintings():
+        if painting.name in wanted.added:
+            yield Change(
+                what=f"Painting, {painting.title}", before="not found", after="yours"
+            )
+
+    before = {frame.object_id: frame.picture for frame in wanted.recorded}
+    for frame in wanted.changed_frames:
+        yield Change(
+            what=f"{frame.room}, {frame.label}",
+            before=_picture_text(before[frame.object_id]),
+            after=_picture_text(frame.picture),
+        )
+
+
+def _upgrade_changes(wanted: WantedUpgrades) -> Iterator[Change]:
+    for upgrade in wanted.added_upgrades:
+        yield Change(
+            what=f"{upgrade.room}, {upgrade.title}", before="not built", after="built"
+        )
+
+    for color in wanted.changed_colors:
+        yield Change(
+            what=f"{color.piece} color",
+            before=wanted.recorded_colors[color.piece].title,
+            after=color.title,
+        )
+
+
 def change_list(form: Form) -> tuple[Change, ...]:
     wanted = changes(form)
 
@@ -134,4 +174,6 @@ def change_list(form: Form) -> tuple[Change, ...]:
         *_content_changes(wanted.contents),
         *(change for deck in wanted.decks for change in _deck_changes(deck)),
         *(change for hero in wanted.stats for change in _stat_changes(hero)),
+        *_upgrade_changes(wanted.upgrades),
+        *_gallery_changes(wanted.gallery),
     )

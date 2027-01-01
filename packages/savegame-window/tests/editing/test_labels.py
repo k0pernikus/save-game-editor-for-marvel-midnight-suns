@@ -4,6 +4,7 @@ import pytest
 
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.resources.catalogue import CATEGORIES
+from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_window.editing.labels import (
     ALWAYS_SHOWN,
     CHOOSE_FOLDER,
@@ -12,6 +13,9 @@ from savegame_window.editing.labels import (
     ON_THE_COMBAT_ITEMS_TAB,
     ON_THE_CONTAINERS_TAB,
     ON_THE_HEROES_TAB,
+    ON_THE_PAINTINGS_TAB,
+    ON_THE_ROOM_TABS,
+    PAINTINGS,
     TAB_TITLES,
     enable_label,
     letter,
@@ -33,6 +37,8 @@ def assert_every_letter_is_used_once(labels: tuple[str, ...]) -> None:
         (*ALWAYS_SHOWN, *ON_THE_COMBAT_ITEMS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_CONTAINERS_TAB),
         (*ALWAYS_SHOWN, *ON_THE_HEROES_TAB),
+        (*ALWAYS_SHOWN, *ON_THE_PAINTINGS_TAB),
+        (*ALWAYS_SHOWN, *ON_THE_ROOM_TABS),
         (*ALWAYS_SHOWN[1:], CHOOSE_FOLDER),
         HERO_TITLES,
     ],
@@ -54,4 +60,6 @@ def test_every_tab_has_a_letter() -> None:
     assert named == [
         *categories,
         HEROES,
+        PAINTINGS,
+        *ROOMS,
     ]

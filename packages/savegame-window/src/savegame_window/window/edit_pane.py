@@ -5,11 +5,15 @@ import wx
 
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.catalogue import AMOUNTS, COMBAT_ITEMS, CONTAINERS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
+from savegame_editor.room_upgrades.upgrade_catalogue import UpgradeRoom
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_window.editing.form import Form, changes
 from savegame_window.editing.labels import (
     HEROES,
+    PAINTINGS,
     PLENTY,
     PREVIEW,
     SAVE,
@@ -24,9 +28,12 @@ from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
 from savegame_window.window.hero_page import HeroActions, HeroPage
+from savegame_window.window.painting_page import PaintingPage
+from savegame_window.window.room_page import HuntersQuartersPage, RoomPage
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step, click
 
 GAP = 8
+OTHER_ROOMS: tuple[UpgradeRoom, ...] = ("Forge", "War Room", "Yard")
 PICK_A_SAVE = "Pick a save on the left to see what is in it."
 
 
@@ -54,6 +61,18 @@ class EditActions:
     change_stats: Callable[
         [
             WantedStats,
+        ],
+        None,
+    ]
+    change_gallery: Callable[
+        [
+            WantedGallery,
+        ],
+        None,
+    ]
+    change_upgrades: Callable[
+        [
+            WantedUpgrades,
         ],
         None,
     ]
@@ -105,14 +124,18 @@ class EditPane(wx.Panel):
             ),
         )
         self.notebook.AddPage(self.heroes, tab_title(HEROES))
+        rooms = self._add_rooms(actions)
         page_colour = self.notebook.GetThemeBackgroundColour()
         if page_colour.IsOk():
             self.heroes.heroes.SetBackgroundColour(page_colour)
+            self.paintings.places.SetBackgroundColour(page_colour)
 
         self.pages = [
             *amounts,
             self.containers,
             self.heroes,
+            self.paintings,
+            *rooms,
         ]
         self.message = wx.StaticText(self.editor, style=wx.ST_ELLIPSIZE_END)
         self.preview = _button(self.editor, PREVIEW, actions.preview)
@@ -128,7 +151,8 @@ class EditPane(wx.Panel):
             self.undo,
             self.undo_all,
             self.save,
-            *[page.enable for page in self.pages],
+            *[page.enable for page in (*amounts, self.containers, self.heroes)],
+            *[button for page in (self.paintings, *rooms) for button in page.buttons],
             self.containers.shuffle,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
@@ -151,6 +175,23 @@ class EditPane(wx.Panel):
         self.notebook.AddPage(page, tab_title(CONTAINERS.title))
 
         return page
+
+    def _add_rooms(self, actions: EditActions) -> list[RoomPage]:
+        self.paintings = PaintingPage(self.notebook, actions.change_gallery)
+        self.notebook.AddPage(self.paintings, tab_title(PAINTINGS))
+        rooms = [
+            HuntersQuartersPage(
+                self.notebook, actions.change_upgrades, actions.change_gallery
+            ),
+            *(
+                RoomPage(self.notebook, room, actions.change_upgrades)
+                for room in OTHER_ROOMS
+            ),
+        ]
+        for page in rooms:
+            self.notebook.AddPage(page, tab_title(page.room))
+
+        return rooms
 
     def _lay_out(self) -> None:
         gap = self.FromDIP(GAP)

@@ -1,0 +1,355 @@
+{
+  "paintings": [
+    {
+      "name": "allegory-of-the-transience-of-life",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TranscendenceLife/Collectable_Masterwork_Transcendence.Collectable_Masterwork_Transcendence",
+      "title": "Allegory of the Transience of Life",
+      "artist": "Master IAM of Zwolle",
+      "year": "1480–1490",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "a-cottage-in-the-woods",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/CottageWoods/Collectable_Masterwork_CottageWoods.Collectable_Masterwork_CottageWoods",
+      "title": "A Cottage in the Woods",
+      "artist": "Meindert Hobbema",
+      "year": "1662",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "the-curious-little-girl",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/CuriousGirl/Collectable_Masterwork_CuriousGirl.Collectable_Masterwork_CuriousGirl",
+      "title": "The Curious Little Girl",
+      "artist": "Camille Corot",
+      "year": "1860–1864",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-damsel-and-orlando",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheDamsel/Collectable_Masterwork_TheDamsel.Collectable_Masterwork_TheDamsel",
+      "title": "The Damsel and Orlando",
+      "artist": "Benjamin West",
+      "year": "1793",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-death-of-harmonia",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/DeathofHarmonia/Collectable_Masterwork_DeathHarmonia.Collectable_Masterwork_DeathHarmonia",
+      "title": "The Death of Harmonia",
+      "artist": "Jean-Baptiste Marie Pierre",
+      "year": "1740–1741",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-devil-and-tom-walker",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/DevinandTomWalker/Collectable_Masterwork_TomWalker.Collectable_Masterwork_TomWalker",
+      "title": "The Devil and Tom Walker",
+      "artist": "John Quidor",
+      "year": "1856",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "the-dream-of-aeneas",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheDreamofAeneas/Collectable_Masterwork_DreamofAeneas.Collectable_Masterwork_DreamofAeneas",
+      "title": "The Dream of Aeneas",
+      "artist": "Salvator Rosa",
+      "year": "1660–65",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "evening-in-the-woods",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/EveningWood/Collectable_Masterwork_EveningWood.Collectable_Masterwork_EveningWood",
+      "title": "Evening in the Woods",
+      "artist": "Worthington Whittredge",
+      "year": "1876",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-farrier",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheFarrier/Collectable_Masterwork_TheFarrier.Collectable_Masterwork_TheFarrier",
+      "title": "The Farrier",
+      "artist": "Aert van der Neer",
+      "year": "early or mid-1650s",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "the-flower-girl",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheFlowerGirl/Collectable_Masterwork_TheFlowerGirl.Collectable_Masterwork_TheFlowerGirl",
+      "title": "The Flower Girl",
+      "artist": "Charles Cromwell Ingham",
+      "year": "1846",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "a-forest-at-dawn-with-a-deer-hunt",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/AforestatDawn/Collectable_Masterwork_ForestDawn.Collectable_Masterwork_ForestDawn",
+      "title": "A Forest at Dawn with a Deer Hunt",
+      "artist": "Peter Paul Rubens",
+      "year": "1635",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "girl-with-cherries",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/GirlwithCherries/Collectable_Masterwork_GirlwCherries.Collectable_Masterwork_GirlwCherries",
+      "title": "Girl with Cherries",
+      "artist": "Attributed to Marco d'Oggiono",
+      "year": "1491–95",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-glorification-of-the-royal-hungarian-saints",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/RoyalSaints/Collectable_Masterwork_RoyalSaints.Collectable_Masterwork_RoyalSaints",
+      "title": "The Glorification of the Royal Hungarian Saints",
+      "artist": "Franz Anton Maulbertsch",
+      "year": "1772–73",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "hearts-ease",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/HeartsEase/Collectable_Masterwork_HeartsEase.Collectable_Masterwork_HeartsEase",
+      "title": "Heart's Ease",
+      "artist": "William P. W. Dana",
+      "year": "1863",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "lachrymae",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/Lachrymae/Collectable_Masterwork_Lachrymae.Collectable_Masterwork_Lachrymae",
+      "title": "Lachrymae",
+      "artist": "Lord Frederic Leighton",
+      "year": "1894–95",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "magician-and-dragon",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/MagicianDragon/Collectable_Masterwork_MagicianDragon.Collectable_Masterwork_MagicianDragon",
+      "title": "Magician and Dragon",
+      "artist": "Carl Spitzweg",
+      "year": "1875",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "moonlight-on-mount-lafayette",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/MoonlightMount/Collectable_Masterwork_MoonlightMount.Collectable_Masterwork_MoonlightMount",
+      "title": "Moonlight on Mount Lafayette, New Hampshire",
+      "artist": "William Trost Richards",
+      "year": "1873",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "noah-the-eve-of-the-deluge",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/EveDeluge/Collectable_Masterwork_EveDeluge.Collectable_Masterwork_EveDeluge",
+      "title": "Noah: The Eve of the Deluge",
+      "artist": "John Linnell",
+      "year": "1792–1882",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "portrait-of-susanna-rose",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/PortraitSRose/Collectable_Masterwork_PortraitSRose.Collectable_Masterwork_PortraitSRose",
+      "title": "Portrait of Susanna Rose",
+      "artist": "Frederick Sandys",
+      "year": "1862",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "retreat-from-the-storm",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/RetreatStorm/Collectable_Masterwork_RetreatStorm.Collectable_Masterwork_RetreatStorm",
+      "title": "Retreat from the Storm",
+      "artist": "Jean-François Millet",
+      "year": "1846",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-return-of-the-cattle",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/ReturnoftheCattle/Collectable_Masterwork_ReturnCattle.Collectable_Masterwork_ReturnCattle",
+      "title": "The Return of the Cattle",
+      "artist": "Hubert Robert",
+      "year": "1773–75",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "ruin-by-the-sea",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/Ruins/Collectable_Masterwork_Ruins.Collectable_Masterwork_Ruins",
+      "title": "Ruin by the Sea",
+      "artist": "Arnold Böcklin",
+      "year": "1881",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "schloss-milkel-in-moonlight",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/SchlossMilke/Collectable_Masterwork_SchlossMilke.Collectable_Masterwork_SchlossMilke",
+      "title": "Schloss Milkel in Moonlight",
+      "artist": "Carl Gustav Carus",
+      "year": "1833–35",
+      "rarity": "Common",
+      "is_upright": true
+    },
+    {
+      "name": "the-silver-tureen",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheSilverTureen/Collectable_Masterwork_TheSilverTureen.Collectable_Masterwork_TheSilverTureen",
+      "title": "The Silver Tureen",
+      "artist": "Jean Siméon Chardin",
+      "year": "1728–30",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "still-life-with-a-skull-and-a-writing-quill",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/StillLifeSkull/Collectable_Masterwork_StillLifeSkull.Collectable_Masterwork_StillLifeSkull",
+      "title": "Still Life with a Skull and a Writing Quill",
+      "artist": "Pieter Claesz",
+      "year": "1628",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "two-men-contemplating-the-moon",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TwoMenMoon/Collectable_Masterwork_TwoMenMoon.Collectable_Masterwork_TwoMenMoon",
+      "title": "Two Men Contemplating the Moon",
+      "artist": "Caspar David Friedrich",
+      "year": "1825–30",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "wanderer-in-the-storm",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/WanderStorm/Collectable_Masterwork_WanderStorm.Collectable_Masterwork_WanderStorm",
+      "title": "Wanderer in the Storm",
+      "artist": "Julius von Leypold",
+      "year": "1835",
+      "rarity": "Common",
+      "is_upright": false
+    },
+    {
+      "name": "the-magic-circle",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/MagicCircle/Collectable_Masterwork_MagicCircle.Collectable_Masterwork_MagicCircle",
+      "title": "The Magic Circle",
+      "artist": "John William Waterhouse",
+      "year": "1886",
+      "rarity": "Rare",
+      "is_upright": true
+    },
+    {
+      "name": "moonlight-wood-island-light",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/Moonlight/Collectable_Masterwork_Moonlight.Collectable_Masterwork_Moonlight",
+      "title": "Moonlight, Wood Island Light",
+      "artist": "Winslow Homer",
+      "year": "1894",
+      "rarity": "Rare",
+      "is_upright": false
+    },
+    {
+      "name": "the-race-track",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheRace/Collectable_Masterwork_TheRace.Collectable_Masterwork_TheRace",
+      "title": "The Race Track (Death on a Pale Horse)",
+      "artist": "Albert Pinkham Ryder",
+      "year": "1896–1908",
+      "rarity": "Rare",
+      "is_upright": false
+    },
+    {
+      "name": "sleep",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/Sleep/Collectable_Masterwork_Sleep.Collectable_Masterwork_Sleep",
+      "title": "Sleep",
+      "artist": "Jean-René Carrière",
+      "year": "1897",
+      "rarity": "Rare",
+      "is_upright": false
+    },
+    {
+      "name": "the-weeders",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheWeeders/Collectable_Masterwork_TheWeeders.Collectable_Masterwork_TheWeeders",
+      "title": "The Weeders",
+      "artist": "Jules Breton",
+      "year": "1868",
+      "rarity": "Rare",
+      "is_upright": false
+    },
+    {
+      "name": "the-ferryman",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheFerryman/Collectable_Masterwork_TheFerryman.Collectable_Masterwork_TheFerryman",
+      "title": "The Ferryman",
+      "artist": "Camille Corot",
+      "year": "1865",
+      "rarity": "Epic",
+      "is_upright": true
+    },
+    {
+      "name": "mercys-dream",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/MercysDream/Collectable_Masterwork_MercysDream.Collectable_Masterwork_MercysDream",
+      "title": "Mercy's Dream",
+      "artist": "Daniel Huntington",
+      "year": "1858",
+      "rarity": "Epic",
+      "is_upright": true
+    },
+    {
+      "name": "saint-anthony-tormented-by-demons",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TormentedbyDevils/Collectable_Masterwork_TormentedDevils.Collectable_Masterwork_TormentedDevils",
+      "title": "Saint Anthony Tormented by Demons",
+      "artist": "Martin Schongauer",
+      "year": "1470–1475",
+      "rarity": "Epic",
+      "is_upright": true
+    },
+    {
+      "name": "the-serenade",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TheSerenade/Collectable_Masterwork_TheSerenade.Collectable_Masterwork_TheSerenade",
+      "title": "The Serenade",
+      "artist": "Frans van Mieris the Elder",
+      "year": "1678–80",
+      "rarity": "Epic",
+      "is_upright": true
+    },
+    {
+      "name": "the-titans-goblet",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/TitansGoblet/Collectable_Masterwork_TitansGoblet.Collectable_Masterwork_TitansGoblet",
+      "title": "The Titan's Goblet",
+      "artist": "Thomas Cole",
+      "year": "1833",
+      "rarity": "Epic",
+      "is_upright": true
+    },
+    {
+      "name": "demon-in-chains",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/DemoninChains/Collectable_Masterwork_DemonChain.Collectable_Masterwork_DemonChain",
+      "title": "Demon in Chains",
+      "artist": "Style of Muhammad Siya Qalam",
+      "year": "1453",
+      "rarity": "Legendary",
+      "is_upright": false
+    },
+    {
+      "name": "vanitas-still-life",
+      "path": "/Game/Coda/Environment/Strategy/Collectibles/Masterworks/VanitasStillLife/Collectable_Masterwork_VanitasStill.Collectable_Masterwork_VanitasStill",
+      "title": "Vanitas Still Life",
+      "artist": "Jacques de Gheyn II",
+      "year": "1603",
+      "rarity": "Legendary",
+      "is_upright": true
+    }
+  ]
+}

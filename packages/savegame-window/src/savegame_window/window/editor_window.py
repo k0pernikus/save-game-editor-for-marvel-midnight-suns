@@ -8,7 +8,9 @@ from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.save_folder.campaign_saves import (
     CampaignSave,
     ListedSave,
@@ -24,6 +26,7 @@ from savegame_window.editing.form import (
     with_deck,
     with_every_deck_upgraded,
     with_plenty,
+    with_rooms,
     with_shuffled_contents,
     with_stats,
     with_unfound_cards_offered,
@@ -71,13 +74,14 @@ from savegame_window.window.shortcuts import (
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
-WINDOW_WIDTH = 1060
+WINDOW_WIDTH = 1190
 WINDOW_HEIGHT = 740
-SMALLEST_WIDTH = 1040
+SMALLEST_WIDTH = 1170
 SMALLEST_HEIGHT = 420
 RESIZING_ENDS_AFTER = 250
 ORIGINAL_IS_SAFE = "Your original save stays as it is."
 SAVED = "Saved. Load this save from the game's menu."
+DIGITS = "1234567890-"
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
 NO_COPY_YET = sentinel("NO_COPY_YET")
 
@@ -105,7 +109,9 @@ def _find_saves(folder: Path) -> FoundSaves | NoSaves:
 
 
 def _form_of(opened: OpenSave) -> Form:
-    return opened_form(opened.recorded, opened.carried, opened.decks, opened.stats)
+    form = opened_form(opened.recorded, opened.carried, opened.decks, opened.stats)
+
+    return with_rooms(form, opened.gallery, opened.upgrades)
 
 
 class EditorWindow(wx.Frame):
@@ -127,6 +133,8 @@ class EditorWindow(wx.Frame):
                 enable=self._enable,
                 change_deck=self._change_deck,
                 change_stats=self._change_stats,
+                change_gallery=self._change_gallery,
+                change_upgrades=self._change_upgrades,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
                 plenty=self._plenty,
@@ -160,7 +168,7 @@ class EditorWindow(wx.Frame):
             for number, title in enumerate(TAB_TITLES)
             for shortcut in (
                 with_ctrl(
-                    ord(str(number + 1)), self._in_editor(editing.go_to_tab, number)
+                    ord(DIGITS[number]), self._in_editor(editing.go_to_tab, number)
                 ),
                 with_alt(letter(title), self._in_editor(editing.go_to_tab, number)),
             )
@@ -352,6 +360,12 @@ class EditorWindow(wx.Frame):
             if hero.recorded.hero == wanted.recorded.hero
         )
         self._show_decks(with_stats(self.form, wanted), edited_stat(shown, wanted))
+
+    def _change_gallery(self, wanted: WantedGallery) -> None:
+        self._change_form(with_rooms(self.form, wanted, self.form.upgrades))
+
+    def _change_upgrades(self, wanted: WantedUpgrades) -> None:
+        self._change_form(with_rooms(self.form, self.form.gallery, wanted))
 
     def _offer_unfound_cards(self) -> None:
         self._show_decks(with_unfound_cards_offered(self.form))

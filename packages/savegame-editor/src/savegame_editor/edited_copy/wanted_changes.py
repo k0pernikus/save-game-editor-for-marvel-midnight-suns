@@ -1,10 +1,12 @@
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.resource import ResourceName
+from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 
 ContainerContents = Literal["kept", "shuffled"]
 
@@ -15,6 +17,8 @@ class WantedChanges:
     contents: ContainerContents
     decks: tuple[WantedDeck, ...]
     stats: tuple[WantedStats, ...]
+    gallery: WantedGallery = field(default_factory=WantedGallery)
+    upgrades: WantedUpgrades = field(default_factory=WantedUpgrades)
 
     @property
     def count(self) -> int:
@@ -22,4 +26,6 @@ class WantedChanges:
         stats = sum(hero.change_count for hero in self.stats)
         cards = sum(deck.change_count for deck in self.decks)
 
-        return len(self.amounts) + shuffles + cards + stats
+        rooms = self.gallery.change_count + self.upgrades.change_count
+
+        return len(self.amounts) + shuffles + cards + stats + rooms
