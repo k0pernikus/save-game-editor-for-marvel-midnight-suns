@@ -114,19 +114,26 @@ def _head_colors(slot: AssetPath) -> Mapping[AssetPath, AssetPath]:
     }
 
 
+def _colors_on_the_head(
+    slot: AssetPath, worn: WornOutfit
+) -> Mapping[AssetPath, AssetPath]:
+    for found in worn.pieces:
+        if found.slot == slot:
+            return found.colors
+
+    return _head_colors(slot)
+
+
 def _head_slots(
     wanted: WantedWardrobe, picked: Piece, worn: WornOutfit
 ) -> Iterable[WornPiece]:
-    colors = {found.slot: found for found in worn.pieces}
     for nothing in wanted.pieces:
         if nothing.is_nothing:
             piece = picked if picked.slot == nothing.slot else nothing
             yield WornPiece(
                 slot=piece.slot,
                 path=piece.path,
-                colors=colors[piece.slot].colors
-                if piece.slot in colors
-                else _head_colors(piece.slot),
+                colors=_colors_on_the_head(piece.slot, worn),
             )
 
 
