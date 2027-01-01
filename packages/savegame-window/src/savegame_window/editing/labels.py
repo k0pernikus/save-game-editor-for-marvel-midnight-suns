@@ -16,6 +16,7 @@ STATS = "S&tats"
 CARDS_AND_STATS = "Cards and stats"
 CLOTHES = "Cl&othes"
 UNLOCK_CLOTHES: Mapping[Group, str] = {
+    "No challenges": "All &but challenges",
     "Everything": "Unloc&k all",
     "Findable": "Findab&le ones",
     "Earned": "&Earned ones",

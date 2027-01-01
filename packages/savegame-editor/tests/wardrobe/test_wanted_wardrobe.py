@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from savegame_editor.containers.kits import PLAYER, HeroName
@@ -7,6 +9,7 @@ from savegame_editor.wardrobe.wanted_wardrobe import (
     Group,
     Look,
     WantedWardrobe,
+    ready_to_wear,
     wearable,
     with_piece,
     with_unlocked,
@@ -85,7 +88,7 @@ def assert_wears(wanted: WantedWardrobe, hero: HeroName, **expected: str) -> Non
 
 
 @pytest.mark.unit
-def test_colors_alone_unlock_no_suit_and_skip_suits_still_to_be_earned() -> None:
+def test_colors_alone_unlock_no_suit() -> None:
     wanted = with_unlocked(
         _wardrobe(),
         [
@@ -94,13 +97,22 @@ def test_colors_alone_unlock_no_suit_and_skip_suits_still_to_be_earned() -> None
         "Colors",
     )
 
-    suits = {suit for piece in wanted.added_pieces for suit in piece.suits}
-    assert {piece.kind for piece in wanted.added_pieces} == {
+    assert {piece.kind for piece in wanted.gained_pieces} == {
         "Color",
     }
-    assert suits == {
-        _piece("TacticalOutfit_HR_BLAD_Suit01").path,
-    }
+    assert _piece("HeroSkinPalette_HR_BLAD_MidnightSun_01") in wanted.gained_pieces
+
+
+@pytest.mark.unit
+def test_only_suits_with_a_task_stay_to_be_earned() -> None:
+    wanted = with_unlocked(_wardrobe(), HEROES, "No challenges")
+
+    locked = [piece for piece in wanted.pieces if piece.path not in wanted.unlocked]
+    midnight_sun = _piece("TacticalOutfit_HR_BLAD_MidnightSun")
+    assert midnight_sun in locked
+    assert [piece for piece in locked if not piece.how and piece.source != "DLC"] == [
+        piece for piece in locked if piece.suits and not piece.how
+    ]
 
 
 @pytest.mark.unit
@@ -114,7 +126,7 @@ def test_colors_alone_unlock_no_suit_and_skip_suits_still_to_be_earned() -> None
 def test_a_button_unlocks_only_its_own_kind(group: Group) -> None:
     wanted = with_unlocked(_wardrobe(), HEROES, group)
 
-    assert {piece.source for piece in wanted.added_pieces} == {
+    assert {piece.source for piece in wanted.gained_pieces} == {
         group,
     }
 
@@ -129,9 +141,9 @@ def test_everything_leaves_out_a_dlc_the_save_does_not_have() -> None:
         "Everything",
     )
 
-    assert "DLC" not in {piece.source for piece in wanted.added_pieces}
-    assert _piece("HeroSkinPalette_HR_BLAD_DemonHunter_01") in wanted.added_pieces
-    assert _piece("HeroSkinPalette_HR_BLAD_1602_01") not in wanted.added_pieces
+    assert "DLC" not in {piece.source for piece in wanted.gained_pieces}
+    assert _piece("HeroSkinPalette_HR_BLAD_DemonHunter_01") in wanted.gained_pieces
+    assert _piece("HeroSkinPalette_HR_BLAD_1602_01") not in wanted.gained_pieces
 
 
 @pytest.mark.unit
@@ -151,7 +163,7 @@ def test_one_hero_leaves_the_others_alone() -> None:
         "Everything",
     )
 
-    assert {piece.hero for piece in wanted.added_pieces} == {
+    assert {piece.hero for piece in wanted.gained_pieces} == {
         CAPTAIN,
     }
 
@@ -222,7 +234,76 @@ def test_an_unticked_suit_is_taken_off() -> None:
 
 
 @pytest.mark.unit
-def test_only_unlocked_clothes_can_be_worn() -> None:
-    assert _titles(_wardrobe(), BLADE, "Suit") == {
-        "Default",
+def test_wearing_a_locked_suit_unlocks_it_only_while_it_is_worn() -> None:
+    before = _wardrobe()
+    suit = _piece("TacticalOutfit_HR_BLAD_MidnightSun")
+
+    dressed = with_worn(before, BLADE, "Suit", suit)
+    back = with_worn(dressed, BLADE, "Suit", _piece("TacticalOutfit_HR_BLAD_Suit01"))
+
+    assert dressed.gained_pieces == (suit,)
+    assert back.change_count == 0
+
+
+@pytest.mark.unit
+def test_a_suit_of_a_missing_dlc_is_not_offered() -> None:
+    assert "Blade 1602" not in _titles(_wardrobe(), BLADE, "Suit")
+
+
+@pytest.mark.unit
+def test_clothes_that_still_cost_gloss_are_not_ready_unless_worn() -> None:
+    worn = _piece("AbbeyOutfit_HR_BLAD_Set1")
+    paid = _piece("AbbeyOutfit_HR_BLAD_Set5")
+    unpaid = _piece("AbbeyOutfit_HR_BLAD_BookClub")
+    free = _piece("TacticalOutfit_HR_BLAD_DemonHunter")
+    looks = {
+        BLADE: Look(
+            hero=BLADE,
+            worn={
+                "Casual": worn,
+            },
+        ),
     }
+
+    ready = ready_to_wear(
+        [
+            worn,
+            paid,
+            unpaid,
+            free,
+        ],
+        [
+            paid.path,
+        ],
+        looks,
+    )
+
+    assert ready == {
+        worn.path,
+        paid.path,
+        free.path,
+    }
+
+
+@pytest.mark.unit
+def test_a_dlc_suit_that_only_costs_gloss_is_unlocked_with_its_colors() -> None:
+    suit = _piece("TacticalOutfit_HR_BLAD_1602")
+    before = replace(
+        _wardrobe(),
+        unpaid=frozenset(
+            [
+                suit.path,
+            ]
+        ),
+    )
+
+    wanted = with_unlocked(
+        before,
+        [
+            BLADE,
+        ],
+        "No challenges",
+    )
+
+    assert suit in wanted.gained_pieces
+    assert _piece("HeroSkinPalette_HR_BLAD_1602_01") in wanted.gained_pieces

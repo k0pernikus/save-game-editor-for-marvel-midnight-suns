@@ -164,11 +164,11 @@ def _upgrade_changes(wanted: WantedUpgrades) -> Iterator[Change]:
 
 
 def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
-    for piece in wanted.added_pieces:
+    for piece in wanted.gained_pieces:
         yield Change(
             what=f"{HERO_LABELS[piece.hero]}, {piece.kind.lower()} {piece.title}",
-            before="locked",
-            after="unlocked",
+            before="costs gloss" if piece.path in wanted.unpaid else "locked",
+            after="yours",
         )
 
     for change in wanted.changed_garments:

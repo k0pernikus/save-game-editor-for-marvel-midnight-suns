@@ -6,6 +6,7 @@ from savegame_editor.containers.joined_heroes import HERO_CLASS
 from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
 from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import latest_fields, object_versions
+from savegame_editor.containers.purchases import paid_pieces
 from savegame_editor.containers.roster import PLAYER_CLASS, roster_ids
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.amounts import current_amounts
@@ -25,6 +26,7 @@ from savegame_editor.wardrobe.wanted_wardrobe import (
     Garment,
     Look,
     WantedWardrobe,
+    ready_to_wear,
 )
 
 type Outfit = Literal["Tactical", "Abbey", "Swimsuit"]
@@ -223,9 +225,13 @@ def owned_wardrobe(history: bytes) -> WantedWardrobe:
     looks = _looks(history, hero_outfits(history), offered)
     pieces = tuple(piece for piece in offered.values() if piece.hero in looks)
 
+    unlocked = [piece for piece in pieces if piece.path in owned]
+    ready = ready_to_wear(unlocked, paid_pieces(history), looks)
+
     return WantedWardrobe(
         pieces=pieces,
-        owned=owned.intersection(piece.path for piece in pieces),
+        owned=ready,
+        unpaid=frozenset(piece.path for piece in unlocked) - ready,
         recorded=looks,
         looks=looks,
     )

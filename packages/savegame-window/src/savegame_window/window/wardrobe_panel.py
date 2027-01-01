@@ -16,7 +16,7 @@ from savegame_editor.wardrobe.wanted_wardrobe import (
     with_worn,
     without_piece,
 )
-from savegame_window.editing.clothes_rows import clothes_rows
+from savegame_window.editing.clothes_rows import clothes_rows, offered_title
 from savegame_window.editing.labels import UNLOCK_CLOTHES
 from savegame_window.window.capped_sizer import CappedSizer
 from savegame_window.window.clothes_list import ClothesList
@@ -28,10 +28,11 @@ WIDEST_CHOICE = 420
 SCOPES = ("This hero", "Every hero")
 NO_CLOTHES = "This save has no clothes for this hero yet."
 ABOUT_THE_GROUPS: dict[Group, str] = {
-    "Everything": "Everything except clothes of a DLC this save does not have.",
+    "No challenges": "Suits with a task stay to be earned.",
+    "Everything": "Also suits with a task, such as the Midnight Sun suits.",
     "Findable": "What can be in caches and chests.",
     "Earned": "What you get for challenges, research, friendship and the story.",
-    "Colors": "Colors of suits you have. Suits stay to be earned.",
+    "Colors": "Colors of all suits, but no suits.",
 }
 
 
@@ -125,7 +126,10 @@ class WardrobePanel(wx.Panel):
         worn = self._worn(garment)
         selected = choices.index(worn) if worn in choices else wx.NOT_FOUND
 
-        return Offer(labels=[piece.title for piece in choices], selected=selected)
+        return Offer(
+            labels=[offered_title(self.wanted, piece) for piece in choices],
+            selected=selected,
+        )
 
     def _wear(self, garment: Garment, number: int) -> None:
         picked = wearable(self.wanted, self.hero, garment)[number]

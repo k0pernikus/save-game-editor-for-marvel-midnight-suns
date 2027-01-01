@@ -9,6 +9,7 @@ from savegame_editor.wardrobe.wanted_wardrobe import (
 )
 
 WITH_A_DLC = "Comes with a DLC"
+UNPAID = "Yours, but costs gloss"
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,7 +39,20 @@ def _source(wanted: WantedWardrobe, piece: Piece) -> str:
     if needs_a_dlc(wanted, piece):
         return WITH_A_DLC
 
+    if piece.path in wanted.unpaid:
+        return UNPAID
+
     return piece.source
+
+
+def offered_title(wanted: WantedWardrobe, piece: Piece) -> str:
+    if piece.path in wanted.unlocked | wanted.unpaid:
+        return piece.title
+
+    if piece.how:
+        return f"{piece.title} (not earned yet)"
+
+    return f"{piece.title} (gets unlocked)"
 
 
 def clothes_rows(wanted: WantedWardrobe, hero: HeroName) -> tuple[ClothesRow, ...]:

@@ -5,7 +5,7 @@ from savegame_editor.containers.kits import ObjectId
 from savegame_editor.containers.object_fields import field_edits, newest_versions
 from savegame_editor.containers.object_ids import id_property
 from savegame_editor.containers.object_versions import ObjectVersion
-from savegame_editor.containers.purchases import paid_pieces, with_paid_pieces
+from savegame_editor.containers.purchases import with_paid_pieces
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.inventory.asset_path import AssetPath, asset_in
 from savegame_editor.unreal_format.byte_reader import path_bytes
@@ -210,16 +210,11 @@ def _dressed(history: bytes, wanted: WantedWardrobe) -> bytes:
     return applied(history, edits)
 
 
-def _to_pay(history: bytes, wanted: WantedWardrobe) -> list[AssetPath]:
-    worn = [change.after for change in wanted.changed_garments]
-    paid = set(paid_pieces(history))
-
+def _to_pay(wanted: WantedWardrobe) -> list[AssetPath]:
     return [
-        path
-        for path in dict.fromkeys(
-            piece.path for piece in (*wanted.added_pieces, *worn) if piece.costs_gloss
-        )
-        if path not in paid
+        piece.path
+        for piece in wanted.pieces
+        if piece.costs_gloss and piece.path in wanted.unlocked
     ]
 
 
@@ -227,7 +222,7 @@ def with_wardrobe(history: bytes, wanted: WantedWardrobe) -> bytes:
     if wanted.change_count == 0:
         return history
 
-    unlocked = with_amounts(history, dict.fromkeys(wanted.added, 1))
-    paid = with_paid_pieces(unlocked, _to_pay(unlocked, wanted))
+    unlocked = with_amounts(history, dict.fromkeys(wanted.gained - wanted.unpaid, 1))
+    paid = with_paid_pieces(unlocked, _to_pay(wanted))
 
     return _dressed(paid, wanted)

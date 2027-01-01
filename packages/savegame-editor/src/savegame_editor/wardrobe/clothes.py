@@ -9,7 +9,7 @@ from savegame_editor.containers.kits import HeroName
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.inventory.object_table import InventoryError
 
-type Kind = Literal["Suit", "Color", "Casual", "Swimwear", "Headgear"]
+type Kind = Literal["Suit", "Color", "Casual", "Swimwear", "Headgear", "Headgear color"]
 type Source = Literal["Findable", "Earned", "DLC", "Story"]
 KINDS: Mapping[str, Kind] = {
     "Suit": "Suit",
@@ -17,6 +17,7 @@ KINDS: Mapping[str, Kind] = {
     "Casual": "Casual",
     "Swimwear": "Swimwear",
     "Headgear": "Headgear",
+    "Headgear color": "Headgear color",
 }
 SOURCES: Mapping[str, Source] = {
     "Findable": "Findable",

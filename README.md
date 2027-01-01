@@ -32,12 +32,13 @@ Each hero can also get a combat bonus for the next mission, such as Well Rested.
 
 **Clothes** on the same tab shows what a hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Pick something else, or unlock more, for one hero or for all:
 
-- **Unlock all** takes everything below.
+- **All but challenges** unlocks everything except suits with a task, such as the Midnight Sun challenges. You neither have to find nor buy anything.
+- **Unlock all** includes those suits.
 - **Findable ones** are clothes you can get from caches and chests.
 - **Earned ones** are rewards for challenges, research, friendship and the story.
-- **Just colors** unlocks colors of suits you have, so you can still earn the other suits.
+- **Just colors** unlocks the colors of all suits, but no suits.
 
-Suits of a DLC only work if your save has them. Unlocked clothes cost no gloss.
+Suits of a DLC only work if your save has them. Clothes you have but still need to buy say **Yours, but costs gloss**. Tick them or press a button, and they cost nothing.
 
 ![The clothes of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
 

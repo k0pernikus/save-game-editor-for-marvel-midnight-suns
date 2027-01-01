@@ -9,7 +9,7 @@ from savegame_editor.wardrobe.clothes import Kind, Piece
 type Garment = Literal[
     "Suit", "Suit color", "Headgear", "Casual", "Casual headgear", "Swimwear"
 ]
-type Group = Literal["Everything", "Findable", "Earned", "Colors"]
+type Group = Literal["No challenges", "Everything", "Findable", "Earned", "Colors"]
 GARMENTS: Mapping[Garment, Kind] = {
     "Suit": "Suit",
     "Suit color": "Color",
@@ -38,17 +38,26 @@ class ChangedGarment:
 class WantedWardrobe:
     pieces: tuple[Piece, ...] = ()
     owned: frozenset[AssetPath] = frozenset()
+    unpaid: frozenset[AssetPath] = frozenset()
     added: frozenset[AssetPath] = frozenset()
     recorded: Mapping[HeroName, Look] = field(default_factory=dict)
     looks: Mapping[HeroName, Look] = field(default_factory=dict)
 
     @property
-    def unlocked(self) -> frozenset[AssetPath]:
-        return self.owned | self.added
+    def gained(self) -> frozenset[AssetPath]:
+        worn = [piece for look in self.looks.values() for piece in look.worn.values()]
+        helmets = [helmet for piece in worn for helmet in piece.helmets]
+        needed = {piece.path for piece in worn}.union(helmets)
+
+        return (self.added | needed) - self.owned
 
     @property
-    def added_pieces(self) -> tuple[Piece, ...]:
-        return tuple(piece for piece in self.pieces if piece.path in self.added)
+    def unlocked(self) -> frozenset[AssetPath]:
+        return self.owned | self.gained
+
+    @property
+    def gained_pieces(self) -> tuple[Piece, ...]:
+        return tuple(piece for piece in self.pieces if piece.path in self.gained)
 
     @property
     def changed_garments(self) -> tuple[ChangedGarment, ...]:
@@ -66,7 +75,20 @@ class WantedWardrobe:
 
     @property
     def change_count(self) -> int:
-        return len(self.added) + len(self.changed_garments)
+        return len(self.gained) + len(self.changed_garments)
+
+
+def ready_to_wear(
+    pieces: Collection[Piece],
+    paid: Collection[AssetPath],
+    looks: Mapping[HeroName, Look],
+) -> frozenset[AssetPath]:
+    worn = {piece.path for look in looks.values() for piece in look.worn.values()}
+    settled = worn.union(paid)
+
+    return frozenset(
+        piece.path for piece in pieces if not piece.costs_gloss or piece.path in settled
+    )
 
 
 def pieces_of(wanted: WantedWardrobe, hero: HeroName) -> tuple[Piece, ...]:
@@ -74,14 +96,15 @@ def pieces_of(wanted: WantedWardrobe, hero: HeroName) -> tuple[Piece, ...]:
 
 
 def needs_a_dlc(wanted: WantedWardrobe, piece: Piece) -> bool:
-    if piece.path in wanted.owned:
-        return False
-
+    in_the_save = wanted.owned | wanted.unpaid
     missing = {
         other.path
         for other in wanted.pieces
-        if other.source == "DLC" and other.path not in wanted.owned
+        if other.source == "DLC" and other.path not in in_the_save
     }
+    if piece.path in wanted.owned:
+        return False
+
     fits_only_missing = bool(piece.suits) and missing.issuperset(piece.suits)
 
     return piece.path in missing or fits_only_missing
@@ -110,31 +133,30 @@ def with_piece(wanted: WantedWardrobe, piece: Piece) -> WantedWardrobe:
     )
 
 
-def _is_wearable(wanted: WantedWardrobe, look: Look) -> bool:
-    return all(piece.path in wanted.unlocked for piece in look.worn.values())
-
-
 def without_piece(wanted: WantedWardrobe, piece: Piece) -> WantedWardrobe:
     dropped = frozenset((piece.path, *piece.helmets))
-    left = replace(wanted, added=wanted.added - dropped)
 
     return replace(
-        left,
+        wanted,
+        added=wanted.added - dropped,
         looks={
-            hero: look if _is_wearable(left, look) else left.recorded[hero]
-            for hero, look in left.looks.items()
+            hero: wanted.recorded[hero] if piece in look.worn.values() else look
+            for hero, look in wanted.looks.items()
         },
     )
 
 
-def _is_in(wanted: WantedWardrobe, piece: Piece, group: Group) -> bool:
+def _is_in(piece: Piece, group: Group) -> bool:
     match group:
         case "Everything":
             return True
+        case "No challenges":
+            return not piece.how
         case "Colors":
-            fits_a_suit = not wanted.unlocked.isdisjoint(piece.suits)
-
-            return piece.kind == "Color" and fits_a_suit
+            return piece.kind in {
+                "Color",
+                "Headgear color",
+            }
         case _:
             return piece.source == group
 
@@ -151,7 +173,7 @@ def pieces_to_unlock(
     return tuple(
         piece
         for piece in locked
-        if _is_in(wanted, piece, group) and not needs_a_dlc(wanted, piece)
+        if _is_in(piece, group) and not needs_a_dlc(wanted, piece)
     )
 
 
@@ -167,13 +189,13 @@ def wearable(
     wanted: WantedWardrobe, hero: HeroName, garment: Garment
 ) -> tuple[Piece, ...]:
     suit = wanted.looks[hero].worn["Suit"].path
-    unlocked = [
+    offered = [
         piece
         for piece in pieces_of(wanted, hero)
-        if piece.kind == GARMENTS[garment] and piece.path in wanted.unlocked
+        if piece.kind == GARMENTS[garment] and not needs_a_dlc(wanted, piece)
     ]
-    bare = [piece for piece in unlocked if piece.is_bare_head]
-    real = [piece for piece in unlocked if not piece.is_nothing]
+    bare = [piece for piece in offered if piece.is_bare_head]
+    real = [piece for piece in offered if not piece.is_nothing]
 
     return (
         *bare,
