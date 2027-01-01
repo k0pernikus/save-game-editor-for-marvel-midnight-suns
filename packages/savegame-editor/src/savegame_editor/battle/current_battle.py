@@ -52,7 +52,7 @@ def _hero_card(number: ObjectId, owned: OwnedCard) -> BattleCard:
         object_id=number,
         title=owned.card.title,
         owner=HERO_LABELS[owned.card.hero],
-        effect=" ".join(owned.effect_texts),
+        effect=owned.effect_text,
         heroism_cost=owned.heroism_cost,
         heroism_gain=owned.heroism_gain,
     )

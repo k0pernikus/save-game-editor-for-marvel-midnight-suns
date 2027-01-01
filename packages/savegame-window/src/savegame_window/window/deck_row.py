@@ -14,12 +14,11 @@ from savegame_editor.decks.wanted_deck import (
     with_modification,
     with_upgrade,
 )
-from savegame_window.editing.card_description import card_description
 from savegame_window.editing.card_menu import CardGroup, marked_title
 
-CARD_WIDTH = 180
+CARD_WIDTH = 165
 ARROW_SIZE = 16
-MODIFICATION_WIDTH = 150
+MODIFICATION_WIDTH = 190
 FILLS_SLOWLY = sys.platform == "win32"
 WITHOUT_BONUS_TEXT = "The stronger version of this card."
 EARLY_LEGENDARY = "The game normally gives you this card in the hero's own challenge."
@@ -67,10 +66,13 @@ class DeckRow:
         self.card = wx.Button(parent, label=" ", style=wx.BU_LEFT)
         self.card.SetBitmap(_arrow(self.card), wx.RIGHT)
         self.kind = wx.StaticText(parent)
-        self.upgraded = wx.CheckBox(parent, label="Upgraded")
+        self.upgraded = wx.CheckBox(parent, label="")
+        self.upgraded.SetName("Upgraded")
         self.modification = wx.ComboBox(parent, style=wx.CB_READONLY)
-        self.description = wx.StaticText(parent)
+        self.effect = wx.StaticText(parent)
         self.described = ("", 0)
+        self.cost = wx.StaticText(parent)
+        self.gain = wx.StaticText(parent)
         self.is_filled = False
         self.card.SetMinSize(parent.FromDIP(wx.Size(CARD_WIDTH, -1)))
         self.modification.SetMinSize(parent.FromDIP(wx.Size(MODIFICATION_WIDTH, -1)))
@@ -88,6 +90,9 @@ class DeckRow:
             self.kind,
             self.upgraded,
             self.modification,
+            self.effect,
+            self.cost,
+            self.gain,
         )
 
     def show(self, wanted: WantedDeck) -> None:
@@ -109,13 +114,16 @@ class DeckRow:
             self._fill()
 
     def describe(self, wanted: WantedDeck, width: int) -> None:
-        text = card_description(wanted.cards[self.place])
+        held = wanted.cards[self.place]
+        self.cost.SetLabel(str(held.heroism_cost))
+        self.gain.SetLabel(str(held.heroism_gain))
+        text = held.effect_text
         if (text, width) == self.described:
             return
 
         self.described = (text, width)
-        self.description.SetLabelText(text)
-        self.description.Wrap(width)
+        self.effect.SetLabelText(text)
+        self.effect.Wrap(width)
 
     def _fill(self) -> None:
         wanted = self.actions.deck()

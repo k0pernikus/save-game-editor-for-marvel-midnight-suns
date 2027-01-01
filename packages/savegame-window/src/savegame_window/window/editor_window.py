@@ -81,9 +81,9 @@ from savegame_window.window.unsaved_dialog import ask_about_changes
 
 TITLE = "Totally Legit Savegame Editor for Marvel's Midnight Suns"
 GAP = 12
-WINDOW_WIDTH = 1260
-WINDOW_HEIGHT = 780
-SMALLEST_WIDTH = 1040
+WINDOW_WIDTH = 1340
+WINDOW_HEIGHT = 860
+SMALLEST_WIDTH = 1200
 SMALLEST_HEIGHT = 480
 RESIZING_ENDS_AFTER = 250
 DIGITS = "1234567890"
@@ -412,8 +412,8 @@ class EditorWindow(wx.Frame):
             self.editing.battle.show(self.form)
             self._show_progress()
 
-    def _offer_unfound_cards(self) -> None:
-        self._show_decks(with_unfound_cards_offered(self.form))
+    def _offer_unfound_cards(self, is_offered: bool) -> None:
+        self._show_decks(with_unfound_cards_offered(self.form, is_offered=is_offered))
 
     def _upgrade_every_deck(self) -> None:
         self._show_decks(with_every_deck_upgraded(self.form))

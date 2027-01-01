@@ -16,11 +16,10 @@ from savegame_window.editing.card_menu import (
 )
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import (
+    OFFER_UNFOUND,
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
-    enable_label,
 )
-from savegame_window.window.capped_sizer import CappedSizer
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.headings import section_heading
 from savegame_window.window.hero_list import HeroList
@@ -29,11 +28,19 @@ from savegame_window.window.wears_panel import WearsPanel
 
 GAP = 8
 SCROLL_STEP = 16
-HEADINGS = ("Card", "Type", "Upgrade", "Modification")
-COLUMNS = len(HEADINGS)
-NARROWEST_DESCRIPTION = 200
-DESCRIPTION_GAP = 6
-WIDEST_MODIFICATION = 340
+HEADINGS = (
+    "Card",
+    "Type",
+    "Upgraded",
+    "Modification",
+    "Effect",
+    "Heroism\ncost",
+    "Heroism\ngain",
+)
+EFFECT = HEADINGS.index("Effect")
+NARROWEST_EFFECT = 160
+ROW_GAP = 6
+SIDE_BY_SIDE = 820
 ABOUT_THE_SPARES = (
     "A card you replace goes to your collection. Spare copies there are used first."
 )
@@ -61,7 +68,12 @@ class HeroActions:
         ],
         None,
     ]
-    offer_unfound: Callable[[], None]
+    offer_unfound: Callable[
+        [
+            bool,
+        ],
+        None,
+    ]
     upgrade_every_deck: Callable[[], None]
 
 
@@ -103,15 +115,17 @@ class HeroPage(wx.Panel):
         self.stats.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
         self.wears = WearsPanel(self.list, actions.change_wardrobe)
         self.wears.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
-        self.upgrade_every_deck = wx.Button(self.content, label=UPGRADE_EVERY_DECK)
+        self.upgrade_every_deck = wx.Button(self.deck_box, label=UPGRADE_EVERY_DECK)
         self.upgrade_every_deck.SetToolTip(
             "Upgrade the decks and spare cards of all your heroes."
         )
         self.upgrade_every_deck.Bind(
             wx.EVT_BUTTON, lambda _: actions.upgrade_every_deck()
         )
-        self.enable = wx.Button(self.content, label=enable_label("cards"))
-        self.enable.Bind(wx.EVT_BUTTON, lambda _: actions.offer_unfound())
+        self.offer = wx.CheckBox(self.deck_box, label=OFFER_UNFOUND)
+        self.offer.Bind(
+            wx.EVT_CHECKBOX, lambda event: actions.offer_unfound(event.IsChecked())
+        )
         self._lay_out()
 
     def _lay_out(self) -> None:
@@ -119,51 +133,34 @@ class HeroPage(wx.Panel):
         middle = wx.ALIGN_CENTER_VERTICAL
         top = wx.BoxSizer(wx.HORIZONTAL)
         top.Add(self.summary, 1, middle)
-        top.Add(self.upgrade_deck, 0, middle | wx.LEFT, gap)
-        grid = wx.GridBagSizer(self.FromDIP(DESCRIPTION_GAP), 2 * gap)
-        for column, title in enumerate(HEADINGS):
-            grid.Add(section_heading(self.deck_box, title), wx.GBPosition(0, column))
+        for control in (self.offer, self.upgrade_deck, self.upgrade_every_deck):
+            top.Add(control, 0, middle | wx.LEFT, gap)
 
-        widest = self.FromDIP(WIDEST_MODIFICATION)
-        for number, row in enumerate(self.rows):
-            line = 2 * number + 1
+        self.grid = wx.FlexGridSizer(len(HEADINGS), self.FromDIP(ROW_GAP), 2 * gap)
+        self.grid.AddGrowableCol(EFFECT)
+        for title in HEADINGS:
+            self.grid.Add(section_heading(self.deck_box, title), 0, wx.ALIGN_BOTTOM)
+
+        for row in self.rows:
             for control in row.controls:
                 control.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
+                self.grid.Add(control, 0, middle)
 
-            *others, modification = row.controls
-            for column, control in enumerate(others):
-                grid.Add(control, wx.GBPosition(line, column), flag=middle)
-
-            grid.Add(
-                CappedSizer(modification, widest),
-                wx.GBPosition(line, COLUMNS - 1),
-                flag=wx.EXPAND,
-            )
-            grid.Add(
-                row.description,
-                wx.GBPosition(line + 1, 0),
-                wx.GBSpan(1, COLUMNS),
-                wx.BOTTOM,
-                gap,
-            )
-
-        grid.AddGrowableCol(COLUMNS - 1)
-        padding = wx.BoxSizer(wx.VERTICAL)
         self.deck_section.Add(top, 0, wx.EXPAND | wx.ALL, gap)
-        self.deck_section.Add(grid, 0, wx.EXPAND | wx.ALL, gap)
-        for part in (self.deck_section, self.stats, self.wears):
+        self.deck_section.Add(self.grid, 0, wx.EXPAND | wx.ALL, gap)
+        self.below = wx.BoxSizer(wx.HORIZONTAL)
+        self.below.Add(self.stats, 0, wx.EXPAND | wx.RIGHT, gap)
+        self.below.Add(self.wears, 1, wx.EXPAND)
+        padding = wx.BoxSizer(wx.VERTICAL)
+        for part in (self.deck_section, self.below):
             padding.Add(part, 0, wx.EXPAND | wx.RIGHT | wx.BOTTOM, gap)
 
         self.list.SetSizer(padding)
-        self.list.Bind(wx.EVT_SIZE, self._fit_descriptions)
+        self.list.Bind(wx.EVT_SIZE, self._fit_to_the_width)
         about = wx.StaticText(self.content, label=ABOUT_THE_SPARES)
-        bottom = wx.BoxSizer(wx.HORIZONTAL)
-        bottom.Add(self.upgrade_every_deck, 0, wx.RIGHT, gap)
-        bottom.Add(self.enable)
         hero = wx.BoxSizer(wx.VERTICAL)
         hero.Add(self.list, 1, wx.EXPAND)
-        hero.Add(about, 0, wx.TOP | wx.BOTTOM, gap)
-        hero.Add(bottom)
+        hero.Add(about, 0, wx.TOP, gap)
         self.content.SetSizer(hero)
         columns = wx.BoxSizer(wx.HORIZONTAL)
         columns.Add(self.heroes, 0, wx.EXPAND | wx.RIGHT, 2 * gap)
@@ -229,27 +226,33 @@ class HeroPage(wx.Panel):
 
         self.Layout()
 
-    def _description_width(self) -> int:
+    def _effect_width(self) -> int:
         scrollbar = wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X, self)
         _, frame = self.deck_box.GetBordersForSizer()
-        borders = 4 * self.FromDIP(GAP) + 2 * frame + scrollbar
-        available = (
-            (self.list)  # well-actually: multi-line
-            .GetSize()
-            .width
-        ) - borders
+        gap = self.FromDIP(GAP)
+        others = [
+            width
+            for column, width in enumerate(self.grid.GetColWidths())
+            if column != EFFECT
+        ]
+        gaps = (len(HEADINGS) - 1) * self.grid.GetHGap()
+        taken = sum(others) + gaps + 4 * gap + 2 * frame + scrollbar
+        room = self.list.GetSize()
 
-        return max(available, self.FromDIP(NARROWEST_DESCRIPTION))
+        return max(room.width - taken, self.FromDIP(NARROWEST_EFFECT))
 
     def _describe(self) -> None:
-        width = self._description_width()
+        width = self._effect_width()
         for row in self.rows:
             row.describe(self._deck(), width)
 
         self.list.FitInside()
 
-    def _fit_descriptions(self, event: wx.SizeEvent) -> None:
+    def _fit_to_the_width(self, event: wx.SizeEvent) -> None:
         event.Skip()
+        room = self.list.GetSize()
+        fits = room.width >= self.FromDIP(SIDE_BY_SIDE)
+        self.below.SetOrientation(wx.HORIZONTAL if fits else wx.VERTICAL)
         if self.form.decks:
             self._describe()
 
@@ -274,8 +277,7 @@ class HeroPage(wx.Panel):
         self.upgrade_every_deck.Enable(
             not all(deck.is_fully_upgraded for deck in self.form.decks)
         )
-        is_offered = self.form.is_unfound_card_offered
-        can_enable = has_unfound_cards(wanted) and not is_offered
-        self.enable.Show(can_enable)
+        self.offer.SetValue(self.form.is_unfound_card_offered)
+        self.offer.Enable(any(has_unfound_cards(deck) for deck in self.form.decks))
         self.list.FitInside()
         self.content.Layout()

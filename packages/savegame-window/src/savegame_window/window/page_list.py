@@ -5,7 +5,7 @@ import wx
 from savegame_window.editing.pages import PAGE_GROUPS, PAGES, PageGroup
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step
 
-LIST_WIDTH = 210
+LIST_WIDTH = 180
 INDENT = 12
 LOOK = (
     wx.TR_HIDE_ROOT

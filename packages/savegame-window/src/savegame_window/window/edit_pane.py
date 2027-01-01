@@ -92,7 +92,12 @@ class EditActions:
         ],
         None,
     ]
-    offer_unfound_cards: Callable[[], None]
+    offer_unfound_cards: Callable[
+        [
+            bool,
+        ],
+        None,
+    ]
     upgrade_every_deck: Callable[[], None]
     change_form: Callable[
         [
@@ -198,13 +203,14 @@ class EditPane(wx.Panel):
             self.redo,
             self.undo_all,
             self.save,
-            *[page.enable for page in (*amounts, self.containers, self.heroes)],
+            *[page.enable for page in self.amount_pages],
             *[
                 button
                 for page in (self.quick, self.battle, self.paintings, *rooms)
                 for button in page.buttons
             ],
             self.containers.shuffle,
+            self.heroes.offer,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
             self.clothes.unlock,

@@ -132,8 +132,8 @@ def with_every_deck_upgraded(form: Form) -> Form:
     return replace(form, decks=tuple(with_every_upgrade(deck) for deck in form.decks))
 
 
-def with_unfound_cards_offered(form: Form) -> Form:
-    return replace(form, is_unfound_card_offered=True)
+def with_unfound_cards_offered(form: Form, *, is_offered: bool) -> Form:
+    return replace(form, is_unfound_card_offered=is_offered)
 
 
 def with_rooms(form: Form, gallery: WantedGallery, upgrades: WantedUpgrades) -> Form:

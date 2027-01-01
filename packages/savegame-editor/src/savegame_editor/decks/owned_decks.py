@@ -64,11 +64,13 @@ class OwnedCard:
         return max(self.effect.heroism_gain + change.heroism_gain, 0)
 
     @property
-    def effect_texts(self) -> tuple[str, ...]:
+    def effect_text(self) -> str:
         if not self.is_modified:
-            return (self.effect.text,)
+            return self.effect.text
 
-        return (self.effect.text, self.modification.effect.text)
+        modified = self.modification.effect.text or self.modification.title
+
+        return f"{self.effect.text} {modified}"
 
 
 @dataclass(frozen=True, slots=True)

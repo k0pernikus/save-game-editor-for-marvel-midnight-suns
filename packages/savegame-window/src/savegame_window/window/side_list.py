@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 import wx
 
-LIST_WIDTH = 150
+LIST_WIDTH = 125
 
 
 class SideList(wx.ListBox):

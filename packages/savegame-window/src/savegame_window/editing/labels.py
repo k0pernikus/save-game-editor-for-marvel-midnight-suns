@@ -8,7 +8,8 @@ REDO = "&Redo"
 UNDO_ALL = "U&ndo all"
 SAVE = "&Save as new save"
 SHUFFLE = "Shuff&le contents"
-UPGRADE_DECK = "Upgrade a&ll"
+OFFER_UNFOUND = "Also &offer cards not found yet"
+UPGRADE_DECK = "Upgrade th&is deck"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
 UNLOCK = "Unloc&k"
@@ -54,7 +55,7 @@ ON_THE_ROOM_TABS = (
     SHUFFLE_FRAMES,
 )
 ON_THE_HEROES_TAB = (
-    enable_label("cards"),
+    OFFER_UNFOUND,
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,
     STATS,
