@@ -1,3 +1,4 @@
 - [No regular expressions anywhere](feedback_re_is_banned_everywhere.md): not in the packages and not in scratch scripts; use find, partition, split or a real parser.
 - [The Linux build is untested](feedback_linux_build_is_untested.md): Windows is the target; no Linux test to-dos or test rounds.
 - [One-time fixes stay out of the editor](feedback_one_time_fixes_stay_out_of_the_editor.md): the editor assumes and writes sound saves; repair damage from old bugs with a separate script.
+- [Quick actions skip the grind, not the story](feedback_quick_actions_skip_the_grind.md): fill friendship points but never raise the level; challenge, quest and story unlocks stay locked by default.
