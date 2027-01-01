@@ -2,6 +2,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import NO_BATTLE
+from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.room_upgrades.upgrade_catalogue import ROOMS
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
@@ -12,7 +13,8 @@ HEROES = "Decks and stats"
 CARDS = "Card inventory"
 CLOTHES = "Clothes"
 BATTLE_HAND = "Battle hand"
-PAINTINGS = "Paintings"
+OTHER_ROOMS = "Other rooms"
+PAINTINGS = "All paintings"
 WITHOUT_TITLE = ""
 
 
@@ -26,20 +28,24 @@ PAGE_GROUPS = (
     PageGroup(title=WITHOUT_TITLE, pages=(QUICK_ACTIONS, BATTLE_HAND)),
     PageGroup(title="Items", pages=tuple(category.title for category in CATEGORIES)),
     PageGroup(title="Heroes", pages=(HEROES, CARDS, CLOTHES)),
-    PageGroup(title="Abbey", pages=(PAINTINGS, *ROOMS)),
+    PageGroup(title="Abbey", pages=(*ROOMS, OTHER_ROOMS, PAINTINGS)),
 )
 PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
 
 
-def _changes_in_rooms(upgrades: WantedUpgrades) -> Mapping[str, int]:
+def _changes_in_rooms(
+    upgrades: WantedUpgrades, gallery: WantedGallery
+) -> Mapping[str, int]:
+    hung: list[str] = [frame.room for frame in gallery.changed_frames]
     changed = (*upgrades.added_upgrades, *upgrades.removed_upgrades)
     built = [upgrade.room for upgrade in changed]
     research = len(upgrades.finished_research) + upgrades.is_level_changed
     colored = ["Hunter's Quarters" for _ in upgrades.changed_colors]
 
-    return {
+    counts = {
         room: [
             *built,
+            *hung,
             *colored,
             *(
                 [
@@ -49,6 +55,12 @@ def _changes_in_rooms(upgrades: WantedUpgrades) -> Mapping[str, int]:
             ),
         ].count(room)
         for room in ROOMS
+    }
+    elsewhere = sum(room not in ROOMS for room in hung)
+
+    return {
+        **counts,
+        OTHER_ROOMS: elsewhere,
     }
 
 
@@ -73,6 +85,6 @@ def change_counts(form: Form) -> Mapping[str, int]:
         CARDS: stock,
         CLOTHES: len(wanted.wardrobe.gained),
         BATTLE_HAND: 0 if wanted.hand is NO_BATTLE else wanted.hand.change_count,
-        PAINTINGS: wanted.gallery.change_count,
-        **_changes_in_rooms(wanted.upgrades),
+        PAINTINGS: len(wanted.gallery.added),
+        **_changes_in_rooms(wanted.upgrades, wanted.gallery),
     }

@@ -26,6 +26,8 @@ RESEARCH_LEVEL = "Research &level"
 BUILD_ALL = "Build all availa&ble"
 FILL_FRAMES = "Fill &empty frames"
 SHUFFLE_FRAMES = "Shuff&le all frames"
+FILL_EVERY_ROOM = "Fill &empty frames in all rooms"
+SHUFFLE_EVERY_ROOM = "Shuff&le frames in all rooms"
 
 
 def enable_label(what: str) -> str:
@@ -51,6 +53,10 @@ ON_THE_CONTAINERS_TAB = (
 )
 ON_THE_PAINTINGS_TAB = (
     TICK_ALL,
+    FILL_EVERY_ROOM,
+    SHUFFLE_EVERY_ROOM,
+)
+ON_THE_OTHER_ROOMS_PAGE = (
     FILL_FRAMES,
     SHUFFLE_FRAMES,
 )

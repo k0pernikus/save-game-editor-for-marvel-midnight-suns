@@ -1,5 +1,6 @@
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from random import SystemRandom
+from typing import Literal
 
 import wx
 
@@ -30,12 +31,21 @@ from savegame_editor.room_upgrades.wanted_upgrades import (
     without_upgrade,
 )
 from savegame_window.editing.form import Form
-from savegame_window.editing.labels import BUILD_ALL, RESEARCH_LEVEL
+from savegame_window.editing.labels import (
+    BUILD_ALL,
+    FILL_FRAMES,
+    RESEARCH_LEVEL,
+    SHUFFLE_FRAMES,
+)
 from savegame_window.editing.painting_rows import research_rows, upgrade_rows
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.headings import section_heading
-from savegame_window.window.painting_page import enable_frame_buttons, frame_buttons
+from savegame_window.window.painting_page import (
+    FrameLabels,
+    enable_frame_buttons,
+    frame_buttons,
+)
 from savegame_window.window.tick_list import TickList
 
 GAP = 8
@@ -44,7 +54,11 @@ COLUMNS = 3
 LEVEL_WIDTH = 70
 HIGHEST_LEVEL = 15
 NOT_YET = "This save has no upgrades for this room yet."
-BEDROOM: RoomTitle = "Hunter's Quarters"
+type PaintedRoom = Literal["Hunter's Quarters", "War Room"]
+NO_FRAMES: Mapping[PaintedRoom, str] = {
+    "Hunter's Quarters": "Tick wall frames above to hang paintings here.",
+    "War Room": "This save has no frames here yet.",
+}
 PIECES: tuple[ColoredPiece, ...] = ("Bed", "Curtains")
 
 
@@ -165,10 +179,11 @@ class ForgePage(RoomPage):
         super().show(form)
 
 
-class HuntersQuartersPage(RoomPage):
+class PaintedRoomPage(RoomPage):
     def __init__(
         self,
         parent: wx.Window,
+        room: PaintedRoom,
         when_changed: Callable[
             [
                 WantedUpgrades,
@@ -181,14 +196,35 @@ class HuntersQuartersPage(RoomPage):
             ],
             None,
         ],
+        pieces: tuple[ColoredPiece, ...] = (),
     ) -> None:
-        super().__init__(parent, "Hunter's Quarters", when_changed, COLUMNS)
+        columns = COLUMNS if pieces else 1
+        super().__init__(parent, room, when_changed, columns)
+        self.rooms: tuple[RoomTitle, ...] = (room,)
         self.when_hung = when_hung
         self.gallery = WantedGallery()
+        self.colors = self._add_colors(pieces)
         gap = self.FromDIP(GAP)
-        self.colors = {piece: wx.Choice(self.list) for piece in PIECES}
+        self.frames = FrameList(
+            self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
+        )
+        self.no_frames = wx.StaticText(self.list, label=NO_FRAMES[room])
+        self.content.Add(section_heading(self.list, "Paintings"), 0, wx.LEFT, gap)
+        self.content.Add(self.no_frames, 0, wx.ALL, 2 * gap)
+        self.content.Add(self.frames, 0, wx.EXPAND | wx.ALL, 2 * gap)
+        labels = FrameLabels(fill=FILL_FRAMES, shuffle=SHUFFLE_FRAMES)
+        self.frame_buttons = frame_buttons(self, labels, self._fill, self._shuffle)
+        for button in (self.frame_buttons.fill, self.frame_buttons.shuffle):
+            self.bottom.Add(button, 0, wx.RIGHT, gap)
+            self.buttons.append(button)
+
+    def _add_colors(
+        self, pieces: tuple[ColoredPiece, ...]
+    ) -> dict[ColoredPiece, wx.Choice]:
+        gap = self.FromDIP(GAP)
+        choices = {piece: wx.Choice(self.list) for piece in pieces}
         colors = wx.FlexGridSizer(2, gap, 2 * gap)
-        for piece, choice in self.colors.items():
+        for piece, choice in choices.items():
             choice.Set([color.title for color in _colors_of(piece)])
             choice.SetName(f"{piece} color")
             choice.Bind(
@@ -200,21 +236,13 @@ class HuntersQuartersPage(RoomPage):
             )
             colors.Add(choice)
 
-        self.frames = FrameList(
-            self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
-        )
-        self.no_frames = wx.StaticText(
-            self.list, label="Tick wall frames above to hang paintings here."
-        )
+        if not choices:
+            return choices
+
         self.content.Add(section_heading(self.list, "Colors"), 0, wx.LEFT, gap)
         self.content.Add(colors, 0, wx.ALL, 2 * gap)
-        self.content.Add(section_heading(self.list, "Paintings"), 0, wx.LEFT, gap)
-        self.content.Add(self.no_frames, 0, wx.ALL, 2 * gap)
-        self.content.Add(self.frames, 0, wx.EXPAND | wx.ALL, 2 * gap)
-        self.frame_buttons = frame_buttons(self, self._fill, self._shuffle)
-        for button in (self.frame_buttons.fill, self.frame_buttons.shuffle):
-            self.bottom.Add(button, 0, wx.RIGHT, gap)
-            self.buttons.append(button)
+
+        return choices
 
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
         handler = self.list.GetEventHandler()
@@ -229,11 +257,11 @@ class HuntersQuartersPage(RoomPage):
 
     def _fill(self) -> None:
         self.when_hung(
-            with_empty_frames_filled(self.gallery, (BEDROOM,), SystemRandom())
+            with_empty_frames_filled(self.gallery, self.rooms, SystemRandom())
         )
 
     def _shuffle(self) -> None:
-        self.when_hung(with_frames_shuffled(self.gallery, (BEDROOM,), SystemRandom()))
+        self.when_hung(with_frames_shuffled(self.gallery, self.rooms, SystemRandom()))
 
     def show(self, form: Form) -> None:
         self.gallery = form.gallery
@@ -244,9 +272,9 @@ class HuntersQuartersPage(RoomPage):
                     _colors_of(piece).index(form.upgrades.colors[piece])
                 )
 
-        self.frames.show(BEDROOM)
+        self.frames.show(self.rooms[0])
         has_frames = bool(self.frames.frames)
         self.frames.Show(has_frames)
         self.no_frames.Show(not has_frames)
-        enable_frame_buttons(self.frame_buttons, form.gallery, (BEDROOM,))
+        enable_frame_buttons(self.frame_buttons, form.gallery, self.rooms)
         super().show(form)

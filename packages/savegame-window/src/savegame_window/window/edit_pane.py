@@ -9,7 +9,6 @@ from savegame_editor.hero_stats.stat_rules import WantedStats
 from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.catalogue import AMOUNTS, COMBAT_ITEMS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
-from savegame_editor.room_upgrades.upgrade_catalogue import UpgradeRoom
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.form import Form, changes
@@ -32,17 +31,17 @@ from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
 from savegame_window.window.hero_page import HeroActions, HeroPage
 from savegame_window.window.page_list import PageList
-from savegame_window.window.painting_page import PaintingPage
+from savegame_window.window.painting_page import AllPaintingsPage, OtherRoomsPage
 from savegame_window.window.quick_page import QuickPage
 from savegame_window.window.room_page import (
+    PIECES,
     ForgePage,
-    HuntersQuartersPage,
+    PaintedRoomPage,
     RoomPage,
 )
 from savegame_window.window.shortcuts import Pressable, click
 
 GAP = 8
-OTHER_ROOMS: tuple[UpgradeRoom, ...] = ("War Room", "Yard")
 PICK_A_SAVE = "Pick a save at the top to see what is in it."
 
 
@@ -181,6 +180,8 @@ class EditPane(wx.Panel):
         self.clothes = ClothesPage(self.book, actions.change_wardrobe)
         self.battle = BattlePage(self.book, actions.change_hand)
         rooms = self._add_rooms(actions)
+        self.other_rooms = OtherRoomsPage(self.book, actions.change_gallery)
+        self.paintings = AllPaintingsPage(self.book, actions.change_gallery)
         self.amount_pages = [
             *amounts,
             self.containers,
@@ -193,8 +194,9 @@ class EditPane(wx.Panel):
             self.heroes,
             self.cards,
             self.clothes,
-            self.paintings,
             *rooms,
+            self.other_rooms,
+            self.paintings,
         ]
         for page, title in zip(self.pages, PAGES, strict=True):
             self.book.AddPage(page, title)
@@ -219,7 +221,13 @@ class EditPane(wx.Panel):
             *[page.enable for page in self.amount_pages],
             *[
                 button
-                for page in (self.quick, self.battle, self.paintings, *rooms)
+                for page in (
+                    self.quick,
+                    self.battle,
+                    *rooms,
+                    self.other_rooms,
+                    self.paintings,
+                )
                 for button in page.buttons
             ],
             self.containers.shuffle,
@@ -251,17 +259,19 @@ class EditPane(wx.Panel):
         return ContainerPage(self.book, actions.edit, actions.enable, actions.shuffle)
 
     def _add_rooms(self, actions: EditActions) -> list[RoomPage]:
-        self.paintings = PaintingPage(self.book, actions.change_gallery)
-
         return [
-            HuntersQuartersPage(
-                self.book, actions.change_upgrades, actions.change_gallery
+            PaintedRoomPage(
+                self.book,
+                "Hunter's Quarters",
+                actions.change_upgrades,
+                actions.change_gallery,
+                PIECES,
             ),
             ForgePage(self.book, actions.change_upgrades),
-            *(
-                RoomPage(self.book, room, actions.change_upgrades)
-                for room in OTHER_ROOMS
+            PaintedRoomPage(
+                self.book, "War Room", actions.change_upgrades, actions.change_gallery
             ),
+            RoomPage(self.book, "Yard", actions.change_upgrades),
         ]
 
     def _lay_out(self) -> None:

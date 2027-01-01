@@ -38,8 +38,8 @@ PROGRESS = Progress(regions=("New York",))
 FIRST_TAB = 2
 HEROES_TAB = 7
 CLOTHES_TAB = 9
-PAINTINGS_TAB = 10
-OWN_ROOM_TAB = 11
+OWN_ROOM_TAB = 10
+OTHER_ROOMS_TAB = 14
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
@@ -162,10 +162,8 @@ def _draw_clothes(window: EditorWindow, folder: Path) -> None:
 
 
 def _draw_rooms(window: EditorWindow, folder: Path) -> None:
-    window.editing.show_page(PAINTINGS_TAB)
-    window.editing.paintings.go_to(SECOND)
     for tab, name in {
-        PAINTINGS_TAB: "paintings.png",
+        OTHER_ROOMS_TAB: "paintings.png",
         OWN_ROOM_TAB: "hunters-quarters.png",
     }.items():
         _fit_to_the_tab(window, tab, name)

@@ -8,7 +8,7 @@ from savegame_editor.containers.kits import ObjectId
 from savegame_editor.paintings.gallery import (
     EMPTY,
     EVERY_ROOM,
-    SHARED_ROOMS,
+    OTHER_ROOMS,
     Picture,
     RoomTitle,
     WantedGallery,
@@ -22,7 +22,13 @@ from savegame_editor.paintings.gallery import (
 )
 from savegame_editor.resources.resource import ResourceName
 from savegame_window.editing.form import Form
-from savegame_window.editing.labels import FILL_FRAMES, SHUFFLE_FRAMES, TICK_ALL
+from savegame_window.editing.labels import (
+    FILL_EVERY_ROOM,
+    FILL_FRAMES,
+    SHUFFLE_EVERY_ROOM,
+    SHUFFLE_FRAMES,
+    TICK_ALL,
+)
 from savegame_window.editing.painting_rows import painting_rows
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.side_list import SideList
@@ -30,14 +36,6 @@ from savegame_window.window.tick_list import TickList
 
 GAP = 8
 SCROLL_STEP = 16
-INVENTORY = "All paintings"
-ABOUT_THE_INVENTORY = (
-    "Tick the paintings you want. The buttons for frames work on all rooms at once."
-)
-ABOUT_THE_FRAMES = (
-    "Random paintings always fit the shape of the frame, and only repeat if you have "
-    "too few of that shape."
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,14 +44,21 @@ class FrameButtons:
     shuffle: wx.Button
 
 
+@dataclass(frozen=True, slots=True)
+class FrameLabels:
+    fill: str
+    shuffle: str
+
+
 def frame_buttons(
     parent: wx.Window,
+    labels: FrameLabels,
     fill: Callable[[], None],
     shuffle: Callable[[], None],
 ) -> FrameButtons:
     buttons = FrameButtons(
-        fill=wx.Button(parent, label=FILL_FRAMES),
-        shuffle=wx.Button(parent, label=SHUFFLE_FRAMES),
+        fill=wx.Button(parent, label=labels.fill),
+        shuffle=wx.Button(parent, label=labels.shuffle),
     )
     buttons.fill.SetToolTip("Hang random paintings of yours in the empty frames.")
     buttons.shuffle.SetToolTip("Hang a random painting of yours in every frame.")
@@ -71,10 +76,11 @@ def enable_frame_buttons(
     buttons.shuffle.Enable(bool(frames))
 
 
-class PaintingPage(wx.Panel):
+class GalleryPage(wx.Panel):
     def __init__(
         self,
         parent: wx.Window,
+        labels: FrameLabels,
         when_changed: Callable[
             [
                 WantedGallery,
@@ -85,65 +91,121 @@ class PaintingPage(wx.Panel):
         super().__init__(parent)
         self.when_changed = when_changed
         self.gallery = WantedGallery()
-        self.shown = 0
-        self.places = SideList(self, "Rooms", self.go_to)
         self.list = wx.ScrolledWindow(self, style=wx.VSCROLL | wx.TAB_TRAVERSAL)
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
-        self.paintings = TickList(self.list, self._tick)
-        self.frames = FrameList(
-            self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
-        )
-        self.tick_all = wx.Button(self, label=TICK_ALL)
-        self.tick_all.Bind(
-            wx.EVT_BUTTON, lambda _: when_changed(with_every_painting(self.gallery))
-        )
-        self.frame_buttons = frame_buttons(self, self._fill, self._shuffle)
-        self.about = wx.StaticText(self)
+        self.frame_buttons = frame_buttons(self, labels, self._fill, self._shuffle)
         self.buttons = [
-            self.tick_all,
             self.frame_buttons.fill,
             self.frame_buttons.shuffle,
         ]
-        self._lay_out()
 
-    def _lay_out(self) -> None:
+    @property
+    def rooms(self) -> tuple[RoomTitle, ...]:
+        return EVERY_ROOM
+
+    def _list_with_buttons(self, content: wx.Window) -> wx.Sizer:
         gap = self.FromDIP(GAP)
-        content = wx.BoxSizer(wx.VERTICAL)
-        content.Add(self.paintings, 0, wx.EXPAND)
-        content.Add(self.frames, 0, wx.EXPAND)
-        self.list.SetSizer(content)
+        inside = wx.BoxSizer(wx.VERTICAL)
+        inside.Add(content, 0, wx.EXPAND)
+        self.list.SetSizer(inside)
         bottom = wx.BoxSizer(wx.HORIZONTAL)
         for button in self.buttons:
             bottom.Add(button, 0, wx.RIGHT, gap)
 
-        right = wx.BoxSizer(wx.VERTICAL)
-        right.Add(self.list, 1, wx.EXPAND)
-        right.Add(self.about, 0, wx.TOP | wx.BOTTOM, gap)
-        right.Add(bottom)
-        layout = wx.BoxSizer(wx.HORIZONTAL)
-        layout.Add(self.places, 0, wx.EXPAND | wx.ALL, gap)
-        layout.Add(right, 1, wx.EXPAND | wx.ALL, gap)
-        self.SetSizer(layout)
+        layout = wx.BoxSizer(wx.VERTICAL)
+        layout.Add(self.list, 1, wx.EXPAND | wx.BOTTOM, gap)
+        layout.Add(bottom)
 
-    def _rooms(self) -> tuple[RoomTitle, ...]:
-        if self.shown == 0:
-            return EVERY_ROOM
-
-        return SHARED_ROOMS[self.shown - 1 : self.shown]
+        return layout
 
     def _fill(self) -> None:
         self.when_changed(
-            with_empty_frames_filled(self.gallery, self._rooms(), SystemRandom())
+            with_empty_frames_filled(self.gallery, self.rooms, SystemRandom())
         )
 
     def _shuffle(self) -> None:
         self.when_changed(
-            with_frames_shuffled(self.gallery, self._rooms(), SystemRandom())
+            with_frames_shuffled(self.gallery, self.rooms, SystemRandom())
         )
+
+    def _show_buttons(self) -> None:
+        enable_frame_buttons(self.frame_buttons, self.gallery, self.rooms)
+        self.list.FitInside()
+        self.Layout()
+
+
+class AllPaintingsPage(GalleryPage):
+    def __init__(
+        self,
+        parent: wx.Window,
+        when_changed: Callable[
+            [
+                WantedGallery,
+            ],
+            None,
+        ],
+    ) -> None:
+        labels = FrameLabels(fill=FILL_EVERY_ROOM, shuffle=SHUFFLE_EVERY_ROOM)
+        super().__init__(parent, labels, when_changed)
+        self.paintings = TickList(self.list, self._tick)
+        self.tick_all = wx.Button(self, label=TICK_ALL)
+        self.tick_all.MoveBeforeInTabOrder(self.frame_buttons.fill)
+        self.tick_all.Bind(
+            wx.EVT_BUTTON, lambda _: when_changed(with_every_painting(self.gallery))
+        )
+        self.buttons = [
+            self.tick_all,
+            *self.buttons,
+        ]
+        layout = wx.BoxSizer(wx.VERTICAL)
+        content = self._list_with_buttons(self.paintings)
+        layout.Add(content, 1, wx.EXPAND | wx.ALL, self.FromDIP(GAP))
+        self.SetSizer(layout)
 
     def _tick(self, key: str, is_ticked: bool) -> None:
         change = with_painting if is_ticked else without_painting
         self.when_changed(change(self.gallery, ResourceName(key)))
+
+    def start(self) -> None:
+        if not self.paintings.start():
+            self.list.SetFocus()
+
+    def show(self, form: Form) -> None:
+        self.gallery = form.gallery
+        rows = painting_rows(self.gallery)
+        self.paintings.show(rows)
+        self.tick_all.Enable(not all(row.is_ticked for row in rows))
+        self._show_buttons()
+
+
+class OtherRoomsPage(GalleryPage):
+    def __init__(
+        self,
+        parent: wx.Window,
+        when_changed: Callable[
+            [
+                WantedGallery,
+            ],
+            None,
+        ],
+    ) -> None:
+        labels = FrameLabels(fill=FILL_FRAMES, shuffle=SHUFFLE_FRAMES)
+        super().__init__(parent, labels, when_changed)
+        self.shown = 0
+        self.places = SideList(self, "Rooms", self.go_to)
+        self.places.MoveBeforeInTabOrder(self.list)
+        self.frames = FrameList(
+            self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
+        )
+        gap = self.FromDIP(GAP)
+        layout = wx.BoxSizer(wx.HORIZONTAL)
+        layout.Add(self.places, 0, wx.EXPAND | wx.ALL, gap)
+        layout.Add(self._list_with_buttons(self.frames), 1, wx.EXPAND | wx.ALL, gap)
+        self.SetSizer(layout)
+
+    @property
+    def rooms(self) -> tuple[RoomTitle, ...]:
+        return (OTHER_ROOMS[self.shown],)
 
     def _hang(self, frame: ObjectId, picture: Picture) -> None:
         self.when_changed(hung(self.gallery, frame, picture))
@@ -157,27 +219,9 @@ class PaintingPage(wx.Panel):
         self.places.SetFocus()
 
     def _show(self) -> None:
-        titles = [
-            INVENTORY,
-            *SHARED_ROOMS,
-        ]
-        self.places.show(titles, self.shown)
-        is_inventory = self.shown == 0
-        self.paintings.Show(is_inventory)
-        self.frames.Show(not is_inventory)
-        self.tick_all.Show(is_inventory)
-        self.about.SetLabel(ABOUT_THE_INVENTORY if is_inventory else ABOUT_THE_FRAMES)
-        rows = painting_rows(self.gallery)
-        if is_inventory:
-            self.paintings.show(rows)
-
-        for room in self._rooms()[: 0 if is_inventory else 1]:
-            self.frames.show(room)
-
-        self.tick_all.Enable(not all(row.is_ticked for row in rows))
-        enable_frame_buttons(self.frame_buttons, self.gallery, self._rooms())
-        self.list.FitInside()
-        self.Layout()
+        self.places.show(list(OTHER_ROOMS), self.shown)
+        self.frames.show(OTHER_ROOMS[self.shown])
+        self._show_buttons()
 
     def show(self, form: Form) -> None:
         self.gallery = form.gallery

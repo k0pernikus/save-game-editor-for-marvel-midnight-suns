@@ -2,6 +2,15 @@ from dataclasses import replace
 
 import pytest
 
+from savegame_editor.containers.kits import ObjectId
+from savegame_editor.paintings.gallery import (
+    EMPTY,
+    Frame,
+    RoomTitle,
+    opened_gallery,
+    with_painting,
+)
+from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.room_upgrades.upgrade_catalogue import read_upgrades
 from savegame_editor.room_upgrades.wanted_upgrades import (
@@ -17,6 +26,9 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.pages import PAGES, change_counts
 
+ROOMS: tuple[RoomTitle, ...] = ("War Room", "Library")
+PAINTING = read_paintings()[0]
+
 
 def _changed_form() -> Form:
     opened = opened_form({}, {}, [], [])
@@ -27,7 +39,24 @@ def _changed_form() -> Form:
     form = with_value(opened, ResourceName("credits"), 5)
     shuffled = with_shuffled_contents(with_value(form, ResourceName("artifact"), 2))
 
-    return replace(shuffled, upgrades=with_available_upgrades_of(upgrades, "Forge"))
+    frames = tuple(
+        Frame(
+            object_id=ObjectId(number),
+            room=room,
+            label="Frame",
+            aspect=1,
+            picture=EMPTY,
+        )
+        for number, room in enumerate(ROOMS)
+    )
+    gallery = with_painting(opened_gallery({}, frames), PAINTING.name)
+    hung = tuple(replace(frame, picture=PAINTING) for frame in frames)
+
+    return replace(
+        shuffled,
+        gallery=replace(gallery, frames=hung),
+        upgrades=with_available_upgrades_of(upgrades, "Forge"),
+    )
 
 
 @pytest.mark.unit
@@ -38,6 +67,9 @@ def test_each_change_is_counted_on_the_page_it_was_made_on() -> None:
         "Resources": 1,
         "Containers": 2,
         "Forge": 12,
+        "War Room": 1,
+        "Other rooms": 1,
+        "All paintings": 1,
     }
 
 
