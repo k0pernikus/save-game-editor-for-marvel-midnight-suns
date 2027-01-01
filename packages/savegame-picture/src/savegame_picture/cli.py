@@ -88,9 +88,7 @@ def _demo_window(form: Form) -> EditorWindow:
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
     window.editing.show_save(OPENED.title, form, PROGRESS)
-    window.editing.show_progress(
-        form, "Your original save stays as it is.", is_busy=False, can_undo=False
-    )
+    window.editing.show_progress(form, "", is_busy=False, can_undo=False)
     window.SetPosition(OFF_SCREEN)
     window.ShowWithoutActivating()
 

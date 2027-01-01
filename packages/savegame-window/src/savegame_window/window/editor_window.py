@@ -79,7 +79,6 @@ WINDOW_HEIGHT = 740
 SMALLEST_WIDTH = 1240
 SMALLEST_HEIGHT = 420
 RESIZING_ENDS_AFTER = 250
-ORIGINAL_IS_SAFE = "Your original save stays as it is."
 SAVED = "Saved. Load this save from the game's menu."
 DIGITS = "1234567890"
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
@@ -238,7 +237,7 @@ class EditorWindow(wx.Frame):
         if opened is not NO_SAVE_OPEN and opened.source.path == self.last_copy:
             return SAVED
 
-        return ORIGINAL_IS_SAFE
+        return ""
 
     def _show_progress(self) -> None:
         self.saves.Enable(not self.is_busy)
