@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
 from savegame_editor.containers.roster import HERO_LABELS
+from savegame_editor.decks.card_stock import card_stocks
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.wanted_changes import ContainerContents
@@ -84,6 +85,18 @@ def _deck_changes(wanted: WantedDeck) -> Iterator[Change]:
             before=_card_text(spare),
             after=f"{_card_text(spare)}, upgraded",
         )
+
+
+def _stock_changes(wanted: WantedDeck) -> Iterator[Change]:
+    hero = HERO_LABELS[wanted.recorded.hero]
+    for stock in card_stocks(wanted):
+        if stock.card in wanted.changed_stock:
+            lost = ", ".join(stock.lost_modifications)
+            yield Change(
+                what=f"{hero}, copies of {stock.card.title}",
+                before=str(stock.recorded),
+                after=f"{stock.amount}, without {lost}" if lost else str(stock.amount),
+            )
 
 
 def _points(stats: HeroStats) -> str:
@@ -212,6 +225,7 @@ def change_list(form: Form) -> tuple[Change, ...]:
         ),
         *_content_changes(wanted.contents),
         *(change for deck in wanted.decks for change in _deck_changes(deck)),
+        *(change for deck in wanted.decks for change in _stock_changes(deck)),
         *(change for hero in wanted.stats for change in _stat_changes(hero)),
         *_wardrobe_changes(wanted.wardrobe),
         *_upgrade_changes(wanted.upgrades),

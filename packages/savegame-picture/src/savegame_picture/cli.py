@@ -27,6 +27,7 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.progress import Progress
 from savegame_window.window.battle_page import BattlePage
+from savegame_window.window.card_page import CardPage
 from savegame_window.window.clothes_page import ClothesPage
 from savegame_window.window.edit_pane import Steps
 from savegame_window.window.editor_window import TITLE, EditorWindow
@@ -36,9 +37,9 @@ OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
 FIRST_TAB = 2
 HEROES_TAB = 7
-CLOTHES_TAB = 8
-PAINTINGS_TAB = 9
-OWN_ROOM_TAB = 10
+CLOTHES_TAB = 9
+PAINTINGS_TAB = 10
+OWN_ROOM_TAB = 11
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
@@ -100,7 +101,7 @@ def _demo_window(form: Form) -> EditorWindow:
 def _tab_list(window: EditorWindow, tab: int) -> wx.ScrolledWindow:
     window.editing.show_page(tab)
     match window.editing.pages[tab]:
-        case ClothesPage() | BattlePage():
+        case ClothesPage() | BattlePage() | CardPage():
             raise PictureError("the lists of this page scroll on their own")
         case page:
             return page.list

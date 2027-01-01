@@ -13,6 +13,9 @@ UPGRADE_DECK = "Upgrade th&is deck"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 STATS = "S&tats"
 UNLOCK = "Unloc&k"
+AMOUNT = "&Amount"
+ONLY_MISSING = "Only &missing"
+UPGRADED_EFFECTS = "Upgraded e&ffects"
 ONLY_LOCKED = "Only &locked"
 TAKE = "&Take into your hand"
 DISCARD = "D&iscard"
@@ -63,6 +66,11 @@ ON_THE_HEROES_TAB = (
 ON_THE_CLOTHES_TAB = (
     UNLOCK,
     ONLY_LOCKED,
+)
+ON_THE_CARD_PAGE = (
+    AMOUNT,
+    ONLY_MISSING,
+    UPGRADED_EFFECTS,
 )
 ON_THE_BATTLE_PAGE = (
     TAKE,

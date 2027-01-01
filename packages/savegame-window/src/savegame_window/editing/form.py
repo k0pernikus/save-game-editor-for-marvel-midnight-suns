@@ -118,6 +118,10 @@ def with_deck(form: Form, wanted: WantedDeck) -> Form:
     )
 
 
+def with_decks(form: Form, wanted: tuple[WantedDeck, ...]) -> Form:
+    return replace(form, decks=wanted)
+
+
 def with_stats(form: Form, wanted: WantedStats) -> Form:
     return replace(
         form,

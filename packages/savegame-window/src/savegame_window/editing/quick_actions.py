@@ -2,6 +2,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from random import Random
 
+from savegame_editor.decks.card_stock import with_every_card
 from savegame_editor.decks.wanted_deck import with_random_modifications
 from savegame_editor.hero_stats.stat_rules import (
     HIGHEST_LEVEL,
@@ -111,6 +112,10 @@ def _with_modifications(form: Form, options: Options) -> Form:
             with_random_modifications(deck, options.random) for deck in form.decks
         ),
     )
+
+
+def _with_all_cards(form: Form, _: Options) -> Form:
+    return replace(form, decks=tuple(with_every_card(deck) for deck in form.decks))
 
 
 def _with_highest_level(form: Form, _: Options) -> Form:
@@ -272,6 +277,13 @@ ON_THEIR_OWN = ActionGroup(
             unit="hero",
             apply=_with_highest_level,
             note="makes the game much easier",
+        ),
+        QuickAction(
+            title="Grant all cards",
+            verb="Grant",
+            unit="card",
+            apply=_with_all_cards,
+            note="no Legendary ones, makes the game very easy",
         ),
     ),
 )

@@ -28,6 +28,7 @@ from savegame_window.editing.form import (
     opened_form,
     with_clothes,
     with_deck,
+    with_decks,
     with_every_deck_upgraded,
     with_hand,
     with_rooms,
@@ -139,6 +140,7 @@ class EditorWindow(wx.Frame):
                 edit=self._edit,
                 enable=self._enable,
                 change_deck=self._change_deck,
+                change_decks=self._change_decks,
                 change_stats=self._change_stats,
                 change_gallery=self._change_gallery,
                 change_upgrades=self._change_upgrades,
@@ -380,10 +382,14 @@ class EditorWindow(wx.Frame):
         self._take_step(form, field)
         with focus_kept(self.editing.start):
             self.editing.heroes.show(form)
+            self.editing.cards.show(form)
             self._show_progress()
 
     def _change_deck(self, wanted: WantedDeck) -> None:
         self._show_decks(with_deck(self.form, wanted))
+
+    def _change_decks(self, wanted: tuple[WantedDeck, ...]) -> None:
+        self._show_decks(with_decks(self.form, wanted))
 
     def _change_stats(self, wanted: WantedStats) -> None:
         shown = next(

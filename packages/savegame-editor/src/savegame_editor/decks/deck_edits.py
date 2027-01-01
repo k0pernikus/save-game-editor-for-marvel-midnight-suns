@@ -44,6 +44,7 @@ from savegame_editor.unreal_format.changed_map import (
     without_entries,
 )
 from savegame_editor.unreal_format.property_bytes import (
+    flag_property,
     number_property,
     object_property,
     objects_property,
@@ -60,9 +61,16 @@ class Held:
 
 
 @dataclass(frozen=True, slots=True)
+class NewSpare:
+    object_id: ObjectId
+    card: Card
+
+
+@dataclass(frozen=True, slots=True)
 class PlacedDeck:
     wanted: WantedDeck
     held: tuple[Held, ...]
+    new_spares: tuple[NewSpare, ...]
 
 
 def _new_object(
@@ -91,6 +99,9 @@ def _placed(wanted: WantedDeck, new_ids: Iterator[ObjectId]) -> PlacedDeck:
             )
             for owned in wanted.cards
         ),
+        new_spares=tuple(
+            NewSpare(object_id=next(new_ids), card=card) for card in wanted.new_spares
+        ),
     )
 
 
@@ -114,9 +125,9 @@ def _hero_fields(
         if held.object_id != recorded.cards[place].object_id
     }
     found = {
-        path_bytes(held.owned.card.ability): FOUND
-        for held in deck.held
-        if held.owned.card.ability not in recorded.found
+        path_bytes(card.ability): FOUND
+        for card in (*deck.wanted.plain_cards, *deck.wanted.new_spares)
+        if card.ability not in recorded.found
     }
     fields = {
         EQUIPPED_FIELD: slots,
@@ -179,7 +190,7 @@ def _earlier(held: Held, wanted: WantedDeck) -> OwnedCard:
 
 
 def _left(deck: PlacedDeck) -> list[OwnedCard]:
-    held = {held.object_id for held in deck.held}
+    held = {held.object_id for held in deck.held} | deck.wanted.removed
 
     return [
         owned for owned in deck.wanted.recorded.cards if owned.object_id not in held
@@ -211,12 +222,22 @@ def _collection_fields(
         for deck in decks
         for owned in _left(deck)
     }
-    joined = tuple(id_property(number) for deck in decks for number in _joined(deck))
-    if not left and not joined:
+    added = {
+        id_property(spare.object_id): path_bytes(spare.card.gear)
+        for deck in decks
+        for spare in deck.new_spares
+    }
+    gone = tuple(
+        id_property(number)
+        for deck in decks
+        for number in (*_joined(deck), *sorted(deck.wanted.removed))
+    )
+    listed = left | added
+    if not listed and not gone:
         return {}
 
     current = changed_map_in(history, version.fields, COLLECTION_FIELD, BY_ID)
-    changed = with_entries(without_entries(current, joined), left)
+    changed = with_entries(without_entries(current, gone), listed)
     if version.item.previous_version == NO_PREVIOUS_VERSION:
         changed = replace(changed, removed=())
 
@@ -225,12 +246,24 @@ def _collection_fields(
     }
 
 
-def _new_objects(decks: Sequence[PlacedDeck], chance: Random) -> list[NewObject]:
-    return [
+def _new_objects(
+    decks: Sequence[PlacedDeck], collection: ObjectId, chance: Random
+) -> list[NewObject]:
+    held = [
         _new_object(held.owned.card, held.object_id, deck.wanted.recorded.owner, chance)
         for deck in decks
         for held in deck.held
         if held.owned.object_id is NEW_CARD
+    ]
+    spare = [
+        _new_object(spare.card, spare.object_id, collection, chance)
+        for deck in decks
+        for spare in deck.new_spares
+    ]
+
+    return [
+        *held,
+        *spare,
     ]
 
 
@@ -287,6 +320,15 @@ def _one_deck_edits(
             _rest_fields(owned, deck, collection),
         )
 
+    for number in sorted(deck.wanted.removed):
+        edits += field_edits(
+            history,
+            versions[number],
+            {
+                "bRemoved": flag_property("bRemoved"),
+            },
+        )
+
     return edits
 
 
@@ -313,7 +355,7 @@ def with_decks(history: bytes, wanted: Sequence[WantedDeck], chance: Random) -> 
     place = placement(history)
     new_ids = map(ObjectId, count(place.next_id.number))
     decks = [_placed(deck, new_ids) for deck in changed]
-    new = _new_objects(decks, chance)
+    new = _new_objects(decks, inventory_id(history), chance)
     grown = applied(history, added_object_edits(history, place, new))
 
     return applied(grown, _deck_edits(grown, decks))

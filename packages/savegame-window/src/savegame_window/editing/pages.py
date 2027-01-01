@@ -9,6 +9,7 @@ from savegame_window.editing.form import Form, changes
 
 QUICK_ACTIONS = "Quick actions"
 HEROES = "Decks and stats"
+CARDS = "Card inventory"
 CLOTHES = "Clothes"
 BATTLE_HAND = "Battle hand"
 PAINTINGS = "Paintings"
@@ -24,7 +25,7 @@ class PageGroup:
 PAGE_GROUPS = (
     PageGroup(title=WITHOUT_TITLE, pages=(QUICK_ACTIONS, BATTLE_HAND)),
     PageGroup(title="Items", pages=tuple(category.title for category in CATEGORIES)),
-    PageGroup(title="Heroes", pages=(HEROES, CLOTHES)),
+    PageGroup(title="Heroes", pages=(HEROES, CARDS, CLOTHES)),
     PageGroup(title="Abbey", pages=(PAINTINGS, *ROOMS)),
 )
 PAGES = tuple(page for group in PAGE_GROUPS for page in group.pages)
@@ -52,7 +53,8 @@ def change_counts(form: Form) -> Mapping[str, int]:
     if wanted.contents == "shuffled":
         amounts[CONTAINERS.title] += 1
 
-    cards = sum(deck.change_count for deck in wanted.decks)
+    stock = sum(len(deck.changed_stock) for deck in wanted.decks)
+    cards = sum(deck.change_count for deck in wanted.decks) - stock
     stats = sum(hero.change_count for hero in wanted.stats)
     worn = len(wanted.wardrobe.changed_garments)
 
@@ -60,6 +62,7 @@ def change_counts(form: Form) -> Mapping[str, int]:
         QUICK_ACTIONS: 0,
         **amounts,
         HEROES: cards + stats + worn,
+        CARDS: stock,
         CLOTHES: len(wanted.wardrobe.gained),
         BATTLE_HAND: 0 if wanted.hand is NO_BATTLE else wanted.hand.change_count,
         PAINTINGS: wanted.gallery.change_count,

@@ -25,6 +25,7 @@ from savegame_window.editing.pages import BATTLE_HAND, PAGES, change_counts
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import AmountPage
 from savegame_window.window.battle_page import BattlePage
+from savegame_window.window.card_page import CardPage
 from savegame_window.window.clothes_page import ClothesPage
 from savegame_window.window.container_page import ContainerPage
 from savegame_window.window.focus import can_be_used
@@ -59,6 +60,12 @@ class EditActions:
     change_deck: Callable[
         [
             WantedDeck,
+        ],
+        None,
+    ]
+    change_decks: Callable[
+        [
+            tuple[WantedDeck, ...],
         ],
         None,
     ]
@@ -166,6 +173,7 @@ class EditPane(wx.Panel):
                 upgrade_every_deck=actions.upgrade_every_deck,
             ),
         )
+        self.cards = CardPage(self.book, actions.change_decks)
         self.clothes = ClothesPage(self.book, actions.change_wardrobe)
         self.battle = BattlePage(self.book, actions.change_hand)
         rooms = self._add_rooms(actions)
@@ -179,6 +187,7 @@ class EditPane(wx.Panel):
             self.battle,
             *self.amount_pages,
             self.heroes,
+            self.cards,
             self.clothes,
             self.paintings,
             *rooms,
@@ -215,6 +224,8 @@ class EditPane(wx.Panel):
             self.heroes.upgrade_every_deck,
             self.clothes.unlock,
             self.clothes.only_locked,
+            self.cards.only_missing,
+            self.cards.upgraded,
             self.quick.rewards,
         ]
         self.bottom_buttons = (
@@ -319,8 +330,9 @@ class EditPane(wx.Panel):
         usable[-1].SetFocus()
 
     def find(self) -> None:
-        if self.book.GetCurrentPage() == self.clothes:
-            self.clothes.find()
+        for page in (self.cards, self.clothes):
+            if self.book.GetCurrentPage() == page:
+                page.find()
 
     def button_letters(self) -> set[str]:
         return {letter(button.GetLabel()) for button in self.buttons}

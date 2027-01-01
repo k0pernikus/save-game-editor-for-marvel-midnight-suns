@@ -1,6 +1,7 @@
 from dataclasses import dataclass, replace
 from random import Random
 
+from savegame_editor.containers.kits import ObjectId
 from savegame_editor.decks.card_catalogue import Card, Modification
 from savegame_editor.decks.owned_decks import (
     NEW_CARD,
@@ -15,6 +16,8 @@ class WantedDeck:
     recorded: Deck
     cards: tuple[OwnedCard, ...]
     is_rest_upgraded: bool = False
+    new_spares: tuple[Card, ...] = ()
+    removed: frozenset[ObjectId] = frozenset()
 
     @property
     def changed_places(self) -> tuple[int, ...]:
@@ -26,7 +29,7 @@ class WantedDeck:
 
     @property
     def rest(self) -> tuple[OwnedCard, ...]:
-        held = {owned.object_id for owned in self.cards}
+        held = {owned.object_id for owned in self.cards} | self.removed
 
         return tuple(
             owned
@@ -42,8 +45,18 @@ class WantedDeck:
         return tuple(owned for owned in self.rest if not owned.is_upgraded)
 
     @property
+    def changed_stock(self) -> frozenset[Card]:
+        recorded = (*self.recorded.cards, *self.recorded.spares)
+
+        return frozenset(self.new_spares).union(
+            owned.card for owned in recorded if owned.object_id in self.removed
+        )
+
+    @property
     def change_count(self) -> int:
-        return len(self.changed_places) + len(self.upgraded_rest)
+        cards = len(self.changed_places) + len(self.upgraded_rest)
+
+        return cards + len(self.changed_stock)
 
     @property
     def is_fully_upgraded(self) -> bool:
@@ -89,7 +102,7 @@ def with_card(wanted: WantedDeck, place: int, card: Card) -> WantedDeck:
         return wanted
 
     recorded = wanted.recorded
-    in_use = {held.object_id for held in wanted.cards}
+    in_use = {held.object_id for held in wanted.cards} | wanted.removed
     stock = [
         owned
         for owned in (recorded.cards[place], *recorded.cards, *recorded.spares)
@@ -104,7 +117,14 @@ def with_card(wanted: WantedDeck, place: int, card: Card) -> WantedDeck:
         default=_new_card(card),
     )
 
-    return _with_place(wanted, place, _taken(wanted, best))
+    taken = _with_place(wanted, place, _taken(wanted, best))
+    if best.object_id is not NEW_CARD or card not in wanted.new_spares:
+        return taken
+
+    first = wanted.new_spares.index(card)
+    left = (*wanted.new_spares[:first], *wanted.new_spares[first + 1 :])
+
+    return replace(taken, new_spares=left)
 
 
 def with_upgrade(wanted: WantedDeck, place: int, *, is_upgraded: bool) -> WantedDeck:
