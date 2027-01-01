@@ -11,6 +11,18 @@ from savegame_editor.inventory.object_table import InventoryError
 
 type Kind = Literal["Suit", "Color", "Casual", "Swimwear", "Headgear", "Headgear color"]
 type Source = Literal["Findable", "Earned", "DLC", "Story"]
+type Task = Literal[
+    "", "2K account", "Research", "Balance", "Quest", "Collection", "Legendary"
+]
+TASKS: Mapping[str, Task] = {
+    "": "",
+    "2K account": "2K account",
+    "Research": "Research",
+    "Balance": "Balance",
+    "Quest": "Quest",
+    "Collection": "Collection",
+    "Legendary": "Legendary",
+}
 KINDS: Mapping[str, Kind] = {
     "Suit": "Suit",
     "Color": "Color",
@@ -50,6 +62,7 @@ class Piece:
     colors: tuple[AssetPath, ...] = ()
     costs_gloss: bool = False
     how: str = ""
+    task: Task = ""
 
     @property
     def is_nothing(self) -> bool:
@@ -90,6 +103,7 @@ def _piece(entry: object) -> Piece:
             "colors": list(colors),
             "costs_gloss": bool(costs_gloss),
             "how": str(how),
+            "task": str(task),
         }:
             return Piece(
                 hero=HeroName(hero),
@@ -105,6 +119,7 @@ def _piece(entry: object) -> Piece:
                 colors=_paths(colors),
                 costs_gloss=costs_gloss,
                 how=how,
+                task=TASKS[task],
             )
         case _:
             raise InventoryError("the list of clothes has a damaged entry")

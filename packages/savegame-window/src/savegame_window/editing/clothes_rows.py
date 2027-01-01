@@ -22,6 +22,12 @@ class ClothesRow:
 
 
 def _kind(wanted: WantedWardrobe, piece: Piece) -> str:
+    if piece.task:
+        return f"{piece.kind}, {piece.task}"
+
+    if piece.kind == "Suit" and piece.source == "DLC":
+        return "Suit, DLC"
+
     suits = [suit.title for suit in wanted.pieces if suit.path in piece.suits]
     if piece.kind != "Color" or not suits:
         return piece.kind

@@ -151,7 +151,7 @@ def _is_in(piece: Piece, group: Group) -> bool:
         case "Everything":
             return True
         case "No challenges":
-            return not piece.how
+            return not piece.task
         case "Colors":
             return piece.kind in {
                 "Color",
