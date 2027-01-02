@@ -15,6 +15,7 @@ class BattleCard:
     object_id: ObjectId
     title: str
     owner: str
+    modification: str = ""
     effect: str = ""
     heroism_cost: str = ""
     heroism_gain: str = ""

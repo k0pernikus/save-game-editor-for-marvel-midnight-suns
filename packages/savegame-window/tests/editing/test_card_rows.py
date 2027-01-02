@@ -62,6 +62,15 @@ def test_every_card_of_the_hero_is_listed_with_its_amounts() -> None:
 
 
 @pytest.mark.unit
+def test_a_card_names_the_modifications_of_its_copies() -> None:
+    (blade,) = card_inventory((_deck(),), CardFilter())
+
+    rows = {row.stock.card.title: row.texts[4] for row in blade.rows}
+    assert rows["Reaper"] == CARDS["Reaper"].modifications[0].title
+    assert rows["Stake"] == ""
+
+
+@pytest.mark.unit
 def test_a_search_looks_into_the_effects() -> None:
     assert _titles(_deck(), CardFilter(text="LIFESTEAL")) == [
         "Stake",

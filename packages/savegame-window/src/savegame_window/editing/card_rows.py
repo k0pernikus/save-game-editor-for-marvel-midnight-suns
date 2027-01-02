@@ -6,6 +6,7 @@ from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.card_catalogue import CardEffect
 from savegame_editor.decks.card_stock import CardStock, card_stocks
 from savegame_editor.decks.wanted_deck import WantedDeck
+from savegame_window.editing.card_line import card_line
 from savegame_window.editing.card_menu import marked_title
 
 CHALLENGE_REWARD = "Reward of the hero's own challenge."
@@ -55,6 +56,7 @@ class CardRow:
             kind,
             _amount_text(stock),
             _in_deck_text(stock),
+            ", ".join(dict.fromkeys(stock.modifications)),
             self.effect.text,
             str(self.effect.heroism_cost),
             str(self.effect.heroism_gain),
@@ -62,10 +64,11 @@ class CardRow:
 
     @property
     def about(self) -> str:
+        line = card_line(marked_title(self.stock.card), self.effect)
         if self.stock.card.is_legendary and not self.stock.is_found:
-            return f"{self.effect.text} {CHALLENGE_REWARD}"
+            return f"{line} {CHALLENGE_REWARD}"
 
-        return self.effect.text
+        return line
 
 
 @dataclass(frozen=True, slots=True)

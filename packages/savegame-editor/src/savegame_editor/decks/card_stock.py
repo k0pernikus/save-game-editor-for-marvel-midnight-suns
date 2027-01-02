@@ -17,6 +17,7 @@ class CardStock:
     removed: tuple[OwnedCard, ...]
     is_found: bool
     was_found: bool
+    modifications: tuple[str, ...] = ()
 
     @property
     def amount(self) -> int:
@@ -40,17 +41,23 @@ def stock_of(wanted: WantedDeck, card: Card) -> CardStock:
     in_deck = [held for held in wanted.cards if held.card == card]
     added = wanted.new_spares.count(card)
     was_found = card.ability in wanted.recorded.found
+    spares = tuple(owned for owned in wanted.rest if owned.card == card)
     is_new = added > 0 or any(held.object_id is NEW_CARD for held in in_deck)
 
     return CardStock(
         card=card,
         recorded=len(before),
         in_deck=len(in_deck),
-        spares=tuple(owned for owned in wanted.rest if owned.card == card),
+        spares=spares,
         added=added,
         removed=tuple(owned for owned in before if owned.object_id in wanted.removed),
         is_found=was_found or is_new,
         was_found=was_found,
+        modifications=tuple(
+            owned.modification.title
+            for owned in (*in_deck, *spares)
+            if owned.is_modified
+        ),
     )
 
 

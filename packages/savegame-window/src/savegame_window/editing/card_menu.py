@@ -11,6 +11,7 @@ from savegame_editor.decks.card_catalogue import (
 )
 from savegame_editor.decks.deck_rules import FITS, Verdict, verdict
 from savegame_editor.decks.wanted_deck import WantedDeck
+from savegame_window.editing.card_line import card_line
 
 MARKS: Mapping[CardSide, str] = {
     "Light": "☼ ",
@@ -42,6 +43,10 @@ class CardOption:
             return self.title
 
         return f"{self.title} ({self.verdict})"
+
+    @property
+    def line(self) -> str:
+        return card_line(self.label, self.card.plain)
 
 
 @dataclass(frozen=True, slots=True)

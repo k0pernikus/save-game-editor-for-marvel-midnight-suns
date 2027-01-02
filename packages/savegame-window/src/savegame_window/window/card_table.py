@@ -9,17 +9,14 @@ from savegame_window.window.hand_cursors import closed_hand, open_hand
 DRAGGED_CARDS = "savegame-editor-battle-cards"
 EFFECT = "Effect"
 NARROWEST_EFFECT = 200
+LOWEST = 60
 WIDTHS = {
-    "Card": 175,
-    "Hero": 185,
+    "Card": 165,
+    "Hero": 155,
+    "Modification": 160,
     EFFECT: NARROWEST_EFFECT,
     "Heroism cost": 90,
     "Heroism gain": 90,
-}
-NARROW = {
-    "Card": 140,
-    "Hero": 120,
-    EFFECT: NARROWEST_EFFECT,
 }
 SEND_KEYS: Mapping[int, Pile] = {
     wx.WXK_UP: "Hand",
@@ -89,18 +86,16 @@ class CardTable(wx.ListCtrl):
         parent: wx.Window,
         pile: Pile,
         actions: TableActions,
-        *,
-        is_narrow: bool,
     ) -> None:
         super().__init__(parent, style=wx.LC_REPORT)
-        self.widths = NARROW if is_narrow else WIDTHS
         self.pile: Pile = pile
         self.actions = actions
         self.cards: tuple[BattleCard, ...] = ()
         self.open_hand = open_hand(self)
         self.closed_hand = closed_hand(self)
         self.SetName(pile)
-        for title, width in self.widths.items():
+        self.SetMinSize(self.FromDIP(wx.Size(-1, LOWEST)))
+        for title, width in WIDTHS.items():
             self.AppendColumn(title, width=self.FromDIP(width))
 
         self.Bind(wx.EVT_SIZE, self._fit_effects)
@@ -159,10 +154,10 @@ class CardTable(wx.ListCtrl):
 
     def _fit_effects(self, event: wx.SizeEvent) -> None:
         event.Skip()
-        others = sum(width for title, width in self.widths.items() if title != EFFECT)
+        others = sum(width for title, width in WIDTHS.items() if title != EFFECT)
         room = self.GetClientSize()
         width = max(room.width - self.FromDIP(others), self.FromDIP(NARROWEST_EFFECT))
-        self.SetColumnWidth(list(self.widths).index(EFFECT), width)
+        self.SetColumnWidth(list(WIDTHS).index(EFFECT), width)
 
     @property
     def picked(self) -> list[BattleCard]:
@@ -192,14 +187,16 @@ class CardTable(wx.ListCtrl):
         self.Freeze()
         self.DeleteAllItems()
         for card in cards:
-            texts = [
-                card.title,
-                card.owner,
-                card.effect,
-                card.heroism_cost,
-                card.heroism_gain,
-            ]
-            self.Append(texts[: len(self.widths)])
+            self.Append(
+                [
+                    card.title,
+                    card.owner,
+                    card.modification,
+                    card.effect,
+                    card.heroism_cost,
+                    card.heroism_gain,
+                ]
+            )
 
         if cards and place != wx.NOT_FOUND:
             self.Focus(min(place, len(cards) - 1))

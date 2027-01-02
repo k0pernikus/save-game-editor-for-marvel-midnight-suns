@@ -9,10 +9,11 @@ from savegame_window.editing.card_rows import CardRow, HeroCards
 NARROWEST_EFFECT = 200
 EFFECT = "Effect"
 WIDTHS = {
-    "Card": 230,
+    "Card": 205,
     "Type": 75,
     "Amount": 85,
     "In deck": 60,
+    "Modification": 160,
     EFFECT: NARROWEST_EFFECT,
     "Heroism cost": 90,
     "Heroism gain": 90,

@@ -20,6 +20,7 @@ from savegame_editor.battle.hero_combos import (
     possible_combos,
 )
 from savegame_editor.combat_items.equipment import WantedEquipment
+from savegame_window.editing.card_line import battle_card_line, special_card_line
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import (
     ADD_SPECIAL,
@@ -33,6 +34,7 @@ from savegame_window.window.card_table import CardTable, TableActions
 from savegame_window.window.equipment_panel import EquipmentPanel
 from savegame_window.window.fight_panel import FightPanel
 from savegame_window.window.headings import section_heading
+from savegame_window.window.lazy_choice import LazyChoice, Offer
 
 GAP = 8
 LINES_HEIGHT = 32
@@ -44,7 +46,6 @@ HEIGHTS: Mapping[Pile, int] = {
     "Played / Discarded": 3,
     "Exhausted": 3,
 }
-SIDE_BY_SIDE: tuple[Pile, ...] = ("Played / Discarded", "Exhausted")
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,7 +58,7 @@ def _effect_of(picked: Sequence[BattleCard]) -> str:
     if len(picked) != 1:
         return ""
 
-    return f"{picked[0].title}: {picked[0].effect}"
+    return battle_card_line(picked[0])
 
 
 def _title(hand: WantedHand, pile: Pile) -> str:
@@ -93,7 +94,8 @@ class BattlePage(wx.Panel):
         self.dragged: Pile = "Hand"
         self.fight = FightPanel(self, self._change_values)
         self.equipment = EquipmentPanel(self, when_equipped, is_upright=True)
-        self.special = wx.Choice(self)
+        self.special = LazyChoice(self, self._offer_special, self._pick_special)
+        self.picked_special = 0
         self.special.SetName("Special card")
         self.add = wx.Button(self, label=ADD_SPECIAL)
         self.add.Bind(wx.EVT_BUTTON, lambda _: self._add_special())
@@ -132,7 +134,7 @@ class BattlePage(wx.Panel):
             take=lambda: self._send(self.dragged, pile),
         )
 
-        return CardTable(self, pile, actions, is_narrow=pile in SIDE_BY_SIDE)
+        return CardTable(self, pile, actions)
 
     def _button(self, label: str, target: Pile, key: str) -> wx.Button:
         button = wx.Button(self, label=label)
@@ -153,16 +155,13 @@ class BattlePage(wx.Panel):
         fight.Add(self.equipment, 0, wx.EXPAND)
         layout.Add(fight, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
         layout.Add(top, 0, wx.EXPAND | wx.LEFT | wx.BOTTOM, gap)
-        last = wx.BoxSizer(wx.HORIZONTAL)
         for pile, section in self.sections.items():
             part = wx.BoxSizer(wx.VERTICAL)
             part.Add(section.title, 0, wx.EXPAND | wx.BOTTOM, gap // 2)
             part.Add(section.table, 1, wx.EXPAND)
             sides = wx.EXPAND | wx.LEFT | wx.BOTTOM
-            row = last if pile in SIDE_BY_SIDE else layout
-            row.Add(part, HEIGHTS[pile], sides, gap)
+            layout.Add(part, HEIGHTS[pile], sides, gap)
 
-        layout.Add(last, HEIGHTS["Played / Discarded"], wx.EXPAND)
         below = wx.BoxSizer(wx.HORIZONTAL)
         for button in self.senders.values():
             below.Add(button, 0, middle | wx.RIGHT, gap)
@@ -196,8 +195,22 @@ class BattlePage(wx.Panel):
 
     def _add_special(self) -> None:
         if self.hand is not NO_BATTLE:
-            picked = self.hand.offered[self.special.GetSelection()]
+            picked = self.hand.offered[self.picked_special]
             self.when_changed(with_special_card(self.hand, picked), A_STEP_OF_ITS_OWN)
+
+    def _offer_special(self) -> Offer:
+        if self.hand is NO_BATTLE:
+            return Offer(labels=[], selected=wx.NOT_FOUND)
+
+        cards = self.hand.offered
+
+        return Offer(
+            labels=[special_card_line(card) for card in cards],
+            selected=self.picked_special,
+        )
+
+    def _pick_special(self, number: int) -> None:
+        self.picked_special = number
 
     def _change_values(self, values: WantedValues, field: str) -> None:
         if self.hand is not NO_BATTLE:
@@ -258,15 +271,8 @@ class BattlePage(wx.Panel):
     def start(self) -> None:
         self.sections["Hand"].table.start()
 
-    def _show_offered(self, hand: WantedHand) -> None:
-        labels = [
-            f"{card.title} ({card.owner}): {card.effect}" for card in hand.offered
-        ]
-        if labels != self.special.GetStrings():
-            self.special.Set(labels)
-            self.special.SetSelection(0)
-
     def show(self, form: Form) -> None:
+        earlier = self.hand
         self.hand = form.hand
         hand = form.hand
         if hand is NO_BATTLE:
@@ -277,7 +283,10 @@ class BattlePage(wx.Panel):
 
         self.fight.show(hand.values)
         self.equipment.show(form.equipment)
-        self._show_offered(hand)
+        if earlier is NO_BATTLE or earlier.offered != hand.offered:
+            self.picked_special = 0
+
+        self.special.show(special_card_line(hand.offered[self.picked_special]))
         for pile, section in self.sections.items():
             section.title.SetLabel(_title(hand, pile))
             section.table.show(hand.cards_in(pile))

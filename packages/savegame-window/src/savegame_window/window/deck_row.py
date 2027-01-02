@@ -14,6 +14,7 @@ from savegame_editor.decks.wanted_deck import (
     with_upgrade,
 )
 from savegame_window.editing.card_menu import CardGroup, marked_title
+from savegame_window.window.drawing import set_text
 
 CARD_WIDTH = 165
 ARROW_SIZE = 16
@@ -62,6 +63,7 @@ class DeckRow:
         self.place = place
         self.actions = actions
         self.card = wx.Button(parent, label=" ", style=wx.BU_LEFT)
+        self.card.SetToolTip("Pick another card.")
         self.card.SetBitmap(_arrow(self.card), wx.RIGHT)
         self.kind = wx.StaticText(parent)
         self.upgraded = wx.CheckBox(parent, label="")
@@ -95,25 +97,27 @@ class DeckRow:
 
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
-        self.card.SetLabel(_shown(marked_title(held.card)))
-        self.card.SetToolTip("Pick another card.")
-        self.kind.SetLabel(held.card.kind)
+        set_text(self.card, _shown(marked_title(held.card)))
+        set_text(self.kind, held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)
         self.upgraded.SetToolTip(held.card.bonus or WITHOUT_BONUS_TEXT)
-        self.modification.Set(
-            [
-                held.modification.title,
-            ]
-        )
-        self.modification.SetSelection(0)
+        title = held.modification.title
+        if self.is_filled or self.modification.GetStringSelection() != title:
+            self.modification.Set(
+                [
+                    title,
+                ]
+            )
+            self.modification.SetSelection(0)
+
         self.is_filled = False
         if not FILLS_SLOWLY or self.modification.HasFocus():
             self._fill()
 
     def describe(self, wanted: WantedDeck, width: int) -> None:
         held = wanted.cards[self.place]
-        self.cost.SetLabel(str(held.heroism_cost))
-        self.gain.SetLabel(str(held.heroism_gain))
+        set_text(self.cost, str(held.heroism_cost))
+        set_text(self.gain, str(held.heroism_gain))
         text = held.effect_text
         if (text, width) == self.described:
             return
@@ -156,7 +160,7 @@ class DeckRow:
     def _submenu(self, group: CardGroup) -> wx.Menu:
         menu = wx.Menu()
         for option in group.options:
-            item = menu.AppendCheckItem(wx.ID_ANY, _shown(option.label))
+            item = menu.AppendCheckItem(wx.ID_ANY, _shown(option.line))
             item.Check(option.is_in_place)
             item.Enable(option.verdict is FITS)
             menu.Bind(wx.EVT_MENU, lambda _, card=option.card: self._pick(card), item)

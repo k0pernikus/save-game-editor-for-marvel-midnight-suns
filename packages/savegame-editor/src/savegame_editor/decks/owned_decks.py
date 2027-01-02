@@ -45,6 +45,13 @@ class OwnedCard:
         return self.modification != NO_MODIFICATION
 
     @property
+    def special_effect(self) -> str:
+        if not self.is_modified:
+            return ""
+
+        return self.modification.title
+
+    @property
     def effect(self) -> CardEffect:
         if self.is_upgraded:
             return self.card.upgraded

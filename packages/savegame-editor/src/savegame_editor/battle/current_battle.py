@@ -67,6 +67,7 @@ def _hero_card(number: ObjectId, owned: OwnedCard) -> BattleCard:
         object_id=number,
         title=owned.card.title,
         owner=HERO_LABELS[owned.card.hero],
+        modification=owned.special_effect,
         effect=owned.effect_text,
         heroism_cost=str(owned.heroism_cost),
         heroism_gain=str(owned.heroism_gain),
