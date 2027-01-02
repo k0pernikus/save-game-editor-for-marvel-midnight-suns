@@ -71,6 +71,10 @@ class PageList(wx.TreeCtrl):
         return self.next_page(following, step)
 
     def _refuse_unusable(self, event: wx.TreeEvent) -> None:
+        is_gone = not self
+        if is_gone:
+            return
+
         item = event.GetItem()
         if item in self.headings:
             event.Veto()

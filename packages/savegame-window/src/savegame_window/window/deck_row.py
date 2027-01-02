@@ -14,7 +14,7 @@ from savegame_editor.decks.wanted_deck import (
     with_upgrade,
 )
 from savegame_window.editing.card_menu import CardGroup, marked_title
-from savegame_window.window.drawing import set_text
+from savegame_window.window.drawing import set_text, wrapped
 
 CARD_WIDTH = 165
 ARROW_SIZE = 16
@@ -123,8 +123,8 @@ class DeckRow:
             return
 
         self.described = (text, width)
-        self.effect.SetLabelText(text)
-        self.effect.Wrap(width)
+        lines = wrapped(self.effect, text, width)
+        self.effect.SetLabelText(lines)
 
     def _fill(self) -> None:
         wanted = self.actions.deck()

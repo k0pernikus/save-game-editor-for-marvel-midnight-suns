@@ -1,5 +1,6 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from random import SystemRandom
+from typing import override
 
 import wx
 
@@ -111,6 +112,11 @@ class RoomPage(wx.Panel):
     def start(self) -> None:
         start_within(self)
 
+    def prepare(self, form: Form) -> Iterator[None]:
+        for _ in self.ticks.prepare(upgrade_rows(form.upgrades, self.room)):
+            self.list.Layout()
+            yield
+
     def show(self, form: Form) -> None:
         self.upgrades = form.upgrades
         rows = upgrade_rows(form.upgrades, self.room)
@@ -162,6 +168,13 @@ class ForgePage(RoomPage):
                 self.when_changed(change(self.upgrades, project.research))
 
                 return
+
+    @override
+    def prepare(self, form: Form) -> Iterator[None]:
+        yield from super().prepare(form)
+        for _ in self.research.prepare(research_rows(form.upgrades)):
+            self.list.Layout()
+            yield
 
     def show(self, form: Form) -> None:
         self.upgrades = form.upgrades
@@ -250,6 +263,13 @@ class OwnRoomPage(RoomPage):
 
     def _shuffle(self) -> None:
         self.when_hung(with_frames_shuffled(self.gallery, self.rooms, SystemRandom()))
+
+    @override
+    def prepare(self, form: Form) -> Iterator[None]:
+        yield from super().prepare(form)
+        for _ in self.frames.prepare(form.gallery, self.rooms[0]):
+            self.list.Layout()
+            yield
 
     def show(self, form: Form) -> None:
         self.gallery = form.gallery

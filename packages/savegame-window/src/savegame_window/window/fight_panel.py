@@ -1,4 +1,4 @@
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 
 import wx
@@ -135,10 +135,12 @@ class FightPanel(wx.Panel):
 
         self.rows.append(row)
 
-    def _show_rows(self, fighters: tuple[Fighter, ...]) -> None:
-        for place in range(len(self.rows), len(fighters)):
-            self._add_row(place)
+    def prepare(self, values: WantedValues) -> Iterator[None]:
+        while len(self.rows) < len(values.current.fighters):
+            self._add_row(len(self.rows))
+            yield
 
+    def _show_rows(self, fighters: tuple[Fighter, ...]) -> None:
         for place, row in enumerate(self.rows):
             for control in row.controls:
                 control.Show(place < len(fighters))
@@ -151,6 +153,9 @@ class FightPanel(wx.Panel):
     def show(self, values: WantedValues) -> None:
         fighters = values.current.fighters
         self.values = values
+        for _ in self.prepare(values):
+            pass
+
         self._show_rows(fighters)
         for count, amount in values.current.counts.items():
             if self.counts[count].field.amount != amount:

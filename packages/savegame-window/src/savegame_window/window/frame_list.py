@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 import wx
@@ -15,6 +15,7 @@ from savegame_window.window.capped_sizer import CappedSizer
 from savegame_window.window.lazy_choice import LazyChoice, Offer
 
 GAP = 8
+ROWS_AT_ONCE = 1
 WIDEST_CHOICE = 420
 
 
@@ -86,17 +87,28 @@ class FrameList(wx.Panel):
         handler = parent.GetEventHandler()
         handler.ProcessEvent(event)
 
+    def prepare(self, gallery: WantedGallery, room: RoomTitle) -> Iterator[None]:
+        frames = [frame for frame in gallery.usable_frames if frame.room == room]
+        while len(self.rows) < len(frames):
+            self._show_frames(frames[: len(self.rows) + ROWS_AT_ONCE])
+            yield
+
     def show(self, room: RoomTitle) -> None:
         gallery = self.actions.gallery()
+        self._show_frames(
+            [frame for frame in gallery.usable_frames if frame.room == room]
+        )
+
+    def _show_frames(self, frames: list[Frame]) -> None:
         self.Freeze()
-        self.frames = [frame for frame in gallery.usable_frames if frame.room == room]
-        for frame in self.frames[len(self.rows) :]:
+        self.frames = frames
+        for frame in frames[len(self.rows) :]:
             self._add_row(frame)
 
         for number, row in enumerate(self.rows):
-            row.set_shown(is_shown=number < len(self.frames))
+            row.set_shown(is_shown=number < len(frames))
 
-        for row, frame in zip(self.rows, self.frames, strict=False):
+        for row, frame in zip(self.rows, frames, strict=False):
             row.show(frame)
 
         self.Layout()

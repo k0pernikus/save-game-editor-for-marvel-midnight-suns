@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from random import SystemRandom
 
@@ -171,6 +171,11 @@ class AllPaintingsPage(GalleryPage):
     def start(self) -> None:
         start_within(self)
 
+    def prepare(self, form: Form) -> Iterator[None]:
+        for _ in self.paintings.prepare(painting_rows(form.gallery)):
+            self.list.Layout()
+            yield
+
     def show(self, form: Form) -> None:
         self.gallery = form.gallery
         rows = painting_rows(self.gallery)
@@ -223,6 +228,12 @@ class OtherRoomsPage(GalleryPage):
         self.places.show(list(OTHER_ROOMS), self.shown)
         self.frames.show(OTHER_ROOMS[self.shown])
         self._show_buttons()
+
+    def prepare(self, form: Form) -> Iterator[None]:
+        for room in OTHER_ROOMS:
+            for _ in self.frames.prepare(form.gallery, room):
+                self.list.Layout()
+                yield
 
     def show(self, form: Form) -> None:
         self.gallery = form.gallery

@@ -86,6 +86,7 @@ class HeroPage(wx.Panel):
         self.form = Form(rows=())
         self.hero: HeroName = PLAYER
         self.fitted_width = 0
+        self.had_decks = False
         self.fitted = wx.Size()
         self.empty = wx.StaticText(self, label=NO_FULL_DECK)
         self.heroes = HeroList(self, self._pick)
@@ -228,7 +229,10 @@ class HeroPage(wx.Panel):
             with drawn_at_once(self.content):
                 self._show_deck()
 
-        self.Layout()
+        if has_decks != self.had_decks:
+            self.had_decks = has_decks
+            self.Layout()
+            self.content.Layout()
 
     def _effect_width(self) -> int:
         scrollbar = wx.SystemSettings.GetMetric(wx.SYS_VSCROLL_X, self)
@@ -264,7 +268,7 @@ class HeroPage(wx.Panel):
     def _fit(self) -> None:
         layout = self.list.GetSizer()
         needed = layout.CalcMin()
-        if needed == self.fitted:
+        if needed.height == self.fitted.height:
             self.list.Layout()
 
             return
@@ -309,4 +313,3 @@ class HeroPage(wx.Panel):
         self.offer.SetValue(self.form.is_unfound_card_offered)
         self.offer.Enable(any(has_unfound_cards(deck) for deck in self.form.decks))
         self._fit()
-        self.content.Layout()

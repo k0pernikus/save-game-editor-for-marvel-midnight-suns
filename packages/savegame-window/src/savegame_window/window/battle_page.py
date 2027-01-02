@@ -1,4 +1,4 @@
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 import wx
@@ -270,6 +270,11 @@ class BattlePage(wx.Panel):
 
     def start(self) -> None:
         self.sections["Hand"].table.start()
+
+    def prepare(self, form: Form) -> Iterator[None]:
+        if form.hand is not NO_BATTLE:
+            yield from self.fight.prepare(form.hand.values)
+            yield from self.equipment.prepare(form.equipment)
 
     def show(self, form: Form) -> None:
         earlier = self.hand

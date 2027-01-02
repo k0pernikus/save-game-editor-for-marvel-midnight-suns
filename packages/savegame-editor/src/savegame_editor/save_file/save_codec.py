@@ -52,7 +52,7 @@ def _with_packed_history(archive: bytes, packed: bytes) -> bytes:
     return with_value(archive, _packed_history(archive), value)
 
 
-def decode_save(content: bytes) -> SaveFile:
+def check_save(content: bytes) -> None:
     damaged = [
         checksum.part for checksum in read_checksums(content) if not checksum.matches
     ]
@@ -61,6 +61,8 @@ def decode_save(content: bytes) -> SaveFile:
             f"checksum mismatch, the save is damaged: {', '.join(damaged)}"
         )
 
+
+def unpacked_save(content: bytes) -> SaveFile:
     parts = split_save(content)
     archive = decompress(parts.body)
     packed = _packed_history(archive)
@@ -74,6 +76,12 @@ def decode_save(content: bytes) -> SaveFile:
         archive=_with_packed_history(archive, b""),
         history=decompress(archive[packed.value_offset + INT32_SIZE : packed.end]),
     )
+
+
+def decode_save(content: bytes) -> SaveFile:
+    check_save(content)
+
+    return unpacked_save(content)
 
 
 def encode_save(save: SaveFile) -> bytes:

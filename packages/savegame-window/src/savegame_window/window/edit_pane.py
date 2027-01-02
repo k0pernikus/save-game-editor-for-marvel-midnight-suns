@@ -1,5 +1,6 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from time import perf_counter
 
 import wx
 
@@ -50,6 +51,9 @@ from savegame_window.window.room_page import (
 from savegame_window.window.shortcuts import Pressable, click
 
 GAP = 8
+PAUSE = 5
+LONGEST_TURN = 0.03
+NO_STEP_LEFT = sentinel("NO_STEP_LEFT")
 PICK_A_SAVE = "Pick a save at the top to see what is in it."
 
 
@@ -180,6 +184,9 @@ class EditPane(wx.Panel):
         super().__init__(parent)
         self.form = Form(rows=())
         self.outdated: frozenset[int] = frozenset()
+        self.steps: Iterator[None] = iter(())
+        self.pause = wx.Timer(self)
+        self.Bind(wx.EVT_TIMER, lambda _: self._take_steps(), self.pause)
         self.prompt = wx.StaticText(self, label=PICK_A_SAVE)
         self.editor = wx.Panel(self)
         self.list = PageList(self.editor, self.show_page)
@@ -421,6 +428,8 @@ class EditPane(wx.Panel):
         self.containers.show_progress(progress)
         self.show_form(form)
         self._show_editor(is_open=True)
+        self.steps = self._prepare_pages()
+        self.pause.StartOnce(PAUSE)
 
     def _mark_outdated(self, form: Form) -> None:
         self.form = form
@@ -432,6 +441,37 @@ class EditPane(wx.Panel):
                 number,
             }
             self.pages[number].show(self.form)
+
+    def _steps_of(self, page: wx.Window) -> Iterator[None]:
+        match page:
+            case AmountPage() | BattlePage() | RoomPage():
+                yield from page.prepare(self.form)
+            case AllPaintingsPage() | OtherRoomsPage():
+                yield from page.prepare(self.form)
+
+    def _prepare_page(self, number: int) -> Iterator[None]:
+        page = self.pages[number]
+        page.SetSize(self.book.GetClientSize())
+        yield
+        steps = self._steps_of(page)
+        while number in self.outdated and next(steps, NO_STEP_LEFT) is not NO_STEP_LEFT:
+            yield
+
+        self._fill(number)
+        yield
+
+    def _prepare_pages(self) -> Iterator[None]:
+        for number in range(len(self.pages)):
+            if number in self.outdated and self.list.is_usable(number):
+                yield from self._prepare_page(number)
+
+    def _take_steps(self) -> None:
+        end = perf_counter() + LONGEST_TURN
+        for _ in self.steps:
+            if perf_counter() > end:
+                self.pause.StartOnce(PAUSE)
+
+                return
 
     def show_notes(self, form: Form) -> None:
         self._mark_outdated(form)

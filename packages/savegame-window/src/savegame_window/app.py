@@ -8,6 +8,7 @@ import wx
 
 from savegame_editor.save_folder.document_folders import document_folders
 from savegame_editor.save_folder.game_folder import default_game_folder
+from savegame_window.editing.checksum_helper import start_helper
 from savegame_window.version import running_version
 from savegame_window.window.editor_window import TITLE, EditorWindow
 
@@ -36,6 +37,7 @@ def use_sharp_text() -> None:
 
 
 def main() -> None:
+    start_helper()
     use_sharp_text()
     app = wx.App()
     app.SetAppearance(wx.App.Appearance.System)

@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from itertools import pairwise
 
@@ -9,6 +9,7 @@ from savegame_window.window.headings import section_heading
 
 GAP = 8
 DETAIL_GAP = 4
+ROWS_AT_ONCE = 2
 INDENT = 20
 NARROWEST_DETAIL = 200
 
@@ -57,10 +58,15 @@ class TickList(wx.Panel):
 
         return TickControls(box=box, detail=wx.StaticText(self))
 
-    def _place(self, row: TickRow) -> wx.Sizer:
-        if row.key not in self.controls:
-            self.controls[row.key] = self._add_controls(row)
+    def prepare(self, rows: tuple[TickRow, ...]) -> Iterator[None]:
+        if all(row.key in self.controls for row in rows):
+            return
 
+        for count in range(ROWS_AT_ONCE, len(rows), ROWS_AT_ONCE):
+            self.show(rows[:count])
+            yield
+
+    def _place(self, row: TickRow) -> wx.Sizer:
         controls = self.controls[row.key]
         controls.box.Show()
         controls.detail.Show(bool(row.detail))
@@ -83,13 +89,24 @@ class TickList(wx.Panel):
         for earlier, later in pairwise(boxes):
             later.MoveAfterInTabOrder(earlier)
 
+    def _hide_others(self, rows: tuple[TickRow, ...], groups: list[str]) -> None:
+        keys = {row.key for row in rows}
+        for key, controls in self.controls.items():
+            if key not in keys:
+                controls.box.Hide()
+                controls.detail.Hide()
+
+        for group, heading in self.headings.items():
+            heading.Show(len(groups) > 1 and group in groups)
+
     def _build(self, rows: tuple[TickRow, ...]) -> None:
         layout = self.GetSizer()
         layout.Clear()
-        for child in self.GetChildren():
-            child.Hide()
-
         made = len(self.controls)
+        for row in rows:
+            if row.key not in self.controls:
+                self.controls[row.key] = self._add_controls(row)
+
         gap = self.FromDIP(GAP)
         groups = list(dict.fromkeys(row.group for row in rows))
         for group in groups:
@@ -103,6 +120,7 @@ class TickList(wx.Panel):
 
             layout.Add(grid, 0, wx.LEFT, gap)
 
+        self._hide_others(rows, groups)
         if 0 < made < len(self.controls):
             self._keep_tab_order(rows)
 

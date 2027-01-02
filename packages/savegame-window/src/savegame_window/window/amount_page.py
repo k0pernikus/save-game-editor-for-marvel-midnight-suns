@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 import wx
@@ -137,6 +137,13 @@ class AmountPage(wx.Panel):
     def show_notes(self, form: Form) -> None:
         for row in form.rows_of(self.category):
             self._show_note(row)
+
+    def prepare(self, form: Form) -> Iterator[None]:
+        for row in form.rows_of(self.category):
+            if row.resource.name not in self.controls:
+                self.controls[row.resource.name] = self._add_row(row)
+                self.list.Layout()
+                yield
 
     def show(self, form: Form) -> None:
         rows = form.rows_of(self.category)

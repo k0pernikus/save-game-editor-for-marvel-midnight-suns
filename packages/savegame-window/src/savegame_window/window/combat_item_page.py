@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import override
 
 import wx
@@ -42,6 +42,11 @@ class CombatItemPage(AmountPage):
         layout.Insert(
             0, self.equipment, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, self.FromDIP(GAP)
         )
+
+    @override
+    def prepare(self, form: Form) -> Iterator[None]:
+        yield from self.equipment.prepare(form.equipment)
+        yield from super().prepare(form)
 
     @override
     def show(self, form: Form) -> None:

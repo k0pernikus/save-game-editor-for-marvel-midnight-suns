@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 import wx
 
@@ -56,10 +56,15 @@ class EquipmentPanel(wx.Panel):
         )
         self.choices.append(choice)
 
+    def prepare(self, equipment: WantedEquipment) -> Iterator[None]:
+        while len(self.choices) < len(equipment.current):
+            self._add_choice(len(self.choices))
+            yield
+
     def show(self, equipment: WantedEquipment) -> None:
         self.equipment = equipment
-        for place in range(len(self.choices), len(equipment.current)):
-            self._add_choice(place)
+        for _ in self.prepare(equipment):
+            pass
 
         for place, choice in enumerate(self.choices):
             is_used = place < len(equipment.current)

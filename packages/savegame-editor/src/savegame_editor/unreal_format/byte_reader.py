@@ -1,9 +1,11 @@
 from dataclasses import dataclass
+from struct import Struct
 
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.foundation.text_cut import cut_last
 
 INT32_SIZE = 4
+read_int32 = Struct("<i").unpack_from
 INT64_SIZE = 8
 MOST_DIGITS = 9
 
@@ -66,11 +68,12 @@ class ActorPath:
 class Reader:
     def __init__(self, data: bytes, offset: int) -> None:
         self.data = data
+        self.size = len(data)
         self.offset = offset
 
     def take(self, count: int) -> bytes:
         end = self.offset + count
-        if count < 0 or end > len(self.data):
+        if count < 0 or end > self.size:
             raise UnrealFormatError(
                 f"cannot read {count} bytes at offset {self.offset}"
             )
@@ -84,7 +87,13 @@ class Reader:
         self.offset += count
 
     def int32(self) -> int:
-        return int.from_bytes(self.take(INT32_SIZE), "little", signed=True)
+        offset = self.offset
+        if offset + INT32_SIZE > self.size:
+            raise UnrealFormatError(f"cannot read a number at offset {offset}")
+
+        self.offset = offset + INT32_SIZE
+
+        return read_int32(self.data, offset)[0]
 
     def int64(self) -> int:
         return int.from_bytes(self.take(INT64_SIZE), "little", signed=True)
