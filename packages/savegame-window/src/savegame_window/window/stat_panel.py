@@ -4,9 +4,7 @@ from dataclasses import dataclass, replace
 import wx
 
 from savegame_editor.hero_stats.combat_bonuses import (
-    WITHOUT_BONUS,
     CombatBonus,
-    read_combat_bonuses,
 )
 from savegame_editor.hero_stats.stat_rules import (
     HIGHEST_LEVEL,
@@ -26,11 +24,12 @@ from savegame_editor.hero_stats.stat_rules import (
     with_shown_value,
 )
 from savegame_window.editing.balance_text import balance_text
+from savegame_window.editing.bonus_menu import BonusOption, bonus_label, bonus_menu
 from savegame_window.editing.labels import STATS as STATS_LABEL
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.capped_sizer import CappedSizer
 from savegame_window.window.drawing import set_text
-from savegame_window.window.lazy_choice import LazyChoice, Offer
+from savegame_window.window.menu_button import MenuButton, menu_text
 
 GAP = 8
 ABOUT_THE_BONUS = "Works in the next mission of this hero and is then used up."
@@ -38,6 +37,7 @@ FIELD_WIDTH = 90
 FIELDS_IN_A_ROW = 3
 SLIDER_WIDTH = 220
 WIDEST_BONUS = 480
+NARROWEST_BONUS = 120
 BALANCE_PAGE = 20
 MOST_POINTS = 99
 
@@ -65,24 +65,6 @@ def _level_text(friendship: Friendship) -> str:
         return f"Level {friendship.level}"
 
     return f"Level {friendship.level}, prestige level {friendship.prestige}"
-
-
-def _bonus_choices(wanted: WantedStats) -> list[CombatBonus]:
-    choices = [
-        WITHOUT_BONUS,
-        *read_combat_bonuses(),
-    ]
-    if wanted.recorded.combat_bonus not in choices:
-        choices.append(wanted.recorded.combat_bonus)
-
-    return choices
-
-
-def _bonus_label(bonus: CombatBonus) -> str:
-    if not bonus.effect:
-        return bonus.title
-
-    return f"{bonus.title}: {bonus.effect}"
 
 
 class StatPanel(wx.Panel):
@@ -179,7 +161,10 @@ class StatPanel(wx.Panel):
 
     def _add_bonus(self) -> None:
         label = wx.StaticText(self.box, label="Combat bonus")
-        self.bonus = LazyChoice(self.box, self._offer_bonus, self._pick_bonus)
+        self.bonus = MenuButton(self.box, self._bonus_menu)
+        self.bonus.SetName("Combat bonus")
+        self.bonus.SetMinSize(self.FromDIP(wx.Size(NARROWEST_BONUS, -1)))
+        self.bonus.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.bonus.SetToolTip(ABOUT_THE_BONUS)
         self.below.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
         bonus = CappedSizer(self.bonus, self.FromDIP(WIDEST_BONUS))
@@ -248,23 +233,28 @@ class StatPanel(wx.Panel):
         wanted = self.wanted()
         self._change(with_friendship_points(wanted.recorded, wanted.current, value))
 
-    def _offer_bonus(self) -> Offer:
+    def _add_bonus_item(self, menu: wx.Menu, option: BonusOption) -> None:
         wanted = self.wanted()
-        choices = _bonus_choices(wanted)
+        item = menu.AppendCheckItem(wx.ID_ANY, menu_text(option.label))
+        item.Check(option.bonus == wanted.current.combat_bonus)
+        menu.Bind(wx.EVT_MENU, lambda _: self._pick_bonus(option.bonus), item)
 
-        return Offer(
-            labels=[_bonus_label(bonus) for bonus in choices],
-            selected=choices.index(wanted.current.combat_bonus),
-        )
+    def _bonus_menu(self) -> wx.Menu:
+        menu = wx.Menu()
+        wanted = self.wanted()
+        for group in bonus_menu(wanted.recorded.combat_bonus):
+            target = wx.Menu() if group.has_choices else menu
+            for option in group.options:
+                self._add_bonus_item(target, option)
 
-    def _pick_bonus(self, number: int) -> None:
-        stats = (
-            (self)  # well-actually: multi-line
-            .wanted()
-            .current
-        )
-        picked = _bonus_choices(self.wanted())[number]
-        self._change(replace(stats, combat_bonus=picked))
+            if group.has_choices:
+                menu.AppendSubMenu(target, menu_text(group.label))
+
+        return menu
+
+    def _pick_bonus(self, picked: CombatBonus) -> None:
+        wanted = self.wanted()
+        wx.CallAfter(self._change, replace(wanted.current, combat_bonus=picked))
 
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
         parent = self.GetParent()
@@ -329,5 +319,5 @@ class StatPanel(wx.Panel):
         if friendship is not NO_FRIENDSHIP:
             self._show_friendship(friendship)
 
-        self.bonus.show(_bonus_label(stats.combat_bonus))
+        self.bonus.show(bonus_label(stats.combat_bonus))
         self.Layout()

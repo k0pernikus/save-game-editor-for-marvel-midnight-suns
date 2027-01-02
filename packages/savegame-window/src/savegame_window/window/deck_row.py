@@ -15,16 +15,12 @@ from savegame_editor.decks.wanted_deck import (
 )
 from savegame_window.editing.card_menu import CardGroup, marked_title
 from savegame_window.window.drawing import set_text, wrapped
+from savegame_window.window.menu_button import MenuButton, menu_text
 
 CARD_WIDTH = 165
-ARROW_SIZE = 16
 MODIFICATION_WIDTH = 190
 FILLS_SLOWLY = sys.platform == "win32"
 WITHOUT_BONUS_TEXT = "The stronger version of this card."
-
-
-def _shown(text: str) -> str:
-    return text.replace("&", "&&")
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,27 +40,12 @@ class RowActions:
     ]
 
 
-def _arrow(button: wx.Button) -> wx.BitmapBundle:
-    side = button.FromDIP(ARROW_SIZE)
-    bitmap = wx.Bitmap.FromRGBA(side, side)
-    canvas = wx.MemoryDC(bitmap)
-    drawing = wx.GraphicsContext.Create(canvas)
-    drawing.SetPen(wx.Pen(button.GetForegroundColour(), button.FromDIP(1)))
-    drawing.StrokeLine(side * 0.25, side * 0.375, side * 0.5, side * 0.625)
-    drawing.StrokeLine(side * 0.5, side * 0.625, side * 0.75, side * 0.375)
-    drawing.Flush()
-    canvas.SelectObject(wx.NullBitmap)
-
-    return wx.BitmapBundle.FromBitmap(bitmap)
-
-
 class DeckRow:
     def __init__(self, parent: wx.Window, place: int, actions: RowActions) -> None:
         self.place = place
         self.actions = actions
-        self.card = wx.Button(parent, label=" ", style=wx.BU_LEFT)
+        self.card = MenuButton(parent, self._card_menu)
         self.card.SetToolTip("Pick another card.")
-        self.card.SetBitmap(_arrow(self.card), wx.RIGHT)
         self.kind = wx.StaticText(parent)
         self.upgraded = wx.CheckBox(parent, label="")
         self.upgraded.SetName("Upgraded")
@@ -76,8 +57,6 @@ class DeckRow:
         self.is_filled = False
         self.card.SetMinSize(parent.FromDIP(wx.Size(CARD_WIDTH, -1)))
         self.modification.SetMinSize(parent.FromDIP(wx.Size(MODIFICATION_WIDTH, -1)))
-        self.card.Bind(wx.EVT_BUTTON, lambda _: self._open_menu())
-        self.card.Bind(wx.EVT_CHAR_HOOK, self._open_like_a_dropdown)
         self.upgraded.Bind(wx.EVT_CHECKBOX, self._upgrade)
         self.modification.Bind(wx.EVT_COMBOBOX, self._modify)
         self.modification.Bind(wx.EVT_COMBOBOX_DROPDOWN, self._fill_when_used)
@@ -97,7 +76,7 @@ class DeckRow:
 
     def show(self, wanted: WantedDeck) -> None:
         held = wanted.cards[self.place]
-        set_text(self.card, _shown(marked_title(held.card)))
+        self.card.show(marked_title(held.card))
         set_text(self.kind, held.card.kind)
         self.upgraded.SetValue(held.is_upgraded)
         self.upgraded.SetToolTip(held.card.bonus or WITHOUT_BONUS_TEXT)
@@ -160,34 +139,16 @@ class DeckRow:
     def _submenu(self, group: CardGroup) -> wx.Menu:
         menu = wx.Menu()
         for option in group.options:
-            item = menu.AppendCheckItem(wx.ID_ANY, _shown(option.line))
+            item = menu.AppendCheckItem(wx.ID_ANY, menu_text(option.line))
             item.Check(option.is_in_place)
             item.Enable(option.verdict is FITS)
             menu.Bind(wx.EVT_MENU, lambda _, card=option.card: self._pick(card), item)
 
         return menu
 
-    def _open_like_a_dropdown(self, event: wx.KeyEvent) -> None:
-        match event.GetModifiers(), event.GetKeyCode():
-            case (wx.MOD_ALT, wx.WXK_DOWN) | (wx.MOD_NONE, wx.WXK_F4):
-                self._open_menu()
-            case _:
-                event.Skip()
-
-    def _open_menu(self) -> None:
+    def _card_menu(self) -> wx.Menu:
         menu = wx.Menu()
         for group in self.actions.menu(self.place):
             menu.AppendSubMenu(self._submenu(group), f"{group.kind}s")
 
-        self.card.PopupMenu(
-            menu,
-            wx.Point(
-                0,
-                (
-                    (self.card)  # well-actually: multi-line
-                    .GetSize()
-                    .height
-                ),
-            ),
-        )
-        menu.Destroy()
+        return menu

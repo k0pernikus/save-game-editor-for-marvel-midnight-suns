@@ -12,6 +12,8 @@ class CombatBonus:
     title: str
     effect: str
     path: str
+    group: str = ""
+    choice: str = ""
 
 
 WITHOUT_BONUS = CombatBonus(title="None", effect="", path="None")
@@ -19,8 +21,16 @@ WITHOUT_BONUS = CombatBonus(title="None", effect="", path="None")
 
 def _combat_bonus(entry: object) -> CombatBonus:
     match entry:
-        case {"title": str(title), "effect": str(effect), "path": str(path)}:
-            return CombatBonus(title=title, effect=effect, path=path)
+        case {
+            "title": str(title),
+            "effect": str(effect),
+            "path": str(path),
+            "group": str(group),
+            "choice": str(choice),
+        }:
+            return CombatBonus(
+                title=title, effect=effect, path=path, group=group, choice=choice
+            )
         case _:
             raise InventoryError("the list of combat bonuses has a damaged entry")
 

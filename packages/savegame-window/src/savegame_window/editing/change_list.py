@@ -26,6 +26,7 @@ from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
 from savegame_editor.wardrobe.clothes import Piece
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.balance_text import balance_text
+from savegame_window.editing.bonus_menu import bonus_label
 from savegame_window.editing.form import Form, Row, changes
 
 NEEDED_BY_THE_LABEL: frozenset[SectionTitle] = frozenset(
@@ -134,8 +135,8 @@ def _stat_changes(wanted: WantedStats) -> Iterator[Change]:
         Change(what="Friendship points", before=_points(old), after=_points(new)),
         Change(
             what="Combat bonus",
-            before=old.combat_bonus.title,
-            after=new.combat_bonus.title,
+            before=bonus_label(old.combat_bonus),
+            after=bonus_label(new.combat_bonus),
         ),
     ]
     for entry in entries:
