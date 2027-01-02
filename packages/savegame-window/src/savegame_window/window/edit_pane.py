@@ -8,6 +8,7 @@ from savegame_editor.battle.battle_hand import NO_BATTLE, WantedHand
 from savegame_editor.combat_items.equipment import WantedEquipment
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.catalogue import AMOUNTS
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
@@ -22,7 +23,6 @@ from savegame_window.editing.labels import (
     REDO,
     RESEARCH_LEVEL,
     ROOMS_LIST,
-    SAVE,
     STATS,
     UNDO,
     UNDO_ALL,
@@ -48,7 +48,9 @@ from savegame_window.window.room_page import (
     OwnRoomPage,
     RoomPage,
 )
+from savegame_window.window.save_button import SaveButton
 from savegame_window.window.shortcuts import Pressable, click
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 PAUSE = 5
@@ -115,6 +117,18 @@ class EditActions:
         ],
         None,
     ]
+    change_gear: Callable[
+        [
+            WantedGear,
+        ],
+        None,
+    ]
+    offer_unearned_collars: Callable[
+        [
+            bool,
+        ],
+        None,
+    ]
     change_equipment: Callable[
         [
             WantedEquipment,
@@ -156,7 +170,7 @@ class Steps:
 
 
 def _button(parent: wx.Window, label: str, action: Callable[[], None]) -> wx.Button:
-    button = wx.Button(parent, label=label)
+    button = TextButton(parent, label=label)
     button.Bind(wx.EVT_BUTTON, lambda _: action())
 
     return button
@@ -204,6 +218,8 @@ class EditPane(wx.Panel):
                 change_deck=actions.change_deck,
                 change_stats=actions.change_stats,
                 change_wardrobe=actions.change_wardrobe,
+                change_gear=actions.change_gear,
+                offer_collars=actions.offer_unearned_collars,
                 offer_unfound=actions.offer_unfound_cards,
                 upgrade_every_deck=actions.upgrade_every_deck,
             ),
@@ -256,8 +272,7 @@ class EditPane(wx.Panel):
         self.redo.SetToolTip("Do again what you took back (Ctrl+Y).")
         self.undo_all = _button(self.bottom, UNDO_ALL, actions.undo_all)
         self.undo_all.SetToolTip("Take back everything that is not saved.")
-        self.save = _button(self.bottom, SAVE, actions.save)
-        self.save.SetToolTip("Write a new save and keep the original (Ctrl+S).")
+        self.save = SaveButton(self.bottom, actions.save)
         self.buttons: list[Pressable] = [
             self.preview,
             self.undo,
@@ -279,6 +294,7 @@ class EditPane(wx.Panel):
             ],
             self.containers.shuffle,
             self.heroes.offer,
+            self.heroes.gear.offer,
             self.heroes.upgrade_deck,
             self.heroes.upgrade_every_deck,
             self.clothes.unlock,
@@ -303,8 +319,6 @@ class EditPane(wx.Panel):
             self.undo_all,
             self.save,
         )
-        font = self.save.GetFont()
-        self.save.SetFont(font.Bold())
         self._lay_out()
         self.show_prompt(PICK_A_SAVE)
 
@@ -509,7 +523,8 @@ class EditPane(wx.Panel):
         self.list.show_counts(change_counts(form))
         self.undo.Enable(steps.can_undo and not is_busy)
         self.redo.Enable(steps.can_redo and not is_busy)
-        for button in (self.preview, self.undo_all, self.save):
+        for button in (self.preview, self.undo_all):
             button.Enable(has_changes and not is_busy)
 
+        self.save.remind(is_needed=has_changes and not is_busy)
         self.bottom.Layout()

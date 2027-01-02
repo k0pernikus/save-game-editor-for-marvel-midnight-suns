@@ -10,10 +10,12 @@ from savegame_window.editing.quick_actions import (
     ACTION_GROUPS,
     Options,
     QuickAction,
+    has_locked_rewards,
     what_is_left,
     with_actions,
 )
 from savegame_window.window.headings import section_heading
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 ROW_GAP = 3
@@ -44,7 +46,7 @@ class QuickPage(wx.Panel):
         super().__init__(parent)
         self.when_changed = when_changed
         self.form = Form(rows=())
-        self.do_all = wx.Button(self, label=DO_ALL)
+        self.do_all = TextButton(self, label=DO_ALL)
         self.do_all.Bind(wx.EVT_BUTTON, lambda _: self._do_all())
         self.rewards = wx.CheckBox(self, label=ALSO_REWARDS)
         self.rewards.Bind(wx.EVT_CHECKBOX, lambda _: self._show_what_is_left())
@@ -89,7 +91,7 @@ class QuickPage(wx.Panel):
             action=action,
             box=wx.CheckBox(self.list, label=action.title),
             about=wx.StaticText(self.list),
-            button=wx.Button(self.list, label=action.verb),
+            button=TextButton(self.list, label=action.verb),
         )
         row.box.SetValue(action.is_ticked_at_first)
         row.box.Bind(wx.EVT_CHECKBOX, lambda _: self._enable_do_all())
@@ -124,6 +126,7 @@ class QuickPage(wx.Panel):
             row.about.SetLabel(left or NOTHING_LEFT)
             row.button.Enable(bool(left))
 
+        self.rewards.Enable(has_locked_rewards(self.form))
         self._enable_do_all()
         self.list.FitInside()
         self.Layout()

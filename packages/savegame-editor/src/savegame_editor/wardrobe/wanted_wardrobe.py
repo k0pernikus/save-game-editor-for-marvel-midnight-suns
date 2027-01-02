@@ -63,20 +63,10 @@ class WantedWardrobe:
 
     @property
     def received(self) -> frozenset[AssetPath]:
-        new = [
-            piece
-            for piece in self.gained_pieces
-            if piece.path not in self.unpaid and piece.kind != "Collar"
-        ]
+        new = [piece for piece in self.gained_pieces if piece.path not in self.unpaid]
         weapons = {weapon.path for piece in new for weapon in piece.weapons}
 
         return frozenset(weapons).union(piece.path for piece in new)
-
-    @property
-    def new_collars(self) -> tuple[AssetPath, ...]:
-        return tuple(
-            piece.path for piece in self.gained_pieces if piece.kind == "Collar"
-        )
 
     @property
     def heroes(self) -> frozenset[HeroName]:

@@ -62,12 +62,6 @@ def test_challenge_suits_come_first_grouped_by_type() -> None:
             "The Hunter, Faithbreaker",
             "The Hunter, Super",
             "The Hunter, Faithbreaker Helm",
-            "The Hunter, Balanced Collar",
-            "The Hunter, Ivory Collar",
-            "The Hunter, Obsidian Collar",
-            "The Hunter, Paragon Collar",
-            "The Hunter, Renegade Collar",
-            "The Hunter, Unity Collar",
         ],
         "Research": [
             "The Hunter, Borderline",

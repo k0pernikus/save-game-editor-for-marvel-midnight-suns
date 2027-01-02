@@ -11,6 +11,7 @@ from savegame_window.editing.labels import SHUFFLE
 from savegame_window.editing.progress import Progress
 from savegame_window.window.amount_page import GAP, AmountPage
 from savegame_window.window.headings import section_heading
+from savegame_window.window.text_button import TextButton
 
 NAME_GAP = 6
 
@@ -35,7 +36,7 @@ class ContainerPage(AmountPage):
         when_shuffled: Callable[[], None],
     ) -> None:
         super().__init__(parent, CONTAINERS.title, when_edited, when_enabled)
-        self.shuffle = wx.Button(self, label=SHUFFLE)
+        self.shuffle = TextButton(self, label=SHUFFLE)
         self.shuffle.Bind(wx.EVT_BUTTON, lambda _: when_shuffled())
         self.note = wx.StaticText(self, label="Contents shuffled")
         gap = self.FromDIP(GAP)

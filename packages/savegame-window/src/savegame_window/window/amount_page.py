@@ -8,6 +8,7 @@ from savegame_window.editing.form import Form, Row
 from savegame_window.editing.labels import enable_label
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.headings import section_heading
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 FIELD_WIDTH = 130
@@ -69,7 +70,7 @@ class AmountPage(wx.Panel):
         padding = wx.BoxSizer(wx.VERTICAL)
         padding.Add(self.grid, 1, wx.EXPAND | wx.ALL, self.FromDIP(GAP))
         self.list.SetSizer(padding)
-        self.enable = wx.Button(self, label=enable_label(category.lower()))
+        self.enable = TextButton(self, label=enable_label(category.lower()))
         self.enable.Bind(wx.EVT_BUTTON, lambda _: when_enabled(category))
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.list, 1, wx.EXPAND)

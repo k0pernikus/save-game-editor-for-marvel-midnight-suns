@@ -9,12 +9,13 @@ from savegame_editor.containers.added_objects import (
     owner_field,
     placement,
 )
+from savegame_editor.containers.equipped_gear import collection_fields, slot_entry
 from savegame_editor.containers.hero_maps import EQUIPPED_FIELD, FOUND, FOUND_FIELD
 from savegame_editor.containers.history_edits import Edit, applied
 from savegame_editor.containers.joined_heroes import HERO_CLASS
 from savegame_editor.containers.kits import ObjectId, example_card
 from savegame_editor.containers.object_fields import field_edits, newest_versions
-from savegame_editor.containers.object_ids import id_property, ids_in, with_ids
+from savegame_editor.containers.object_ids import ids_in, with_ids
 from savegame_editor.containers.object_versions import ObjectVersion
 from savegame_editor.containers.rolled_kits import rolled_card
 from savegame_editor.containers.roster import PLAYER_CLASS
@@ -29,29 +30,20 @@ from savegame_editor.decks.owned_decks import (
 )
 from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.inventory.inventory_versions import INVENTORY_CLASS
-from savegame_editor.inventory.object_table import (
-    NO_PREVIOUS_VERSION,
-    InventoryError,
-)
+from savegame_editor.inventory.object_table import InventoryError
 from savegame_editor.unreal_format.byte_reader import path_bytes
 from savegame_editor.unreal_format.changed_map import (
-    BY_ID,
     BY_PATH,
-    END_OF_STRUCT,
     changed_map_in,
     map_bytes,
     with_entries,
-    without_entries,
 )
 from savegame_editor.unreal_format.property_bytes import (
     flag_property,
     number_property,
     object_property,
     objects_property,
-    struct_property,
 )
-
-COLLECTION_FIELD = "ObjectSet"
 
 
 @dataclass(frozen=True, slots=True)
@@ -105,22 +97,12 @@ def _placed(wanted: WantedDeck, new_ids: Iterator[ObjectId]) -> PlacedDeck:
     )
 
 
-def _slot_entry(held: Held) -> bytes:
-    return b"".join(
-        [
-            struct_property("ItemId", "StateObjectID", id_property(held.object_id)),
-            object_property("ItemTemplate", held.owned.template),
-            END_OF_STRUCT,
-        ]
-    )
-
-
 def _hero_fields(
     history: bytes, version: ObjectVersion, deck: PlacedDeck
 ) -> Mapping[str, bytes]:
     recorded = deck.wanted.recorded
     slots = {
-        slot_key(place): _slot_entry(held)
+        slot_key(place): slot_entry(held.object_id, held.owned.template)
         for place, held in enumerate(deck.held)
         if held.object_id != recorded.cards[place].object_id
     }
@@ -217,33 +199,17 @@ def _known_id(owned: OwnedCard) -> ObjectId:
 def _collection_fields(
     history: bytes, version: ObjectVersion, decks: Sequence[PlacedDeck]
 ) -> Mapping[str, bytes]:
-    left = {
-        id_property(_known_id(owned)): path_bytes(owned.template)
-        for deck in decks
-        for owned in _left(deck)
-    }
+    left = {_known_id(owned): owned.template for deck in decks for owned in _left(deck)}
     added = {
-        id_property(spare.object_id): path_bytes(spare.card.gear)
-        for deck in decks
-        for spare in deck.new_spares
+        spare.object_id: spare.card.gear for deck in decks for spare in deck.new_spares
     }
     gone = tuple(
-        id_property(number)
+        number
         for deck in decks
         for number in (*_joined(deck), *sorted(deck.wanted.removed))
     )
-    listed = left | added
-    if not listed and not gone:
-        return {}
 
-    current = changed_map_in(history, version.fields, COLLECTION_FIELD, BY_ID)
-    changed = with_entries(without_entries(current, gone), listed)
-    if version.item.previous_version == NO_PREVIOUS_VERSION:
-        changed = replace(changed, removed=())
-
-    return {
-        COLLECTION_FIELD: map_bytes(COLLECTION_FIELD, changed),
-    }
+    return collection_fields(history, version, left | added, gone)
 
 
 def _new_objects(

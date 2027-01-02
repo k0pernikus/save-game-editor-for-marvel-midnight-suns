@@ -1,0 +1,100 @@
+{
+  "gear": [
+    {
+      "slot": "Collar",
+      "title": "Balanced Collar",
+      "effect": "Draw 2 Hunter cards. Play 4 Power cards to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Balanced.Gear_HR_HNTR_Collar_Balanced"
+    },
+    {
+      "slot": "Collar",
+      "title": "Ivory Collar",
+      "effect": "The next Hunter Attack card played is not discarded. Play 3 Light cards to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Ivory.Gear_HR_HNTR_Collar_Ivory"
+    },
+    {
+      "slot": "Collar",
+      "title": "Obsidian Collar",
+      "effect": "The next Hunter Attack card played deals double damage. Play 3 Dark cards to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Obsidian.Gear_HR_HNTR_Collar_Obsidian"
+    },
+    {
+      "slot": "Collar",
+      "title": "Paragon Collar",
+      "effect": "The next Hunter Light card is Free. Play 5 Light cards to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Paragon.Gear_HR_HNTR_Collar_Paragon"
+    },
+    {
+      "slot": "Collar",
+      "title": "Renegade Collar",
+      "effect": "The next Hunter Dark card played is Free. Play 5 Dark cards to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Renegade.Gear_HR_HNTR_Collar_Renegade"
+    },
+    {
+      "slot": "Collar",
+      "title": "Unity Collar",
+      "effect": "Gain 1 Fast. Play a Light, Dark, and Power card in any order to earn in combat.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Collar/Gear_HR_HNTR_Collar_Unity.Gear_HR_HNTR_Collar_Unity"
+    },
+    {
+      "slot": "Passive",
+      "title": "Ancestor's Guidance",
+      "effect": "Hunter abilities do not Exhaust.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Ancestral.Gear_HR_HNTR_Passive_Ancestral"
+    },
+    {
+      "slot": "Passive",
+      "title": "Dark Champion",
+      "effect": "Hunter Dark Attacks and Heroics have a greatly increased chance to be Critical when drawn.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Dark.Gear_HR_HNTR_Passive_Dark"
+    },
+    {
+      "slot": "Passive",
+      "title": "Defender of the Light",
+      "effect": "Hunter Light Attacks and Heroics have a greatly increased chance to be Critical when drawn.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Light.Gear_HR_HNTR_Passive_Light"
+    },
+    {
+      "slot": "Passive",
+      "title": "Fully Charged",
+      "effect": "The Hunter gains 1 Resist or generates 1 Heroism at the start of every turn.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Avenger.Gear_HR_HNTR_Passive_Avenger"
+    },
+    {
+      "slot": "Passive",
+      "title": "Heightened Senses",
+      "effect": "Charlie gains 1 Resist each turn. Hunter and Charlie Attacks have a greatly increased chance to be Critical when drawn.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Demonchylde.Gear_HR_HNTR_Passive_Demonchylde"
+    },
+    {
+      "slot": "Passive",
+      "title": "Master of the Hunt",
+      "effect": "Reduce all Hunter Collar thresholds by 1. The Hunter is immune to all negative status effects.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Super.Gear_HR_HNTR_Passive_Super"
+    },
+    {
+      "slot": "Passive",
+      "title": "Salem's Savior",
+      "effect": "When the Hunter KO's 1 or more Lilin with an ability, 50% chance to draw a card.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Salem.Gear_HR_HNTR_Passive_Salem"
+    },
+    {
+      "slot": "Passive",
+      "title": "Shadowstalker",
+      "effect": "Once per encounter, redraw a Heroic Hunter card to gain Concealed.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_MidnightSun.Gear_HR_HNTR_Passive_MidnightSun"
+    },
+    {
+      "slot": "Passive",
+      "title": "Symbiote Shell",
+      "effect": "When the Hunter plays a card, 10% chance to Generate Symbiote Bind. (Limit one at a time.)",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Faithbreaker.Gear_HR_HNTR_Passive_Faithbreaker"
+    },
+    {
+      "slot": "Passive",
+      "title": "Vengeance",
+      "effect": "Enemies who attack the Hunter have a 25% chance to gain 1 Marked.",
+      "path": "/Game/Coda/Templates/Items/Gear/Hunter/Passives/Gear_HR_HNTR_Passive_Borderline.Gear_HR_HNTR_Passive_Borderline"
+    }
+  ]
+}

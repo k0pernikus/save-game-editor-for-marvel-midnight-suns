@@ -10,6 +10,7 @@ from savegame_editor.decks.wanted_deck import WantedDeck
 from savegame_editor.edited_copy.modified_copy import WrittenCopy, write_modified_copy
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.resources.resource import CategoryTitle, ResourceName
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
@@ -32,10 +33,12 @@ from savegame_window.editing.form import (
     with_decks,
     with_equipment,
     with_every_deck_upgraded,
+    with_gear,
     with_hand,
     with_rooms,
     with_shuffled_contents,
     with_stats,
+    with_unearned_collars_offered,
     with_unfound_cards_offered,
     with_unfound_enabled,
     with_value,
@@ -122,7 +125,9 @@ def _form_of(opened: OpenSave) -> Form:
 
     dressed = with_clothes(rooms, opened.wardrobe)
 
-    return with_equipment(with_hand(dressed, opened.hand), opened.equipment)
+    armed = with_equipment(with_hand(dressed, opened.hand), opened.equipment)
+
+    return with_gear(armed, opened.gear)
 
 
 class EditorWindow(wx.Frame):
@@ -149,6 +154,8 @@ class EditorWindow(wx.Frame):
                 change_upgrades=self._change_upgrades,
                 change_wardrobe=self._change_wardrobe,
                 change_equipment=self._change_equipment,
+                change_gear=self._change_gear,
+                offer_unearned_collars=self._offer_unearned_collars,
                 change_hand=self._change_hand,
                 offer_unfound_cards=self._offer_unfound_cards,
                 upgrade_every_deck=self._upgrade_every_deck,
@@ -419,6 +426,14 @@ class EditorWindow(wx.Frame):
 
     def _change_equipment(self, wanted: WantedEquipment) -> None:
         self._change_form(with_equipment(self.form, wanted))
+
+    def _change_gear(self, wanted: WantedGear) -> None:
+        self._change_form(with_gear(self.form, wanted))
+
+    def _offer_unearned_collars(self, is_offered: bool) -> None:
+        self._show_decks(
+            with_unearned_collars_offered(self.form, is_offered=is_offered)
+        )
 
     def _change_hand(self, wanted: WantedHand, field: EditedField) -> None:
         self._take_step(with_hand(self.form, wanted), field)

@@ -34,6 +34,7 @@ from savegame_window.editing.painting_rows import painting_rows
 from savegame_window.window.focus import start_within
 from savegame_window.window.frame_list import FrameActions, FrameList
 from savegame_window.window.side_list import SideList
+from savegame_window.window.text_button import TextButton
 from savegame_window.window.tick_list import TickList
 
 GAP = 8
@@ -42,8 +43,8 @@ SCROLL_STEP = 16
 
 @dataclass(frozen=True, slots=True)
 class FrameButtons:
-    fill: wx.Button
-    shuffle: wx.Button
+    fill: TextButton
+    shuffle: TextButton
 
 
 @dataclass(frozen=True, slots=True)
@@ -59,8 +60,8 @@ def frame_buttons(
     shuffle: Callable[[], None],
 ) -> FrameButtons:
     buttons = FrameButtons(
-        fill=wx.Button(parent, label=labels.fill),
-        shuffle=wx.Button(parent, label=labels.shuffle),
+        fill=TextButton(parent, label=labels.fill),
+        shuffle=TextButton(parent, label=labels.shuffle),
     )
     buttons.fill.SetToolTip("Hang random paintings of yours in the empty frames.")
     buttons.shuffle.SetToolTip("Hang a random painting of yours in every frame.")
@@ -150,7 +151,7 @@ class AllPaintingsPage(GalleryPage):
         labels = FrameLabels(fill=FILL_EVERY_ROOM, shuffle=SHUFFLE_EVERY_ROOM)
         super().__init__(parent, labels, when_changed)
         self.paintings = TickList(self.list, self._tick)
-        self.tick_all = wx.Button(self, label=TICK_ALL)
+        self.tick_all = TextButton(self, label=TICK_ALL)
         self.tick_all.MoveBeforeInTabOrder(self.frame_buttons.fill)
         self.tick_all.Bind(
             wx.EVT_BUTTON, lambda _: when_changed(with_every_painting(self.gallery))

@@ -35,6 +35,7 @@ from savegame_window.window.equipment_panel import EquipmentPanel
 from savegame_window.window.fight_panel import FightPanel
 from savegame_window.window.headings import section_heading
 from savegame_window.window.lazy_choice import LazyChoice, Offer
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 LINES_HEIGHT = 32
@@ -97,7 +98,7 @@ class BattlePage(wx.Panel):
         self.special = LazyChoice(self, self._offer_special, self._pick_special)
         self.picked_special = 0
         self.special.SetName("Special card")
-        self.add = wx.Button(self, label=ADD_SPECIAL)
+        self.add = TextButton(self, label=ADD_SPECIAL)
         self.add.Bind(wx.EVT_BUTTON, lambda _: self._add_special())
         self.sections = {
             pile: PileSection(
@@ -137,7 +138,7 @@ class BattlePage(wx.Panel):
         return CardTable(self, pile, actions)
 
     def _button(self, label: str, target: Pile, key: str) -> wx.Button:
-        button = wx.Button(self, label=label)
+        button = TextButton(self, label=label)
         button.SetToolTip(key)
         button.Bind(wx.EVT_BUTTON, lambda _: self._send(self.used, target))
 

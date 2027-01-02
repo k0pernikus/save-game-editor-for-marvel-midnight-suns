@@ -12,6 +12,7 @@ from savegame_editor.containers.container_totals import (
 from savegame_editor.decks.deck_edits import with_decks
 from savegame_editor.edited_copy.wanted_changes import WantedChanges
 from savegame_editor.hero_stats.stat_edits import with_stats
+from savegame_editor.hunter_gear.gear_edits import with_hunter_gear
 from savegame_editor.inventory.amounts import with_amounts
 from savegame_editor.paintings.gallery_edits import with_gallery
 from savegame_editor.resources.assignments import asset_amounts
@@ -44,8 +45,9 @@ def edited_save(
     rooms = with_gallery(with_upgrades(amounts, wanted.upgrades), wanted.gallery)
     dressed = with_wardrobe(rooms, wanted.wardrobe)
     decks = with_decks(dressed, wanted.decks, SystemRandom())
+    worn = with_hunter_gear(decks, wanted.gear)
     items = with_item_totals(
-        with_stats(decks, wanted.stats),
+        with_stats(worn, wanted.stats),
         asset_amounts(COMBAT_ITEMS.resources, wanted.amounts),
     )
     equipped = with_equipment(items, wanted.equipment)

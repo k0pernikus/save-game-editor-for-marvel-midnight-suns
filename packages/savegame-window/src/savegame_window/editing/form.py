@@ -14,6 +14,7 @@ from savegame_editor.edited_copy.wanted_changes import (
     WantedChanges,
 )
 from savegame_editor.hero_stats.stat_rules import HeroStats, WantedStats
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.paintings.gallery import WantedGallery, with_built_upgrades
 from savegame_editor.resources.catalogue import CATEGORIES, CONTAINERS
 from savegame_editor.resources.resource import (
@@ -53,6 +54,8 @@ class Form:
     wardrobe: WantedWardrobe = field(default_factory=WantedWardrobe)
     hand: BattleHand = NO_BATTLE
     equipment: WantedEquipment = field(default_factory=WantedEquipment)
+    gear: WantedGear = field(default_factory=WantedGear)
+    is_unearned_collar_offered: bool = False
 
     @property
     def can_shuffle(self) -> bool:
@@ -156,6 +159,14 @@ def with_hand(form: Form, wanted: BattleHand) -> Form:
     return replace(form, hand=wanted)
 
 
+def with_gear(form: Form, wanted: WantedGear) -> Form:
+    return replace(form, gear=wanted)
+
+
+def with_unearned_collars_offered(form: Form, *, is_offered: bool) -> Form:
+    return replace(form, is_unearned_collar_offered=is_offered)
+
+
 def with_equipment(form: Form, wanted: WantedEquipment) -> Form:
     equipped = [item.asset for item in wanted.current]
 
@@ -184,4 +195,5 @@ def changes(form: Form) -> WantedChanges:
         wardrobe=form.wardrobe,
         hand=form.hand,
         equipment=form.equipment,
+        gear=form.gear,
     )

@@ -6,6 +6,7 @@ import wx
 from savegame_editor.save_folder.campaign_saves import ListedSave
 from savegame_window.editing.labels import CHOOSE_FOLDER, OPENED_SAVE
 from savegame_window.window.save_choice import SaveChoice
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 CHOICE_WIDTH = 420
@@ -31,7 +32,7 @@ class SaveBar(wx.Panel):
         self.choice = SaveChoice(self, when_picked)
         self.choice.SetMinSize(self.FromDIP(wx.Size(CHOICE_WIDTH, -1)))
         self.problem = wx.StaticText(self, label=NO_SAVES)
-        self.choose = wx.Button(self, label=CHOOSE_FOLDER)
+        self.choose = TextButton(self, label=CHOOSE_FOLDER)
         self.choose.Bind(wx.EVT_BUTTON, lambda _: when_choosing())
         self.reason = wx.StaticText(self, style=wx.ST_ELLIPSIZE_MIDDLE)
         layout = wx.BoxSizer(wx.HORIZONTAL)

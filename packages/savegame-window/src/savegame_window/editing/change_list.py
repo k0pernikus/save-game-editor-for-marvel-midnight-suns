@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from savegame_editor.battle.battle_hand import NO_BATTLE, BattleHand
 from savegame_editor.battle.hero_combos import COMBO_TITLE, combo_text
 from savegame_editor.combat_items.equipment import WantedEquipment
+from savegame_editor.containers.kits import PLAYER
 from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.card_stock import card_stocks
 from savegame_editor.decks.owned_decks import NO_MODIFICATION, OwnedCard
@@ -17,6 +18,7 @@ from savegame_editor.hero_stats.stat_rules import (
     WantedStats,
     shown_value,
 )
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.paintings.gallery import EMPTY, Picture, WantedGallery
 from savegame_editor.resources.paintings import read_paintings
 from savegame_editor.resources.resource import SectionTitle
@@ -221,6 +223,15 @@ def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
         )
 
 
+def _gear_changes(wanted: WantedGear) -> Iterator[Change]:
+    for change in wanted.changed:
+        yield Change(
+            what=f"{HERO_LABELS[PLAYER]}, {change.after.slot.lower()}",
+            before=change.before.title,
+            after=change.after.title,
+        )
+
+
 def _equipment_changes(wanted: WantedEquipment) -> Iterator[Change]:
     for number, (before, now) in enumerate(
         zip(wanted.recorded, wanted.current, strict=True), start=1
@@ -274,6 +285,7 @@ def change_list(form: Form) -> tuple[Change, ...]:
         *(change for deck in wanted.decks for change in _deck_changes(deck)),
         *(change for deck in wanted.decks for change in _stock_changes(deck)),
         *(change for hero in wanted.stats for change in _stat_changes(hero)),
+        *_gear_changes(wanted.gear),
         *_wardrobe_changes(wanted.wardrobe),
         *_upgrade_changes(wanted.upgrades),
         *_gallery_changes(wanted.gallery),

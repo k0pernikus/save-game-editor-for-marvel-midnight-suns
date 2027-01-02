@@ -24,7 +24,11 @@ from savegame_editor.room_upgrades.wanted_upgrades import (
     missing_research,
     with_available_upgrades_of,
 )
-from savegame_editor.wardrobe.wanted_wardrobe import Group, with_unlocked
+from savegame_editor.wardrobe.wanted_wardrobe import (
+    Group,
+    pieces_to_unlock,
+    with_unlocked,
+)
 from savegame_window.editing.form import (
     Form,
     changes,
@@ -310,6 +314,13 @@ def _counted(count: int, unit: str) -> str:
         return f"1 {unit}"
 
     return f"{count} {PLURALS.get(unit, f'{unit}s')}"
+
+
+def has_locked_rewards(form: Form) -> bool:
+    wanted = form.wardrobe
+    every = pieces_to_unlock(wanted, wanted.heroes, "Everything")
+
+    return len(every) > len(pieces_to_unlock(wanted, wanted.heroes, "No challenges"))
 
 
 def what_is_left(action: QuickAction, form: Form, *, includes_rewards: bool) -> str:

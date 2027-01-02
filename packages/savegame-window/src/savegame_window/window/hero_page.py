@@ -7,6 +7,7 @@ from savegame_editor.containers.kits import PLAYER, HeroName
 from savegame_editor.decks.owned_decks import CARDS_IN_A_DECK
 from savegame_editor.decks.wanted_deck import WantedDeck, with_every_upgrade
 from savegame_editor.hero_stats.stat_rules import WantedStats
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_window.editing.card_menu import (
     CardGroup,
@@ -22,9 +23,11 @@ from savegame_window.editing.labels import (
 )
 from savegame_window.window.deck_row import DeckRow, RowActions
 from savegame_window.window.drawing import drawn_at_once, set_text
+from savegame_window.window.gear_panel import GearPanel
 from savegame_window.window.headings import section_heading
 from savegame_window.window.hero_list import HeroList
 from savegame_window.window.stat_panel import StatPanel
+from savegame_window.window.text_button import TextButton
 from savegame_window.window.wears_panel import WearsPanel
 
 GAP = 8
@@ -67,6 +70,18 @@ class HeroActions:
         ],
         None,
     ]
+    change_gear: Callable[
+        [
+            WantedGear,
+        ],
+        None,
+    ]
+    offer_collars: Callable[
+        [
+            bool,
+        ],
+        None,
+    ]
     offer_unfound: Callable[
         [
             bool,
@@ -98,7 +113,7 @@ class HeroPage(wx.Panel):
         self.deck_box = self.deck_section.GetStaticBox()
         self.deck_box.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
         self.summary = wx.StaticText(self.deck_box)
-        self.upgrade_deck = wx.Button(self.deck_box, label=UPGRADE_DECK)
+        self.upgrade_deck = TextButton(self.deck_box, label=UPGRADE_DECK)
         self.upgrade_deck.SetToolTip(
             "Upgrade the deck of this hero and the spare cards."
         )
@@ -117,7 +132,9 @@ class HeroPage(wx.Panel):
         self.stats.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
         self.wears = WearsPanel(self.list, actions.change_wardrobe)
         self.wears.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
-        self.upgrade_every_deck = wx.Button(self.deck_box, label=UPGRADE_EVERY_DECK)
+        self.gear = GearPanel(self.list, actions.change_gear, actions.offer_collars)
+        self.gear.Bind(wx.EVT_CHILD_FOCUS, self._scroll_to_focused)
+        self.upgrade_every_deck = TextButton(self.deck_box, label=UPGRADE_EVERY_DECK)
         self.upgrade_every_deck.SetToolTip(
             "Upgrade the decks and spare cards of all your heroes."
         )
@@ -162,7 +179,7 @@ class HeroPage(wx.Panel):
         self.below.Add(self.stats, 0, wx.EXPAND | wx.RIGHT, gap)
         self.below.Add(self.wears, 1, wx.EXPAND)
         padding = wx.BoxSizer(wx.VERTICAL)
-        for part in (self.deck_section, self.below):
+        for part in (self.deck_section, self.gear, self.below):
             padding.Add(part, 0, wx.EXPAND | wx.RIGHT | wx.BOTTOM, gap)
 
         self.list.SetSizer(padding)
@@ -300,6 +317,11 @@ class HeroPage(wx.Panel):
         self.stats.Show(has_stats)
         if has_stats:
             self.stats.show(self._stats())
+
+        has_gear = self.hero == PLAYER and bool(self.form.gear.current)
+        self.gear.Show(has_gear)
+        if has_gear:
+            self.gear.show(self.form)
 
         is_dressed = self.hero in self.form.wardrobe.looks
         self.wears.Show(is_dressed)

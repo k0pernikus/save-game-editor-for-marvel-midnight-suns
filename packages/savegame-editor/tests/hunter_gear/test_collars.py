@@ -1,9 +1,9 @@
 import pytest
 
+from savegame_editor.hunter_gear.collars import collar_bytes
 from savegame_editor.inventory.asset_path import asset_in
 from savegame_editor.unreal_format.byte_reader import Reader
 from savegame_editor.unreal_format.property_tags import find_property
-from savegame_editor.wardrobe.collars import collar_bytes
 
 COLLARS = "/Game/Coda/Templates/Items/Gear/Hunter/Collar"
 

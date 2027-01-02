@@ -10,6 +10,8 @@ from savegame_editor.containers.regions import region_labels
 from savegame_editor.decks.owned_decks import Deck, owned_decks
 from savegame_editor.hero_stats.owned_stats import owned_stats
 from savegame_editor.hero_stats.stat_rules import HeroStats
+from savegame_editor.hunter_gear.gear_edits import owned_hunter_gear
+from savegame_editor.hunter_gear.wanted_gear import WantedGear
 from savegame_editor.inventory.amounts import current_amounts
 from savegame_editor.paintings.gallery import WantedGallery
 from savegame_editor.paintings.hung_frames import owned_gallery
@@ -37,6 +39,7 @@ class OpenSave:
     wardrobe: WantedWardrobe
     hand: BattleHand
     equipment: WantedEquipment
+    gear: WantedGear
     progress: Progress
 
 
@@ -76,5 +79,6 @@ def open_save(source: CampaignSave) -> OpenSave:
         wardrobe=owned_wardrobe(save.history),
         hand=current_battle(save.history),
         equipment=owned_equipment(save.history),
+        gear=owned_hunter_gear(save.history),
         progress=Progress(regions=region_labels(save.history)),
     )

@@ -19,6 +19,7 @@ from savegame_window.editing.clothes_rows import (
 from savegame_window.editing.form import Form
 from savegame_window.editing.labels import ONLY_LOCKED, UNLOCK
 from savegame_window.window.clothes_tree import ClothesTree
+from savegame_window.window.text_button import TextButton
 
 GAP = 8
 GROUPS: dict[str, Group] = {
@@ -56,7 +57,7 @@ class ClothesPage(wx.Panel):
         self.group.SetName("Unlock")
         self.group.SetSelection(0)
         self.group.Bind(wx.EVT_CHOICE, lambda _: self._show_what_is_left())
-        self.unlock = wx.Button(self, label=UNLOCK)
+        self.unlock = TextButton(self, label=UNLOCK)
         self.unlock.Bind(wx.EVT_BUTTON, lambda _: self._unlock())
         gap = self.FromDIP(GAP)
         middle = wx.ALIGN_CENTER_VERTICAL

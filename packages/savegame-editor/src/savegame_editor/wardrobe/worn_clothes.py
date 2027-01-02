@@ -25,7 +25,6 @@ from savegame_editor.unreal_format.changed_map import (
 )
 from savegame_editor.unreal_format.property_tags import Property, properties
 from savegame_editor.wardrobe.clothes import Kind, Piece, read_clothes
-from savegame_editor.wardrobe.collars import owned_gear
 from savegame_editor.wardrobe.wanted_wardrobe import (
     GARMENTS,
     Garment,
@@ -223,8 +222,7 @@ def _is_offered(piece: Piece, body: str, owned: frozenset[AssetPath]) -> bool:
 def owned_wardrobe(history: bytes) -> WantedWardrobe:
     body = _body_of_the_hunter(history)
     amounts = current_amounts(history)
-    stocked = frozenset(path for path, amount in amounts.items() if amount.value > 0)
-    owned = stocked | owned_gear(history)
+    owned = frozenset(path for path, amount in amounts.items() if amount.value > 0)
     offered = {
         piece.path: piece for piece in read_clothes() if _is_offered(piece, body, owned)
     }

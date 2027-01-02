@@ -23,7 +23,6 @@ from savegame_editor.unreal_format.property_bytes import (
     struct_property,
 )
 from savegame_editor.wardrobe.clothes import Piece
-from savegame_editor.wardrobe.collars import with_collars
 from savegame_editor.wardrobe.wanted_wardrobe import (
     ChangedGarment,
     Garment,
@@ -226,4 +225,4 @@ def with_wardrobe(history: bytes, wanted: WantedWardrobe) -> bytes:
     unlocked = with_amounts(history, dict.fromkeys(wanted.received, 1))
     paid = with_paid_pieces(unlocked, _to_pay(wanted))
 
-    return _dressed(with_collars(paid, wanted.new_collars), wanted)
+    return _dressed(paid, wanted)

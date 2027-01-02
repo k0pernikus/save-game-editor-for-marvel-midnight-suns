@@ -9,6 +9,7 @@ UNDO_ALL = "U&ndo all"
 SAVE = "&Save as new save"
 SHUFFLE = "Shuff&le contents"
 OFFER_UNFOUND = "Also &offer cards not found yet"
+OFFER_COLLARS = "Also offer &collars not earned yet"
 UPGRADE_DECK = "Upgrade th&is deck"
 UPGRADE_EVERY_DECK = "Upgrade every dec&k"
 HEROES_LIST = "&Heroes"
@@ -75,6 +76,7 @@ ON_THE_FORGE_PAGE = (
     RESEARCH_LEVEL,
 )
 ON_THE_HEROES_TAB = (
+    OFFER_COLLARS,
     OFFER_UNFOUND,
     UPGRADE_DECK,
     UPGRADE_EVERY_DECK,

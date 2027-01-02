@@ -48,6 +48,7 @@ from savegame_window.window.painting_page import (
     enable_frame_buttons,
     frame_buttons,
 )
+from savegame_window.window.text_button import TextButton
 from savegame_window.window.tick_list import TickList
 
 GAP = 8
@@ -85,7 +86,7 @@ class RoomPage(wx.Panel):
         self.list.SetScrollRate(0, self.FromDIP(SCROLL_STEP))
         self.empty = wx.StaticText(self.list, label=NOT_YET)
         self.ticks = TickList(self.list, self._tick, columns)
-        self.build_all = wx.Button(self, label=BUILD_ALL)
+        self.build_all = TextButton(self, label=BUILD_ALL)
         self.build_all.Bind(
             wx.EVT_BUTTON,
             lambda _: when_changed(with_available_upgrades_of(self.upgrades, room)),
