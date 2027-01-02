@@ -421,6 +421,8 @@ class EditPane(wx.Panel):
                 beside.move(step)
 
     def show_prompt(self, text: str) -> None:
+        self.pause.Stop()
+        self.steps = iter(())
         self.prompt.SetLabel(text)
         self._show_editor(is_open=False)
 
@@ -492,15 +494,18 @@ class EditPane(wx.Panel):
 
         self._fill(self.book.GetSelection())
 
+    def _lock(self, *, is_locked: bool) -> None:
+        for part in (self.list, self.pages[self.book.GetSelection()]):
+            if part.IsThisEnabled() == is_locked:
+                part.Enable(not is_locked)
+
     def show_progress(
         self, form: Form, notice: str, *, is_busy: bool, steps: Steps
     ) -> None:
         count = changes(form).count
         has_changes = count > 0
         self.message.SetLabel(_message(count, notice, is_busy=is_busy))
-        for part in (self.list, self.book):
-            part.Enable(not is_busy)
-
+        self._lock(is_locked=is_busy and self.is_open)
         self.list.show_counts(change_counts(form))
         self.undo.Enable(steps.can_undo and not is_busy)
         self.redo.Enable(steps.can_redo and not is_busy)
