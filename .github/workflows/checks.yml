@@ -36,13 +36,13 @@ jobs:
       - uses: jdx/mise-action@v5.8.0
       - run: hk check --all ${{ matrix.steps }}
 
-  window:
-    name: work of the window
+  speed:
+    name: speed tests
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.8.0
-      - run: mise run test-window
+      - run: mise run test-speed
 
   build:
     name: build ${{ matrix.name }}

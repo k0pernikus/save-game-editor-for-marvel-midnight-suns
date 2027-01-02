@@ -1,5 +1,5 @@
 import pytest
-from counted_work import window_calls_in
+from call_counts import window_calls_in
 from window_assertions import (
     assert_nothing_made,
     assert_within,

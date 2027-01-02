@@ -11,8 +11,8 @@ fix:
 test-unit:
     mise run test-unit
 
-test-window:
-    mise run test-window
+test-speed:
+    mise run test-speed
 
 build:
     mise run build

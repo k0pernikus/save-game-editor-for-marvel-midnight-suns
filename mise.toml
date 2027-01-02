@@ -26,8 +26,8 @@ run = [
 description = "Run the unit tests of the packages"
 run = 'uv run --python 3.15 --project "{{config_root}}" pytest'
 
-[tasks.test-window]
-description = "Count the work the window does, with a made-up save and out of view, on Windows"
+[tasks.test-speed]
+description = "Test that the window stays fast, on Windows"
 run = 'uv run --python 3.15 --project "{{config_root}}" pytest "{{config_root}}/packages/savegame-picture/tests"'
 
 [tasks.pictures]

@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from counted_work import calls_in
+from call_counts import calls_in
 from save_assertions import save_titled
 from small_history import small_history
 
