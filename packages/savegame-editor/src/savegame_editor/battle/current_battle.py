@@ -13,6 +13,7 @@ from savegame_editor.battle.battle_hand import (
 )
 from savegame_editor.battle.battle_values import opened_values
 from savegame_editor.battle.combo_edits import ABILITY_CLASS
+from savegame_editor.battle.copied_cards import NO_HERO_CARD, copied_card
 from savegame_editor.battle.fighters import GROUP_CLASS, battle_values, fighters
 from savegame_editor.battle.hero_combos import COMBO, HeroCombo
 from savegame_editor.battle.special_cards import (
@@ -31,7 +32,7 @@ from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.decks.owned_decks import OwnedCard, owned_cards
 from savegame_editor.foundation.text_cut import cut_last
 from savegame_editor.inventory.object_table import InventoryError
-from savegame_editor.unreal_format.byte_reader import Reader
+from savegame_editor.unreal_format.byte_reader import Reader, int32_bytes
 
 DECK_CLASS = "/Script/CodaGame.GameState_Deck"
 BATTLE_CLASS = "/Script/CodaGame.GameState_BattleData"
@@ -81,6 +82,11 @@ def _card(
         if source in owned:
             return _hero_card(number, owned[source])
 
+    level = Reader(fields.values.get("AbilityLevel", int32_bytes(0)), 0).int32()
+    copied = copied_card(number, _asset_path(fields), level=level)
+    if copied is not NO_HERO_CARD:
+        return _hero_card(number, copied)
+
     ability = _asset_name(fields)
     unknown = SpecialCard(title=cut_last(ability, "_").after, owner="", effect="")
     special = read_special_cards().get(ability, unknown)
@@ -95,8 +101,12 @@ def _card(
     )
 
 
+def _asset_path(fields: LatestFields) -> str:
+    return Reader(fields.values["MyTemplate"], 0).object_path()
+
+
 def _asset_name(fields: LatestFields) -> str:
-    return cut_last(Reader(fields.values["MyTemplate"], 0).object_path(), ".").after
+    return cut_last(_asset_path(fields), ".").after
 
 
 def _combo(number: ObjectId, fields: LatestFields) -> HeroCombo:
