@@ -22,7 +22,12 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.progress import Progress
 from savegame_window.window.edit_pane import Steps
-from savegame_window.window.editor_window import TITLE, EditorWindow
+from savegame_window.window.editor_window import (
+    TITLE,
+    WINDOW_HEIGHT,
+    WINDOW_WIDTH,
+    EditorWindow,
+)
 
 OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
@@ -65,6 +70,7 @@ def _keep_the_list(_: wx.ActivateEvent) -> None:
 def demo_window(form: Form) -> EditorWindow:
     window = EditorWindow(Path("no-saves-are-read"), TITLE)
     window.SetMaxSize(LARGER_THAN_THE_SCREEN)
+    window.SetClientSize(window.FromDIP(wx.Size(WINDOW_WIDTH, WINDOW_HEIGHT)))
     window.Bind(wx.EVT_ACTIVATE, _keep_the_list)
     window.saves.choice.when_picked = _leave_closed
     window.saves.show(DEMO_SAVES)
