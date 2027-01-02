@@ -11,6 +11,9 @@ fix:
 test-unit:
     mise run test-unit
 
+test-window:
+    mise run test-window
+
 build:
     mise run build
 

@@ -103,7 +103,9 @@ extra-paths = [
     "packages/savegame-editor/src",
     "packages/savegame-picture/src",
     "packages/savegame-window/src",
+    "packages/savegame-picture/tests/speed",
     "packages/savegame-window/tests/editing",
+    "packages/savegame-window/tests/speed",
     "packages/savegame-editor/tests/save_folder",
     "packages/savegame-editor/tests/combat_items",
     "packages/savegame-editor/tests/containers",
@@ -120,7 +122,9 @@ testpaths = [
     "packages/savegame-window/tests",
 ]
 pythonpath = [
+    "packages/savegame-picture/tests/speed",
     "packages/savegame-window/tests/editing",
+    "packages/savegame-window/tests/speed",
     "packages/savegame-editor/tests/save_folder",
     "packages/savegame-editor/tests/combat_items",
     "packages/savegame-editor/tests/containers",
@@ -134,4 +138,5 @@ addopts = "--strict-markers"
 markers = [
     "unit: pure logic in isolation",
     "integration: real local files",
+    "window: a real window of the editor, out of view",
 ]

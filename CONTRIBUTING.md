@@ -7,6 +7,7 @@ Needs [mise](https://mise.jdx.dev/). Trust the folder once with `mise trust`, th
 | `just prepare-development-environment` | Installs the tools and the git hooks |
 | `just ci` | Runs every check: ruff, ty, well-actually, ast-grep, typos and the tests |
 | `just fix` | Formats the code |
+| `just test-window` | Counts the work the window does, on Windows |
 | `mise run pictures` | Draws the pictures of the editor for the web page into `site/public/pictures/`, on Windows. |
 | `just window` | Starts the graphical editor from the source |
 | `just build` | Builds both programs for your system into `dist/`, in place of older builds |
@@ -16,6 +17,12 @@ To run the command line program from the source, put `uv run --python 3.15` in f
 ## Platforms
 
 The editor is made for Windows, and changes are tried out there. The Linux build is provided untested: GitHub builds it and checks that its window opens, nothing more. A change does not need a test on Linux.
+
+## Speed
+
+A save should open within a second and a page within a tenth of one. Timings differ too much between computers to test them, so the tests count work instead: how often a save is read, and how many controls are made, moved or locked. They are in the `tests/speed` folders. `just ci` runs the one for reading, `just test-window` the ones for the window, and GitHub runs them all.
+
+If a change needs more work for a good reason, raise the limit in the test.
 
 ## Pictures
 
