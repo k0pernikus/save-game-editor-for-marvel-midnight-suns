@@ -17,11 +17,10 @@ from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS, RESOUR
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.room_upgrades.built_upgrades import owned_upgrades
 from savegame_editor.room_upgrades.wanted_upgrades import WantedUpgrades
-from savegame_editor.save_file.save_codec import SaveFile, unpacked_save
+from savegame_editor.save_file.save_codec import SaveFile, decode_save
 from savegame_editor.save_folder.campaign_saves import CampaignSave
 from savegame_editor.wardrobe.wanted_wardrobe import WantedWardrobe
 from savegame_editor.wardrobe.worn_clothes import owned_wardrobe
-from savegame_window.editing.checksum_helper import checked_beside
 from savegame_window.editing.progress import Progress
 
 
@@ -42,15 +41,7 @@ class OpenSave:
 
 
 def open_save(source: CampaignSave) -> OpenSave:
-    content = source.path.read_bytes()
-    check = checked_beside(content)
-    try:
-        return _read_save(source, unpacked_save(content))
-    finally:
-        check.result()
-
-
-def _read_save(source: CampaignSave, save: SaveFile) -> OpenSave:
+    save = decode_save(source.path.read_bytes())
     amounts = current_amounts(save.history)
     recorded = {
         resource.name: amounts[resource.asset].value

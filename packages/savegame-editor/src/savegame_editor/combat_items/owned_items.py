@@ -1,6 +1,7 @@
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from functools import lru_cache
 
 from savegame_editor.containers.hero_maps import (
     EMPTY_MAP,
@@ -16,6 +17,7 @@ from savegame_editor.containers.object_ids import ids_in
 from savegame_editor.containers.object_versions import latest_fields
 from savegame_editor.containers.roster import hero_ids
 from savegame_editor.inventory.asset_path import AssetPath
+from savegame_editor.inventory.object_table import REMEMBERED_TABLES
 from savegame_editor.resources.combat_items import ITEMS_BY_ASSET
 from savegame_editor.unreal_format.byte_reader import path_bytes
 from savegame_editor.unreal_format.changed_map import ChangedMap
@@ -37,6 +39,7 @@ class ItemAmounts:
     found: frozenset[AssetPath]
 
 
+@lru_cache(maxsize=REMEMBERED_TABLES)
 def _kinds(history: bytes) -> Mapping[ObjectId, AssetPath]:
     paths = {asset: path_bytes(asset) for asset in ITEMS_BY_ASSET}
 

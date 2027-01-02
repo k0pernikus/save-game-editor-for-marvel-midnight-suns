@@ -108,9 +108,14 @@ class Reader:
 
             return wide[:-2].decode("utf-16-le")
 
-        narrow = self.take(length)
+        start = self.offset
+        end = start + length
+        if end > self.size:
+            raise UnrealFormatError(f"cannot read {length} bytes at offset {start}")
 
-        return narrow[:-1].decode("latin-1")
+        self.offset = end
+
+        return self.data[start : end - 1].decode("latin-1")
 
     def name(self, *, numbered: bool) -> str:
         text = self.string()
