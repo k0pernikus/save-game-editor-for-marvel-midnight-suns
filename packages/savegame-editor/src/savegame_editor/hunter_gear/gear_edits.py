@@ -16,7 +16,10 @@ from savegame_editor.containers.history_edits import Edit, applied
 from savegame_editor.containers.kits import PLAYER, ObjectId
 from savegame_editor.containers.object_fields import field_edits, newest_versions
 from savegame_editor.containers.object_ids import ids_in
-from savegame_editor.containers.object_versions import latest_fields
+from savegame_editor.containers.object_versions import (
+    ObjectVersion,
+    latest_fields,
+)
 from savegame_editor.containers.roster import PLAYER_CLASS, roster_ids
 from savegame_editor.decks.owned_decks import GEAR_CLASS
 from savegame_editor.hunter_gear.collars import TEMPLATE_FIELD, new_collar
@@ -81,25 +84,24 @@ def owned_hunter_gear(history: bytes) -> WantedGear:
 
 
 def _numbers(wanted: WantedGear, next_id: int) -> Mapping[AssetPath, ObjectId]:
-    new = [
-        change.after.path
-        for change in wanted.changed
-        if not wanted.is_earned(change.after)
-    ]
-
     return {
         **wanted.owned,
-        **{path: ObjectId(next_id + place) for place, path in enumerate(new)},
+        **{
+            gear.path: ObjectId(next_id + place)
+            for place, gear in enumerate(wanted.gained)
+        },
     }
 
 
-def _swap_edits(
-    history: bytes, wanted: WantedGear, numbers: Mapping[AssetPath, ObjectId]
-) -> list[Edit]:
-    versions = newest_versions(history, (PLAYER_CLASS, GEAR_CLASS, INVENTORY_CLASS))
-    hunter = roster_ids(history)[PLAYER]
-    collection = placement(history).inventory_id
-    hero, inventory = versions[hunter], versions[collection]
+def _slot_fields(
+    history: bytes,
+    hero: ObjectVersion,
+    wanted: WantedGear,
+    numbers: Mapping[AssetPath, ObjectId],
+) -> Mapping[str, bytes]:
+    if not wanted.changed:
+        return {}
+
     slots = {
         gear_slot_key(change.after.slot): slot_entry(
             numbers[change.after.path], change.after.path
@@ -107,25 +109,39 @@ def _swap_edits(
         for change in wanted.changed
     }
     worn = changed_map_in(history, hero.fields, EQUIPPED_FIELD, BY_PATH)
+
+    return {
+        EQUIPPED_FIELD: map_bytes(EQUIPPED_FIELD, with_entries(worn, slots)),
+    }
+
+
+def _placed_edits(
+    history: bytes, wanted: WantedGear, numbers: Mapping[AssetPath, ObjectId]
+) -> list[Edit]:
+    versions = newest_versions(history, (PLAYER_CLASS, GEAR_CLASS, INVENTORY_CLASS))
+    hunter = roster_ids(history)[PLAYER]
+    collection = placement(history).inventory_id
+    hero, inventory = versions[hunter], versions[collection]
     left = {
         numbers[change.before.path]: change.before.path for change in wanted.changed
     }
     joined = [
         numbers[change.after.path]
         for change in wanted.changed
-        if wanted.is_earned(change.after)
+        if change.after.path in wanted.owned
     ]
+    stored = {
+        numbers[gear.path]: gear.path
+        for gear in wanted.gained
+        if gear not in wanted.current.values()
+    }
     owners = dict.fromkeys(left, collection) | dict.fromkeys(joined, hunter)
     edits = [
+        *field_edits(history, hero, _slot_fields(history, hero, wanted, numbers)),
         *field_edits(
             history,
-            hero,
-            {
-                EQUIPPED_FIELD: map_bytes(EQUIPPED_FIELD, with_entries(worn, slots)),
-            },
-        ),
-        *field_edits(
-            history, inventory, collection_fields(history, inventory, left, joined)
+            inventory,
+            collection_fields(history, inventory, left | stored, joined),
         ),
     ]
     for number, owner in owners.items():
@@ -141,19 +157,23 @@ def _swap_edits(
 
 
 def with_hunter_gear(history: bytes, wanted: WantedGear) -> bytes:
-    if not wanted.changed:
+    if wanted.change_count == 0:
         return history
 
     place = placement(history)
     hunter = roster_ids(history)[PLAYER]
     numbers = _numbers(wanted, place.next_id.number)
+    worn = wanted.current.values()
     new = [
-        new_collar(path, number, hunter)
-        for path, number in numbers.items()
-        if path not in wanted.owned
+        new_collar(
+            gear.path,
+            numbers[gear.path],
+            hunter if gear in worn else place.inventory_id,
+        )
+        for gear in wanted.gained
     ]
     grown = history
     if new:
         grown = applied(history, added_object_edits(history, place, new))
 
-    return applied(grown, _swap_edits(grown, wanted, numbers))
+    return applied(grown, _placed_edits(grown, wanted, numbers))

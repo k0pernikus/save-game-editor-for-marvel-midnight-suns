@@ -224,6 +224,11 @@ def _wardrobe_changes(wanted: WantedWardrobe) -> Iterator[Change]:
 
 
 def _gear_changes(wanted: WantedGear) -> Iterator[Change]:
+    for gear in wanted.added:
+        yield Change(
+            what=f"{HERO_LABELS[PLAYER]}, {gear.title}", before="locked", after="yours"
+        )
+
     for change in wanted.changed:
         yield Change(
             what=f"{HERO_LABELS[PLAYER]}, {change.after.slot.lower()}",

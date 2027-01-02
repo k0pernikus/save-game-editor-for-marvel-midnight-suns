@@ -14,6 +14,7 @@ from small_history import (
 from savegame_editor.containers.equipped_gear import slot_entry
 from savegame_editor.containers.hero_maps import EQUIPPED_FIELD
 from savegame_editor.containers.kits import ObjectId
+from savegame_editor.containers.listed_objects import listed_objects
 from savegame_editor.containers.object_ids import id_property, ids_in
 from savegame_editor.containers.object_versions import latest_fields
 from savegame_editor.containers.roster import PLAYER_CLASS
@@ -28,6 +29,7 @@ from savegame_editor.hunter_gear.gear_edits import (
 from savegame_editor.hunter_gear.wanted_gear import (
     WantedGear,
     offered_gear,
+    with_every_collar,
     with_worn_gear,
 )
 from savegame_editor.inventory.inventory_versions import INVENTORY_CLASS
@@ -170,6 +172,31 @@ def test_a_new_collar_is_added_and_worn() -> None:
         SPARE: COLLECTION,
         NEXT_ID: HUNTER,
     }
+
+
+@pytest.mark.unit
+def test_unlocking_every_collar_leaves_the_worn_one_on() -> None:
+    history = _history()
+
+    edited = with_hunter_gear(history, with_every_collar(owned_hunter_gear(history)))
+
+    assert_worn(edited, OBSIDIAN, owned=6)
+    assert set(_owners(edited).values()) == {
+        HUNTER,
+        COLLECTION,
+    }
+    assert len(listed_objects(edited, (GEAR_CLASS,))) == len(_owners(edited)) - 1
+
+
+@pytest.mark.unit
+def test_one_of_the_unlocked_collars_can_be_worn_right_away() -> None:
+    history = _history()
+    every = with_every_collar(owned_hunter_gear(history))
+
+    edited = with_hunter_gear(history, with_worn_gear(every, IVORY))
+
+    assert_worn(edited, IVORY, owned=6)
+    assert list(_owners(edited).values()).count(HUNTER) == 1
 
 
 @pytest.mark.unit

@@ -34,7 +34,7 @@ class WantedChanges:
         stats = sum(hero.change_count for hero in self.stats)
         cards = sum(deck.change_count for deck in self.decks)
         rooms = self.gallery.change_count + self.upgrades.change_count
-        worn = self.wardrobe.change_count + len(self.gear.changed)
+        worn = self.wardrobe.change_count + self.gear.change_count
         heroes = cards + stats + worn
         moved = 0 if self.hand is NO_BATTLE else self.hand.change_count
 

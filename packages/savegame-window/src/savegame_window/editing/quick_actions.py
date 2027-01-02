@@ -12,6 +12,7 @@ from savegame_editor.hero_stats.stat_rules import (
     with_friendship_points,
     with_level,
 )
+from savegame_editor.hunter_gear.wanted_gear import with_every_collar
 from savegame_editor.paintings.gallery import (
     EVERY_ROOM,
     with_empty_frames_filled,
@@ -34,6 +35,7 @@ from savegame_window.editing.form import (
     changes,
     with_clothes,
     with_every_deck_upgraded,
+    with_gear,
     with_rooms,
 )
 
@@ -121,6 +123,10 @@ def _with_modifications(form: Form, options: Options) -> Form:
 
 def _with_all_cards(form: Form, _: Options) -> Form:
     return replace(form, decks=tuple(with_every_card(deck) for deck in form.decks))
+
+
+def _with_collars(form: Form, _: Options) -> Form:
+    return with_gear(form, with_every_collar(form.gear))
 
 
 def _with_highest_level(form: Form, _: Options) -> Form:
@@ -247,6 +253,13 @@ ACTION_GROUPS = (
                 unit="card",
                 apply=_with_all_cards,
                 note="no Legendary ones",
+                is_ticked_at_first=False,
+            ),
+            QuickAction(
+                title="Unlock all collars",
+                verb="Unlock",
+                unit="collar",
+                apply=_with_collars,
                 is_ticked_at_first=False,
             ),
         ),

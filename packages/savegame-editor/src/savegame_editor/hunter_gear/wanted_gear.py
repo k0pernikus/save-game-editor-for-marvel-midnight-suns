@@ -21,6 +21,7 @@ class WantedGear:
     owned: Mapping[AssetPath, ObjectId] = field(default_factory=dict)
     recorded: Mapping[GearSlot, HunterGear] = field(default_factory=dict)
     current: Mapping[GearSlot, HunterGear] = field(default_factory=dict)
+    added: tuple[HunterGear, ...] = ()
 
     @property
     def changed(self) -> tuple[ChangedGear, ...]:
@@ -30,8 +31,25 @@ class WantedGear:
             if self.recorded[slot] != gear
         )
 
+    @property
+    def gained(self) -> tuple[HunterGear, ...]:
+        wanted = {
+            *self.added,
+            *self.current.values(),
+        }
+
+        return tuple(
+            gear
+            for gear in read_hunter_gear()
+            if gear in wanted and gear.path not in self.owned
+        )
+
+    @property
+    def change_count(self) -> int:
+        return len(self.changed) + len(self.added)
+
     def is_earned(self, gear: HunterGear) -> bool:
-        return gear.path in self.owned
+        return gear.path in self.owned or gear in self.added
 
     @property
     def has_unearned_collars(self) -> bool:
@@ -60,4 +78,15 @@ def with_worn_gear(wanted: WantedGear, gear: HunterGear) -> WantedGear:
             **wanted.current,
             gear.slot: gear,
         },
+    )
+
+
+def with_every_collar(wanted: WantedGear) -> WantedGear:
+    return replace(
+        wanted,
+        added=tuple(
+            gear
+            for gear in read_hunter_gear()
+            if gear.slot == "Collar" and gear.path not in wanted.owned
+        ),
     )

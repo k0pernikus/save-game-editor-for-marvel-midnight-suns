@@ -77,7 +77,7 @@ def change_counts(form: Form) -> Mapping[str, int]:
     return {
         QUICK_ACTIONS: 0,
         **amounts,
-        HEROES: cards + stats + worn + len(wanted.gear.changed),
+        HEROES: cards + stats + worn + wanted.gear.change_count,
         CARDS: stock,
         CLOTHES: len(wanted.wardrobe.gained),
         BATTLE_HAND: 0 if wanted.hand is NO_BATTLE else wanted.hand.change_count,
