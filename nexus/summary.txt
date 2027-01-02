@@ -1,1 +1,1 @@
-Save editor for currencies (credits, gloss, intel), essences, reagents, gifts, combat items, gamma coils, intel caches, artifacts, hero decks, stats, clothes and collars, the cards of a battle, paintings and Abbey rooms.
+Save editor for battles, resources, heroes, the Abbey and clothes.

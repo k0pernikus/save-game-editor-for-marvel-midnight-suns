@@ -4,7 +4,7 @@ Change your credits, essences, reagents, gifts and combat items, your heroes' de
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
-![The editor with a save open](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/window.png)
+![Quick actions](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/window.png)
 
 ## Windows
 
@@ -22,7 +22,7 @@ Tick what you want and press **Do all ticked**, or use the button of a single ro
 
 **Battle** needs a save made during a mission. Move cards between your hand, the draw pile, the played or discarded and the exhausted cards, with the mouse or the keyboard. Add special cards, pick the heroes of a combo, and change Heroism, card plays, moves, redraws, health, block and the equipped items. This only affects the current mission.
 
-![The cards of a battle](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/battle.png)
+![Battle](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/battle.png)
 
 **Combat items** sets how many you own of each. Items you have equipped are not counted, the row shows them as `+1 equipped`. Items you enable do not come with their recipe.
 
@@ -38,11 +38,11 @@ Gamma coils, intel caches and artifacts get random contents that match your hero
 
 On the same page you change level, stats, friendship, combat bonus and clothes, and the Hunter's balance, collar and passive. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards. Clothes you pick but do not have yet get unlocked. Collars you have not earned are only offered if you tick the box for it.
 
-![The deck, the collar and the stats of the Hunter](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
+![Decks and stats](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
 
 **Card inventory** lists every card with its effect and how many you own. Tick a card to get it.
 
-![The card inventory](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/card-inventory.png)
+![Card inventory](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/card-inventory.png)
 
 ### Abbey upgrades
 
@@ -54,11 +54,11 @@ On the same page you change level, stats, friendship, combat bonus and clothes, 
 
 Suits of a DLC only work if your save has them.
 
-![The clothes](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
+![Clothes](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
 
 **Hunter's Quarters** has the furniture, the colors of the bed and the curtains, and the paintings of your room. **Paintings in other rooms** fills the frames of the Abbey, **Painting collection** sets which paintings you own. **Fill empty frames** and **Shuffle all frames** pick paintings that fit the shape of the frame.
 
-![The Hunter's Quarters](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/hunters-quarters.png)
+![Hunter's Quarters](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/hunters-quarters.png)
 
 ## Keyboard
 

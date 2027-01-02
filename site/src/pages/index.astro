@@ -11,20 +11,20 @@ const steam = "https://store.steampowered.com/app/368260/";
 const pictures = `${import.meta.env.BASE_URL}/pictures`;
 const picture = `${pictures}/window.png`;
 const more = [
-  { file: "saves", shows: "The list of all saves at the start" },
-  { file: "battle", shows: "The cards of a battle" },
-  { file: "combat-items", shows: "The combat items, sorted by rarity" },
-  { file: "resources", shows: "Currencies, essences, blueprints and keys" },
-  { file: "containers", shows: "Gamma coils, intel caches and artifacts" },
-  { file: "heroes", shows: "The deck, the collar and the stats of the Hunter" },
-  { file: "card-inventory", shows: "Every card with its effect" },
-  { file: "clothes", shows: "All clothes, sorted by challenge and hero" },
-  { file: "hunters-quarters", shows: "The Hunter's Quarters" },
-  { file: "paintings", shows: "The paintings in a room of the Abbey" },
-  { file: "preview", shows: "The preview of all changes" },
+  { file: "saves", shows: "Saves" },
+  { file: "battle", shows: "Battle" },
+  { file: "combat-items", shows: "Combat items" },
+  { file: "resources", shows: "Resources" },
+  { file: "containers", shows: "Containers" },
+  { file: "heroes", shows: "Decks and stats" },
+  { file: "card-inventory", shows: "Card inventory" },
+  { file: "clothes", shows: "Clothes" },
+  { file: "hunters-quarters", shows: "Hunter's Quarters" },
+  { file: "paintings", shows: "Paintings" },
+  { file: "preview", shows: "Preview" },
 ];
 const summary =
-  "Save editor for currencies (credits, gloss, intel), essences, reagents, gifts, combat items, gamma coils, intel caches, artifacts, hero decks, stats, clothes and collars, the cards of a battle, paintings and Abbey rooms.";
+  "Save editor for battles, resources, heroes, the Abbey and clothes.";
 const published = release.published.toLocaleDateString("en", {
   dateStyle: "long",
 });
@@ -77,7 +77,7 @@ const published = release.published.toLocaleDateString("en", {
       <img
         class="window"
         src={picture}
-        alt="The editor with the list of pages on the left and the quick actions of the open save on the right"
+        alt="Quick actions"
       />
 
       <section>
@@ -91,44 +91,13 @@ const published = release.published.toLocaleDateString("en", {
       </section>
 
       <section>
-        <h2>Notes</h2>
+        <h2>What you can change</h2>
         <ul>
-          <li>
-            Coils, caches and artifacts get random contents that match your
-            roster and unlocked regions.
-          </li>
-          <li>
-            Swap, upgrade and modify the cards of your heroes. The game's deck
-            rules apply.
-          </li>
-          <li>
-            Change their level, stats and friendship, and the balance, collar
-            and passive of the Hunter.
-          </li>
-          <li>
-            In a save made during a mission, change your hand, the piles,
-            Heroism, card plays, health and block.
-          </li>
-          <li>
-            Choose what they wear and unlock clothes without finding or buying
-            them, and every hairstyle, makeup and face sigil for the Hunter.
-            You can keep challenge suits locked and earn them yourself.
-          </li>
-          <li>
-            Upgrade the rooms of the Abbey and fill the frames with paintings.
-          </li>
-          <li>
-            Suits and upgrades of a DLC only work if you own it.
-          </li>
-          <li>
-            Things you haven't found yet are greyed out. Enabling reagents early
-            may affect quests.
-          </li>
-          <li>Windows warns about an unknown publisher.</li>
-          <li>
-            Only tested with Steam saves on Windows. The Linux build is
-            untested.
-          </li>
+          <li><strong>Combat:</strong> cards and heroes of a battle, combat items</li>
+          <li><strong>Inventory:</strong> credits, essences, reagents, gifts, gamma coils</li>
+          <li><strong>Heroes:</strong> decks, stats, friendship, collars</li>
+          <li><strong>Abbey:</strong> Forge, War Room, Yard</li>
+          <li><strong>Cosmetics:</strong> clothes, paintings, Hunter's Quarters</li>
         </ul>
       </section>
 

@@ -3,3 +3,4 @@
 - [One-time fixes stay out of the editor](feedback_one_time_fixes_stay_out_of_the_editor.md): the editor assumes and writes sound saves; repair damage from old bugs with a separate script.
 - [Quick actions skip the grind, not the story](feedback_quick_actions_skip_the_grind.md): fill friendship points but never raise the level; challenge, quest and story unlocks stay locked by default.
 - [No explaining texts in the program](feedback_no_explaining_texts_in_the_program.md): controls show choices; labels state facts and never give reasons.
+- [Public texts are short](feedback_public_texts_are_short.md): web page and Nexus name what can be changed in a few words; captions are page names.
