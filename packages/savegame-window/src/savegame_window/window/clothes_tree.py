@@ -52,7 +52,7 @@ class ClothesTree(dataview.TreeListCtrl):
         self.groups: list[GroupItem] = []
         self.rows: list[RowItem] = []
         self.AppendColumn("Clothes", self.FromDIP(NAME_WIDTH))
-        self.AppendColumn("For the suit", self.FromDIP(SUIT_WIDTH))
+        self.AppendColumn("Color for suit", self.FromDIP(SUIT_WIDTH))
         self.AppendColumn("Status", self.FromDIP(SOURCE_WIDTH))
         self.Bind(dataview.EVT_TREELIST_ITEM_CHECKED, self._report)
         self.Bind(dataview.EVT_TREELIST_ITEM_ACTIVATED, self._toggle)
