@@ -110,9 +110,18 @@
     font-size: 1.25rem;
   }
 
-  .summary {
+  .summary,
+  .story {
     max-inline-size: 38rem;
-    margin-block: 1.25rem 1.5rem;
+  }
+
+  .summary {
+    margin-block: 1.25rem 0.75rem;
+  }
+
+  .story {
+    margin-block-end: 1.5rem;
+    color: var(--faint);
   }
 
   .downloads {

@@ -24,7 +24,7 @@ const more = [
   { file: "preview", shows: "Preview" },
 ];
 const summary =
-  "Edit your saves: resources, decks, stats, clothes, battles and the Abbey.";
+  "Edit your saves: credits, gloss, intel, decks, stats, clothes, battles and the Abbey.";
 const published = release.published.toLocaleDateString("en", {
   dateStyle: "long",
 });
@@ -50,6 +50,9 @@ const published = release.published.toLocaleDateString("en", {
       <h1>Totally Legit Savegame Editor</h1>
       <p class="game">for <a href={steam} target="_blank">Marvel's Midnight Suns</a></p>
       <p class="summary">{summary}</p>
+      <p class="story">
+        I got the game in a Steam sale. I like how it plays, but not the grind and the lack of deck management. So I made this little savegame editor. It's totally a cheat, but you can leave the unlockables locked and earn them yourself.
+      </p>
       <ul class="downloads">
         {
           release.editors.map((file) => (
@@ -94,7 +97,7 @@ const published = release.published.toLocaleDateString("en", {
         <h2>What you can change</h2>
         <ul>
           <li><strong>Combat:</strong> cards, Heroism and health in a battle, combat items</li>
-          <li><strong>Inventory:</strong> credits, essences, reagents, gifts, gamma coils</li>
+          <li><strong>Inventory:</strong> credits, gloss, intel, essences, reagents, gifts, gamma coils</li>
           <li><strong>Heroes:</strong> decks, stats, friendship, collars</li>
           <li><strong>Abbey:</strong> Forge, War Room, Yard</li>
           <li><strong>Cosmetics:</strong> clothes, paintings, Hunter's Quarters</li>
