@@ -7,8 +7,7 @@ from wx import dataview
 from savegame_editor.wardrobe.clothes import Piece
 from savegame_window.editing.clothes_rows import ClothesGroup, ClothesRow
 
-NAME_WIDTH = 250
-SUIT_WIDTH = 150
+NAME_WIDTH = 400
 SOURCE_WIDTH = 385
 
 
@@ -52,7 +51,6 @@ class ClothesTree(dataview.TreeListCtrl):
         self.groups: list[GroupItem] = []
         self.rows: list[RowItem] = []
         self.AppendColumn("Clothes", self.FromDIP(NAME_WIDTH))
-        self.AppendColumn("Color for suit", self.FromDIP(SUIT_WIDTH))
         self.AppendColumn("Status", self.FromDIP(SOURCE_WIDTH))
         self.Bind(dataview.EVT_TREELIST_ITEM_CHECKED, self._report)
         self.Bind(dataview.EVT_TREELIST_ITEM_ACTIVATED, self._toggle)
@@ -101,7 +99,6 @@ class ClothesTree(dataview.TreeListCtrl):
 
         for row in group.rows:
             line = self.AppendItem(item, row.title)
-            self.SetItemText(line, 1, row.worn_with)
             self.rows.append(RowItem(item=line, path=row.piece.path))
 
     def _build(self, groups: tuple[ClothesGroup, ...]) -> None:
@@ -147,14 +144,14 @@ class ClothesTree(dataview.TreeListCtrl):
         for line in self.rows:
             row = self.shown[line.path]
             if before.get(line.path) != row:
-                self.SetItemText(line.item, 2, row.source)
+                self.SetItemText(line.item, 1, row.source)
 
             self._tick(line.item, wx.CHK_CHECKED if row.is_ticked else wx.CHK_UNCHECKED)
 
         for known in self.groups:
             group = self.inside[known.path]
             self.SetItemText(
-                known.item, 2, f"{group.ticked} of {len(group.every_row)} unlocked"
+                known.item, 1, f"{group.ticked} of {len(group.every_row)} unlocked"
             )
             self._tick(known.item, _state(group))
 

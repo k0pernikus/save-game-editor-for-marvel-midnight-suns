@@ -103,10 +103,10 @@ def test_a_search_finds_clothes_by_hero_and_name_in_any_order() -> None:
 
     assert [row.title for group in found for row in group.every_row] == [
         "Blade 1602",
-        "All Business",
-        "Darkness Falls",
-        "Inquisitor",
-        "Ancient Order",
+        "Blade 1602: All Business",
+        "Blade 1602: Darkness Falls",
+        "Blade 1602: Inquisitor",
+        "Blade 1602: Ancient Order",
     ]
 
 

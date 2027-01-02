@@ -64,7 +64,6 @@ APPEARANCE: dict[Kind, str] = {
 class ClothesRow:
     piece: Piece
     title: str
-    worn_with: str
     source: str
     is_ticked: bool
     is_locked: bool
@@ -139,13 +138,18 @@ def offered_title(wanted: WantedWardrobe, piece: Piece) -> str:
     return f"{piece.title} (will be unlocked)"
 
 
-def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
+def _name(overview: Overview, piece: Piece) -> str:
     suits = [overview.suits[suit] for suit in piece.suits if suit in overview.suits]
+    if not suits:
+        return piece.title
 
+    return f"{' / '.join(suits)}: {piece.title}"
+
+
+def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
     return ClothesRow(
         piece=piece,
         title=title,
-        worn_with=" / ".join(suits),
         source=_source(overview, piece),
         is_ticked=piece.path in overview.unlocked,
         is_locked=piece.path in overview.wanted.owned or piece.path in overview.waiting,
@@ -156,7 +160,9 @@ def _row(overview: Overview, piece: Piece, title: str) -> ClothesRow:
 def _challenge_groups(overview: Overview) -> Iterable[ClothesGroup]:
     for task, title in CHALLENGES.items():
         rows = tuple(
-            _row(overview, piece, f"{HERO_LABELS[piece.hero]}, {piece.title}")
+            _row(
+                overview, piece, f"{HERO_LABELS[piece.hero]}, {_name(overview, piece)}"
+            )
             for hero in HERO_LABELS
             for piece in pieces_of(overview.wanted, hero)
             if piece.task == task
@@ -177,17 +183,26 @@ def _part_title(piece: Piece) -> str:
             return (CLOTHES | APPEARANCE)[kind]
 
 
+def _rows_of(
+    overview: Overview, pieces: Collection[Piece], part: str
+) -> tuple[ClothesRow, ...]:
+    places = {suit: place for place, suit in enumerate(overview.suits)}
+    fitting = [piece for piece in pieces if _part_title(piece) == part]
+    by_suit = sorted(
+        fitting,
+        key=lambda piece: min((places.get(s, -1) for s in piece.suits), default=0),
+    )
+
+    return tuple(_row(overview, piece, _name(overview, piece)) for piece in by_suit)
+
+
 def _group(
     overview: Overview, title: str, pieces: Collection[Piece], parts: Iterable[str]
 ) -> ClothesGroup:
     filled = [
         ClothesGroup(
             title=part,
-            rows=tuple(
-                _row(overview, piece, piece.title)
-                for piece in pieces
-                if _part_title(piece) == part
-            ),
+            rows=_rows_of(overview, pieces, part),
         )
         for part in parts
     ]
@@ -229,7 +244,7 @@ def _is_wanted(row: ClothesRow, above: str, wanted: ClothesFilter) -> bool:
     if wanted.leaves_out_owned and row.is_owned:
         return False
 
-    found_in = f"{above} {row.title} {row.worn_with}".casefold()
+    found_in = f"{above} {row.title}".casefold()
     words = wanted.text.casefold()
 
     return all(word in found_in for word in words.split())
