@@ -1,6 +1,7 @@
 OPENED_SAVE = "Opene&d save"
 BACK_TO_SAVES = "Back to all saves"
 OPEN_SAVE = "&Open"
+OPEN_FILE = "Open &file..."
 CHOOSE_FOLDER = "Choose fol&der..."
 DO_ALL = "Do &all ticked"
 ALSO_REWARDS = "Also unlock c&hallenge and quest rewards"
@@ -48,6 +49,15 @@ ALWAYS_SHOWN = (
     REDO,
     UNDO_ALL,
     SAVE,
+)
+ON_THE_LIST_OF_SAVES = (
+    OPENED_SAVE,
+    OPEN_SAVE,
+    OPEN_FILE,
+)
+WITHOUT_SAVES = (
+    CHOOSE_FOLDER,
+    OPEN_FILE,
 )
 ON_THE_QUICK_PAGE = (
     DO_ALL,

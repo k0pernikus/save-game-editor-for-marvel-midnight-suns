@@ -4,7 +4,7 @@ from pathlib import Path
 import wx
 
 from savegame_editor.save_folder.campaign_saves import ListedSave, is_readable
-from savegame_window.editing.labels import OPEN_SAVE
+from savegame_window.editing.labels import OPEN_FILE, OPEN_SAVE
 from savegame_window.window.focus import can_be_used
 from savegame_window.window.headings import heading
 from savegame_window.window.save_choice import save_date, save_name
@@ -25,6 +25,7 @@ class SaveList(wx.Panel):
             ],
             None,
         ],
+        when_opening_a_file: Callable[[], None],
     ) -> None:
         super().__init__(parent)
         self.when_picked = when_picked
@@ -40,11 +41,18 @@ class SaveList(wx.Panel):
 
         self.button = TextButton(self, label=OPEN_SAVE)
         self.button.Bind(wx.EVT_BUTTON, lambda _: self._pick())
+        self.open_file = TextButton(self, label=OPEN_FILE)
+        self.open_file.SetToolTip("Ctrl+O")
+        self.open_file.Bind(wx.EVT_BUTTON, lambda _: when_opening_a_file())
         gap = self.FromDIP(GAP)
+        buttons = wx.BoxSizer(wx.HORIZONTAL)
+        buttons.Add(self.open_file)
+        buttons.AddStretchSpacer()
+        buttons.Add(self.button)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.title, 0, wx.EXPAND | wx.BOTTOM, gap)
         layout.Add(self.list, 1, wx.EXPAND | wx.BOTTOM, gap)
-        layout.Add(self.button, 0, wx.ALIGN_RIGHT)
+        layout.Add(buttons, 0, wx.EXPAND)
         self.SetSizer(layout)
 
     @property

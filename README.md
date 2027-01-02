@@ -9,10 +9,10 @@ Change your credits, essences, reagents, gifts and combat items, your heroes' de
 ## Windows
 
 1. Download [`totally-legit-savegame-editor-gui-windows.zip`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the `.exe` in the folder. It does not need administrator rights. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway**.
-1. Open a save, pick a page on the left and change what you like. **Back to all saves** closes it again.
+1. Open a save from the list, or one from anywhere on your computer with **Open file...**. Then pick a page on the left and change what you like. **Back to all saves** closes it again.
 1. **Preview** lists what changes. **Undo** takes back the last step, **Undo all** everything since you opened the save.
-1. Press **Save as new save**. The button turns blue when there is something to save.
-1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`.
+1. Press **Save as new save**. As long as **UNSAVED** is shown at the top, there is something to save.
+1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`. It is in the same folder as the original.
 
 ### Quick actions
 
@@ -69,6 +69,7 @@ Suits of a DLC only work if your save has them.
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> | Next page, or straight to one of the first ten |
 | <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero or room |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd> | Searches cards or clothes |
+| <kbd>Ctrl</kbd>+<kbd>O</kbd> | Opens a save from anywhere on your computer |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd> | Goes back to the list of all saves |
 | <kbd>Ctrl</kbd>+<kbd>↑</kbd>, <kbd>Ctrl</kbd>+<kbd>↓</kbd>, <kbd>Del</kbd>, <kbd>Shift</kbd>+<kbd>Del</kbd> | In a battle: moves the picked cards to your hand, to the draw pile, to the discarded or to the exhausted cards |
 | <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Saves as a new save, undoes the last step, redoes it |

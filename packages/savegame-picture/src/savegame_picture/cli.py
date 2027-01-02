@@ -11,7 +11,7 @@ from savegame_picture.demo_window import changed_form, demo_form, demo_window
 from savegame_picture.window_picture import PictureError, save_overlay, save_picture
 from savegame_window.app import use_sharp_text
 from savegame_window.editing.change_list import change_list
-from savegame_window.editing.form import with_equipment, with_hand
+from savegame_window.editing.form import changes, with_equipment, with_hand
 from savegame_window.editing.pages import (
     BATTLE_HAND,
     CARDS,
@@ -98,6 +98,7 @@ def _draw_preview(window: EditorWindow, folder: Path) -> None:
     window.editing.show_progress(
         form, "", is_busy=False, steps=Steps(can_undo=True, can_redo=False)
     )
+    window.saves.show_unsaved(changes(form).count)
     _fit_to_the_tab(window, FIRST_TAB, name)
     dialog = PreviewDialog(window, change_list(form))
     _centre_over(window, dialog)

@@ -44,6 +44,7 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.labels import (
+    OPEN_FILE,
     OPEN_SAVE,
     OPENED_SAVE,
     letter,
@@ -96,28 +97,37 @@ RESIZING_ENDS_AFTER = 250
 DIGITS = "1234567890"
 NO_SAVE_OPEN = sentinel("NO_SAVE_OPEN")
 NO_COPY_YET = sentinel("NO_COPY_YET")
+FILE_KINDS = "Saves (*.sav)|*.sav|All files (*.*)|*.*"
 
 
 @dataclass(frozen=True, slots=True)
 class FoundSaves:
-    saves: list[ListedSave]
+    saves: tuple[ListedSave, ...] = ()
+    reason: str = ""
 
 
-@dataclass(frozen=True, slots=True)
-class NoSaves:
-    reason: str
-
-
-def _find_saves(folder: Path) -> FoundSaves | NoSaves:
+def _find_saves(folder: Path) -> FoundSaves:
     try:
         saves = list_campaign_saves(saves_below(folder))
     except (EditorError, OSError) as error:
-        return NoSaves(reason=str(error))
+        return FoundSaves(reason=str(error))
 
-    if not saves:
-        return NoSaves(reason=f"{folder} has none")
+    return FoundSaves(saves=tuple(saves), reason=f"{folder} has none")
 
-    return FoundSaves(saves=saves)
+
+def _save_at(file: Path) -> FoundSaves:
+    try:
+        saves = list_campaign_saves(
+            [
+                file,
+            ]
+        )
+    except OSError as error:
+        return FoundSaves(reason=str(error))
+
+    return FoundSaves(
+        saves=tuple(saves), reason=f"{file} is not a save of Marvel's Midnight Suns."
+    )
 
 
 def _form_of(opened: OpenSave) -> Form:
@@ -135,7 +145,10 @@ def _form_of(opened: OpenSave) -> Form:
 class EditorWindow(wx.Frame):
     def __init__(self, folder: Path, title: str) -> None:
         super().__init__(None, title=title)
+        self.plain_title = title
         self.folder = folder
+        self.in_the_game: frozenset[Path] = frozenset()
+        self.picked_files: tuple[Path, ...] = ()
         self.opened: OpenSave | NO_SAVE_OPEN = NO_SAVE_OPEN
         self.form = Form(rows=())
         self.history = UndoHistory()
@@ -143,8 +156,14 @@ class EditorWindow(wx.Frame):
         self.is_busy = False
         self.focused: wx.Window | NO_FOCUS = NO_FOCUS
         panel = wx.Panel(self)
-        self.saves = SaveBar(panel, self._pick, self._choose_folder, self._go_back)
-        self.all_saves = SaveList(panel, self._pick)
+        self.saves = SaveBar(
+            panel,
+            self._pick,
+            self._choose_folder,
+            self._go_back,
+            self._ask_for_a_file,
+        )
+        self.all_saves = SaveList(panel, self._pick, self._ask_for_a_file)
         self.editing = EditPane(
             panel,
             EditActions(
@@ -232,6 +251,7 @@ class EditorWindow(wx.Frame):
             with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_beside, -1)),
             with_key(wx.WXK_F6, lambda: self._go_to_area(1)),
             with_shift(wx.WXK_F6, lambda: self._go_to_area(-1)),
+            with_ctrl(ord("O"), self._ask_for_a_file),
             with_ctrl(ord("W"), self._in_editor(self._go_back)),
             with_ctrl(ord("F"), self._in_editor(editing.find)),
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
@@ -253,12 +273,18 @@ class EditorWindow(wx.Frame):
         return act
 
     def _use_letter(self, pressed: str) -> None:
-        if self.is_starting and pressed == letter(OPEN_SAVE):
-            self.all_saves.use_letter()
+        if self.opened is not NO_SAVE_OPEN:
+            self._in_editor(self.editing.use_letter, pressed)()
 
             return
 
-        self._in_editor(self.editing.use_letter, pressed)()
+        if pressed == letter(OPEN_FILE):
+            self._ask_for_a_file()
+
+            return
+
+        if self.is_starting and pressed == letter(OPEN_SAVE):
+            self.all_saves.use_letter()
 
     def _go_to_saves(self) -> None:
         if self.is_busy:
@@ -325,12 +351,25 @@ class EditorWindow(wx.Frame):
 
     def _notice(self) -> str:
         opened = self.opened
-        if opened is not NO_SAVE_OPEN and opened.source.path == self.last_copy:
+        if opened is NO_SAVE_OPEN or changes(self.form).count > 0:
+            return ""
+
+        path = opened.source.path
+        if path != self.last_copy:
+            return ""
+
+        if path in self.in_the_game:
             return f'Saved as "{opened.source.title}". You can load it in the game.'
 
-        return ""
+        return f"Saved as {path}."
 
     def _show_progress(self) -> None:
+        count = changes(self.form).count
+        self.saves.show_unsaved(count)
+        title = f"* {self.plain_title}" if count > 0 else self.plain_title
+        if self.GetTitle() != title:
+            self.SetTitle(title)
+
         self.saves.Enable(not self.is_busy)
         self.editing.show_progress(
             self.form,
@@ -359,17 +398,73 @@ class EditorWindow(wx.Frame):
         self._select_opened()
         wx.MessageBox(reason, TITLE, wx.OK | wx.ICON_ERROR, self)
 
+    def _from_elsewhere(self) -> list[ListedSave]:
+        files = [
+            file
+            for file in self.picked_files
+            if file not in self.in_the_game and file.is_file()
+        ]
+
+        return list_campaign_saves(files)
+
     def _refresh_list(self) -> None:
         found = _find_saves(self.folder)
-        match found:
-            case NoSaves():
-                self.saves.show_none(found.reason)
-            case FoundSaves():
-                self.saves.show(found.saves)
-                self.all_saves.show(found.saves)
-                self._select_opened()
-
+        self.in_the_game = frozenset(save.path for save in found.saves)
+        saves = sorted(
+            [
+                *found.saves,
+                *self._from_elsewhere(),
+            ],
+            key=lambda save: save.written_at,
+            reverse=True,
+        )
+        self.all_saves.show(saves)
+        self._show_saves(saves, found.reason)
         self._show_parts()
+
+    def _show_saves(self, saves: list[ListedSave], reason: str) -> None:
+        if not saves:
+            self.saves.show_none(reason)
+
+            return
+
+        self.saves.show(saves)
+        self._select_opened()
+
+    def _ask_for_a_file(self) -> None:
+        if self.is_busy:
+            return
+
+        with wx.FileDialog(
+            self,
+            "Open a save",
+            defaultDir=str(self.folder),
+            wildcard=FILE_KINDS,
+            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        ) as dialog:
+            if dialog.ShowModal() != wx.ID_OK:
+                return
+
+            file = Path(dialog.GetPath())
+
+        self.open_file(file)
+
+    def open_file(self, file: Path) -> None:
+        found = _save_at(file)
+        if not found.saves:
+            self._fail(found.reason)
+
+            return
+
+        self._add_file(file)
+        self._refresh_list()
+        self._pick(found.saves[0])
+
+    def _add_file(self, file: Path) -> None:
+        self.picked_files = (
+            *self.picked_files,
+            file,
+        )
 
     def _choose_folder(self) -> None:
         with wx.DirDialog(self, "Where are your saves?") as dialog:
@@ -569,6 +664,7 @@ class EditorWindow(wx.Frame):
     def _show_written(self, copy: WrittenCopy, when_saved: Callable[[], None]) -> None:
         self.is_busy = False
         self.last_copy = copy.path
+        self._add_file(copy.path)
         self._undo_all()
         self.history = UndoHistory()
         self._show_progress()

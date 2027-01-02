@@ -175,21 +175,8 @@ def _button(parent: wx.Window, label: str, action: Callable[[], None]) -> wx.But
     return button
 
 
-def _summary(count: int) -> str:
-    if count == 1:
-        return "1 change, not saved yet."
-
-    return f"{count} changes, not saved yet."
-
-
-def _message(count: int, notice: str, *, is_busy: bool) -> str:
-    if is_busy:
-        return "Saving..."
-
-    if count == 0:
-        return notice
-
-    return _summary(count)
+def _message(notice: str, *, is_busy: bool) -> str:
+    return "Saving..." if is_busy else notice
 
 
 class EditPane(wx.Panel):
@@ -517,7 +504,7 @@ class EditPane(wx.Panel):
     ) -> None:
         count = changes(form).count
         has_changes = count > 0
-        self.message.SetLabel(_message(count, notice, is_busy=is_busy))
+        self.message.SetLabel(_message(notice, is_busy=is_busy))
         self._lock(is_locked=is_busy and self.is_open)
         self.list.show_counts(change_counts(form))
         self.undo.Enable(steps.can_undo and not is_busy)

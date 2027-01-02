@@ -4,6 +4,7 @@ import wx
 
 from savegame_window.editing.pages import PAGE_GROUPS, PAGES, PageGroup
 from savegame_window.window.shortcuts import NO_ARROW, arrow_step
+from savegame_window.window.unsaved_badge import unsaved_color
 
 LIST_WIDTH = 180
 INDENT = 12
@@ -123,11 +124,21 @@ class PageList(wx.TreeCtrl):
 
         return page
 
+    def _color(self, page: str) -> wx.Colour:
+        if page in self.reasons:
+            return wx.SystemSettings.GetColour(wx.SYS_COLOUR_GRAYTEXT)
+
+        if self.counts.get(page, 0):
+            return unsaved_color()
+
+        return wx.SystemSettings.GetColour(wx.SYS_COLOUR_WINDOWTEXT)
+
     def _show_texts(self) -> None:
         for item, page in zip(self.items, PAGES, strict=True):
             text = self._text(page)
             if self.GetItemText(item) != text:
                 self.SetItemText(item, text)
+                self.SetItemTextColour(item, self._color(page))
 
     def show_counts(self, counts: Mapping[str, int]) -> None:
         self.counts = counts
@@ -142,8 +153,4 @@ class PageList(wx.TreeCtrl):
                 page: reason,
             }
 
-        color = wx.SYS_COLOUR_WINDOWTEXT if is_usable else wx.SYS_COLOUR_GRAYTEXT
-        self.SetItemTextColour(
-            self.items[PAGES.index(page)], wx.SystemSettings.GetColour(color)
-        )
         self._show_texts()

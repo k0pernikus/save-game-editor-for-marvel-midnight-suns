@@ -4,9 +4,15 @@ from pathlib import Path
 import wx
 
 from savegame_editor.save_folder.campaign_saves import ListedSave
-from savegame_window.editing.labels import BACK_TO_SAVES, CHOOSE_FOLDER, OPENED_SAVE
+from savegame_window.editing.labels import (
+    BACK_TO_SAVES,
+    CHOOSE_FOLDER,
+    OPEN_FILE,
+    OPENED_SAVE,
+)
 from savegame_window.window.save_choice import SaveChoice
 from savegame_window.window.text_button import TextButton
+from savegame_window.window.unsaved_badge import UnsavedBadge
 
 GAP = 8
 CHOICE_WIDTH = 420
@@ -25,6 +31,7 @@ class SaveBar(wx.Panel):
         ],
         when_choosing: Callable[[], None],
         when_going_back: Callable[[], None],
+        when_opening_a_file: Callable[[], None],
     ) -> None:
         super().__init__(parent)
         self.when_choosing = when_choosing
@@ -35,9 +42,13 @@ class SaveBar(wx.Panel):
         self.label = wx.StaticText(self, label=OPENED_SAVE)
         self.choice = SaveChoice(self, when_picked)
         self.choice.SetMinSize(self.FromDIP(wx.Size(CHOICE_WIDTH, -1)))
+        self.unsaved = UnsavedBadge(self)
         self.problem = wx.StaticText(self, label=NO_SAVES)
         self.choose = TextButton(self, label=CHOOSE_FOLDER)
         self.choose.Bind(wx.EVT_BUTTON, lambda _: when_choosing())
+        self.open_file = TextButton(self, label=OPEN_FILE)
+        self.open_file.SetToolTip("Ctrl+O")
+        self.open_file.Bind(wx.EVT_BUTTON, lambda _: when_opening_a_file())
         self.reason = wx.StaticText(self, style=wx.ST_ELLIPSIZE_MIDDLE)
         layout = wx.BoxSizer(wx.HORIZONTAL)
         middle = wx.ALIGN_CENTER_VERTICAL
@@ -45,8 +56,10 @@ class SaveBar(wx.Panel):
             self.back,
             self.label,
             self.choice,
+            self.unsaved,
             self.problem,
             self.choose,
+            self.open_file,
         ):
             layout.Add(control, 0, middle | wx.RIGHT, gap)
 
@@ -57,9 +70,13 @@ class SaveBar(wx.Panel):
         for control in (self.back, self.label, self.choice):
             control.Show(not is_wrong)
 
-        for control in (self.problem, self.choose, self.reason):
+        for control in (self.problem, self.choose, self.open_file, self.reason):
             control.Show(is_wrong)
 
+        self.Layout()
+
+    def show_unsaved(self, count: int) -> None:
+        self.unsaved.show(count)
         self.Layout()
 
     @property
