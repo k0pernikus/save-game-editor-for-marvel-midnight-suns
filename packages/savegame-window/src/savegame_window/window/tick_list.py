@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
+from itertools import pairwise
 
 import wx
 
@@ -42,42 +43,68 @@ class TickList(wx.Panel):
         self.columns = columns
         self.rows: tuple[TickRow, ...] = ()
         self.controls: dict[str, TickControls] = {}
+        self.headings: dict[str, wx.StaticText] = {}
         self.described: dict[str, WrappedText] = {}
         self.SetSizer(wx.BoxSizer(wx.VERTICAL))
         self.Bind(wx.EVT_SIZE, self._fit_details)
 
-    def _add_row(self, row: TickRow) -> wx.Sizer:
+    def _add_controls(self, row: TickRow) -> TickControls:
         box = wx.CheckBox(self, label=row.label.replace("&", "&&"))
         box.Bind(
             wx.EVT_CHECKBOX,
             lambda event: self.when_ticked(row.key, event.IsChecked()),
         )
-        detail = wx.StaticText(self, label=row.detail)
-        detail.Show(bool(row.detail))
-        self.controls[row.key] = TickControls(box=box, detail=detail)
+
+        return TickControls(box=box, detail=wx.StaticText(self))
+
+    def _place(self, row: TickRow) -> wx.Sizer:
+        if row.key not in self.controls:
+            self.controls[row.key] = self._add_controls(row)
+
+        controls = self.controls[row.key]
+        controls.box.Show()
+        controls.detail.Show(bool(row.detail))
         place = wx.BoxSizer(wx.VERTICAL)
-        place.Add(box)
-        place.Add(detail, 0, wx.LEFT, self.FromDIP(INDENT))
+        place.Add(controls.box)
+        place.Add(controls.detail, 0, wx.LEFT, self.FromDIP(INDENT))
 
         return place
 
+    def _heading(self, group: str) -> wx.StaticText:
+        if group not in self.headings:
+            self.headings[group] = section_heading(self, group)
+
+        self.headings[group].Show()
+
+        return self.headings[group]
+
+    def _keep_tab_order(self, rows: tuple[TickRow, ...]) -> None:
+        boxes = [self.controls[row.key].box for row in rows]
+        for earlier, later in pairwise(boxes):
+            later.MoveAfterInTabOrder(earlier)
+
     def _build(self, rows: tuple[TickRow, ...]) -> None:
         layout = self.GetSizer()
-        layout.Clear(delete_windows=True)
-        self.controls = {}
-        self.described = {}
+        layout.Clear()
+        for child in self.GetChildren():
+            child.Hide()
+
+        made = len(self.controls)
         gap = self.FromDIP(GAP)
         groups = list(dict.fromkeys(row.group for row in rows))
         for group in groups:
             if len(groups) > 1:
-                layout.Add(section_heading(self, group), 0, wx.TOP | wx.BOTTOM, gap)
+                layout.Add(self._heading(group), 0, wx.TOP | wx.BOTTOM, gap)
 
             grid = wx.FlexGridSizer(self.columns, gap, 2 * gap)
             for row in rows:
                 if row.group == group:
-                    grid.Add(self._add_row(row))
+                    grid.Add(self._place(row))
 
             layout.Add(grid, 0, wx.LEFT, gap)
+
+        if 0 < made < len(self.controls):
+            self._keep_tab_order(rows)
 
     def _detail_width(self) -> int:
         room = self.GetClientSize()

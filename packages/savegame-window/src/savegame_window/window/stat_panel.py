@@ -29,6 +29,8 @@ from savegame_window.editing.balance_text import balance_text
 from savegame_window.editing.labels import STATS as STATS_LABEL
 from savegame_window.window.amount_field import AmountField, FieldLimits
 from savegame_window.window.capped_sizer import CappedSizer
+from savegame_window.window.drawing import set_text
+from savegame_window.window.lazy_choice import LazyChoice, Offer
 
 GAP = 8
 ABOUT_THE_BONUS = "Works in the next mission of this hero and is then used up."
@@ -101,6 +103,7 @@ class StatPanel(wx.Panel):
         gap = self.FromDIP(GAP)
         section = wx.StaticBoxSizer(wx.VERTICAL, self, STATS_LABEL)
         self.box = section.GetStaticBox()
+        self.box.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.grid = wx.FlexGridSizer(2 * FIELDS_IN_A_ROW, gap, gap)
         self.level = self._add_field("Level", HIGHEST_LEVEL, self._edit_level)
         self.fields = [
@@ -176,10 +179,8 @@ class StatPanel(wx.Panel):
 
     def _add_bonus(self) -> None:
         label = wx.StaticText(self.box, label="Combat bonus")
-        self.bonus = wx.Choice(self.box)
+        self.bonus = LazyChoice(self.box, self._offer_bonus, self._pick_bonus)
         self.bonus.SetToolTip(ABOUT_THE_BONUS)
-        self.bonus.Bind(wx.EVT_CHOICE, self._edit_bonus)
-        self.bonus.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
         self.below.Add(label, 0, wx.ALIGN_CENTER_VERTICAL)
         bonus = CappedSizer(self.bonus, self.FromDIP(WIDEST_BONUS))
         self.below.Add(bonus, 0, wx.EXPAND)
@@ -247,13 +248,22 @@ class StatPanel(wx.Panel):
         wanted = self.wanted()
         self._change(with_friendship_points(wanted.recorded, wanted.current, value))
 
-    def _edit_bonus(self, event: wx.CommandEvent) -> None:
+    def _offer_bonus(self) -> Offer:
+        wanted = self.wanted()
+        choices = _bonus_choices(wanted)
+
+        return Offer(
+            labels=[_bonus_label(bonus) for bonus in choices],
+            selected=choices.index(wanted.current.combat_bonus),
+        )
+
+    def _pick_bonus(self, number: int) -> None:
         stats = (
             (self)  # well-actually: multi-line
             .wanted()
             .current
         )
-        picked = _bonus_choices(self.wanted())[event.GetSelection()]
+        picked = _bonus_choices(self.wanted())[number]
         self._change(replace(stats, combat_bonus=picked))
 
     def _scroll_instead(self, event: wx.MouseEvent) -> None:
@@ -264,14 +274,6 @@ class StatPanel(wx.Panel):
             .ProcessEvent(event)
         )
 
-    def _show_bonus(self, wanted: WantedStats) -> None:
-        choices = _bonus_choices(wanted)
-        labels = [_bonus_label(bonus) for bonus in choices]
-        if self.bonus.GetItems() != labels:
-            self.bonus.Set(labels)
-
-        self.bonus.SetSelection(choices.index(wanted.current.combat_bonus))
-
     def _leave(self, event: wx.FocusEvent) -> None:
         event.Skip()
         wx.CallAfter(self._show_all)
@@ -281,13 +283,13 @@ class StatPanel(wx.Panel):
             self.show(self.wanted())
 
     def _show_friendship(self, friendship: Friendship) -> None:
-        self.friend_level.SetLabel(_level_text(friendship))
+        set_text(self.friend_level, _level_text(friendship))
         _set_unless_typing(self.points, friendship.points)
-        self.points_needed.SetLabel(f"of {points_needed(friendship.level)} points")
+        set_text(self.points_needed, f"of {points_needed(friendship.level)} points")
 
     def _show_balance(self, value: int) -> None:
         self.balance.SetValue(value)
-        self.balance_value.SetLabel(balance_text(value))
+        set_text(self.balance_value, balance_text(value))
 
     def start(self) -> None:
         self.level.SetFocus()
@@ -327,6 +329,5 @@ class StatPanel(wx.Panel):
         if friendship is not NO_FRIENDSHIP:
             self._show_friendship(friendship)
 
-        self._show_bonus(wanted)
-
+        self.bonus.show(_bonus_label(stats.combat_bonus))
         self.Layout()

@@ -21,6 +21,7 @@ from savegame_window.editing.labels import (
     UPGRADE_EVERY_DECK,
 )
 from savegame_window.window.deck_row import DeckRow, RowActions
+from savegame_window.window.drawing import drawn_at_once, set_text
 from savegame_window.window.headings import section_heading
 from savegame_window.window.hero_list import HeroList
 from savegame_window.window.stat_panel import StatPanel
@@ -39,7 +40,8 @@ HEADINGS = (
 )
 EFFECT = HEADINGS.index("Effect")
 NARROWEST_EFFECT = 160
-ROW_GAP = 6
+ROW_GAP = 1
+ROW_RESERVE = 2
 SIDE_BY_SIDE = 820
 DECK = "Deck"
 NO_FULL_DECK = "No hero in this save has a full deck yet."
@@ -83,6 +85,8 @@ class HeroPage(wx.Panel):
         super().__init__(parent)
         self.form = Form(rows=())
         self.hero: HeroName = PLAYER
+        self.fitted_width = 0
+        self.fitted = wx.Size()
         self.empty = wx.StaticText(self, label=NO_FULL_DECK)
         self.heroes = HeroList(self, self._pick)
         self.content = wx.Panel(self)
@@ -140,10 +144,16 @@ class HeroPage(wx.Panel):
         for title in HEADINGS:
             self.grid.Add(section_heading(self.deck_box, title), 0, wx.ALIGN_BOTTOM)
 
+        self.struts: list[wx.SizerItem] = []
         for row in self.rows:
             for control in row.controls:
                 control.Bind(wx.EVT_MOUSEWHEEL, self._scroll_instead)
-                self.grid.Add(control, 0, middle)
+                cell = wx.BoxSizer(wx.HORIZONTAL)
+                if control == row.effect:
+                    self.struts.append(cell.AddSpacer(0))
+
+                cell.Add(control, 0, middle)
+                self.grid.Add(cell, 0, middle)
 
         self.deck_section.Add(top, 0, wx.EXPAND | wx.ALL, gap)
         self.deck_section.Add(self.grid, 0, wx.EXPAND | wx.ALL, gap)
@@ -215,7 +225,8 @@ class HeroPage(wx.Panel):
         if has_decks:
             self.hero = self.hero if self.hero in with_decks else with_decks[0]
             self.heroes.show_heroes(with_decks, self.hero)
-            self._show_deck()
+            with drawn_at_once(self.content):
+                self._show_deck()
 
         self.Layout()
 
@@ -234,24 +245,49 @@ class HeroPage(wx.Panel):
 
         return max(room.width - taken, self.FromDIP(NARROWEST_EFFECT))
 
+    def _row_height(self, width: int) -> int:
+        effects = [card.effect_text for deck in self.form.decks for card in deck.cards]
+        longest = self.GetTextExtent(max(effects, key=len))
+        lines = longest.width // width + 1
+
+        return lines * longest.height + self.FromDIP(ROW_RESERVE)
+
     def _describe(self) -> None:
         width = self._effect_width()
+        height = self._row_height(width)
+        for strut in self.struts:
+            strut.SetMinSize(wx.Size(0, height))
+
         for row in self.rows:
             row.describe(self._deck(), width)
 
+    def _fit(self) -> None:
+        layout = self.list.GetSizer()
+        needed = layout.CalcMin()
+        if needed == self.fitted:
+            self.list.Layout()
+
+            return
+
+        self.fitted = needed
         self.list.FitInside()
 
     def _fit_to_the_width(self, event: wx.SizeEvent) -> None:
         event.Skip()
         room = self.list.GetSize()
+        if room.width == self.fitted_width:
+            return
+
+        self.fitted_width = room.width
         fits = room.width >= self.FromDIP(SIDE_BY_SIDE)
         self.below.SetOrientation(wx.HORIZONTAL if fits else wx.VERTICAL)
         if self.form.decks:
             self._describe()
+            self._fit()
 
     def _show_deck(self) -> None:
         wanted = self._deck()
-        self.summary.SetLabel(deck_summary(wanted))
+        set_text(self.summary, deck_summary(wanted))
         for row in self.rows:
             row.show(wanted)
 
@@ -272,5 +308,5 @@ class HeroPage(wx.Panel):
         )
         self.offer.SetValue(self.form.is_unfound_card_offered)
         self.offer.Enable(any(has_unfound_cards(deck) for deck in self.form.decks))
-        self.list.FitInside()
+        self._fit()
         self.content.Layout()

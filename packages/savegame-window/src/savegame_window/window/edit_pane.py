@@ -178,6 +178,8 @@ def _message(count: int, notice: str, *, is_busy: bool) -> str:
 class EditPane(wx.Panel):
     def __init__(self, parent: wx.Window, actions: EditActions) -> None:
         super().__init__(parent)
+        self.form = Form(rows=())
+        self.outdated: frozenset[int] = frozenset()
         self.prompt = wx.StaticText(self, label=PICK_A_SAVE)
         self.editor = wx.Panel(self)
         self.list = PageList(self.editor, self.show_page)
@@ -353,6 +355,7 @@ class EditPane(wx.Panel):
             return
 
         is_on_the_list = self.list.HasFocus()
+        self._fill(number)
         if self.book.GetSelection() != number:
             self.book.ChangeSelection(number)
 
@@ -419,18 +422,35 @@ class EditPane(wx.Panel):
         self.show_form(form)
         self._show_editor(is_open=True)
 
+    def _mark_outdated(self, form: Form) -> None:
+        self.form = form
+        self.outdated = frozenset(range(len(self.pages)))
+
+    def _fill(self, number: int) -> None:
+        if number in self.outdated:
+            self.outdated -= {
+                number,
+            }
+            self.pages[number].show(self.form)
+
     def show_notes(self, form: Form) -> None:
+        self._mark_outdated(form)
+        shown = self.book.GetSelection()
+        self.outdated -= {
+            shown,
+        }
         for page in self.amount_pages:
-            page.show_notes(form)
+            if page == self.pages[shown]:
+                page.show_notes(form)
 
     def show_form(self, form: Form) -> None:
-        for page in self.pages:
-            page.show(form)
-
+        self._mark_outdated(form)
         is_in_battle = form.hand is not NO_BATTLE
         self.list.set_usable(BATTLE_HAND, "no battle", is_usable=is_in_battle)
         if not is_in_battle and self.book.GetCurrentPage() == self.battle:
             self.show_page(0)
+
+        self._fill(self.book.GetSelection())
 
     def show_progress(
         self, form: Form, notice: str, *, is_busy: bool, steps: Steps

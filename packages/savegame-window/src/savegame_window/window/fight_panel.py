@@ -14,9 +14,9 @@ from savegame_editor.battle.battle_values import (
     with_count,
     with_health,
 )
-from savegame_editor.containers.kits import ObjectId
 from savegame_window.editing.labels import HEROISM
 from savegame_window.window.amount_field import AmountField, FieldLimits
+from savegame_window.window.drawing import set_text
 
 GAP = 8
 FIELD_WIDTH = 70
@@ -30,9 +30,16 @@ LABELS: Mapping[Count, str] = {
 
 
 @dataclass(frozen=True, slots=True)
-class FighterFields:
+class FighterRow:
+    name: wx.StaticText
+    health_label: wx.StaticText
     health: AmountField
+    block_label: wx.StaticText
     block: AmountField
+
+    @property
+    def controls(self) -> tuple[wx.Window, ...]:
+        return (self.name, self.health_label, self.health, self.block_label, self.block)
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,7 +63,7 @@ class FightPanel(wx.Panel):
         super().__init__(parent)
         self.when_changed = when_changed
         self.values = WantedValues()
-        self.fields: dict[ObjectId, FighterFields] = {}
+        self.rows: list[FighterRow] = []
         section = wx.StaticBoxSizer(wx.HORIZONTAL, self, "Heroes")
         self.box = section.GetStaticBox()
         self.counts = {count: self._add_count(count) for count in LABELS}
@@ -81,13 +88,6 @@ class FightPanel(wx.Panel):
 
         return field
 
-    def _fighter(self, number: ObjectId) -> Fighter:
-        return next(
-            fighter
-            for fighter in self.values.current.fighters
-            if fighter.object_id == number
-        )
-
     def _add_count(self, count: Count) -> CountField:
         return CountField(
             label=wx.StaticText(self.box, label=LABELS[count]),
@@ -99,73 +99,69 @@ class FightPanel(wx.Panel):
         if amount != self.values.current.counts[count]:
             self.when_changed(with_count(self.values, count, amount), f"battle {count}")
 
-    def _edit_health(self, number: ObjectId) -> None:
-        fighter, field = self._fighter(number), self.fields[number].health
+    def _edit_health(self, place: int) -> None:
+        fighter, field = self.values.current.fighters[place], self.rows[place].health
         if field.amount not in {
             0,
             fighter.percent,
         }:
             self.when_changed(
                 with_health(self.values, fighter, field.amount),
-                f"battle health {number}",
+                f"battle health {fighter.object_id}",
             )
 
-    def _edit_block(self, number: ObjectId) -> None:
-        fighter, field = self._fighter(number), self.fields[number].block
+    def _edit_block(self, place: int) -> None:
+        fighter, field = self.values.current.fighters[place], self.rows[place].block
         if field.amount != fighter.block:
             self.when_changed(
                 with_block(self.values, fighter, field.amount),
-                f"battle block {number}",
+                f"battle block {fighter.object_id}",
             )
 
-    def _add_row(self, fighter: Fighter) -> None:
-        number = fighter.object_id
-        fields = FighterFields(
+    def _add_row(self, place: int) -> None:
+        row = FighterRow(
+            name=wx.StaticText(self.box),
+            health_label=wx.StaticText(self.box, label="Health %"),
             health=self._field(
-                f"{fighter.name}, Health in percent",
-                FULL_HEALTH,
-                1,
-                lambda: self._edit_health(number),
+                "Health in percent", FULL_HEALTH, 1, lambda: self._edit_health(place)
             ),
+            block_label=wx.StaticText(self.box, label="Block"),
             block=self._field(
-                f"{fighter.name}, Block",
-                MOST_BLOCK,
-                BLOCK_STEP,
-                lambda: self._edit_block(number),
+                "Block", MOST_BLOCK, BLOCK_STEP, lambda: self._edit_block(place)
             ),
         )
-        middle = wx.ALIGN_CENTER_VERTICAL
-        self.grid.Add(wx.StaticText(self.box, label=fighter.name), 0, middle)
-        self.grid.Add(wx.StaticText(self.box, label="Health %"), 0, middle)
-        self.grid.Add(fields.health, 0, middle)
-        self.grid.Add(wx.StaticText(self.box, label="Block"), 0, middle)
-        self.grid.Add(fields.block, 0, middle)
-        self.fields[number] = fields
+        for control in row.controls:
+            self.grid.Add(control, 0, wx.ALIGN_CENTER_VERTICAL)
 
-    def _build(self, fighters: tuple[Fighter, ...]) -> None:
-        self.grid.Clear(delete_windows=True)
-        self.fields = {}
-        for fighter in fighters:
-            self._add_row(fighter)
+        self.rows.append(row)
+
+    def _show_rows(self, fighters: tuple[Fighter, ...]) -> None:
+        for place in range(len(self.rows), len(fighters)):
+            self._add_row(place)
+
+        for place, row in enumerate(self.rows):
+            for control in row.controls:
+                control.Show(place < len(fighters))
+
+        for row, fighter in zip(self.rows, fighters, strict=False):
+            set_text(row.name, fighter.name)
+            row.health.SetName(f"{fighter.name}, Health in percent")
+            row.block.SetName(f"{fighter.name}, Block")
 
     def show(self, values: WantedValues) -> None:
-        known = list(self.fields)
         fighters = values.current.fighters
-        if [fighter.object_id for fighter in fighters] != known:
-            self._build(fighters)
-
         self.values = values
+        self._show_rows(fighters)
         for count, amount in values.current.counts.items():
             if self.counts[count].field.amount != amount:
                 self.counts[count].field.SetValue(amount)
 
-        for fighter in fighters:
-            fields = self.fields[fighter.object_id]
-            if fields.health.amount != fighter.percent:
-                fields.health.SetValue(fighter.percent)
+        for row, fighter in zip(self.rows, fighters, strict=False):
+            if row.health.amount != fighter.percent:
+                row.health.SetValue(fighter.percent)
 
-            if fields.block.amount != fighter.block:
-                fields.block.SetValue(fighter.block)
+            if row.block.amount != fighter.block:
+                row.block.SetValue(fighter.block)
 
-            for field in (fields.health, fields.block):
+            for field in (row.health, row.block):
                 field.Enable(not fighter.is_knocked_out)

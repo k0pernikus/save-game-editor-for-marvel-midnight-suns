@@ -374,7 +374,11 @@ class EditorWindow(wx.Frame):
         self._finish()
 
     def _edit(self, name: ResourceName, value: int) -> None:
-        self._take_step(with_value(self.form, name, value), name)
+        form = with_value(self.form, name, value)
+        if form == self.form:
+            return
+
+        self._take_step(form, name)
         self.editing.show_notes(self.form)
         self._show_progress()
 
@@ -384,8 +388,7 @@ class EditorWindow(wx.Frame):
     def _show_decks(self, form: Form, field: EditedField = A_STEP_OF_ITS_OWN) -> None:
         self._take_step(form, field)
         with focus_kept(self.editing.start):
-            self.editing.heroes.show(form)
-            self.editing.cards.show(form)
+            self.editing.show_form(form)
             self._show_progress()
 
     def _change_deck(self, wanted: WantedDeck) -> None:
@@ -411,8 +414,7 @@ class EditorWindow(wx.Frame):
     def _change_wardrobe(self, wanted: WantedWardrobe) -> None:
         self._take_step(with_clothes(self.form, wanted))
         with focus_kept(self.editing.start):
-            self.editing.heroes.show(self.form)
-            self.editing.clothes.show(self.form)
+            self.editing.show_form(self.form)
             self._show_progress()
 
     def _change_equipment(self, wanted: WantedEquipment) -> None:
@@ -421,7 +423,7 @@ class EditorWindow(wx.Frame):
     def _change_hand(self, wanted: WantedHand, field: EditedField) -> None:
         self._take_step(with_hand(self.form, wanted), field)
         with focus_kept(self.editing.start):
-            self.editing.battle.show(self.form)
+            self.editing.show_form(self.form)
             self._show_progress()
 
     def _offer_unfound_cards(self, is_offered: bool) -> None:
