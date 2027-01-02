@@ -143,7 +143,7 @@ class EditorWindow(wx.Frame):
         self.is_busy = False
         self.focused: wx.Window | NO_FOCUS = NO_FOCUS
         panel = wx.Panel(self)
-        self.saves = SaveBar(panel, self._pick, self._choose_folder)
+        self.saves = SaveBar(panel, self._pick, self._choose_folder, self._go_back)
         self.all_saves = SaveList(panel, self._pick)
         self.editing = EditPane(
             panel,
@@ -232,6 +232,7 @@ class EditorWindow(wx.Frame):
             with_ctrl(wx.WXK_PAGEUP, self._in_editor(editing.move_beside, -1)),
             with_key(wx.WXK_F6, lambda: self._go_to_area(1)),
             with_shift(wx.WXK_F6, lambda: self._go_to_area(-1)),
+            with_ctrl(ord("W"), self._in_editor(self._go_back)),
             with_ctrl(ord("F"), self._in_editor(editing.find)),
             with_ctrl(ord("S"), self._in_editor(self._save_changes)),
             with_ctrl(ord("Z"), self._undo),
@@ -407,6 +408,23 @@ class EditorWindow(wx.Frame):
                 self._fail(f"{picked.path.name} can't be read: {picked.reason}")
             case CampaignSave():
                 self._open(picked)
+
+    def _go_back(self) -> None:
+        self._once_settled(self._close_save)
+
+    def _close_save(self) -> None:
+        opened = self.opened
+        if opened is NO_SAVE_OPEN:
+            return
+
+        self.opened = NO_SAVE_OPEN
+        self.form = Form(rows=())
+        self.history = UndoHistory()
+        self.editing.show_prompt("")
+        self._show_parts()
+        self._show_progress()
+        self.all_saves.select(opened.source.path)
+        self.all_saves.start()
 
     def _select_opened(self) -> None:
         if self.opened is not NO_SAVE_OPEN:

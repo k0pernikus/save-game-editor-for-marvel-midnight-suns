@@ -1,4 +1,5 @@
 OPENED_SAVE = "Opene&d save"
+BACK_TO_SAVES = "Back to all saves"
 OPEN_SAVE = "&Open"
 CHOOSE_FOLDER = "Choose fol&der..."
 DO_ALL = "Do &all ticked"

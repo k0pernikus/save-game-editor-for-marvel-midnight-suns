@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from pathlib import Path
 
 import wx
 
@@ -82,6 +83,12 @@ class SaveList(wx.Panel):
 
         self.list.Thaw()
         self._enable_button()
+
+    def select(self, path: Path) -> None:
+        for place, save in enumerate(self.saves):
+            if save.path == path:
+                self.list.Select(place)
+                self.list.Focus(place)
 
     def start(self) -> None:
         self.list.SetFocus()

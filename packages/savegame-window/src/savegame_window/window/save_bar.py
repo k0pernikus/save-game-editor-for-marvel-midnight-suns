@@ -4,7 +4,7 @@ from pathlib import Path
 import wx
 
 from savegame_editor.save_folder.campaign_saves import ListedSave
-from savegame_window.editing.labels import CHOOSE_FOLDER, OPENED_SAVE
+from savegame_window.editing.labels import BACK_TO_SAVES, CHOOSE_FOLDER, OPENED_SAVE
 from savegame_window.window.save_choice import SaveChoice
 from savegame_window.window.text_button import TextButton
 
@@ -24,10 +24,14 @@ class SaveBar(wx.Panel):
             None,
         ],
         when_choosing: Callable[[], None],
+        when_going_back: Callable[[], None],
     ) -> None:
         super().__init__(parent)
         self.when_choosing = when_choosing
         gap = self.FromDIP(GAP)
+        self.back = TextButton(self, label=BACK_TO_SAVES)
+        self.back.SetToolTip("Ctrl+W")
+        self.back.Bind(wx.EVT_BUTTON, lambda _: when_going_back())
         self.label = wx.StaticText(self, label=OPENED_SAVE)
         self.choice = SaveChoice(self, when_picked)
         self.choice.SetMinSize(self.FromDIP(wx.Size(CHOICE_WIDTH, -1)))
@@ -37,14 +41,20 @@ class SaveBar(wx.Panel):
         self.reason = wx.StaticText(self, style=wx.ST_ELLIPSIZE_MIDDLE)
         layout = wx.BoxSizer(wx.HORIZONTAL)
         middle = wx.ALIGN_CENTER_VERTICAL
-        for control in (self.label, self.choice, self.problem, self.choose):
+        for control in (
+            self.back,
+            self.label,
+            self.choice,
+            self.problem,
+            self.choose,
+        ):
             layout.Add(control, 0, middle | wx.RIGHT, gap)
 
         layout.Add(self.reason, 1, middle)
         self.SetSizer(layout)
 
     def _show_problem(self, *, is_wrong: bool) -> None:
-        for control in (self.label, self.choice):
+        for control in (self.back, self.label, self.choice):
             control.Show(not is_wrong)
 
         for control in (self.problem, self.choose, self.reason):
