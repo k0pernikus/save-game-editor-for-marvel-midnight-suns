@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
+from typing import Final
 
 from savegame_editor.inventory.asset_path import AssetPath
 from savegame_editor.room_upgrades.research_catalogue import Project, Research
@@ -10,7 +11,7 @@ from savegame_editor.room_upgrades.upgrade_catalogue import (
     UpgradeRoom,
 )
 
-OWN_ROOM: UpgradeRoom = "Hunter's Quarters"
+OWN_ROOM: Final = "Hunter's Quarters"
 
 
 @dataclass(frozen=True, slots=True)

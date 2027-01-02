@@ -26,7 +26,7 @@ from savegame_window.editing.form import (
 )
 from savegame_window.editing.pages import PAGES, change_counts
 
-ROOMS: tuple[RoomTitle, ...] = ("War Room", "Library")
+ROOMS: tuple[RoomTitle, ...] = ("War Room", "Library", "Hunter's Quarters")
 PAINTING = read_paintings()[0]
 
 
@@ -67,9 +67,9 @@ def test_each_change_is_counted_on_the_page_it_was_made_on() -> None:
         "Resources": 1,
         "Containers": 2,
         "Forge": 12,
-        "War Room": 1,
-        "Other rooms": 1,
-        "All paintings": 1,
+        "Hunter's Quarters": 1,
+        "Paintings in other rooms": 2,
+        "Painting collection": 1,
     }
 
 

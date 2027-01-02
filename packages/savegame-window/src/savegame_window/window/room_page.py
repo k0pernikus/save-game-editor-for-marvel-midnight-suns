@@ -1,6 +1,5 @@
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from random import SystemRandom
-from typing import Literal
 
 import wx
 
@@ -21,6 +20,7 @@ from savegame_editor.room_upgrades.upgrade_catalogue import (
     read_upgrades,
 )
 from savegame_editor.room_upgrades.wanted_upgrades import (
+    OWN_ROOM,
     WantedUpgrades,
     with_available_upgrades_of,
     with_color,
@@ -55,11 +55,7 @@ COLUMNS = 3
 LEVEL_WIDTH = 70
 HIGHEST_LEVEL = 15
 NOT_YET = "This save has no upgrades for this room yet."
-type PaintedRoom = Literal["Hunter's Quarters", "War Room"]
-NO_FRAMES: Mapping[PaintedRoom, str] = {
-    "Hunter's Quarters": "No frames",
-    "War Room": "No frames",
-}
+NO_FRAMES = "No frames"
 PIECES: tuple[ColoredPiece, ...] = ("Bed", "Curtains")
 
 
@@ -179,11 +175,10 @@ class ForgePage(RoomPage):
         super().show(form)
 
 
-class PaintedRoomPage(RoomPage):
+class OwnRoomPage(RoomPage):
     def __init__(
         self,
         parent: wx.Window,
-        room: PaintedRoom,
         when_changed: Callable[
             [
                 WantedUpgrades,
@@ -196,19 +191,17 @@ class PaintedRoomPage(RoomPage):
             ],
             None,
         ],
-        pieces: tuple[ColoredPiece, ...] = (),
     ) -> None:
-        columns = COLUMNS if pieces else 1
-        super().__init__(parent, room, when_changed, columns)
-        self.rooms: tuple[RoomTitle, ...] = (room,)
+        super().__init__(parent, OWN_ROOM, when_changed, COLUMNS)
+        self.rooms: tuple[RoomTitle, ...] = (OWN_ROOM,)
         self.when_hung = when_hung
         self.gallery = WantedGallery()
-        self.colors = self._add_colors(pieces)
+        self.colors = self._add_colors()
         gap = self.FromDIP(GAP)
         self.frames = FrameList(
             self.list, FrameActions(gallery=lambda: self.gallery, hang=self._hang)
         )
-        self.no_frames = wx.StaticText(self.list, label=NO_FRAMES[room])
+        self.no_frames = wx.StaticText(self.list, label=NO_FRAMES)
         self.content.Add(section_heading(self.list, "Paintings"), 0, wx.LEFT, gap)
         self.content.Add(self.no_frames, 0, wx.ALL, 2 * gap)
         self.content.Add(self.frames, 0, wx.EXPAND | wx.ALL, 2 * gap)
@@ -218,11 +211,9 @@ class PaintedRoomPage(RoomPage):
             self.bottom.Add(button, 0, wx.RIGHT, gap)
             self.buttons.append(button)
 
-    def _add_colors(
-        self, pieces: tuple[ColoredPiece, ...]
-    ) -> dict[ColoredPiece, wx.Choice]:
+    def _add_colors(self) -> dict[ColoredPiece, wx.Choice]:
         gap = self.FromDIP(GAP)
-        choices = {piece: wx.Choice(self.list) for piece in pieces}
+        choices = {piece: wx.Choice(self.list) for piece in PIECES}
         colors = wx.FlexGridSizer(2, gap, 2 * gap)
         for piece, choice in choices.items():
             choice.Set([color.title for color in _colors_of(piece)])
@@ -235,9 +226,6 @@ class PaintedRoomPage(RoomPage):
                 wx.StaticText(self.list, label=piece), 0, wx.ALIGN_CENTER_VERTICAL
             )
             colors.Add(choice)
-
-        if not choices:
-            return choices
 
         self.content.Add(section_heading(self.list, "Colors"), 0, wx.LEFT, gap)
         self.content.Add(colors, 0, wx.ALL, 2 * gap)

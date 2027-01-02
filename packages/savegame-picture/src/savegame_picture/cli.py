@@ -7,7 +7,9 @@ import wx
 from savegame_editor.decks.wanted_deck import with_every_upgrade
 from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.hero_stats.stat_rules import with_level
+from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS
 from savegame_editor.resources.resource import ResourceName
+from savegame_editor.room_upgrades.wanted_upgrades import OWN_ROOM
 from savegame_editor.save_folder.campaign_saves import ListedSave
 from savegame_picture.demo_clothes import DEMO_WARDROBE
 from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS
@@ -25,6 +27,7 @@ from savegame_window.editing.form import (
     with_stats,
     with_value,
 )
+from savegame_window.editing.pages import CLOTHES, HEROES, OTHER_ROOMS, PAGES
 from savegame_window.editing.progress import Progress
 from savegame_window.window.battle_page import BattlePage
 from savegame_window.window.card_page import CardPage
@@ -35,16 +38,16 @@ from savegame_window.window.preview_dialog import PreviewDialog
 
 OFF_SCREEN = wx.Point(-6000, 100)
 PROGRESS = Progress(regions=("New York",))
-FIRST_TAB = 2
-HEROES_TAB = 7
-CLOTHES_TAB = 9
-OWN_ROOM_TAB = 10
-OTHER_ROOMS_TAB = 14
+FIRST_TAB = PAGES.index("Resources")
+HEROES_TAB = PAGES.index(HEROES)
+CLOTHES_TAB = PAGES.index(CLOTHES)
+OWN_ROOM_TAB = PAGES.index(OWN_ROOM)
+OTHER_ROOMS_TAB = PAGES.index(OTHER_ROOMS)
 SECOND = 1
 TAB_PICTURES = {
     FIRST_TAB: "window.png",
-    5: "combat-items.png",
-    6: "containers.png",
+    PAGES.index(COMBAT_ITEMS.title): "combat-items.png",
+    PAGES.index(CONTAINERS.title): "containers.png",
     HEROES_TAB: "heroes.png",
 }
 LARGER_THAN_THE_SCREEN = wx.Size(4000, 4000)

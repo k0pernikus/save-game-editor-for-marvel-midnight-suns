@@ -184,7 +184,7 @@ def _with_filled_frames(form: Form, options: Options) -> Form:
 
 ACTION_GROUPS = (
     ActionGroup(
-        title="Items",
+        title="Inventory",
         actions=(
             QuickAction(
                 title="Raise resources, reagents and combat items",
@@ -231,12 +231,6 @@ ACTION_GROUPS = (
                 apply=_with_friendship,
             ),
             QuickAction(
-                title="Unlock clothes",
-                verb="Unlock",
-                unit="item",
-                apply=_with_clothes,
-            ),
-            QuickAction(
                 title="Raise all heroes to the highest level",
                 verb="Raise",
                 unit="hero",
@@ -254,8 +248,25 @@ ACTION_GROUPS = (
         ),
     ),
     ActionGroup(
-        title="Abbey",
+        title="Abbey upgrades",
         actions=(
+            QuickAction(
+                title="Upgrade the Forge, War Room and Yard",
+                verb="Upgrade",
+                unit="upgrade",
+                apply=_with_other_rooms,
+            ),
+        ),
+    ),
+    ActionGroup(
+        title="Cosmetics",
+        actions=(
+            QuickAction(
+                title="Unlock clothes",
+                verb="Unlock",
+                unit="item",
+                apply=_with_clothes,
+            ),
             QuickAction(
                 title="Grant all paintings",
                 verb="Grant",
@@ -263,16 +274,10 @@ ACTION_GROUPS = (
                 apply=_with_paintings,
             ),
             QuickAction(
-                title="Upgrade the Hunter's Quarters",
-                verb="Upgrade",
-                unit="upgrade",
+                title="Furnish the Hunter's Quarters",
+                verb="Furnish",
+                unit="piece",
                 apply=_with_own_room,
-            ),
-            QuickAction(
-                title="Upgrade the Forge, War Room and Yard",
-                verb="Upgrade",
-                unit="upgrade",
-                apply=_with_other_rooms,
             ),
             QuickAction(
                 title="Fill all empty frames",

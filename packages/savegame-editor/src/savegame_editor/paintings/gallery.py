@@ -19,13 +19,13 @@ type RoomTitle = Literal[
 ]
 OTHER_ROOMS: tuple[RoomTitle, ...] = (
     "Common Room",
+    "War Room",
     "Library",
     "Caretaker's Room",
     "Barracks",
 )
 EVERY_ROOM: tuple[RoomTitle, ...] = (
     *OTHER_ROOMS,
-    "War Room",
     "Hunter's Quarters",
 )
 EMPTY = sentinel("EMPTY")

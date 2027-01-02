@@ -43,9 +43,8 @@ from savegame_window.window.page_list import PageList
 from savegame_window.window.painting_page import AllPaintingsPage, OtherRoomsPage
 from savegame_window.window.quick_page import QuickPage
 from savegame_window.window.room_page import (
-    PIECES,
     ForgePage,
-    PaintedRoomPage,
+    OwnRoomPage,
     RoomPage,
 )
 from savegame_window.window.shortcuts import Pressable, click
@@ -206,7 +205,14 @@ class EditPane(wx.Panel):
             self.book, actions.change_hand, actions.change_equipment
         )
         self.forge = ForgePage(self.book, actions.change_upgrades)
-        rooms = self._add_rooms(actions)
+        rooms = [
+            self.forge,
+            RoomPage(self.book, "War Room", actions.change_upgrades),
+            RoomPage(self.book, "Yard", actions.change_upgrades),
+        ]
+        self.own_room = OwnRoomPage(
+            self.book, actions.change_upgrades, actions.change_gallery
+        )
         self.other_rooms = OtherRoomsPage(self.book, actions.change_gallery)
         self.paintings = AllPaintingsPage(self.book, actions.change_gallery)
         self.amount_pages = [
@@ -218,11 +224,14 @@ class EditPane(wx.Panel):
         self.pages = [
             self.quick,
             self.battle,
-            *self.amount_pages,
+            self.items,
+            *amounts,
+            self.containers,
             self.heroes,
             self.cards,
-            self.clothes,
             *rooms,
+            self.clothes,
+            self.own_room,
             self.other_rooms,
             self.paintings,
         ]
@@ -253,6 +262,7 @@ class EditPane(wx.Panel):
                     self.quick,
                     self.battle,
                     *rooms,
+                    self.own_room,
                     self.other_rooms,
                     self.paintings,
                 )
@@ -294,22 +304,6 @@ class EditPane(wx.Panel):
 
     def _add_containers(self, actions: EditActions) -> ContainerPage:
         return ContainerPage(self.book, actions.edit, actions.enable, actions.shuffle)
-
-    def _add_rooms(self, actions: EditActions) -> list[RoomPage]:
-        return [
-            PaintedRoomPage(
-                self.book,
-                "Hunter's Quarters",
-                actions.change_upgrades,
-                actions.change_gallery,
-                PIECES,
-            ),
-            self.forge,
-            PaintedRoomPage(
-                self.book, "War Room", actions.change_upgrades, actions.change_gallery
-            ),
-            RoomPage(self.book, "Yard", actions.change_upgrades),
-        ]
 
     def _lay_out(self) -> None:
         gap = self.FromDIP(GAP)

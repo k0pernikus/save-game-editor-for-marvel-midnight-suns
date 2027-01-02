@@ -48,9 +48,6 @@ class PageList(wx.TreeCtrl):
         self.Bind(wx.EVT_KEY_DOWN, self._skip_headings)
 
     def _heading(self, root: wx.TreeItemId, group: PageGroup) -> wx.TreeItemId:
-        if not group.title:
-            return root
-
         heading = self.AppendItem(root, group.title)
         self.SetItemBold(heading)
 
