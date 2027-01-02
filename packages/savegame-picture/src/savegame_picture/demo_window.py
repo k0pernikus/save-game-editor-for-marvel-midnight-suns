@@ -77,6 +77,7 @@ def demo_window(form: Form) -> EditorWindow:
     window.saves.choice.when_picked = _leave_closed
     window.saves.show(DEMO_SAVES)
     window.saves.select(OPENED.path)
+    window.show_parts(is_starting=False, is_editing=True)
     window.editing.show_save(form, PROGRESS)
     window.editing.show_progress(form, "", is_busy=False, steps=Steps())
     window.SetPosition(OFF_SCREEN)

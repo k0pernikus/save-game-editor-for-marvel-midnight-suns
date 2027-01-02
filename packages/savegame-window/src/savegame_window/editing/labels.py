@@ -1,4 +1,5 @@
 OPENED_SAVE = "Opene&d save"
+OPEN_SAVE = "&Open"
 CHOOSE_FOLDER = "Choose fol&der..."
 DO_ALL = "Do &all ticked"
 ALSO_REWARDS = "Also unlock c&hallenge and quest rewards"

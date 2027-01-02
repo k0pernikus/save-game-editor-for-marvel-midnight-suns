@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 import wx
@@ -18,7 +19,6 @@ from savegame_editor.save_folder.campaign_saves import (
     CampaignSave,
     ListedSave,
     UnreadableSave,
-    is_readable,
     list_campaign_saves,
 )
 from savegame_editor.save_folder.game_folder import saves_below
@@ -44,6 +44,7 @@ from savegame_window.editing.form import (
     with_value,
 )
 from savegame_window.editing.labels import (
+    OPEN_SAVE,
     OPENED_SAVE,
     letter,
 )
@@ -64,7 +65,7 @@ from savegame_window.editing.undo_history import (
 )
 from savegame_window.window.areas import Area, go_to_area
 from savegame_window.window.background_work import run_in_background
-from savegame_window.window.edit_pane import PICK_A_SAVE, EditActions, EditPane, Steps
+from savegame_window.window.edit_pane import EditActions, EditPane, Steps
 from savegame_window.window.focus import (
     NO_FOCUS,
     focus_kept,
@@ -73,6 +74,7 @@ from savegame_window.window.focus import (
 )
 from savegame_window.window.preview_dialog import PreviewDialog
 from savegame_window.window.save_bar import SaveBar
+from savegame_window.window.save_list import SaveList
 from savegame_window.window.shortcuts import (
     Shortcut,
     use_shortcuts,
@@ -142,6 +144,7 @@ class EditorWindow(wx.Frame):
         self.focused: wx.Window | NO_FOCUS = NO_FOCUS
         panel = wx.Panel(self)
         self.saves = SaveBar(panel, self._pick, self._choose_folder)
+        self.all_saves = SaveList(panel, self._pick)
         self.editing = EditPane(
             panel,
             EditActions(
@@ -171,10 +174,17 @@ class EditorWindow(wx.Frame):
         gap = self.FromDIP(GAP)
         rows = wx.BoxSizer(wx.VERTICAL)
         rows.Add(self.saves, 0, wx.EXPAND | wx.ALL, gap)
+        rows.Add(self.all_saves, 1, wx.EXPAND | wx.ALL, gap)
         rows.Add(self.editing, 1, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, gap)
+        self.rows = rows
         panel.SetSizer(rows)
         self.areas = (
             Area(window=self.saves, start=self.saves.start, is_usable=lambda: True),
+            Area(
+                window=self.all_saves,
+                start=self.all_saves.start,
+                is_usable=lambda: True,
+            ),
             Area(
                 window=self.editing.list,
                 start=self.editing.list.SetFocus,
@@ -200,7 +210,7 @@ class EditorWindow(wx.Frame):
         self.Bind(wx.EVT_TIMER, lambda _: self.Refresh(), self.resizing)
         self.Bind(wx.EVT_SIZE, self._redraw_after_resizing)
         self._refresh_list()
-        self.saves.start()
+        self._return_to_saves()
 
     def _shortcuts(self) -> list[Shortcut]:
         editing = self.editing
@@ -209,8 +219,8 @@ class EditorWindow(wx.Frame):
             for number, digit in enumerate(DIGITS)
         ]
         buttons = [
-            with_alt(pressed, self._in_editor(editing.use_letter, pressed))
-            for pressed in editing.button_letters()
+            with_alt(pressed, partial(self._use_letter, pressed))
+            for pressed in (*editing.button_letters(), letter(OPEN_SAVE))
         ]
 
         return [
@@ -241,9 +251,48 @@ class EditorWindow(wx.Frame):
 
         return act
 
+    def _use_letter(self, pressed: str) -> None:
+        if self.is_starting and pressed == letter(OPEN_SAVE):
+            self.all_saves.use_letter()
+
+            return
+
+        self._in_editor(self.editing.use_letter, pressed)()
+
     def _go_to_saves(self) -> None:
-        if not self.is_busy:
-            self.saves.use_letter()
+        if self.is_busy:
+            return
+
+        if self.is_starting:
+            self.all_saves.start()
+
+            return
+
+        self.saves.use_letter()
+
+    def _return_to_saves(self) -> None:
+        if self.is_starting:
+            self.all_saves.start()
+
+            return
+
+        self.saves.start()
+
+    @property
+    def is_starting(self) -> bool:
+        is_closed = self.opened is NO_SAVE_OPEN and not self.is_busy
+
+        return is_closed and bool(self.saves.saves)
+
+    def show_parts(self, *, is_starting: bool, is_editing: bool) -> None:
+        self.rows.Show(self.all_saves, is_starting)
+        self.rows.Show(self.saves, not is_starting)
+        self.rows.Show(self.editing, is_editing)
+        self.rows.Layout()
+
+    def _show_parts(self) -> None:
+        is_closed = self.opened is NO_SAVE_OPEN and not self.is_busy
+        self.show_parts(is_starting=self.is_starting, is_editing=not is_closed)
 
     def _go_to_area(self, step: int) -> None:
         if not self.is_busy:
@@ -295,18 +344,18 @@ class EditorWindow(wx.Frame):
     def _start(self) -> None:
         self.focused = focused_window()
         self.is_busy = True
+        self._show_parts()
         self._show_progress()
 
     def _finish(self) -> None:
         self.is_busy = False
+        self._show_parts()
         self._show_progress()
-        return_focus(self.focused, self.saves.start)
+        return_focus(self.focused, self._return_to_saves)
 
     def _fail(self, reason: str) -> None:
         self._finish()
-        if self.opened is NO_SAVE_OPEN:
-            self.editing.show_prompt(PICK_A_SAVE)
-
+        self._select_opened()
         wx.MessageBox(reason, TITLE, wx.OK | wx.ICON_ERROR, self)
 
     def _refresh_list(self) -> None:
@@ -316,7 +365,10 @@ class EditorWindow(wx.Frame):
                 self.saves.show_none(found.reason)
             case FoundSaves():
                 self.saves.show(found.saves)
+                self.all_saves.show(found.saves)
                 self._select_opened()
+
+        self._show_parts()
 
     def _choose_folder(self) -> None:
         with wx.DirDialog(self, "Where are your saves?") as dialog:
@@ -326,11 +378,6 @@ class EditorWindow(wx.Frame):
             self.folder = Path(dialog.GetPath())
 
         self._refresh_list()
-
-    def open_newest(self) -> None:
-        readable = [save for save in self.saves.saves if is_readable(save)]
-        for newest in readable[:1]:
-            self._pick(newest)
 
     def _once_settled(self, then: Callable[[], None]) -> None:
         count = changes(self.form).count
@@ -368,6 +415,7 @@ class EditorWindow(wx.Frame):
     def _open(self, picked: CampaignSave) -> None:
         self.opened = NO_SAVE_OPEN
         self.form = Form(rows=())
+        self.saves.select(picked.path)
         self.editing.show_prompt(f"Opening {picked.title}...")
         self._start()
         run_in_background(lambda: open_save(picked), self._show_opened, self._fail)

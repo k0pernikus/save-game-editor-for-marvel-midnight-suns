@@ -21,7 +21,7 @@ KEYS_THAT_MOVE = frozenset(
 )
 
 
-def _name(save: ListedSave) -> str:
+def save_name(save: ListedSave) -> str:
     match save:
         case CampaignSave():
             return save.title
@@ -29,7 +29,7 @@ def _name(save: ListedSave) -> str:
             return f"{save.path.stem} (can't be read)"
 
 
-def _date(save: ListedSave) -> str:
+def save_date(save: ListedSave) -> str:
     return f"{save.written_at.astimezone():%Y-%m-%d %H:%M}"
 
 
@@ -96,10 +96,13 @@ class SaveChoice(wx.ComboBox):
 
     def show(self, saves: list[ListedSave]) -> None:
         self.saves = saves
-        widest = max((self._width(_name(save)) for save in saves), default=0)
+        widest = max((self._width(save_name(save)) for save in saves), default=0)
         column = widest + self.FromDIP(COLUMN_GAP)
         self.Set(
-            [f"{self._padded(_name(save), column)}{_date(save)}" for save in saves]
+            [
+                f"{self._padded(save_name(save), column)}{save_date(save)}"
+                for save in saves
+            ]
         )
 
     def select(self, path: Path) -> None:

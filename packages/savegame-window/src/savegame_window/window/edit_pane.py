@@ -56,7 +56,6 @@ GAP = 8
 PAUSE = 5
 LONGEST_TURN = 0.03
 NO_STEP_LEFT = sentinel("NO_STEP_LEFT")
-PICK_A_SAVE = "Pick a save at the top to see what is in it."
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,7 +200,7 @@ class EditPane(wx.Panel):
         self.steps: Iterator[None] = iter(())
         self.pause = wx.Timer(self)
         self.Bind(wx.EVT_TIMER, lambda _: self._take_steps(), self.pause)
-        self.prompt = wx.StaticText(self, label=PICK_A_SAVE)
+        self.prompt = wx.StaticText(self)
         self.editor = wx.Panel(self)
         self.list = PageList(self.editor, self.show_page)
         self.list.Bind(wx.EVT_TREE_ITEM_ACTIVATED, lambda _: self.start())
@@ -320,7 +319,7 @@ class EditPane(wx.Panel):
             self.save,
         )
         self._lay_out()
-        self.show_prompt(PICK_A_SAVE)
+        self.show_prompt("")
 
     def _add_page(self, category: CategoryTitle, actions: EditActions) -> AmountPage:
         return AmountPage(self.book, category, actions.edit, actions.enable)
