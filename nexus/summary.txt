@@ -1,1 +1,1 @@
-Save editor for battles, resources, heroes, the Abbey and clothes.
+Edit your saves: resources, decks, stats, clothes, battles and the Abbey.
