@@ -37,12 +37,15 @@ class PageList(wx.TreeCtrl):
         self.SetMinSize(self.FromDIP(wx.Size(LIST_WIDTH, -1)))
         self.SetIndent(self.FromDIP(INDENT))
         root = self.AddRoot("")
+        self.headings: list[wx.TreeItemId] = []
         for group in PAGE_GROUPS:
             above = self._heading(root, group)
+            self.headings.append(above)
             for page in group.pages:
                 self.items.append(self.AppendItem(above, page))
 
         self.ExpandAll()
+        self.Bind(wx.EVT_TREE_SEL_CHANGING, self._refuse_unusable)
         self.Bind(wx.EVT_TREE_SEL_CHANGED, self._report)
         self.Bind(wx.EVT_TREE_ITEM_COLLAPSING, lambda event: event.Veto())
         self.Bind(wx.EVT_KEY_DOWN, self._skip_headings)
@@ -67,25 +70,30 @@ class PageList(wx.TreeCtrl):
 
         return self.next_page(following, step)
 
+    def _refuse_unusable(self, event: wx.TreeEvent) -> None:
+        item = event.GetItem()
+        if item in self.headings:
+            event.Veto()
+            self._pick_first_of(PAGE_GROUPS[self.headings.index(item)])
+
+            return
+
+        if item in self.items and not self.is_usable(self.items.index(item)):
+            event.Veto()
+
+    def _pick_first_of(self, group: PageGroup) -> None:
+        numbers = [PAGES.index(page) for page in group.pages]
+        for number in [number for number in numbers if self.is_usable(number)][:1]:
+            wx.CallAfter(self.select, number)
+
     def _report(self, event: wx.TreeEvent) -> None:
         is_gone = not self
         if is_gone:
             return
 
         item = event.GetItem()
-        if item not in self.items:
-            first, _ = self.GetFirstChild(item)
-            wx.CallAfter(self.SelectItem, first)
-
-            return
-
-        number = self.items.index(item)
-        if self.is_usable(number):
-            self.when_picked(number)
-
-            return
-
-        wx.CallAfter(self.SelectItem, event.GetOldItem() or self.items[0])
+        if item in self.items:
+            self.when_picked(self.items.index(item))
 
     def _skip_headings(self, event: wx.KeyEvent) -> None:
         step = arrow_step(event)
