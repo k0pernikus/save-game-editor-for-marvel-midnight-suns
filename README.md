@@ -1,6 +1,6 @@
 # Totally Legit Savegame Editor for Marvel's Midnight Suns
 
-Gives you more credits, essences, intel, reagents, gifts, combat items and other resources, and lets you change your heroes' decks, stats and clothes, and the rooms and paintings of the Abbey. Your original save is never changed. This is an unofficial fan project.
+Change your credits, essences, reagents, gifts and combat items, your heroes' decks, stats and clothes, the rooms and paintings of the Abbey, and the cards of a battle. Your original save is never changed. This is an unofficial fan project.
 
 [Web page](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/) · [Nexus Mods](https://www.nexusmods.com/marvelsmidnightsuns/mods/463)
 
@@ -9,42 +9,54 @@ Gives you more credits, essences, intel, reagents, gifts, combat items and other
 ## Windows
 
 1. Download [`totally-legit-savegame-editor-gui-windows.zip`](https://github.com/k0pernikus/save-game-editor-for-marvel-midnight-suns/releases/latest), unpack it and start the `.exe` in the folder. It does not need administrator rights. If Windows warns about an unknown publisher, choose **More info**, then **Run anyway**.
-1. Pick a save and change what you like, or press **Give me plenty of each**.
+1. Pick a save, open a page on the left and change what you like.
 1. **Preview** lists what changes. **Undo** takes back the last step, **Undo all** everything since you opened the save.
-1. Press **Save as new save**.
+1. Press **Save as new save**. The button turns blue when there is something to save.
 1. Load the new save in the game. A copy of `LETS_TRY` is called `LETS_TRY_modified_000`.
 
-Greyed-out rows are things you have not found in the game yet. You can enable them, but adding a reagent early may affect quests that ask you to find it.
+### Quick actions
 
-Under **Combat items** you change how many you own of each. Items you have equipped are not counted, the row shows them as `+1 equipped`. Items you enable do not come with their recipe.
+Tick what you want and press **Do all ticked**, or use the button of a single row. Challenge and quest rewards, levels, missing cards and collars are left out unless you tick them.
 
-![The combat items in the editor](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/combat-items.png)
+### Combat
 
-Under **Heroes** you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. **Upgrade all** upgrades the deck and the spare cards of one hero, **Upgrade every deck** those of all heroes.
+**Battle** needs a save made during a mission. Move cards between your hand, the draw pile, the played or discarded and the exhausted cards, with the mouse or the keyboard. Add special cards, pick the heroes of a combo, and change Heroism, card plays, moves, redraws, health, block and the equipped items. This only affects the current mission.
 
-Under each card you read what it does, with its upgrade and modification, and how much Heroism it costs and gives. The Hunter's cards carry a mark: ☼ for Light, ☾ for Dark.
+![The cards of a battle](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/battle.png)
 
-Below the deck are the level and the stats of the hero, and the friendship with the Hunter; for the Hunter, the balance of light and dark. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards.
+**Combat items** sets how many you own of each. Items you have equipped are not counted, the row shows them as `+1 equipped`. Items you enable do not come with their recipe.
 
-Each hero can also get a combat bonus for the next mission, such as Well Rested.
+### Inventory
 
-![The deck and the stats of a hero](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
+**Resources**, **Reagents**, **Gifts** and **Containers**. Greyed-out rows are things you have not found in the game yet. You can enable them, but adding a reagent early may affect quests that ask you to find it.
 
-Further down you choose what the hero wears: suit, color, casual outfit and swimwear, for the Hunter also headgear. Picking something you do not have yet unlocks it.
+Gamma coils, intel caches and artifacts get random contents that match your heroes and unlocked regions. **Shuffle contents** rerolls the unopened ones.
 
-Under **Clothes** you unlock clothes for every hero you have recruited, so you neither have to find them nor pay gloss for each one. Suits with a challenge come first, sorted by kind, then the clothes of each hero. Tick single pieces or whole groups, or pick what you want below the list and press **Unlock**. **Everything except challenges and quests** keeps those rewards locked, so you can still earn them yourself.
+### Heroes
 
-The Hunter also has **Base Appearance**: faces, skin, eyes, hair, beards, makeup and face sigils. The collars are listed under **Quests**. They have effects in combat. You can only put one on after the story has given you your first collar.
+**Decks and stats** is where you swap, upgrade and modify the cards of a deck. The rules of the game apply: 8 cards, 1 to 4 of each type, at most 2 copies of a card and 1 Legendary. A card you replace goes to your collection. Cards marked ☼ are Light, those marked ☾ are Dark.
+
+On the same page you change level, stats, friendship, combat bonus and clothes, and the Hunter's balance, collar and passive. A higher level raises Health and Offense, as in the game. Fill up the friendship points, and the hero levels up in the game with all the rewards. Clothes you pick but do not have yet get unlocked. Collars you have not earned are only offered if you tick the box for it.
+
+![The deck, the collar and the stats of the Hunter](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/heroes.png)
+
+**Card inventory** lists every card with its effect and how many you own. Tick a card to get it.
+
+![The card inventory](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/card-inventory.png)
+
+### Abbey upgrades
+
+**Forge**, **War Room** and **Yard** list the upgrades of these rooms, the Forge also the research.
+
+### Cosmetics
+
+**Clothes** unlocks clothes for the heroes you have recruited, without finding them or paying gloss. Tick single pieces or whole groups, or pick what you want below the list and press **Unlock**. **Everything except challenges and quests** keeps those rewards locked, so you can still earn them yourself. The Hunter also has **Base Appearance**: faces, skin, eyes, hair, beards, makeup and face sigils.
 
 Suits of a DLC only work if your save has them.
 
-![The clothes in the editor](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
+![The clothes](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/clothes.png)
 
-Under **Paintings** you tick paintings you want to own and hang them in the rooms of the Abbey. **Fill empty frames** and **Shuffle all frames** pick paintings that fit the shape of the frame, for one room or for all of them.
-
-![The paintings of a room](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/paintings.png)
-
-**Hunter's Quarters**, **Forge**, **War Room** and **Yard** list the upgrades of these rooms. In the Hunter's Quarters you also choose the colors of the bed and the curtains, and the paintings on your walls and tables.
+**Hunter's Quarters** has the furniture, the colors of the bed and the curtains, and the paintings of your room. **Paintings in other rooms** fills the frames of the Abbey, **Painting collection** sets which paintings you own. **Fill empty frames** and **Shuffle all frames** pick paintings that fit the shape of the frame.
 
 ![The Hunter's Quarters](https://k0pernikus.github.io/save-game-editor-for-marvel-midnight-suns/pictures/hunters-quarters.png)
 
@@ -52,12 +64,13 @@ Under **Paintings** you tick paintings you want to own and hang them in the room
 
 | Key | What it does |
 |:---|:---|
-| <kbd>Alt</kbd> + underlined letter | Presses that button or opens that tab. Windows shows the lines once you press <kbd>Alt</kbd>. |
-| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> | Next tab, or straight to one |
-| <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero, in the same field |
-| <kbd>Alt</kbd>+<kbd>H</kbd>, then the start of a name | Opens that hero |
-| <kbd>Alt</kbd>+<kbd>T</kbd> | Jumps to the stats of the hero |
-| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Saves as a new save, takes back the last step |
+| <kbd>Alt</kbd> + underlined letter | Presses that button or goes to that field. Windows shows the lines once you press <kbd>Alt</kbd>. |
+| <kbd>F6</kbd>, <kbd>Shift</kbd>+<kbd>F6</kbd> | Moves between the saves, the list of pages, the page and the buttons below |
+| <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> | Next page, or straight to one of the first ten |
+| <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>, <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> | Next or previous hero or room |
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Searches cards or clothes |
+| <kbd>Ctrl</kbd>+<kbd>↑</kbd>, <kbd>Ctrl</kbd>+<kbd>↓</kbd>, <kbd>Del</kbd>, <kbd>Shift</kbd>+<kbd>Del</kbd> | In a battle: moves the picked cards to your hand, to the draw pile, to the discarded or to the exhausted cards |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd> | Saves as a new save, undoes the last step, redoes it |
 
 ## Linux and Steam Deck
 

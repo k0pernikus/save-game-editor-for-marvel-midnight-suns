@@ -26,7 +26,7 @@ If a change needs more work for a good reason, raise the limit in the test.
 
 ## Pictures
 
-The `page` workflow draws the pictures of the editor, with made-up saves, from the commit it publishes. They are part of the web page, and the README and the description on Nexus Mods show them from there. Nobody takes screenshots by hand. They follow the order of the tabs: Resources, Combat items, Containers, Heroes, Clothes, Paintings, Hunter's Quarters, then the preview, which is drawn over the editor. Each picture is as tall as its own content.
+The `page` workflow draws the pictures of the editor, with made-up saves, from the commit it publishes. They are part of the web page, and the README and the description on Nexus Mods show them from there. Nobody takes screenshots by hand. They follow the order of the pages: Quick actions (`window.png`), Battle, Combat items, Resources, Containers, Decks and stats, Card inventory, Clothes, Hunter's Quarters, Paintings in other rooms, then the preview, which is drawn over the editor. Each picture is as tall as its own content.
 
 ## Web page
 
