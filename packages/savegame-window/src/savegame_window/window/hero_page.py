@@ -188,7 +188,7 @@ class HeroPage(wx.Panel):
         hero.Add(self.list, 1, wx.EXPAND)
         self.content.SetSizer(hero)
         columns = wx.BoxSizer(wx.HORIZONTAL)
-        columns.Add(self.heroes, 0, wx.EXPAND | wx.RIGHT, gap)
+        columns.Add(self.heroes, 0, wx.RIGHT, gap)
         columns.Add(self.content, 1, wx.EXPAND)
         layout = wx.BoxSizer(wx.VERTICAL)
         layout.Add(self.empty, 0, wx.ALL, gap)
@@ -282,9 +282,21 @@ class HeroPage(wx.Panel):
         for row in self.rows:
             row.describe(self._deck(), width)
 
+    def _end_heroes_at(self, bottom: int) -> None:
+        room = self.list.GetSize()
+        smallest = self.heroes.GetMinSize()
+        wanted = wx.Size(smallest.width, min(bottom, room.height))
+        if wanted.height == smallest.height:
+            return
+
+        self.heroes.SetMinSize(wanted)
+        shown = self.heroes.GetSize()
+        self.heroes.SetSize(wx.Size(shown.width, wanted.height))
+
     def _fit(self) -> None:
         layout = self.list.GetSizer()
         needed = layout.CalcMin()
+        self._end_heroes_at(needed.height - self.FromDIP(GAP))
         if needed.height == self.fitted.height:
             self.list.Layout()
 
@@ -297,6 +309,8 @@ class HeroPage(wx.Panel):
         event.Skip()
         room = self.list.GetSize()
         if room.width == self.fitted_width:
+            self._end_heroes_at(self.fitted.height - self.FromDIP(GAP))
+
             return
 
         self.fitted_width = room.width
