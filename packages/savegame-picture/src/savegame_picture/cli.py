@@ -7,6 +7,7 @@ from savegame_editor.foundation.editor_error import EditorError
 from savegame_editor.resources.catalogue import COMBAT_ITEMS, CONTAINERS
 from savegame_editor.room_upgrades.wanted_upgrades import OWN_ROOM
 from savegame_picture.demo_battle import demo_battle, demo_equipment
+from savegame_picture.demo_saves import DEMO_SAVES
 from savegame_picture.demo_window import changed_form, demo_form, demo_window
 from savegame_picture.window_picture import PictureError, save_overlay, save_picture
 from savegame_window.app import use_sharp_text
@@ -121,6 +122,16 @@ def _draw_cards(window: EditorWindow, folder: Path) -> None:
     save_picture(window, folder / "card-inventory.png")
 
 
+def _draw_saves(window: EditorWindow, folder: Path) -> None:
+    window.all_saves.show(DEMO_SAVES)
+    window.show_parts(is_starting=True, is_editing=False)
+    size = window.GetSize()
+    window.SetSize(wx.Size(size.width, window.FromDIP(LOWEST_WINDOW)))
+    save_picture(window, folder / "saves.png")
+    window.show_parts(is_starting=False, is_editing=True)
+    window.SetSize(size)
+
+
 def _draw_battle(folder: Path) -> None:
     form = with_hand(demo_form(), demo_battle(FIRST_BATTLE_ID))
     window = demo_window(with_equipment(form, demo_equipment(FIRST_BATTLE_ID)))
@@ -140,6 +151,7 @@ def _draw_rooms(window: EditorWindow, folder: Path) -> None:
 
 def _draw(folder: Path) -> None:
     window = demo_window(demo_form())
+    _draw_saves(window, folder)
     _draw_clothes(window, folder)
     _draw_cards(window, folder)
     _draw_rooms(window, folder)
