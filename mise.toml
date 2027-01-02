@@ -34,6 +34,11 @@ run = 'uv run --python 3.15 --project "{{config_root}}" pytest "{{config_root}}/
 description = "Draw the pictures of the editor for the web page"
 run = 'uv run --python 3.15 --project "{{config_root}}" savegame-picture "{{config_root}}/site/public/pictures"'
 
+[tasks.preview-page]
+description = "Draw the pictures and show the web page in the browser as it is on this computer"
+depends = ["pictures"]
+run = 'mise --cd "{{config_root}}/site" run preview'
+
 [tasks.build-command]
 description = "Build the command line program as a folder for the host's system into dist/command, in place of older builds"
 run = 'uv run --managed-python --python 3.15 --project "{{config_root}}/packages/savegame-bundle" --package savegame-bundle savegame-bundle command "{{config_root}}/dist/command" --cache "{{config_root}}/build/python"'

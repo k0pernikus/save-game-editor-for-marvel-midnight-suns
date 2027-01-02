@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --open",
     "check": "biome check --error-on-warnings . && astro sync && tsc --noEmit --runExternalCode",
     "fix": "biome check --write .",
     "build": "astro build"

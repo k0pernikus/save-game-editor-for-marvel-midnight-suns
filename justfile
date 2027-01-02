@@ -20,6 +20,9 @@ build:
 window:
     uv run --python 3.15 --project "{{justfile_directory()}}" savegame-window
 
+preview-page:
+    mise run preview-page
+
 show save:
     uv run --python 3.15 --project "{{justfile_directory()}}" savegame-editor show "$@"
 

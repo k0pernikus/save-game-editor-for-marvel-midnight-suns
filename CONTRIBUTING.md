@@ -9,6 +9,7 @@ Needs [mise](https://mise.jdx.dev/). Trust the folder once with `mise trust`, th
 | `just fix` | Formats the code |
 | `just test-speed` | Tests that the window stays fast, on Windows |
 | `mise run pictures` | Draws the pictures of the editor for the web page into `site/public/pictures/`, on Windows. |
+| `just preview-page` | Draws the pictures and shows the web page in the browser as it is on your computer, on Windows. <kbd>Ctrl</kbd>+<kbd>C</kbd> ends it. |
 | `just window` | Starts the graphical editor from the source |
 | `just build` | Builds both programs for your system into `dist/`, in place of older builds |
 
@@ -36,7 +37,7 @@ In `site/`, after `mise trust` and `mise install`:
 
 | Command | What it does |
 |:---|:---|
-| `mise run preview` | Shows the page while you work on it. Run `mise run pictures` in the main folder once for its pictures. |
+| `mise run preview` | Shows the page without drawing its pictures again |
 | `mise run check` | Checks format, style and types |
 | `mise run build` | Builds the page into `site/dist/` |
 

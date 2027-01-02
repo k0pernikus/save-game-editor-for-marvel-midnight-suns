@@ -8,7 +8,7 @@ const release = await latestRelease();
 const github = `https://github.com/${REPOSITORY}`;
 const nexus = "https://www.nexusmods.com/marvelsmidnightsuns/mods/463";
 const steam = "https://store.steampowered.com/app/368260/";
-const pictures = `${Astro.site?.origin}${import.meta.env.BASE_URL}/pictures`;
+const pictures = `${import.meta.env.BASE_URL}/pictures`;
 const picture = `${pictures}/window.png`;
 const more = [
   { file: "battle", shows: "The cards of a battle" },
@@ -39,7 +39,7 @@ const published = release.published.toLocaleDateString("en", {
     <meta name="description" content={summary} />
     <meta property="og:title" content="Totally Legit Savegame Editor" />
     <meta property="og:description" content={summary} />
-    <meta property="og:image" content={picture} />
+    <meta property="og:image" content={`${Astro.site?.origin}${picture}`} />
     <link rel="icon" type="image/svg+xml" href={icon.src} />
     <link rel="canonical" href={Astro.url.href} />
   </head>
