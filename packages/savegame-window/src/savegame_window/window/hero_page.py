@@ -292,6 +292,7 @@ class HeroPage(wx.Panel):
         self.heroes.SetMinSize(wanted)
         shown = self.heroes.GetSize()
         self.heroes.SetSize(wx.Size(shown.width, wanted.height))
+        self.heroes.Layout()
 
     def _fit(self) -> None:
         layout = self.list.GetSizer()
