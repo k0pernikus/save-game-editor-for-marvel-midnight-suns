@@ -8,6 +8,7 @@ from savegame_editor.hero_stats.stat_rules import with_level
 from savegame_editor.resources.resource import ResourceName
 from savegame_editor.save_folder.campaign_saves import ListedSave
 from savegame_picture.demo_clothes import DEMO_WARDROBE
+from savegame_picture.demo_gear import DEMO_GEAR
 from savegame_picture.demo_heroes import DEMO_DECKS, DEMO_STATS
 from savegame_picture.demo_rooms import DEMO_GALLERY, DEMO_UPGRADES
 from savegame_picture.demo_saves import CARRIED, DEMO_SAVES, OPENED, RECORDED
@@ -16,6 +17,7 @@ from savegame_window.editing.form import (
     opened_form,
     with_clothes,
     with_deck,
+    with_gear,
     with_rooms,
     with_stats,
     with_value,
@@ -38,7 +40,7 @@ def demo_form() -> Form:
     form = opened_form(RECORDED, CARRIED, DEMO_DECKS, DEMO_STATS)
     rooms = with_rooms(form, DEMO_GALLERY, DEMO_UPGRADES)
 
-    return with_clothes(rooms, DEMO_WARDROBE)
+    return with_gear(with_clothes(rooms, DEMO_WARDROBE), DEMO_GEAR)
 
 
 def changed_form() -> Form:

@@ -10,23 +10,29 @@ from savegame_editor.battle.battle_hand import (
 from savegame_editor.battle.battle_values import BattleValues, Fighter, opened_values
 from savegame_editor.battle.special_cards import addable_cards
 from savegame_editor.combat_items.equipment import EquippedItem, WantedEquipment
-from savegame_editor.containers.kits import ObjectId
+from savegame_editor.containers.kits import PLAYER, HeroName, ObjectId
+from savegame_editor.containers.roster import HERO_LABELS
 from savegame_editor.resources.combat_items import ITEMS
+from savegame_picture.demo_heroes import DEMO_DECKS
 
 MOST_IN_HAND = 12
 MOST_HEALTH = 180
-TEAM = ("The Hunter", "Blade", "Magik")
+TEAM = (PLAYER, HeroName("Character_HR_BLAD"), HeroName("Character_HR_MAGK"))
+TEAM_CARDS = {deck.hero: deck.cards for deck in DEMO_DECKS if deck.hero in TEAM}
 PILES: tuple[Pile, ...] = ("Hand", "Draw pile", "Draw pile", "Played / Discarded")
 
 
-def _placed(number: int, pile: Pile) -> PlacedCard:
+def _placed(first_id: int, place: int, pile: Pile) -> PlacedCard:
+    hero = TEAM[place % len(TEAM)]
+    owned = TEAM_CARDS[hero][place // len(TEAM)]
     card = BattleCard(
-        object_id=ObjectId(number),
-        title=f"Card {number}",
-        owner=TEAM[number % len(TEAM)],
-        effect="Chain 2. Draw a card.",
-        heroism_cost="0",
-        heroism_gain="1",
+        object_id=ObjectId(first_id + place),
+        title=owned.card.title,
+        owner=HERO_LABELS[hero],
+        modification=owned.special_effect,
+        effect=owned.effect_text,
+        heroism_cost=str(owned.heroism_cost),
+        heroism_gain=str(owned.heroism_gain),
     )
 
     return PlacedCard(card=card, pile=pile)
@@ -34,17 +40,17 @@ def _placed(number: int, pile: Pile) -> PlacedCard:
 
 def demo_battle(first_id: int) -> WantedHand:
     placed = tuple(
-        _placed(first_id + number, pile) for number, pile in enumerate(PILES * 3)
+        _placed(first_id, place, pile) for place, pile in enumerate(PILES * 3)
     )
     fighters = tuple(
         Fighter(
             object_id=ObjectId(first_id + len(placed) + number),
-            name=name,
+            name=HERO_LABELS[hero],
             health=MOST_HEALTH - 10 * number,
             most_health=MOST_HEALTH,
             block=0,
         )
-        for number, name in enumerate(TEAM)
+        for number, hero in enumerate(TEAM)
     )
     values = BattleValues(
         counts={

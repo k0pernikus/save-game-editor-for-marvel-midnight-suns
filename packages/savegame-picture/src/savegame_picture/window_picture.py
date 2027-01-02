@@ -93,7 +93,9 @@ def _visible(window: wx.TopLevelWindow, *, is_active: bool) -> wx.Bitmap:
         border, 0, bitmap.GetWidth() - 2 * border, bitmap.GetHeight() - border
     )
 
-    return bitmap.GetSubBitmap(visible)
+    image = bitmap.ConvertToImage()
+
+    return wx.Bitmap(image.GetSubImage(visible))
 
 
 def _written(picture: wx.Bitmap, target: Path) -> None:
